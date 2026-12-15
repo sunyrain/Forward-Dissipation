@@ -1,0 +1,139 @@
+== certify.py ==
+Mean, variance, third cumulant 3/8 15/256 177/8192
+Two- and three-moment thresholds squared 576/25 1728/43
+p= 2 4.79999999999999999999 4.80000000000000000001
+p= 3 6.33924652554449147262 6.33924652554449147263
+p= 4 6.55725560547918589354 6.55725560547918589355
+p= 5 6.58842902100649754716 6.58842902100649754717
+p= 6 6.59133049016825115671 6.59133049016825115672
+p= 7 6.59164464812421029081 6.59164464812421029082
+p= 8 6.59167096221611479981 6.59167096221611479982
+p= 9 6.59167350794444958962 6.59167350794444958963
+p=10 6.59167371189748691975 6.59167371189748691976
+p=11 6.59167373042391364021 6.59167373042391364022
+p=12 6.59167373187177608160 6.59167373187177608161
+p=13 6.59167373199805285916 6.59167373199805285917
+p=14 6.59167373200776651602 6.59167373200776651603
+p=15 6.59167373200858987674 6.59167373200858987675
+p=16 6.59167373200865252238 6.59167373200865252239
+Exact double-affinity clock, leaves per site 1 orders matched 2 edge value 9/41
+Exact double-affinity clock, leaves per site 2 orders matched 4 edge value 9/41
+Exact double-affinity clock, leaves per site 3 orders matched 6 edge value 9/41
+Exact double-affinity clock, leaves per site 4 orders matched 8 edge value 9/41
+Exact double-affinity clock, leaves per site 6 orders matched 12 edge value 9/41
+Exact double-affinity clock, leaves per site 8 orders matched 16 edge value 9/41
+All rational tests passed.
+== verify.py ==
+Finite exact-data constructions checked numerically: 44
+All affinity/clock absolute errors and scaled cumulant errors below 1e-55.
+Homogeneous costs verified through ten moments, both edge intervals checked.
+q = 0.11111111 scaled gaps p=6,10,14,18: 66.340322 67.042768 67.205001 67.255513
+q = 0.25 scaled gaps p=6,10,14,18: 25.867128 26.508955 26.701114 26.786936
+q = 0.44444444 scaled gaps p=6,10,14,18: 11.32487 12.005154 12.217706 12.320168
+== clocks.py ==
+Mixed data with repeated positive rates: 28 constructions.
+All checked errors below 1e-65.
+Integrated both spectral measures and checked the folded matrix independently.
+Verified the polynomial product and its normalization, including fast clocks.
+p, scheme (0=counts at 4, j=zero ticks at rates 4*i^j), relative gap, I_q
+2 0 0.43704728742 2.0634370689
+2 2 0.58087867079 1.744427006
+2 3 0.68062252362 1.5810246788
+4 0 0.0242790416 4.1268741378
+4 2 0.1677606762 2.6765286399
+4 3 0.33786474223 2.1159867502
+8 0 1.847400194e-5 8.2537482756
+8 2 0.031730553864 3.746809039
+8 3 0.18228575157 2.5566425646
+16 0 3.4633340584e-12 16.507496551
+16 2 0.004572502629 4.8863036554
+16 3 0.11167389368 2.8913559847
+32 0 4.40934296e-26 33.014993102
+32 2 0.00057220741467 6.0578805147
+32 3 0.077101505288 3.1364108838
+Single-counter binomial formula and direct series checked through order 32.
+130- and 185-digit evaluations agree within relative tolerance 1e-26.
+== confidence.py ==
+Deterministic rounded population histograms, not simulated trajectories.
+n=10^4, m=4, matrix=0.0, two=0.4868, combined=0.4868
+n=10^6, m=5, matrix=2.734892, two=2.918597, combined=2.918597
+n=10^9, m=6, matrix=4.703659814, two=3.675992455, combined=4.703659814
+n=10^12, m=7, matrix=6.105492447, two=3.709540814, combined=6.105492447
+n=10^18, m=8, matrix=6.565629763, two=3.71079909, combined=6.565629763
+Checked 30 matrix enclosures against independent population series.
+== verify_extensions.py ==
+Four inverse stars and seven evaluations of the rate density and doubled-affinity period passed.
+Three-count formula checked at 12 rates. Grouping checked for 36 rate and multiplicity pairs.
+Positive-skewness Erlang mixture: exact cumulants and rational X upper rejection passed.
+Six count and three time records agree to one grid step, including a rescaling check.
+1000 endpoint comparisons passed.
+== fluctuations.py ==
+Six-state cumulants: 15 123 2019 53631
+Normalized skewness (3.79993793,3.79993794), excess kurtosis (23.36691479,23.36691480)
+All polynomial coefficients checked through order 33.
+x 1.73205081 length 4 max relative excess 0.0790660613
+x 1.73205081 length 16 max relative excess 0.0209608088
+x 1.73205081 length 64 max relative excess 0.00505680268
+x 1.73205081 length 512 max relative excess 0.00062215678
+x 1.73205081 length 8192 max relative excess 3.8794392e-5
+x 1.73205081 length 1048576 max relative excess 3.03033999e-7
+x 2.0 length 4 max relative excess 0.147491174
+x 2.0 length 16 max relative excess 0.0356566244
+x 2.0 length 64 max relative excess 0.00848554796
+x 2.0 length 512 max relative excess 0.00104157103
+x 2.0 length 8192 max relative excess 6.49306916e-5
+x 2.0 length 1048576 max relative excess 5.07183988e-7
+Eight exact inputs, precision 100 6.59155195741534464
+Eight exact inputs, precision 170 6.59155195741534464
+== count_certificate.py ==
+Allowed frequency numerators and tail cap: [(2849, 3523), (2365, 3049), (1324, 2015), (617, 1312), (212, 910), (0, 684), (0, 556), (0, 480)] 353
+Allowed frequency numerators and tail cap: [(2912, 3587), (2365, 3049), (1342, 2033), (629, 1324), (211, 908), (0, 674), (0, 542), (0, 467)] 353
+Simultaneous box inclusion lower bounds (12,3): 0.995631725 0.996708312
+Score success lower bounds, at 2.2 and 2.6265: 0.967269482 0.605690642
+Paired lower bound on beating every baseline prefix: 0.962901208
+Paired lower bound on >1.2 times every baseline prefix: 0.601322367
+Rounded count illustration: {'lower': Fraction(5409, 2000), 'reason': 'contrast', 'prefix': 2, 'reject': False}
+== figure.py ==
+Figure reproduced from 15 rational brackets and 3 rational trap clocks.
+== sampling.py ==
+Independent streams 256, seed 5170441, largest sample 262144.
+H=Hoeffding, KL=epoch KL. Columns after medians: joint q10 and q90, number above 4.8, number won by p=3.
+n count_H count_KL count_contrast time_KL time_joint q10 q90 above won3
+512 0.00000 0.00000 0.00000 0.00000 0.50586 0.21191 0.84961 0 255
+724 0.00000 0.00000 0.00000 0.00000 0.66160 0.38398 0.94682 0 256
+1000 0.00000 0.00000 0.42800 0.00000 0.75750 0.50500 1.02250 0 256
+1024 0.00000 0.00000 0.44727 0.11914 1.67236 1.28613 1.95508 0 256
+1448 0.00000 0.00000 0.93681 0.11740 1.75276 1.47721 2.03453 0 256
+2048 0.00000 0.14111 1.36694 0.57202 2.56519 2.23071 2.88135 0 256
+2896 0.00000 0.15090 1.76675 0.57407 2.65159 2.36153 2.93146 0 256
+4096 0.00000 0.60754 2.12341 1.03528 3.35107 3.06177 3.69275 0 256
+5793 0.14043 0.60098 2.38426 1.03599 3.42223 3.13482 3.67314 0 256
+8192 0.35724 1.07404 2.61707 1.49139 3.95605 3.72015 4.20404 0 256
+10000 0.48170 1.07075 2.70165 1.49115 3.99650 3.78235 4.20610 0 256
+11585 0.57436 1.06444 2.74635 1.48990 4.04549 3.84126 4.22987 0 256
+16384 0.79239 1.52182 2.87616 1.91483 4.48376 4.29031 4.67291 1 256
+23170 1.01735 1.52656 2.97149 1.91457 4.57121 4.40932 4.72549 6 256
+32768 1.24197 1.95374 3.04005 2.29596 4.87727 4.73645 5.01073 188 256
+46341 1.45733 1.95653 3.09093 2.29478 4.90160 4.79122 5.02434 224 256
+65536 1.65197 2.32104 3.10508 2.61919 5.10366 5.00027 5.20306 256 256
+92682 1.86024 2.33094 3.14261 2.61829 5.12435 5.03995 5.20757 256 256
+100000 1.90171 2.33010 3.14561 2.61898 5.13038 5.03750 5.20317 256 256
+131072 2.04704 2.64548 3.15240 2.88435 5.27881 5.20894 5.34595 256 256
+185364 2.23052 2.65137 3.17150 2.88454 5.31628 5.25353 5.37992 256 256
+262144 2.39551 2.90968 3.17674 3.09558 5.43250 5.36847 5.48587 256 256
+First crossing on grid, quartiles incl. right-censored as infinity: [32768. 32768. 46341.]
+Ever above population TUR: [  0   0   0   0 256]
+Ever above true cost: [0 0 0 0 0]
+Ever rejected: [0 0 0 0 0]
+Sensitivity at n=100000: rate, p10, median, p90, number above 4.8
+1.0 2.23749 2.24805 2.25761 0
+2.0 2.73762 2.75290 2.76813 0
+3.0 2.72694 2.74484 2.76383 0
+3.5 2.91958 2.97523 3.03186 0
+4.0 5.03416 5.12218 5.20744 256
+4.5 4.99679 5.04702 5.08630 256
+5.0 3.85597 3.88408 3.91265 0
+6.0 2.39588 2.40996 2.42957 0
+8.0 1.74571 1.76589 1.78628 0
+Pilot rule (512 held out, 99488 retained): 5.09579 5.41346 5.53910 251
+Rates from pilots: 4.00518 4.19143 4.35142
