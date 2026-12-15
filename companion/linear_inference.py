@@ -1,4 +1,4 @@
-"""LP illustrations for the proposed addendum, pages 6-8.
+"""LP illustrations for the companion note, pages 6-8.
 
 Run python -B linear_inference.py. Requires NumPy and SciPy.
 Floating-point HiGHS results are diagnostic. No rounding certificate is

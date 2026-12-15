@@ -1,22 +1,30 @@
-% Review draft 8. Compile three times with pdfLaTeX from the repository root.
+% Compile three times with pdfLaTeX from the repository root.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,fancyhdr}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,needspace}
-\newcommand{\partline}[2]{\clearpage\phantomsection\pdfbookmark[0]{#2}{part#1}%
+\usepackage{accsupp}
+\newcommand{\partline}[2]{\clearpage\phantomsection\label{part:#1}\pdfbookmark[0]{#2}{part#1}%
  {\sffamily\small\bfseries\color{sea}PART #1\hspace{1em}\MakeUppercase{#2}\par}
  \vspace{6pt}}
 \newcommand{\step}[1]{\par\needspace{3.4\baselineskip}\smallskip\noindent{\itshape\color{ink}#1.}\enspace\ignorespaces}
 \newcommand{\guide}[1]{\par\smallskip\noindent{\color{slate}#1\par}\smallskip}
 \newcommand{\go}[2]{\hyperlink{sec#1}{#2}}
+\newcommand{\partentry}[3]{\textbf{#1} & \hyperref[part:#1]{#2} & #3 & \pageref{part:#1}\\}
+% Preserve the bar on the second model when copying mathematics from the PDF.
+\newcommand{\modelbar}[1]{%
+  \begingroup
+  \edef\modelcode{\ifx#1\phi03D5\else\ifx#1\rho03C1\else00\pdfescapehex{#1}\fi\fi}%
+  \BeginAccSupp{method=hex,unicode,ActualText=\modelcode 0305}%
+  \overline{#1}\EndAccSupp{}\endgroup}
 \definecolor{ink}{HTML}{152936}
 \definecolor{sea}{HTML}{00635E}
 \definecolor{slate}{HTML}{546570}
 \usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Jiangjie Qiu, Yaotian Yang, Honghao Chen},pdfkeywords={First passage, entropy production, stochastic thermodynamics, moment problem},pdftitle={When forward cycle times determine dissipation}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{slate}Forward cycle times and dissipation}
-\fancyhead[R]{\small\sffamily\color{slate}Review draft 8\qquad\thepage}
+\fancyhead[R]{\small\sffamily\color{slate}\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \setlength{\parindent}{1.18em}
 \setlength{\parskip}{2.45pt plus .3pt minus .2pt}
@@ -56,6 +64,8 @@
   {\large\@author\par}
   \vspace{1pt}
   {\small\itshape\affiliation\par}
+  \vspace{4pt}
+  {\small\sffamily\color{sea}15 December 2026\par}
   \endgroup
   \vspace{10pt}%
 }
@@ -66,9 +76,6 @@
 \setlength{\abovedisplayskip}{6.2pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{6.2pt plus 1pt minus 1pt}
 \maketitle
-\begin{center}
-{\sffamily\small\color{sea}REVIEW DRAFT 8\quad $\cdot$\quad 15 DECEMBER 2026}
-\end{center}
 \pdfbookmark[0]{Overview}{overview}
 \noindent\textbf{Abstract.}
 How much entropy must a motor produce to explain the time it takes to advance one net turn? We study finite Markov rings on which reversible excursions can delay a turn. With unrestricted network size, the affinities compatible with a feasible finite list of moments and Laplace observations form an open half-line. A generalized eigenvalue gives its lower endpoint, and we construct a finite network at every higher affinity. Even when the ring length and tail decay rate are known, a sharp lower bound can equal the true affinity while the compatible costs remain unbounded above.
@@ -95,7 +102,24 @@ Three ring sites, no side states & $\{A_0\}$ & \go{3}{\S3}\\
 \noindent For the second observer the smallest compatible cost equals the true cost. Yet a motor dissipating twice as much fits every one of those measurements. How can a reversible detour hide a change in the driving force, and what information rules it out?
 
 \medskip
-\noindent{\small\textbf{Reading guide.} The example runs through \go{1}{Sections 1--4}. The \go{5}{spectral identity} explains where the missing information lies. The \go{8}{reconstruction proof} and the \go{14}{higher-cost construction} give the two sides of the answer. For data from actual turns, see \go{17}{Sections 17--20}.}
+\noindent{\small\textbf{Reading guide.} Compare the \go{4}{two motors in \S4} with the \go{14}{general construction in \S14}. The \go{5}{full law (\S5)} and a \go{8}{bound on hidden states (\S8)} offer two ways to distinguish them. For a sample of observed turns, start with \go{17}{\S17}.}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\small\sffamily
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rllr@{}}
+\textbf{Part} & \textbf{Contents} & \textbf{Sections} & \textbf{Page}\\
+\midrule
+\partentry{I}{How much dissipation do the data require?}{1--4}
+\partentry{II}{Where the timing law records dissipation}{5--7}
+\partentry{III}{When a bound on hidden states restores uniqueness}{8--11}
+\partentry{IV}{Why a longer record can still leave ambiguity}{12--16}
+\partentry{V}{What a finite sample can establish}{17--20}
+\partentry{VI}{What the tail adds}{21}
+\partentry{VII}{An exact counterexample and references}{Appendix A}
+\end{tabular*}
+\end{minipage}
 
 \medskip\noindent{\small\textbf{Keywords.} First passage, entropy production, hidden states, moment problem.}
 
@@ -535,11 +559,18 @@ The same polynomial argument will also quantify the hidden states needed to keep
 \]
 vanishes to those same orders by the quadratic equation. Its degree is at most $2k$ and there are $2k+1$ zeros counted with multiplicity. It vanishes identically. If $Y\ne0$, the rational function $-X/(DY)$ is one root of the quadratic, making both roots rational. This is impossible. Hence $Y=X=0$.
 
-For a second model with the same data use bars and take
+Use a bar for the second model and put
 \[
- X=\bar P D-P\bar D,\qquad Y=(\rho-\bar\rho)\bar D.
+ X=\modelbar P D-P\modelbar D,\qquad Y=(\rho-\modelbar\rho)\modelbar D.
 \]
-Indeed $X+DY\phi=D\bar D[(1/\bar\phi+\bar\rho\bar\phi)-(1/\phi+\bar\rho\phi)]$ has the stated zeros. We obtain $\rho=\bar\rho$ and $R_\rho=\bar R_{\bar\rho}$. This argument proves uniqueness for any list of $2k$ entries. It does not determine the optimal fixed-list threshold.
+Substituting both rational functions gives
+\[
+ X+DY\phi
+ =D\modelbar D\left[
+  \left(\frac{1}{\modelbar\phi}+\modelbar\rho\,\modelbar\phi\right)
+ -\left(\frac{1}{\phi}+\modelbar\rho\,\phi\right)\right].
+\]
+The bracket vanishes to the prescribed orders because the two transforms agree to those orders. Thus $X=Y=0$, so the costs and rational functions coincide. Any $2k$ entries suffice. This argument does not establish optimality for a fixed list.
 
 \sect{9}{What local dimension proves and what it leaves open}
 \guide{At $d$ distinct poles the model below has $k+1$ local coordinates. Holding $k$ answers fixed can therefore leave the affinity free. The difficult part is to preserve an additional answer. We prepare a one-parameter family for that purpose.}
@@ -644,7 +675,7 @@ The second test gives an invertible $D_y F_\alpha(y_0)$ throughout $[\epsilon,b-
 \[
  F_\alpha(y(\alpha,h))=F_\alpha(y_0)+h e_k,\qquad y(\alpha,0)=y_0 .
 \]
-A finite cover of the parameter interval and local uniqueness give one common range of $h$. By the first test, the cofactor giving $\partial_h c(\alpha,0)$ never vanishes. Its sign is constant. Choose one small $h$ of that sign so that $c>0$ everywhere. Uniformity in the final node preserves both endpoint signs. The new leaf has positive outward rate by Section 9.
+A finite cover and local uniqueness give one common range of $h$. By the first test, the cofactor giving $\partial_h c(\alpha,0)$ never vanishes. Choose the sign of $h$ so that $c>0$ throughout the interval for all sufficiently small $|h|>0$. The new leaf then has positive outward rate by Section~9.
 
 \lead{Step 6 \enspace Use the last node}
 Only now is the last rate chosen. The first $k$ answers are identical along the curve, so this rate is common to every model on it. Write $G_\alpha(y)$ for its answer. Differentiating at fixed $h$ gives the Schur complement
@@ -652,7 +683,9 @@ Only now is the last rate chosen. The first $k$ answers are identical along the 
  \frac{\dd}{\dd\alpha}G_\alpha(y(\alpha,h))=
  \frac{\det D_{(y,\alpha)}(F,G)}{\det D_y F}.
 \]
-The denominator has constant nonzero sign. The last test gives opposite signs for the numerator at the two ends, up to a common orientation since $\dd v/\dd\alpha>0$. A continuous injective real function on an interval would be strictly monotone. Thus two parameters give the same last answer. Their moving poles are distinct and have nonzero coefficients. Their rational functions differ, so their costs must differ by the known-cost uniqueness in Section 8. \qed
+The denominator keeps its sign. In the numerator, factor $c\,\dd v/\dd\alpha>0$ out of the last column. In \eqref{chart} this leaves the direction $-s^2/(1+vs)^2$, independent of $c$. Thus the rescaled column extends continuously to $c=0$ and still supplies the double pole. For each fixed final node the resulting determinant has the sign of the order-$(k+1)$ test up to a fixed orientation. By Step~4 the normalized test keeps its opposite endpoint signs for small $|h|$, uniformly in $z\in[0,1]$.
+
+The last answer therefore cannot be strictly monotone. By continuity two parameters give the same answer. Their distinct moving poles have nonzero coefficients, so the rational functions differ. Known-cost uniqueness in Section~8 forces different costs. \qed
 
 \sect{11}{When only the ring length is bounded}
 \guide{Suppose an independent experiment determines the length but leaves the number of side states unknown. This is the second observer on page 1. Unlike the open interval of Theorem 1, the compatible half-line can now include its lower endpoint.}
@@ -891,11 +924,17 @@ Fix a target of length $n$ with reduced denominator degree $r$ in \eqref{ratio}.
  \max\{0,\lfloor p/2\rfloor+1-n-r\}
  \ \le\ d_p(B)\ \le\ n\lceil p/2\rceil .\quad}
 \]
-The upper bound is the construction above. For the lower bound compare the two rational functions as in Section 8, writing $\bar r$ for the competitor's reduced denominator degree. With $X=\bar P D-P\bar D$ and $Y=(\rho-\bar\rho)\bar D$, we have $\deg X\le n+r+\bar r$ and $Y\ne0$. The polynomial
+The construction above gives the upper bound. For the converse let $\modelbar r$ be the reduced denominator degree of a competitor. As in Section~8, put
+\[
+ X=\modelbar P D-P\modelbar D,\qquad
+ Y=(\rho-\modelbar\rho)\modelbar D,\qquad
+ \deg X\le n+r+\modelbar r,\quad \deg Y=\modelbar r .
+\]
+The last equality uses $B>A$. Since $X+DY\phi$ vanishes to the prescribed orders, the polynomial
 \[
                  \rho X^2+PXY+D^2Y^2
 \]
-has at least $p+1$ zeros counted with multiplicity, including the free value at zero. It cannot vanish identically, since that would give a rational root of the quadratic for $\phi$. Its degree is at most $2(n+r+\bar r)$. Thus $p+1\le2(n+r+\bar r)$, and the number of side states is at least $\bar r$. This proves the bound. \qed
+has at least $p+1$ zeros counted with multiplicity, including the free value at zero. It cannot vanish identically, since $Y\ne0$ would then give a rational root of the quadratic for $\phi$. Its degree is at most $2(n+r+\modelbar r)$. Thus $p+1\le2(n+r+\modelbar r)$, and the competitor has at least $\modelbar r$ side states. \qed
 
 For fixed target and length, the minimum grows linearly in the number of matched entries. The exact count $\lceil p/2\rceil$ \emph{per site} above applies to identical stars. The two-sided bound here allows unequal sites and does not assert an exact minimum for that larger class.
 
@@ -937,7 +976,9 @@ For the moment experiment of Section 12, allowing arbitrary exponential mixtures
 \lead{What a single clock recovers}
 Put $B_*=-2\inf_{\Im s>0}\Re f(s)\ge0$. At one positive rate, \eqref{minimum} tends to $B_*$ as the count prefix grows. Indeed every $B>B_*$ is feasible at the original length by \eqref{rectangle2}.
 
-If the limit were smaller, fix a positive $B<B_*$ above that limit. Finite realizations at $B$ match increasingly many derivatives at the clock rate. Their transforms, bounded by one on $\Re s>0$, converge along a subsequence to $\phi$ by normality and analytic uniqueness. Closure gives \eqref{cb} for $g_B$, impossible since $\Im g_B=(B+2\Re f)\Im f$.
+If the limit were smaller than $B_*$, choose $0<B<B_*$ above that limit. Finite models at $B$ match successively longer derivative lists at the clock rate $r>0$. The transforms $\phi_p$ are bounded by one on $\Re s>0$. Every locally uniform subsequential limit has the Taylor series of $\phi$ at $r$, so normality and uniqueness give $\phi_p\to\phi$ throughout that half-plane.
+
+Put $f_p=-\log\phi_p$ on the positive axis. Then $g_{B,p}=f_p^2+Bf_p\to g_B$ pointwise. The measures $\rho_{g_{B,p}}/(1+x)$ on $[0,\infty]$ have bounded masses $g_{B,p}(1)$. Since $f(0+)=0$, we have $g_B(0+)=0$, excluding any limiting atom at infinity. Thus Section~6 gives \eqref{cb} for $g_B$. But $B<B_*$ gives a point in the upper half-plane where $\Im g_B=(B+2\Re f)\Im f<0$, a contradiction.
 
 \sect{16}{What fluctuation bounds survive reversible delays?}
 The same freedom that lets one motor mimic another also limits inference from a few cumulants. We can reverse the problem in Section 2. Fix the affinity, mean and variance, and ask how small the higher cumulants can be. The answer gives a direct test of what the bare-ring assumption contributes.
@@ -999,7 +1040,7 @@ Any nonzero finite nonnegative combination of the bounds has a unique minimum on
 
 \lead{A six-state example below both bare-ring bounds}
 The bare-ring infima are about $3.909729$ and $25.09134$ \cite{ly}. See also \cite{edge477} for skewness. Add one leaf per site to \eqref{original}, at rates $39$ out and $1$ back. Equation \eqref{hom} gives $(\mu,v,\kappa_3,\kappa_4)=(15,123,2019,53631)$, hence $(\mathcal C_3,\mathcal C_4)\simeq(3.79994,23.36691)$. Both bare-ring bounds fail without changing the affinity. Thus a violation of these bare-ring bounds can arise from passive waiting alone. The example requires no additional driven cycle.
-\par\bigskip\needspace{14\baselineskip}\phantomsection\pdfbookmark[0]{What a finite sample can establish}{partV}
+\par\bigskip\needspace{14\baselineskip}\phantomsection\label{part:V}\pdfbookmark[0]{What a finite sample can establish}{partV}
 \noindent{\sffamily\small\bfseries\color{sea}PART V\hspace{1em}WHAT A FINITE SAMPLE CAN ESTABLISH\par}
 \sect{17}{From a sample of turns to a confidence bound}
 \guide{The measurements in the preceding sections were exact population quantities. In the laboratory the observer has $\ell$ independent completed turns. We keep the number of side states unrestricted. Theorem 3 then has a direct implication for any claim of confidence about the cost.}
@@ -1209,7 +1250,7 @@ The three numbers $4.8$, $5.13$ and $6.591674$ answer different questions. The f
 
 \lead{Reproducibility}
 The ancillary programs regenerate both figures. They also supply separate calculations with outward rounding and rational matrix tests. The four files in \texttt{data/} contain stream-level values and summaries for both panels. The Monte Carlo points illustrate finite experiments. The coverage statements follow from the preceding inequalities.
-\par\bigskip\needspace{16\baselineskip}\phantomsection\pdfbookmark[0]{What the tail adds}{partVI}
+\par\bigskip\needspace{16\baselineskip}\phantomsection\label{part:VI}\pdfbookmark[0]{What the tail adds}{partVI}
 \noindent{\sffamily\small\bfseries\color{sea}PART VI\hspace{1em}WHAT THE TAIL ADDS\par}
 \sect{21}{What does knowing the tail add?}
 \guide{The reference motors in Section 4 agree on the tail decay rate $4$ but have critical moments $27$ and $729$. Here we separate what follows from the rate alone, what requires the critical moment, and what changes if the waiting-time law may be an infinite mixture.}
@@ -1338,10 +1379,10 @@ Fluctuation relations, splitting probabilities and waiting times provide several
 Wampler and Barato \cite{wb}, Li and Yeroushalmi \cite{ly} and EDGE-Public \cite{edge477} study bare-ring fluctuations. Section 16 shows how passive excursions change the bounds. All count probabilities at one rate determine the law \cite{tei}. Criterion \eqref{series} reflects the Blaschke condition \cite{blas,van} since $1-\sqrt{(\ell_i-1)/(\ell_i+1)}\asymp1/\ell_i$.
 
 \lead{Acknowledgment}
-We thank a reader of an earlier draft for deriving the two constants in \eqref{passive} and identifying the finite-sample limitation of equal-width intervals.
+We thank a reader for deriving the two constants in \eqref{passive} and identifying the finite-sample limitation of equal-width intervals.
 
 \lead{AI use disclosure}
-OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and manuscript drafting. OpenAI Codex also assisted with restructuring the exposition, deriving the side-state bounds in Section 14, checking algebra and reproducing computations. The separate research note contains proposed extensions for review.
+OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and writing the manuscript. OpenAI Codex also assisted with restructuring the exposition, deriving the side-state bounds in Section 14, checking algebra and reproducing computations.
 
 \clearpage\begingroup\fontsize{9.8}{11.4}\selectfont
 \phantomsection\pdfbookmark[1]{References}{refs}
@@ -1349,6 +1390,7 @@ OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, liter
 \begin{thebibliography}{23}
 \raggedright
 \setlength{\itemsep}{0.6pt}\setlength{\parskip}{0pt}
+\newcommand{\sourceurl}[1]{\par\nobreak{\fontsize{8.5}{10}\selectfont\urlstyle{tt}\url{#1}\par}}
 \bibitem{bs} A. C. Barato and U. Seifert, \href{https://doi.org/10.1103/PhysRevLett.114.158101}{Thermodynamic uncertainty relation for biomolecular processes}, \emph{Phys. Rev. Lett.} \textbf{114}, 158101 (2015).
 \bibitem{gh} T. R. Gingrich and J. M. Horowitz, \href{https://doi.org/10.1103/PhysRevLett.119.170601}{Fundamental bounds on first passage time fluctuations for currents}, \emph{Phys. Rev. Lett.} \textbf{119}, 170601 (2017).
 \bibitem{wc} H. Wierenga, P. R. ten Wolde and N. B. Becker, \href{https://doi.org/10.1103/PhysRevE.97.042404}{Quantifying fluctuations in reversible enzymatic cycles and clocks}, \emph{Phys. Rev. E} \textbf{97}, 042404 (2018).
@@ -1363,15 +1405,18 @@ OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, liter
 \bibitem{meer} J. van der Meer, B. Ertel and U. Seifert, \href{https://doi.org/10.1103/PhysRevX.12.031025}{Thermodynamic inference in partially accessible Markov networks: A unifying perspective from transition-based waiting time distributions}, \emph{Phys. Rev. X} \textbf{12}, 031025 (2022).
 \bibitem{nitz} E. Nitzan, A. Ghosal and G. Bisker, \href{https://doi.org/10.1103/PhysRevResearch.5.043251}{Universal bounds on entropy production inferred from observed statistics}, \emph{Phys. Rev. Research} \textbf{5}, 043251 (2023).
 \bibitem{wb} T. Wampler and A. C. Barato, \href{https://doi.org/10.1088/1751-8121/ac3b0c}{Skewness and kurtosis in stochastic thermodynamics}, \emph{J. Phys. A} \textbf{55}, 014002 (2022). \href{https://arxiv.org/abs/2110.14540v1}{arXiv:2110.14540v1}.
-\bibitem{ly} B. Li and E. Yeroushalmi, \emph{Sharp lower bounds on first-passage skewness and kurtosis in unicyclic networks}, public manuscript, \href{https://github.com/brandonlign/first-passage/blob/2969fc12c4dd505bc0089cf03a950e9d5b83ce81/paper/main.tex}{revision 2969fc1, 24 November 2026}, Theorems 2--4, Sections 3--4 and Discussion.
+\bibitem{ly} B. Li and E. Yeroushalmi, \emph{Sharp lower bounds on first-passage skewness and kurtosis in unicyclic networks}, manuscript, 24 November 2026, Theorems 2--4, Sections 3--4 and Discussion.
+\sourceurl{https://github.com/brandonlign/first-passage/blob/2969fc12c4dd505bc0089cf03a950e9d5b83ce81/paper/main.tex}
 \bibitem{tei} H. Teicher, \href{https://doi.org/10.1214/aoms/1177705987}{On the mixture of distributions}, \emph{Ann. Math. Statist.} \textbf{31}, 55--73 (1960).
 \bibitem{blas} A. Bultheel, P. Gonz\'alez-Vera, E. Hendriksen and O. Nj{\aa}stad, \href{https://nalag.cs.kuleuven.be/papers/ade/leganes/preprint.pdf}{Orthogonal rational functions on the unit circle: from the scalar to the matrix case}, lecture notes (2004), Theorem 4.1.
 \bibitem{van} J. Van Deun and A. Bultheel, \href{https://doi.org/10.1093/imanum/drl009}{A quadrature formula based on Chebyshev rational functions}, \emph{IMA J. Numer. Anal.} \textbf{26}, 641--656 (2006).
 \bibitem{ertel} B. Ertel, J. van der Meer and U. Seifert, \href{https://doi.org/10.1103/PhysRevE.105.044113}{Operationally accessible uncertainty relations for thermodynamically consistent semi-Markov processes}, \emph{Phys. Rev. E} \textbf{105}, 044113 (2022).
 \bibitem{howard} S. R. Howard, A. Ramdas, J. McAuliffe and J. Sekhon, \href{https://doi.org/10.1214/18-PS321}{Time-uniform Chernoff bounds via nonnegative supermartingales}, \emph{Probab. Surv.} \textbf{17}, 257--317 (2020).
 \bibitem{betting} I. Waudby-Smith and A. Ramdas, \href{https://doi.org/10.1093/jrsssb/qkad009}{Estimating means of bounded random variables by betting}, \emph{J. R. Stat. Soc. B} \textbf{86}, 1--27 (2024).
-\bibitem{edge477} EDGE-Public, \href{https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-entropy-skewness-envelope/paper.md}{\emph{Sharp Entropy First-Passage Skewness Bounds for Unicyclic Markov Chains}}, manuscript 477, 26 November 2026, revision e8c8bff.
-\bibitem{edge478} EDGE-Public, \href{https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md}{\emph{Information, Kinetics, and Statistical Cost of Net-Cycle Timing}}, manuscript 478, 28 November 2026, revision e8c8bff, Sections 3--4 and Theorems L1--L2.
+\bibitem{edge477} EDGE-Public, \emph{Sharp Entropy First-Passage Skewness Bounds for Unicyclic Markov Chains}, manuscript 477, 26 November 2026.
+\sourceurl{https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-entropy-skewness-envelope/paper.md}
+\bibitem{edge478} EDGE-Public, \emph{Information, Kinetics, and Statistical Cost of Net-Cycle Timing}, manuscript 478, 28 November 2026, Sections 3--4 and Theorems L1--L2.
+\sourceurl{https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md}
 \end{thebibliography}
 \endgroup
 \end{document}

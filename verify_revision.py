@@ -1,4 +1,4 @@
-"""Check identities displayed in the review draft and compare with saved data.
+"""Check identities in the manuscript and compare with saved data.
 
 Run from the repository root with python -B verify_revision.py.
 All algebraic equalities below use exact arithmetic. No theorem is certified.
@@ -20,7 +20,7 @@ def zero(expr):
 
 
 def check_reference_motors():
-    """Check the v8 opening example independently of the printed decimals."""
+    """Check the opening example independently of the printed decimals."""
     mu,half_var=coeffs(2)
     var=2*half_var
     assert (mu,var)==(F(3,8),F(15,256))
@@ -102,6 +102,16 @@ def check_polynomials():
     # Section 8: linearized vanishing jet substituted into the quadratic.
     X=-D*Y*phi
     zero((rho*X**2+P*X*Y+D**2*Y**2)-D*Y**2*(rho*D*phi**2-P*phi+D))
+    # Sections 8 and 14: let both denominators vary independently.
+    Db,rb,pb=s.symbols("D_bar rho_bar phi_bar")
+    X=Db*(1/pb+rb*pb)*D-D*(1/phi+rho*phi)*Db
+    Y=(rho-rb)*Db
+    zero(X+D*Y*phi-D*Db*(phi-pb)*(1/(phi*pb)-rb))
+    # Section 10: the moving pole contributes a double pole after scaling.
+    c=s.Symbol("c")
+    scale=1/(1-a)
+    term=c*x/(1+scale*x)
+    zero(s.diff(term,a)/(c*s.diff(scale,a))+x**2/(1+scale*x)**2)
     # Section 19: positivity of the determinant at three count coefficients.
     T=(d-e)/d**2-1/a
     block=s.Matrix([[a*(B+a),(B+2*a)*d],
@@ -119,7 +129,7 @@ def check_polynomials():
     # One-bit calibration identity with R=1/phi+rho*phi and p=1-phi.
     p=1-phi
     zero(1/phi+rho*phi-(1+rho)-p*((1-rho)+p/(1-p)))
-    print("Exact identities passed for Sections 2, 8, 19, 21 and the one-bit inversion.")
+    print("Exact identities passed for Sections 2, 8, 10, 14, 19, 21 and the one-bit inversion.")
 
 
 def check_tables():
@@ -138,7 +148,9 @@ def check_tables():
 
 def check_source():
     text=(ROOT/"paper.tex").read_text(encoding="utf-8")
-    labels=re.findall(r"\\label\{([^}]+)\}",text)
+    labels=re.findall(r"\\label\{(?!part:)([^}]+)\}",text)
+    parts=re.findall(r"\\partentry\{([IV]+)\}",text)
+    assert parts==["I","II","III","IV","V","VI","VII"]
     refs=re.findall(r"\\(?:eqref|ref)\{([^}]+)\}",text)
     assert len(labels)==len(set(labels))==51 and not (set(refs)-set(labels))
     assert len(re.findall(r"\\bibitem\{",text))==23

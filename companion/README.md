@@ -2,7 +2,7 @@
 
 [Research note (PDF)](extensions.pdf) · [LaTeX](extensions.tex) · [Main manuscript](../Forward_Dissipation_v8.pdf) · [Repository overview](../README.md)
 
-This research draft contains proposed extensions for independent mathematical review. Its results are numbered separately. References to v6 identify the manuscript version used for the derivations. The v7 and v8 drafts keep the same section numbers.
+This companion note uses the spectral identity in Section 5 of the main manuscript. Its theorems are numbered separately. Section references marked § point to the main manuscript.
 
 ## What can a detector record?
 

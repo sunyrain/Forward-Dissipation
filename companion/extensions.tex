@@ -7,11 +7,11 @@
 \definecolor{teal}{HTML}{006D68}
 \definecolor{muted}{HTML}{516679}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
-pdftitle={One bit per turn for forward dissipation},pdfauthor={Research note for review}}
+pdftitle={One bit per turn for forward dissipation},pdfsubject={Companion note to When forward cycle times determine dissipation}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{navy}\bfseries FORWARD DISSIPATION\hspace{8pt}\normalfont\sffamily\color{muted}Extensions to v6}
+\fancyhead[L]{\sffamily\small\color{navy}\bfseries FORWARD DISSIPATION\hspace{8pt}\normalfont\sffamily\color{muted}Measurement design}
 \fancyhead[R]{\sffamily\small\color{muted}15 December 2026}
-\fancyfoot[L]{\sffamily\small\color{muted}Research draft \enspace/\enspace For independent mathematical review}
+\fancyfoot[L]{\sffamily\small\color{muted}One bit per turn for forward dissipation}
 \fancyfoot[R]{\sffamily\color{navy}\bfseries\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
@@ -27,7 +27,7 @@ pdftitle={One bit per turn for forward dissipation},pdfauthor={Research note for
 \newcommand{\calC}{\mathcal C}
 \newcommand{\calB}{\mathcal B}
 \newcommand{\dd}{\,\mathrm d}
-\newcommand{\vsec}[1]{\textup{v6, \S#1}}
+\newcommand{\vsec}[1]{\textup{\S#1}}
 \newcommand{\as}{\asymp}
 \newcommand{\norm}[1]{\left\|#1\right\|}
 \newcommand{\eqtag}[1]{\tag{#1}}
@@ -37,7 +37,7 @@ pdftitle={One bit per turn for forward dissipation},pdfauthor={Research note for
 \newcommand{\edge}{\href{https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md}{EDGE-Public 478}}
 \begin{document}
 \pdfbookmark[0]{One bit per turn}{summary}
-{\sffamily\small\bfseries\color{teal}PROPOSED ADDENDUM \enspace / \enspace MEASUREMENT DESIGN\par}
+{\sffamily\small\bfseries\color{teal}COMPANION NOTE \enspace / \enspace MEASUREMENT DESIGN\par}
 \vspace{8pt}
 {\sffamily\bfseries\fontsize{25}{29}\selectfont\color{navy}One bit per turn for\\forward dissipation\par}
 \vspace{6pt}
@@ -62,9 +62,9 @@ With all encoders chosen in advance, one bit costs a logarithmic factor in the w
 \sub{Scope.}
 The budget is completed turns. At stall their expected duration is infinite. Neither equality of leading constants nor a fixed-time guarantee is asserted. Clock rates as small as order $\ell^{-2}$ are allowed. The constant factors can depend on the network and rate bounds.
 
-{\small\color{muted}This research draft proposes extensions to \emph{When forward cycle times determine dissipation}, version 6. It uses its spectral identity. Bare-ring complete timing near stall is treated in \edge, Theorems S1--S2. The new derivations require independent review.}
+{\small\color{muted}The symbol \S\ refers to sections of \emph{When forward cycle times determine dissipation}. We use its spectral identity (\S5). For full timing near stall on bare rings see \edge, Theorems S1--S2.}
 \newpage
-\pdfbookmark[0]{Spectral structure and admissible data}{proposed1}
+\pdfbookmark[0]{Spectral structure and admissible data}{note1}
 \head{01 \enspace / \enspace MODEL}{Spectral structure and admissible data}
 Use the lifted nearest-neighbour ring of \vsec{5} with $1\le n\le m$, $m\ge3$. The two rates across edge $i$ are $u_i,w_i>0$. Each finite reversible side network communicates with the ring through its own single root. The observable $\tau$ is the first time the displacement reaches $+n$ from the initial ring site. Backward turns are allowed. Write
 \[
@@ -89,7 +89,7 @@ An initial list of $p$ entries uses values and successive derivatives at positiv
 For uniform assertions bound the actual number of side states by $d$ and every present rate in $[u_-,u_+]$ with $0<u_-<u_+<\infty$. There are finitely many graph supports. Reversibility and $A\ge0$ are closed conditions. Constants may depend on these bounds, $m,d$ and the fixed design. For exact identification and page 6 only the reduced degree bound is needed.
 
 \newpage
-\pdfbookmark[0]{A linear uniqueness lemma}{proposed2}
+\pdfbookmark[0]{A linear uniqueness lemma}{note2}
 \head{02 \enspace / \enspace FIXED OBSERVATIONS}{A linear uniqueness lemma}
 \sub{Theorem B.}
 For every admissible list of $p=\min\{2k,m+6d+1\}$ entries with $k=m+2d$,
@@ -122,7 +122,7 @@ Divide $W D_0$ by $P_0-yD_0$ and expand the remainder in simple fractions. The q
 The denominator alternates in sign in root order. Within the bands only zeros of $L_0$ can add sign changes. The total is at most $n+r-1+\deg L_0=n+w-1$.
 
 \newpage
-\pdfbookmark[0]{Counting signs and controlling the inverse}{proposed3}
+\pdfbookmark[0]{Counting signs and controlling the inverse}{note3}
 \head{02 \enspace / \enspace FIXED OBSERVATIONS}{Counting signs and controlling the inverse}
 Under the change $y=R(-t)$ the absolute density in (4) is $|W(-t)|\sqrt{4\rho-R(-t)^2}/(2\pi\rho)$ on these bands. It is integrable, compactly supported and nonzero on open subintervals. At a stall edge it is $O(\sqrt{t})$ near zero. This justifies integrating the partial fractions and also using the free value there.
 
@@ -152,7 +152,7 @@ For equal data (3) gives equality of $\rho,R$ and hence of the law. On $\calC$ w
 This includes the count coordinates after rescaling by fixed factorials.
 
 \newpage
-\pdfbookmark[0]{A fixed truth and a random list}{proposed4}
+\pdfbookmark[0]{A fixed truth and a random list}{note4}
 \head{03 \enspace / \enspace RANDOM OBSERVATIONS}{A fixed truth and a random list}
 \sub{Proposition C.}
 Assume $d\ge1$. Fix the true model before drawing $k+2$ independent positive frequencies with densities. Almost surely their transform values determine the affinity and the law among all admissible competitors. For this realized design the inverse from feasible data to $A$ is locally Lipschitz at the true data in the sense
@@ -182,7 +182,7 @@ These $k+2$ columns are independent by nonrationality, and their square evaluati
 {\small\color{muted}The exceptional null set may depend on the truth. This gives neither a design working for every model simultaneously nor a bound on its condition number. The deterministic lower bound in \vsec{10} is consistent with this result.}
 
 \newpage
-\pdfbookmark[0]{A confidence sequence from two linear programs}{proposed5}
+\pdfbookmark[0]{A confidence sequence from two linear programs}{note5}
 \head{04 \enspace / \enspace UNCERTAINTY}{A confidence sequence from two linear programs}
 Assume only the degree bounds. Use $p$ from Theorem B and a unit counter capped at $J\ge p$. Write $\widehat q(z)=\sum_{i<p}\widehat q_i z^i$ for the first $p$ empirical cell frequencies at sample size $\ell$. For $2^j\le\ell<2^{j+1}$ and $0<\alpha<1$, put
 \[
@@ -214,7 +214,7 @@ Since $B(1)=P_c(1)D(1)-P(1)$, this bounds $P_c(1)$ uniformly for small $\eta_\el
 {\small\color{muted}This is a conservative outer interval. Constants may be large. A bound on degree is essential here. The interval uses no feasibility assumption on individual hidden rates.}
 
 \newpage
-\pdfbookmark[0]{Calibration at fixed rates, estimation at one scale}{proposed6}
+\pdfbookmark[0]{Calibration at fixed rates, estimation at one scale}{note6}
 \head{05 \enspace / \enspace PROOF OF THEOREM 1}{Calibration at fixed rates, estimation at one scale}
 Write $a=1-e^{-A}$, so $a\as A$ on $\calC$. For $0<t\le1$, let $p_t$ be the probability of at least one tick during a turn at rate $t^2$. Fix any $p$ distinct positive calibration rates in $(0,1]$, with $p=\min(2k,m+6d+1)$, $k=m+2d$. Write $q$ for the vector of no-tick probabilities at these rates. Using $2k$ instead gives the same result using only the quadratic part of Theorem B.
 
@@ -243,7 +243,7 @@ The truth is feasible. Its residual is $O(\Delta)$ with $\Delta=\norm{\widehat q
 {\small\color{muted}One may take $K_D=\max\{1,[(1+2du_+)/u_-]^d\}$ and $K_P=K_D(1+[ (1+(d+2)u_+)/u_-]^m)$. For $d'$ actual side states the killed determinant at zero is at least $u_-^{d'}$ by one rooted forest term. At one use the product of row norms. For $\phi(1)$ use $n$ consecutive forward jumps before a tick. These bounds are conservative.}
 
 \newpage
-\pdfbookmark[0]{A pilot that fits within the turn budget}{proposed7}
+\pdfbookmark[0]{A pilot that fits within the turn budget}{note7}
 \head{05 \enspace / \enspace PROOF OF THEOREM 1}{A pilot that fits within the turn budget}
 Take dyadic scales $t_j=2^{-j}$, $j=0,\ldots,H$, down to $t_*:=t_H\in[K/\ell,2K/\ell)$. Constants below are chosen in sequence independently of $\ell$. Sufficiently small sample sizes are covered by enlarging the risk constant and returning zero.
 
@@ -282,7 +282,7 @@ Use $n\as\ell$ remaining turns at rate $T^2$. With their empirical tick frequenc
 to obtain $\widehat a$ and report $-\log(1-\widehat a)$. Use the upper endpoint for $\widehat p=0$, zero for $\widehat p=1$. Conditional on $T$ with $a\le K_0T$, (II) gives $p_T\as T$. Subtracting the two formulas as in (III) bounds error by $C(|\widehat p-p_T|+T\Delta)$ for $|\widehat p-p_T|\le cT$ with small $c$. Outside this event truncation alone gives that bound. Thus conditional squared risk is $O(T/n+T^2/\ell)$ by independence of the three samples. When $a>K_0T$ the loss is $O(a^2)$. Average using (IV) to obtain the result.
 
 \newpage
-\pdfbookmark[0]{How many symbols replace the second batch?}{proposed8}
+\pdfbookmark[0]{How many symbols replace the second batch?}{note8}
 \head{05 \enspace / \enspace PROOF OF THEOREM 1}{How many symbols replace the second batch?}
 \sub{Fixed-design construction.}
 Preassign the same pilot and calibration. Partition all the $H+1$ possible final rates into $g=\lceil(H+1)/(M-1)\rceil$ groups with at most $M-1$ rates each. Split the remaining turns evenly among these groups. On a turn in group $\mathcal G$ draw one independent unit exponential variable $E$ and report the position of $E/\tau$ relative to the sorted rates in $\mathcal G$. There are at most $M$ outcomes. This symbol recovers all nested bits $\mathbf 1_{\{E\le t_j^2\tau\}}$ for that group with the correct marginals.
@@ -308,7 +308,7 @@ For $A=0,B=c/\ell$, the $\ell$-fold KL is small for $c$ small. A test choosing t
 The next bound applies even if an individual encoder can read the full stopped path. The only constraints for this lower bound are local encoding, a finite alphabet, and absence of feedback between observations. External random seeds may be revealed to the decoder, since that can only help.
 
 \newpage
-\pdfbookmark[0]{An integrated information bound for each symbol}{proposed9}
+\pdfbookmark[0]{An integrated information bound for each symbol}{note9}
 \head{05 \enspace / \enspace PROOF OF THEOREM 1}{An integrated information bound for each symbol}
 Fix the external seeds or allow a single-turn stochastic channel. Let $K$ be the conditional probability of one symbol given the path, with $0\le K\le1$. Put $q(A)=\EE_0 K L_A$ and $b=q(0)$. Symbols with $b=0$ never occur on this family. We claim
 \[
@@ -341,7 +341,7 @@ Write $P_A$ for the transcript law and $H^2$ for the squared $L^2$ distance of s
 This can first be applied at fixed random seed and then averaged. Thus for one pair total variation is below $1/2$ when $c$ is small. The two-point test forces risk at least $c'h^2$ at one endpoint. The normalizer is comparable to $v/\ell$ there, giving a lower bound of order $\log\ell/M$. Combine with (VI) to obtain (I). \hfill$\square$
 
 \newpage
-\pdfbookmark[0]{The price of pooling all counts above a cap}{proposed10}
+\pdfbookmark[0]{The price of pooling all counts above a cap}{note10}
 \head{06 \enspace / \enspace A FIXED COUNTER}{The price of pooling all counts above a cap}
 A counter reports the number of ticks during one net forward turn, pooling all counts at or above $J$. How large must $J$ be to retain the precision of timing the turns? The answer changes most sharply when the affinity $A$ approaches zero.
 
@@ -370,7 +370,7 @@ First control the reciprocal of the clipped mean using the quadratic transform a
 {\small\color{muted}Exact identification and confidence coverage on pages 3--6 require only degree bounds. Uniform stability in (7) uses $\calC$. The statistical theorems on pages 1 and 11 use the compact class on page 2.}
 
 \newpage
-\pdfbookmark[0]{A uniform expansion of the clipped mean}{proposed11}
+\pdfbookmark[0]{A uniform expansion of the clipped mean}{note11}
 \head{06 \enspace / \enspace PROOF OF THEOREM 2}{A uniform expansion of the clipped mean}
 Work on $\calC$ with the $p$ count frequencies $q$. For two models put $\delta=\norm{q-\bar q}_\infty$. Set $a=1-\rho$ and
 \[
@@ -406,7 +406,7 @@ Separate the constant $G(0)$ in the first term. The resulting coefficients obey 
 where $a$ now denotes the interpolated value. Both kernels are uniformly integrable in angle, since $|s|\gtrsim|\arg z|$ and $\int_0^\pi a/(a+\sqrt t)^3\dd t\le C$.
 
 \newpage
-\pdfbookmark[0]{Why the reciprocal mean is stable}{proposed12}
+\pdfbookmark[0]{Why the reciprocal mean is stable}{note12}
 \head{06 \enspace / \enspace PROOF OF THEOREM 2}{Why the reciprocal mean is stable}
 On the rest of the disk, outside a fixed small neighborhood of zero, use the \emph{unrationalized} difference of the two square roots divided by $2\rho s^2$. Here $\Re s$ is bounded away from zero. The physical root $R-2\rho\phi$ is continuous and nonzero by the real spectral roots at $y=\pm2\sqrt\rho$. Two physical roots with small $\delta$ differ by $O(\delta)$ by subtracting their squares. Their sum stays away from zero by compactness, since equal data imply the same branch by Theorem B. The elementary root has the same bound. Large $\delta$ needs only boundedness. Cauchy's coefficient formula has factor $(1-1/L)^{1-L}\le e$. Integrate the near-arc derivative in angle and along the segment. This proves (10), with $L=1$ immediate by evaluation at $z=0$. \hfill$\square$
 
@@ -432,7 +432,7 @@ Indeed the difference of the two reciprocals of $M_L^0$ is bounded by $C(|v-\bar
 The factor $v+\bar v$ in (11) is essential. An unweighted $O(\delta)$ bound from the finite list alone would only yield a squared error of order $\ell^{-1}$ at stall.
 
 \newpage
-\pdfbookmark[0]{Estimating from one histogram and one sum}{proposed13}
+\pdfbookmark[0]{Estimating from one histogram and one sum}{note13}
 \head{06 \enspace / \enspace PROOF OF THEOREM 2}{Estimating from one histogram and one sum}
 Let $L=\min(J,\ell^2)$ and $Z=Y\wedge L$. Write $M=M_L$, $v=1/M$, $T=(a+L^{-1/2})^{-1}\le\ell$, and
 \[
@@ -469,7 +469,7 @@ Existence follows by compactness. At fixed $\ell$ there are finitely many input 
 Combine (11)--(12) and $\EE\norm{\widehat q-q}_\infty^2\le1/\ell$. Since $v\as a+L^{-1/2}$ and $a\as A$, the upper bound (1) follows. This projection establishes existence. Implementing a global minimizer over graph supports is a separate computational problem.
 
 \newpage
-\pdfbookmark[0]{Matching alternatives and exact information}{proposed14}
+\pdfbookmark[0]{Matching alternatives and exact information}{note14}
 \head{06 \enspace / \enspace PROOF OF THEOREM 2}{Matching alternatives and exact information}
 Use a homogeneous $m$-site ring with rates $u=r_0 e^{A/(2m)},\ w=r_0 e^{-A/(2m)}$ for some $u_-<r_0<u_+$. Restrict to small affinities. For a completed path,
 \[
@@ -500,7 +500,7 @@ Indeed $F_L(0)=[z^{L-1}](1-z)^{-3/2}$ in (10). Bound $T_J$ between the forward a
 Choose $B=A+c_0\sqrt{r_\ell(A,J)}$. If $A\sqrt J\le\epsilon/2$ and $\sqrt J\le\ell$ with finite $J$, then $B\sqrt J\le\epsilon$ for small $c_0$. Integrating the derivative of the square-root probability vector bounds the squared Hellinger distance of the products by $C\ell\sqrt J(B-A)^2\le C'c_0^2$. Otherwise $r_\ell\lesssim A/\ell+\ell^{-2}$ and the product KL bound is $O(c_0+c_0^2)$, splitting at $A=1/\ell$. In both cases total variation stays below $1/2$ for sufficiently small $c_0$. Testing by the closer estimate gives the claimed lower bound. \hfill$\square$
 
 \newpage
-\pdfbookmark[0]{A length ceiling and a known spectral edge}{proposed15}
+\pdfbookmark[0]{A length ceiling and a known spectral edge}{note15}
 \head{07 \enspace / \enspace AN EXACT INVERSE PROBLEM}{A length ceiling and a known spectral edge}
 Return to $A>0$. Allow any finite number of side states, impose $n\le N$, and fix the positive tail rate $\lambda$ of \vsec{5}. For a trial cost $B>0$ and a list of $p$ entries as in \vsec{2}, put
 \[
@@ -533,7 +533,7 @@ The prescribed jets agree, $H_*(-\lambda)=h$, and $H_*$ is strictly increasing f
 Conversely, at $n=N$ and true cost $B$, the rational $H-1$ of \vsec{6} has positive linear drift, $H(-\lambda)=h$ and first pole strictly beyond the edge. Divide its representing measure by $(1-\lambda x)Q$ to obtain $\omega$. If $n<N$, apply the infinite-support construction of \vsec{14} at the same cost. For every higher cost use that construction also when $n=N$. In each case $\sigma/Q$ there represents (14) on the closed interval. The zero-node Radau rule through degree $2\lceil p/2\rceil$ puts positive weight at zero and all other nodes strictly inside. The shifted moment matrix of order $\lceil p/2\rceil$ is positive definite by infinite support, hence its rank requires that many positive nodes. \hfill$\square$
 
 \newpage
-\pdfbookmark[0]{Closed tests for one and two moments}{proposed16}
+\pdfbookmark[0]{Closed tests for one and two moments}{note16}
 \head{07 \enspace / \enspace AN EXACT INVERSE PROBLEM}{Closed tests for one and two moments}
 Let $\mu=\EE\tau>0$ and let $V$ denote its variance. Introduce
 \[
@@ -571,7 +571,7 @@ For $N=3$, rates $9,1$ give $\mu=3/8$, $V=15/256$, $\lambda=4$. Then $\gamma=1/2
 {\small\color{muted}These conclusions use an exact spectral edge. An estimated decay rate carries uncertainty and should not simply be substituted into (15) or (16) as if known.}
 
 \newpage
-\pdfbookmark[0]{Reproducible checks and limits of the claims}{proposed17}
+\pdfbookmark[0]{Reproducible checks and limits of the claims}{note17}
 \head{08 \enspace / \enspace CHECKS AND PROVENANCE}{Reproducible checks and limits of the claims}
 \sub{Information at stall.}
 For a three-site ring with both rates equal to $2$, $G(0)=9/2$ and
@@ -605,10 +605,10 @@ The script generates one-leaf examples at $m=5,9,11$, using dyadic values of $\p
 Run \texttt{python -B check\_extensions.py --csv} in this folder. Only the Python standard library is used. The final conversions to decimals and the asymptotic comparisons use floating point. To typeset this note run \texttt{pdflatex} twice on \texttt{extensions.tex}.
 
 \sub{Sources and division of results.}
-The base text is J. Qiu, Y. Yang and H. Chen, \emph{When forward cycle times determine dissipation}, supplied version 6, especially Sections 2--11, 14, 16--17 and 21. The deterministic adaptive threshold for side states is in that version. \edge, \emph{Information, Kinetics, and Statistical Cost of Net-Cycle Timing}, revision \texttt{e8c8bff}, treats bare-ring exact queries (L1--L2), complete timing near stall (S1--S2), and time budgets. For the general use of Fisher information in communication-constrained estimation, see \href{https://jmlr.org/papers/v21/19-737.html}{Barnes, Han and Özgür (JMLR, 2020)}. The integrated bound (VII) follows here from the stopped-path likelihood. The note is a proposed derivation for author review and does not certify the underlying manuscript.
+J. Qiu, Y. Yang and H. Chen, \emph{When forward cycle times determine dissipation}, give the deterministic adaptive threshold for reversible side states in Theorem~2. Section references to the main text use that paper's numbering. \edge, \emph{Information, Kinetics, and Statistical Cost of Net-Cycle Timing}, revision \texttt{e8c8bff}, treats bare-ring exact queries (L1--L2), complete timing near stall (S1--S2), and time budgets. For Fisher information in communication-constrained estimation, see \href{https://jmlr.org/papers/v21/19-737.html}{Barnes, Han and Özgür (JMLR, 2020)}. Here the stopped-path likelihood gives the integrated bound (VII).
 
 \newpage
-\pdfbookmark[0]{One bit in a known three-site family}{proposed18}
+\pdfbookmark[0]{One bit in a known three-site family}{note18}
 \head{08 \enspace / \enspace COMPUTATIONAL EXAMPLE}{One bit in a known three-site family}
 Take $u=2e^{A/6}, w=2e^{-A/6}$, $0\le A\le1$. These rates specify a one-parameter subfamily, so an independent calibration sample is unnecessary. For a clock of rate $t^2$, the exact tick probability $p$ satisfies
 \[

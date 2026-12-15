@@ -101,5 +101,5 @@ python verify_revision.py
 
 - [复现记录](../anc/checks.txt)和[示例代码](../anc/README.md)涵盖精确总体数据、计数器读数和实际计时三种输入。
 - [图 2](../figures/sampling.pdf)比较五种有限样本方法。模拟数据和汇总表在 [data](../data/)，均为合成数据。
-- [研究附稿](../companion/extensions.pdf)讨论每圈只记录“是否出现脉冲”以及计数器饱和时的统计代价。附稿单独编号，推导供独立复核。[适用条件与脚本](../companion/README.md)。
+- [配套论文](../companion/extensions.pdf)讨论每圈只记录“是否出现脉冲”以及计数器饱和时的统计代价。文中的定理单独编号，近停转时的风险界以完成的圈数为预算。[适用条件与脚本](../companion/README.md)。
 - 裸环的既有重建门槛见 [EDGE-Public 478](https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md?plain=1#L990-L1082)。主稿定理 2 给出加入可逆支态后的精确门槛。

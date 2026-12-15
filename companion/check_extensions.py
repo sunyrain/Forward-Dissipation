@@ -1,8 +1,8 @@
-"""Independent checks for the v6 research addendum. Python 3.12, standard library.
+"""Independent checks for the companion note. Python 3.12, standard library.
 
 python -B check_extensions.py
 python -B check_extensions.py --csv
-No inputs from the v6 ancillary directory are needed.
+This script runs independently of the main paper's ancillary programs.
 """
 import argparse
 import csv
