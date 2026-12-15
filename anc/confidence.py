@@ -1,4 +1,4 @@
-"""A certified lower confidence sequence from one Poisson counter (Hoeffding baseline in Section 13).
+"""A certified lower confidence sequence from one Poisson counter (Hoeffding baseline in Section 18).
 
 Only the Python standard library is used. At each sample size n, supply counts
 for outcomes 0,...,m-1, as well as n including the overflow category.
@@ -53,7 +53,7 @@ def _log(x,den):
 
 
 def _box(n,counts,delta,den):
-    # The baseline in Section 13 with the log and square root rounded outwards.
+    # The baseline in Section 18 with the log and square root rounded outwards.
     upper=_log(4*n*n*len(counts)/delta,den)[1]
     radius=F(1+isqrt((den*den*upper)//(2*n)),den)
     return [(max(F(0),F(k,n)-radius),min(F(1),F(k,n)+radius)) for k in counts]

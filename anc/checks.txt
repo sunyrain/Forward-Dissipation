@@ -1,3 +1,10 @@
+== budget.py ==
+Two four-state networks, six equal moments, seventh different.
+Affinities (rounded): 13.80546022, 16.59622910
+Other exp(-A) strictly between 6.1993e-8 and 6.1994e-8.
+Positive edge products certified by a root in (0.95,1).
+Limiting sign tests, including coalescence and infinity: 270
+[3/8, 51/256, 1149/8192, 32805/262144] 1/729 1/531441
 == certify.py ==
 Mean, variance, third cumulant 3/8 15/256 177/8192
 Two- and three-moment thresholds squared 576/25 1728/43

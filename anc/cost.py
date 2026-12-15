@@ -114,7 +114,7 @@ class Observations:
         return _functional(self.m,self.groups,fun,t,edge)
 
     def information(self,decay,ratio):
-        """I_q in Theorem 3, for analysis only. No edge input to infimum()."""
+        """I_q in Theorem 4, for analysis only. No edge input to infimum()."""
         lam,q=mp.mpf(decay),mp.mpf(ratio)
         if not lam>0 or not 0<q<1:
             raise ValueError("Require decay>0 and 0<ratio<1")

@@ -1,4 +1,4 @@
-"""Section 13. Anytime lower limit using the two events C=0 and C=1.
+"""Section 18. Anytime lower limit using the two events C=0 and C=1.
 Python standard library only. All logs and exponentials are bracketed.
 For a combined 95% procedure use the default allocation in improved_counts.
 """

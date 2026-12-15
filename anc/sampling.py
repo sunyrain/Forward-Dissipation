@@ -20,8 +20,8 @@ DELTA=0.05
 RATE=4
 D=5
 NAMES=["count_H","count_KL","count_contrast","time_KL","time_joint"]
-ROOT=Path(__file__).resolve().parent.parent
-OUT=ROOT/'figures'
+ROOT=Path(__file__).resolve().parent
+OUT=ROOT.parent/'figures' if (ROOT.parent/'paper.tex').is_file() else ROOT/'figures'
 
 def turns(rng,n):
     # For three required successes, every reverse step adds another
@@ -123,7 +123,7 @@ def joint_score(l,u,w):
     return out,rej
 
 def count_score(X,n):
-    # Scalar test from Section 13, separately calibrated.
+    # Scalar test from Section 18, separately calibrated.
     y=20*np.expm1(X[:,0]*np.log(79/80)+X[:,1]*np.log(21/20)+np.log(DELTA/2)/n)
     lo=np.zeros(len(y)); hi=np.full_like(y,n)
     for _ in range(48):

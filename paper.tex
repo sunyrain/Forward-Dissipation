@@ -1,25 +1,33 @@
-% Run pdfLaTeX three times on paper.tex. Both vector figures are supplied.
+% Local review edition based on the supplied v6. Compile three times with pdfLaTeX.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,needspace}
+\newcommand{\partline}[2]{\clearpage\phantomsection\pdfbookmark[0]{#2}{part#1}%
+ {\sffamily\small\bfseries\color{sea}PART #1\hspace{1em}\MakeUppercase{#2}\par}
+ \vspace{6pt}}
+\newcommand{\step}[1]{\par\needspace{3.4\baselineskip}\smallskip\noindent{\itshape\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\guide}[1]{\par\smallskip\noindent{\color{slate}#1\par}\smallskip}
+\newcommand{\go}[2]{\hyperlink{sec#1}{#2}}
 \definecolor{ink}{HTML}{152936}
 \definecolor{sea}{HTML}{00635E}
 \definecolor{slate}{HTML}{546570}
-\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Jiangjie Qiu, Yaotian Yang, Honghao Chen},pdfkeywords={First passage, entropy production, stochastic thermodynamics, moment problem},pdftitle={The least dissipation compatible with forward cycle times}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Jiangjie Qiu, Yaotian Yang, Honghao Chen},pdfkeywords={First passage, entropy production, stochastic thermodynamics, moment problem},pdftitle={When forward cycle times determine dissipation}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\itshape\color{slate}Dissipation from forward cycle times}
-\fancyhead[R]{\small\color{slate}\thepage}
+\fancyhead[L]{\small\sffamily\color{slate}Forward cycle times and dissipation}
+\fancyhead[R]{\small\sffamily\color{slate}Review draft 7\qquad\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \setlength{\parindent}{1.18em}
-\setlength{\parskip}{1.4pt plus .3pt minus .2pt}
+\setlength{\parskip}{2.45pt plus .3pt minus .2pt}
 \setlength{\emergencystretch}{1.3em}
 \renewcommand{\arraystretch}{1.15}
-\linespread{1.015}\selectfont
+\linespread{1.027}\selectfont
 \widowpenalty=10000 \clubpenalty=10000
 \raggedbottom
-\newcommand{\sect}[2]{\par\addvspace{11pt}\phantomsection\pdfbookmark[1]{#2}{sec#1}%
- \noindent{\large\bfseries\color{ink}#1\quad #2}\par\nopagebreak\smallskip\noindent\ignorespaces}
-\newcommand{\lead}[1]{\par\smallskip\noindent{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\sect}[2]{\par\needspace{9\baselineskip}\addvspace{14pt}\hypertarget{sec#1}{}\phantomsection\pdfbookmark[1]{#1. #2}{sct#1}%
+ \noindent{\sffamily\large\bfseries\color{ink}#1\quad #2}\par\nopagebreak\smallskip\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\needspace{4\baselineskip}\smallskip\noindent{\bfseries\color{sea}#1.}\enspace\ignorespaces}
 \newcommand{\qed}{\unskip\nobreak\hfill\ensuremath{\square}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\ph}{\varphi}
@@ -34,7 +42,7 @@
 \newcommand{\dd}{\mathrm d}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
-\title{The least dissipation compatible\\[2pt]with forward cycle times}
+\title{When forward cycle times determine dissipation}
 \author{Jiangjie Qiu\qquad Yaotian Yang\qquad Honghao Chen}
 \date{}
 \newcommand{\affiliation}{Department of Chemical Engineering, Tsinghua University, Beijing, China}
@@ -58,39 +66,77 @@
 \setlength{\abovedisplayskip}{6.2pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{6.2pt plus 1pt minus 1pt}
 \maketitle
-\begingroup\small\leftskip=11pt\rightskip=11pt
+\begin{center}
+{\sffamily\small\color{sea}REVIEW DRAFT 7\quad $\cdot$\quad 15 DECEMBER 2026}
+\end{center}
+\pdfbookmark[0]{Overview}{overview}
 \noindent\textbf{Abstract.}
-How much entropy must a motor produce per net forward turn? For a finite Markov ring with reversible side networks, the full distribution of forward cycle times fixes the cost. Any feasible finite list of initial moments, Laplace values and initial Poisson count probabilities allows an open half-line of costs. We compute its endpoint by a generalized eigenvalue and realize every higher cost. Excess dissipation can persist under total variation convergence at fixed data, ring length and tail rate. We derive sharp recovery rates under spectral separation. For clock rates growing as a positive power of the index, the infinite list identifies the law for every power, but bounds from finite prefixes recover the cost exactly for powers at most two. For independent mixtures of exponential waiting times a strip condition gives all compatible lengths and costs. One passive state per site suffices to approach the common lower envelope of all higher cumulants at fixed affinity, mean and variance. We give a consistent lower confidence sequence for a single clock and quantify how much equal-width intervals can lose.
-\par\smallskip\noindent\textbf{Keywords.} First passage, entropy production, hidden states, moment problem.
-\par\endgroup
+How much entropy does a motor produce per net turn if only forward completion times are observed? On a continuous-time Markov ring, reversible side excursions delay motion without carrying stationary current. We show exactly how their number changes what timing data determine. Suppose there are at most $m\ge3$ ring sites and at most $d$ side states in total. A query returns one exact moment, Laplace value or successive derivative. For $d\ge1$, the minimum worst-case number of deterministic adaptive queries is $m+2d+2$. The same threshold holds if $d$ bounds only the reduced denominator degree. The last query resolves an ambiguity that persists beyond the parameter count. For bare rings the known threshold is $m+1$.
 
-\sect{1}{One direction of time}
-A molecular motor can complete many internal steps before an observer sees a net turn. At fixed mean duration, low variance requires high dissipation \cite{bs,gh}. How much more can the observer infer from the shape of the time distribution? What if the only record of a turn is the number of ticks of an independent clock?
+With no size bound, feasible affinities form an open half-line. A generalized eigenvalue gives its endpoint. Even at fixed length and fixed tail rate, a finite list from a finite network permits arbitrarily large affinity if side states are unrestricted. The full distribution determines affinity through a critical exponential moment, yet this identity can fail for infinite mixtures of waiting times. We characterize which growing lists recover the true cost and give time-uniform lower confidence limits from a pulse counter.
+
+\medskip
+\noindent{\sffamily\bfseries\color{ink}What information does an experiment supply?}
+\begin{center}\small
+\begin{tabular}{@{}p{.30\linewidth}p{.52\linewidth}r@{}}
+\toprule
+Available information & What it determines & Sections\\
+\midrule
+Finite exact list, size unknown & The sharp lower endpoint and every feasible affinity & \go{2}{2}, \go{7}{7}\\
+Bounds on ring and side states & The exact number of queries needed for recovery & \go{3}{3}, \go{8}{8--10}\\
+Length alone & A lower endpoint that can be attained & \go{11}{11}\\
+Increasing lists & A recovery criterion and a sharp error rate & \go{12}{12--13}\\
+Full law or tail information & An identity for finite networks and its limits for mixtures & \go{14}{14--15}, \go{21}{21}\\
+A finite sample of turns & A lower confidence limit and tests of model assumptions & \go{17}{17--20}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Reading guide.}
+Sections 1--4 introduce the inverse problems through a common example. Sections 5--7 explain the two transforms of the timing law. For the observation threshold, continue with Sections 8--10 and Appendix A. For experiments, Sections 17--20 can be read after Section 2. Section 16 treats fluctuation bounds separately.
+
+\medskip\noindent{\small\textbf{Keywords.} First passage, entropy production, hidden states, moment problem.}
+
+\partline{I}{What forward times determine}
+\sect{1}{One observable, three levels of information}
+Consider a molecular motor whose internal states cannot be resolved. The observer records the time to advance one net turn, including any backward motion. At fixed mean duration, low variance requires high dissipation \cite{bs,gh}. When do timing measurements determine the dissipation exactly?
+
+Distinguish three experiments. A full distribution is an ideal mathematical object. A finite list contains exact features of that distribution, such as its first two moments. A finite sample consists of realized turns and makes even those moments uncertain. Sections 2--4 concern exact features. Section 17 returns to sampling error.
 
 \lead{Model}
-Lift a ring of $n$ sites to a nearest-neighbor walk on $\mathbb Z$. Edge $(i,i+1)$ has rates $u_i$ forward and $w_i$ backward, positive and periodic. Each site can host a connected finite reversible network attached through that site alone. All side rates satisfy detailed balance with positive weights including the attachment site. They can slow a turn, but carry zero stationary current. The size of the network is unrestricted. For two sites distinguish the channels, and for one count the two winding events separately. All rates are time independent.
+Lift an $n$-site ring to a nearest-neighbor walk on $\mathbb Z$. The rates across edge $(i,i+1)$ are $u_i$ forward and $w_i$ backward. All rates are positive, periodic and time independent. A finite side network may attach to a single ring site. It is connected and satisfies detailed balance with positive weights including that site. A side excursion can delay a turn but carries no stationary current. A \emph{leaf} is a single such side state. For $n=2$ keep the parallel channels distinct. For $n=1$ count the two winding events separately.
 
-Start at a ring site and let $\tau$ be the time to reach the site $n$ steps ahead. By the strong Markov property this is a sum of independent one-step passage times, one per phase \cite{wc}. Its law $\mathsf P$ is independent of the starting site. The entropy produced per net turn in units of $k_{\rm B}$ is
+Start at a ring site. Let $\tau$ be the first time the walk reaches the site $n$ steps ahead. The strong Markov property splits $\tau$ into $n$ independent one-step passage times, one per phase \cite{wc}. Changing the starting site permutes these terms. Successive completed turns have the same law $\mathsf P$ and are independent. The affinity $A$ is the entropy produced per net turn in units of $k_{\rm B}$. Orient the ring so that
 \begin{equation}
  A=\sum_{i=1}^n\log(u_i/w_i)>0,\qquad
  \dot S_{\rm tot}/k_{\rm B}=A/\E\tau .
  \label{entropy}
 \end{equation}
-Indeed the stationary ring current is the reciprocal mean period. The stationary probability factors telescope around the ring and each side excursion has zero net affinity.
+The stationary current equals the reciprocal mean period (Section 5). Stationary weights telescope around the ring and side excursions have zero net affinity. We use \emph{cost} for $A$ throughout. A rate of entropy production also requires the mean time.
 
 \lead{The full law}
-Write $M(t)=\E e^{t\tau}$, $L(t)=\log M(t)$, $\phi(s)=M(-s)$, $f(s)=-L(-s)$ and $\lambda=\sup\{t:M(t)<\infty\}$. For every finite network above,
+Use a Laplace transform for ordinary measurements and a moment generating function to study long turns. Write
+\[
+ \begin{aligned}
+ \phi(s)&=\E e^{-s\tau}, & f(s)&=-\log\phi(s), &s&\ge0,\\
+ M(t)&=\E e^{t\tau}, & L(t)&=\log M(t), & \lambda&=\sup\{t:M(t)<\infty\}.
+ \end{aligned}
+\]
+Thus $f(-t)=-L(t)$ wherever the continuation exists. For every finite network in our model, Section 5 proves
 \begin{equation}
  \boxed{\qquad A=2\log M(\lambda),\qquad
  n=\lim_{s\to\infty}\frac{f(s)}{\log s}.\qquad}
  \label{edge}
 \end{equation}
-Here $\lambda$ is also the logarithmic decay rate of the survival probability. The two ends of the time distribution carry different information. Very fast turns count the steps. Long turns determine the dissipation through the value of the moment generating function at its convergence boundary. Knowing the location of that boundary alone leaves the entropy unbounded above.
+The two limits use opposite ends of the distribution. Very fast turns reveal the number of forward steps. Long turns reveal the affinity through the \emph{value} of $M$ at the edge $\lambda$. The edge itself is the exponential decay rate of $\Pr(\tau>t)$. Knowing its location does not determine $M(\lambda)$.
 
-The branch point of $f$ at $-\lambda$ is a square root. The combination $f^2+Af$ removes it and has a positive integral representation. Positivity determines the infimum. The distance to the next singularity controls recovery.
-\newpage
-\sect{2}{The exact cost of finite data}
-List $p\ge1$ rates $s_i\ge0$. Each rate $r$ of multiplicity $m_r$ specifies the following population data.
+\lead{Two tools for finite observations}
+The rational transform $R_\rho=1/\phi+\rho\phi$, $\rho=e^{-A}$, has bounded degree when the number of states is bounded. This makes exact interpolation possible. The quadratic transform $g_A=f^2+Af$ removes the first square-root singularity and has a positive integral representation. This gives a sharp inequality even when the network size is unknown.
+
+\sect{2}{Which affinities fit a finite list?}
+\guide{Allow any finite number of sites and side states. The calculation has three steps. Encode the data, form two matrices, then solve a generalized eigenvalue problem.}
+
+\lead{Step 1 \enspace Encode the observations}
+Specify a list $s_1,\ldots,s_p\ge0$ with $p\ge1$. Repeating a rate requests a new coefficient at that rate. A rate $r$ appearing $m_r$ times specifies the following exact population quantities.
 \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
 \item At zero, give the first $m_0$ moments, or equivalently cumulants, of $\tau$.
 \item At $r>0$, count the ticks $C_r$ of an independent Poisson clock of rate $r$ during a turn. Give the first $m_r$ probabilities, starting with zero. Indeed
@@ -98,17 +144,17 @@ List $p\ge1$ rates $s_i\ge0$. Each rate $r$ of multiplicity $m_r$ specifies the 
  \Pr(C_r=j)=\E[e^{-r\tau}(r\tau)^j/j!]=[z^j]\phi(r(1-z)).
 \]
 \end{itemize}
-At each $r>0$ require positive probabilities summing to less than one. One entry gives $\phi(r)$, and each repetition supplies the next count probability. Thus we know the first $m_r$ Taylor coefficients of $f(s)/s$ at each $r$.
+At a positive rate the given probabilities must be positive and sum to less than one. The first gives $\phi(r)$. Repetitions give successive Taylor coefficients, since $\Pr(C_r=j)=(-r)^j\phi^{(j)}(r)/j!$. At zero we know $\phi(0)=1$ for free. In either case we obtain the first $m_r$ coefficients of $f(s)/s$ about $r$. For example, the list $(0,r,r)$ specifies the mean and the probabilities of zero and one tick.
 
-\lead{One matrix with two blocks}
-Put $Q(x)=\prod_{i=1}^p(1+s_i x)$. For analytic $h$ with $h(0)=0$ define a linear functional on degree below $p$ by
+\lead{Step 2 \enspace Form the matrices}
+Let $Q(x)=\prod_{i=1}^p(1+s_ix)$. For a function $h$ analytic near zero and the nodes with $h(0)=0$, define a linear functional $\B_h$ on polynomials of degree less than $p$ by prescribing its values on a basis.
 \begin{equation}
  \B_h\!\left(\frac{x^j Q(x)}{(1+rx)^{j+1}}\right)
  =\frac{(-1)^j}{j!}\left(\frac{\dd}{\dd s}\right)^{\!j}
  \left.\frac{h(s)}s\right|_{s=r},\qquad 0\le j<m_r .
  \label{basis}
 \end{equation}
-These polynomials form a basis by partial fractions after division by $Q$. At zero use the removable value. The even and odd indices form two Hankel blocks in
+After division by $Q$, partial fractions prove the basis claim, including polynomial terms when $r=0$. At zero take the removable value of $h(s)/s$. Write $b_j=\B_h(x^j)$. Grouping even and odd indices gives two Hankel blocks $(b_{i+j})$ and $(b_{i+j+1})$ in the matrix
 \begin{equation}
  K(h)_{ij}=
  \begin{cases}
@@ -123,14 +169,14 @@ For a single $r>0$ put $d_k=[z^k]\big(h(r(1-z))/(r(1-z))\big)$. Expanding $1=((1
  \B_h(x^j)=r^{-j}\sum_{i=0}^{p-1-j}(-1)^i\binom{p-1-j}{i}d_{j+i}.
 \]
 
-\lead{Theorem 1 \enspace Least dissipation}
-The data are feasible exactly when $K(f)$ is positive definite. In that case the possible affinities form the open half-line
+\lead{Step 3 \enspace Theorem 1 (sharp lower endpoint)}
+The data are feasible exactly when $K(f)\succ0$. In that case the set of compatible affinities is
 \begin{equation}
  \boxed{\quad (A_{\min},\infty),\qquad A_{\min}=
  \max\left\{0,\ \max_{v\ne0}\frac{v^\top K(-f^2)v}{v^\top K(f)v}\right\}.\quad}
  \label{minimum}
 \end{equation}
-Section~6 realizes every $B>A_{\min}$ at all sufficiently large ring lengths with identical rates and at most $\lfloor p/2\rfloor$ reversible leaves per site. If the data include $\mu=\E\tau$, the rate in \eqref{entropy} has infimum $A_{\min}/\mu$.
+Both matrices are computed from observations. Only the largest generalized eigenvalue is needed. Indeed $K(g_B)=B K(f)-K(-f^2)$, so $B>A_{\min}$ is precisely strict positivity of this matrix for $B>0$. Section 7 proves necessity and constructs a realizing ring at every sufficiently large length, with identical rates and at most $\lfloor p/2\rfloor$ leaves per site. If $\mu=\E\tau$ is given, the infimum of the entropy production rate in units of $k_{\rm B}$ is $A_{\min}/\mu$.
 
 \lead{Moments}
 For $p$ moments alone let $A_p=A_{\min}$, $v=\mathrm{Var}(\tau)$ and $z=\kappa_3$. Then
@@ -138,39 +184,93 @@ For $p$ moments alone let $A_p=A_{\min}$, $v=\mathrm{Var}(\tau)$ and $z=\kappa_3
  A_2=\frac{2\mu^2}{v},\qquad A_3=\max\left\{\frac{2\mu^2}{v},\sqrt{\frac{12\mu^4}{2\mu z-3v^2}}\right\}.
  \label{three}
 \end{equation}
-For $\mu,v>0$, feasibility means $2\mu z>3v^2$. The first three coordinates for $g_B=f^2+Bf$ are $B\mu,Bv/2-\mu^2,Bz/6-\mu v$. The determinant of the even block is $B^2(2\mu z-3v^2)/12-\mu^4$. Thus $z$ improves the thermodynamic uncertainty bound \cite{bs,gh} exactly when $z<3v^2/\mu$.
+To see where the two terms come from, use the first three coordinates of the functional for $g_B$. The odd block is the scalar $Bv/2-\mu^2$. The even block is
+\[
+ \begin{pmatrix} B\mu & Bv/2-\mu^2\\ Bv/2-\mu^2 & Bz/6-\mu v\end{pmatrix},
+ \qquad
+ \det=\frac{B^2}{12}(2\mu z-3v^2)-\mu^4.
+\]
+For $\mu,v>0$ the third cumulant is feasible precisely when $2\mu z>3v^2$. It improves the thermodynamic uncertainty bound \cite{bs,gh} precisely when $z<3v^2/\mu$.
 
 \lead{Two bounded observations}
-At $r,cr$ with $r>0,c>1$, put $\alpha=f(r)$, $\beta=f(cr)$. For feasible data $\alpha<\beta<c\alpha$ and the two tests reduce to $g_B(r)<g_B(cr)<c g_B(r)$. Alternatively use a single clock at $r$, recording $p_j=\Pr(C_r=j)$ for $j=0,1$. Then $d=p_1/p_0=rf'(r)<\alpha$. The two respective infima are
+For two rates $r,cr$ with $r>0,c>1$, put $\alpha=f(r)$, $\beta=f(cr)$. Feasibility implies $\alpha<\beta<c\alpha$. The tests reduce to $g_B(r)<g_B(cr)<c g_B(r)$. Alternatively use one rate $r$ and record $p_j=\Pr(C_r=j)$ for $j=0,1$. Here $\delta=p_1/p_0=rf'(r)<\alpha$. The respective infima are
 \begin{equation}
  \max\left\{0,\frac{\beta^2-c\alpha^2}{c\alpha-\beta}\right\},\qquad
- \max\left\{0,\frac{\alpha(2d-\alpha)}{\alpha-d}\right\}.
+ \max\left\{0,\frac{\alpha(2\delta-\alpha)}{\alpha-\delta}\right\}.
  \label{twoclocks}
 \end{equation}
 The second follows from $0<rg_B'(r)<g_B(r)$. Both tend to $A_2$ as $r\downarrow0$.
-\newpage
-\sect{3}{What a lower bound cannot tell us}
-Take a three-site ring with forward rates $9$ and backward rates $1$. Its affinity is $A=6\log3$, its tail rate is $\lambda=4$, and
+
+\sect{3}{How many exact observations determine the cost?}
+A length bound alone leaves the cost unbounded above. Now suppose $n\le m$ with $m\ge3$, and suppose the \emph{total} number of off-ring states in one period is at most $d\ge0$. A query adds one entry to the list in Section 2. It returns one exact population number. The protocol may choose its next rate as a deterministic function of earlier answers. A repeated node requests the next coefficient. The value $\phi(0)=1$ is free.
+
+\lead{Theorem 2 \enspace Finite reconstruction}
+The minimum worst-case number of queries to identify $A$ is
+\begin{equation}
+ \boxed{\quad p_*(m,d)=
+ \begin{cases}
+ m+1 & d=0,\\
+ m+2d+2 & d\ge1 .
+ \end{cases}\quad}
+ \label{budget}
+\end{equation}
+The same number recovers the full law, the length $n$ and the products $U=\prod_i u_i$, $V=\prod_i w_i$. The lower bound persists at known $n=m$ with all $d$ leaves at one specified site. The individual rates need not be identifiable.
+
+\lead{Why the final two queries matter}
+Write $k=m+2d$. At a known affinity any $k$ entries suffice, and fewer can fail. For unknown affinity and $d>0$, take any $k$ entries. The next Laplace value can leave a finite set of candidate affinities. One further value distinguishes them. Conversely, a protocol with just $k+1$ answers can be forced to give the same transcript for two different costs. Sections 8--10 prove these statements. A fixed list of $2k$ entries also suffices, with no optimality claim for this last bound.
+
+\lead{The polynomial case}
+For $3\le n\le m$ and $d=0$, the threshold and its deterministic adaptive lower bound are due to EDGE-Public \cite[Theorems 4.1, L1 and L2]{edge478}. Their initial derivatives at positive rates are equivalent to our counts since $p_j=(-r)^j\phi^{(j)}(r)/j!$. Put $\rho=e^{-A}$. The underlying identity in our notation is
+\begin{equation}
+ R_\rho(s)=\phi(s)^{-1}+\rho\phi(s)=P(s)/D(s),
+ \qquad \deg D\le d,\quad \deg P=n+\deg D
+ \label{ratio}
+\end{equation}
+in reduced form. Thus $d$ counts the maximum number of surviving poles with multiplicities. Several leaves at the same site with a common return rate can contribute just one pole. Theorem~2 still holds if $d$ bounds only $\deg D$, after cancellation. For $d=0$ a divided difference $\Delta$ of order $m+1$ annihilates $R_\rho$. Use the nodes of the list and one free zero for $\phi(0)=1$. Thus
+\[
+ \rho=-\Delta(1/\phi)/\Delta\phi .
+\]
+The denominator is nonzero. The mean value formula for repeated nodes gives sign $(-1)^{m+1}$ from $\phi^{(m+1)}$. For $D=1$ the polynomial $P$ has degree $n$ and leading coefficient $1/U$. A surviving pole invalidates the polynomial cancellation. For $m=3$, one side state raises the worst-case threshold from four to seven. Appendix A gives two four-state models with the same first six moments, distinct seventh moments and costs about $13.80546$ and $16.59623$.
+
+\lead{Four moments and two costs}
+Here is a smaller example of why the prior matters. Four moments identify the cost of a bare three-site ring with forward and reverse rates $(9,1)$ among bare rings of length at most three. Keep three sites but change the rates to $(10611/1184,131/1184)$. Give each site two leaves with outward and return rates paired by the same sign,
+\[
+ d_\pm=\frac{1845}{4847}\pm\frac{5634\sqrt{13}}{63011},
+ \qquad h_\pm=\frac{768\pm64\sqrt{13}}{131}.
+\]
+Both systems have tail rate $4$ and
+\[
+ (\E\tau,\E\tau^2,\E\tau^3,\E\tau^4)
+ =\left(\frac38,\frac{51}{256},\frac{1149}{8192},\frac{32805}{262144}\right).
+\]
+Indeed in \eqref{trap} the modified $D_i(s)/(u_i+w_{i-1})$ is
+\[
+ \frac{592s^3+12763s^2+83456s+167936}{41(131s^2+1536s+4096)} .
+\]
+This function first reaches $9/41$ at $s=-4$ as $s$ decreases from zero. Expanding \eqref{hom} gives the displayed moments. The bare-ring formula returns $\rho=1/729$ for both lists. In the second system the true ratio is $(131/10611)^3=1/531441$. Thus the cost doubles from $6\log3$ to $12\log3$.
+
+\sect{4}{A nearly exact lower bound can coexist with twice the cost}
+Return to the bare three-site ring of rates $9,1$ in Section~3. Its affinity is $A=6\log3$, its tail rate is $\lambda=4$, and
 \begin{equation}
  \phi(s)=\left(\frac{s+10-\sqrt{(s+4)(s+16)}}{2}\right)^3 .
  \label{original}
 \end{equation}
-With eight moments the best lower bound misses $A$ by less than $3\cdot10^{-6}$.
+Eight exact moments bring the unrestricted lower endpoint within $3\cdot10^{-6}$ of the true cost. The entries below are rounded.
 \[
 \begin{array}{c|rrrr|r}
  p&2&3&4&8&\text{true }A\\ \hline
  A_p&4.800000&6.339247&6.557256&6.591671&6.591674
 \end{array}
 \]
-Yet there is a ring of the same length with four reversible leaves per site, the same first eight moments, the same $\lambda$ and \emph{twice} the dissipation. For two moments one leaf per site suffices. Take ring rates $2349/272$, $29/272$ and rates $144/493$ into the leaf and $128/29$ back. Both systems have mean $3/8$ and variance $15/256$. Their critical exponential moments are $27$ and $729$. A leaf is a single reversible side state.
+A second model can match all eight moments, the length and the tail rate, yet have \emph{twice} the affinity. It needs only four leaves per site. To match two moments, one leaf per site suffices. For example, use ring rates $(2349/272,29/272)$ and leaf rates $144/493$ outward and $128/29$ back. Both models have mean $3/8$ and variance $15/256$. Their critical exponential moments are $27$ and $729$.
 
-\begin{center}
+\needspace{16\baselineskip}\begin{center}
 \includegraphics[width=\linewidth]{figures/cost.pdf}
 \end{center}
 \vspace{-7pt}
-{\small\noindent\textbf{Figure 1.} \textbf{a} Relative shortfall of the sharp moment bound and of the single-coefficient bound in Section~7. \textbf{b} The three upper curves match the indicated number of moments and have affinity $2A$. All have the same tail rate as the original ring. The discrepancy moves toward $t=\lambda$ as more data are matched. Each horizontal unit reduces $\lambda-t$ tenfold. Section~9 gives the construction.\par}
+{\small\noindent\textbf{Figure 1.} \textbf{a} Relative shortfall of the sharp moment bound and of the single-coefficient bound in Section~12. \textbf{b} The three upper curves match the indicated number of moments and have affinity $2A$. All have the same tail rate as the original ring. The discrepancy moves toward $t=\lambda$ as more data are matched. Each horizontal unit reduces $\lambda-t$ tenfold. Section~14 gives the construction.\par}
 
-\lead{Theorem 2 \enspace Indistinguishable cycle times}
+\lead{Theorem 3 \enspace Matching finite data while changing the cost}
 Let $\mathsf P$ be the law of a finite model in Section~1 with parameters $(n,A,\lambda)$. Fix any finite list of its data from Section~2. A sequence of finite models with ring length $N$ and affinity $B$ can match the data and $\lambda$ exactly while its laws $\mathsf P_j$ converge weakly to $\mathsf P$ if and only if
 \begin{equation}
  \boxed{\qquad N\ge n,\qquad B\ge A .\qquad}
@@ -184,10 +284,10 @@ One can achieve, simultaneously for every nonnegative locally bounded measurable
 \end{equation}
 Here $|\dd\mathsf P_j-\dd\mathsf P|$ is the full variation measure. In particular the first convergence includes total variation and all subcritical exponential weights. For $B>A$, matching just the $p$ observations and $\lambda$ takes exactly $\lceil p/2\rceil$ leaves per site in the smallest realization with identical stars at all $N$ sites. Increasing their number allows the convergence above.
 
-A finite sample therefore cannot give an informative uniform upper confidence limit. Section~12 proves this claim and constructs a consistent lower limit.
-\newpage
-\sect{4}{The spectral identity and the tail}
-We first eliminate all side states. Write $c_i=u_i+w_{i-1}$ and $p_i^+=u_i/c_i$. The time to the next ring jump is independent of its direction, since both exits leave from site $i$ with constant hazard ratio. Its Laplace transform is $c_i/D_i(s)$, where
+Taking $N=n$ and any $B>A$ separates two claims. The full law identifies $A$ by \eqref{edge}. Yet higher-cost laws can approximate it in total variation and preserve every entry of a specified finite list. Consequently, when the number of side states is unrestricted, a uniform upper confidence limit must usually be infinite even if $n$ and $\lambda$ are known. Section 17 makes this precise.
+\partline{II}{From the timing law to a sharp lower bound}
+\sect{5}{The spectral identity and the tail}
+We first replace each side network by a site-dependent waiting time. At site $i$ write $c_i=u_i+w_{i-1}$ and $p_i^+=u_i/c_i$. The two ring exits have a constant hazard ratio whenever they are available. The next ring direction is therefore independent of the waiting time, including all intervening side excursions. Its waiting-time transform is $c_i/D_i(s)$ with
 \begin{equation}
  D_i(s)=c_i+s+\sum_j d_{ij}\frac{s}{s+h_{ij}},\qquad d_{ij},h_{ij}>0 .
  \label{trap}
@@ -195,13 +295,14 @@ We first eliminate all side states. Write $c_i=u_i+w_{i-1}$ and $p_i^+=u_i/c_i$.
 Indeed the resolvent at site $i$ of the local chain killed upon either exit is $1/D_i(s)$. By detailed balance its negative killed generator is similar to a positive definite symmetric matrix by scaling with square roots of the equilibrium weights. Taking the Schur complement of the side block gives $D_i(s)=s+C_i-\sum_j b_j^2/(s+h_{ij})$ in a side eigenbasis. Eventual exit gives $D_i(0)=c_i$. Conversely every summand in \eqref{trap} is one leaf with outward and return rates $d_{ij},h_{ij}$.
 
 \lead{The cycle equation}
+The next step separates the local waiting functions $D_i$ from the two products of directed rates. The crucial simplification is that only a complete clockwise or counterclockwise cycle can retain the tilt in a determinant expansion.
 Put $a=A/2$, $U=\prod u_i$, $V=\prod w_i$. Let $G_\zeta$ have entries for the ring jumps with the two rates across the closing edge multiplied by $e^\zeta,e^{-\zeta}$. Add parallel entries, so for $n=2$ the off-diagonals are $u_1+w_2e^{-\zeta}$ and $w_1+u_2e^\zeta$. For $m_i=\E_i e^{-s\tau_{i+1}}$, with $\tau_{i+1}$ the hitting time of $i+1$, conditioning on the first ring jump gives
 \[
  D_i(s)m_i=u_i+w_{i-1}m_{i-1}m_i,\qquad \prod_i m_i=\phi(s).
 \]
 The finite phase chain obeys the ergodic theorem. Its ring current $J$ has the sign of $U-V$ by iterating $\pi_{i+1}=(u_i\pi_i-J)/w_i$ for the stationary weights $\pi_i$. Thus the lifted walk advances at speed $nJ>0$ almost surely. At the $k$th net turn the position has advanced by $kn$. The i.i.d. passage times thus have mean $1/J$, giving \eqref{entropy}.
 
-Set $q_{i+1}=q_i/m_i$. Then $q_{i+n}=e^{f(s)}q_i$, so $\operatorname{diag}D_i-G_{f(s)}$ is singular. Only full turns in the determinant depend on the tilt. Thus for a real rational function $F$,
+Set $q_{i+1}=q_i/m_i$, so $q_{i+n}=e^{f(s)}q_i$. The one-step equations give a null vector of $\operatorname{diag}D_i-G_{f(s)}$. In the determinant the two winding terms are $-Ue^\zeta$ and $-Ve^{-\zeta}$. Their sum is $-2\sqrt{UV}\cosh(a+\zeta)$. Absorb the remaining terms into a rational function $F$ to obtain
 \begin{equation}
  \det(\operatorname{diag}D_i-G_\zeta)
  =2\sqrt{UV}\,[F(s)-\cosh(a+\zeta)],\qquad F(s)=\cosh(a+f(s)).
@@ -220,20 +321,27 @@ As $t$ increases toward the earliest pole among the $D_i(-t)$, or infinity if no
  \log M(t)=a-\ac F(-t).
  \label{branch}
 \end{equation}
-Since $a>0$, \eqref{identity} gives an analytic germ for $\phi$ at zero. Its right derivatives yield all moments by monotone convergence. The series of $M$ has nonnegative coefficients, so its radius equals the first positive singularity $\lambda_0$. Indeed, analyticity at a smaller positive radius would give a Taylor expansion there with finite derivatives obtained by monotone convergence. Expanding again slightly to the right and exchanging nonnegative sums would contradict that radius. Hence $\lambda=\lambda_0$ and \eqref{edge} follows by monotone convergence and $F(s)\sim s^n/(2\sqrt{UV})$ at infinity.
+At this crossing the inverse hyperbolic cosine has a square-root singularity. To identify the crossing with the actual convergence boundary, first note that $a>0$ makes the branch analytic at zero. Right derivatives of $\phi$ give the moments by monotone convergence. The power series for $M$ has nonnegative coefficients. If its radius were smaller than $\lambda_0$, analytic continuation at that positive radius would give finite derivatives there, again by monotone convergence. Expanding slightly to the right and interchanging nonnegative sums contradicts the definition of the radius. Hence $\lambda=\lambda_0$.
+
+Now $F(-\lambda)=1$, so $L(\lambda)=a$ by monotone convergence. At infinity $F(s)\sim s^n/(2\sqrt{UV})$, whence $f(s)=n\log s-\log U+o(1)$. This proves both identities in \eqref{edge}.
 
 Finally $S(t)=\Pr(\tau>t)$ satisfies $S(t+v)\ge c S(t)S(v)$ with $c=(\min_i(1-p_i^+))^n$. On survival at $t$, require the next $n$ ring jumps to go backward. At least one fresh period is then needed. Superadditivity of $\log(cS)$ and integration against exponentials give $-\lim_{t\to\infty}t^{-1}\log S(t)=\lambda$.
-\newpage
-\sect{5}{Why the quadratic transform is decisive}
+
+\sect{6}{Why the quadratic transform removes the edge}
+\guide{Write $\Omega=A/2+f$. Then $g_A=\Omega^2-(A/2)^2$. At the first edge $\Omega$ vanishes like a square root. Squaring removes that singularity. The argument below also proves the positivity needed in Section 2.}
 Call $h$ a complete Bernstein function vanishing at zero if
 \begin{equation}
  h(s)=s\int_{[0,\infty)}\frac{\rho_h(\dd x)}{1+sx},\qquad
  \rho_h\ge0,\qquad \int\frac{\rho_h(\dd x)}{1+x}<\infty .
  \label{cb}
 \end{equation}
-We use the Pick characterization \cite{bern,pick}. Equivalently, $h$ is nonnegative on $(0,\infty)$, vanishes at $0+$ and extends analytically to the slit plane with nonnegative imaginary part in the upper half-plane. This class is closed under finite pointwise limits vanishing at $0+$. Take weak subsequential limits of $\rho_h/(1+x)$ on $[0,\infty]$. Its mass is $h(1)$ and an atom at infinity would give a nonzero constant term. If $h$ extends analytically and is real on $(-r,\infty)$, the measure is supported on $[0,1/r]$ by Stieltjes inversion. In fact $h(-1/z)=\int(x-z)^{-1}\rho_h(\dd x)$. For positive $x$ with continuous upper boundary values on a neighborhood the density is $\pi^{-1}\Im h(-1/x+\ii0)$.
+We use the Pick characterization \cite{bern,pick}. Equivalently, $h$ is nonnegative on $(0,\infty)$, vanishes at $0+$ and extends analytically to the slit plane with nonnegative imaginary part in the upper half-plane.
 
-\lead{Lemma}
+This class is closed under finite pointwise limits vanishing at $0+$. Take weak subsequential limits of $\rho_h/(1+x)$ on $[0,\infty]$. Its mass is $h(1)$ and an atom at infinity would give a nonzero constant term.
+
+If $h$ extends analytically and is real on $(-r,\infty)$, the measure is supported on $[0,1/r]$ by Stieltjes inversion. In fact $h(-1/z)=\int(x-z)^{-1}\rho_h(\dd x)$. For positive $x$ with continuous upper boundary values on a neighborhood the density is $\pi^{-1}\Im h(-1/x+\ii0)$.
+
+\lead{Lemma \enspace Three positive integral representations}
 For a finite model of affinity $A$ and ring length $n$,
 \begin{equation}
  f,\qquad g_A=f^2+A f,\qquad
@@ -257,7 +365,11 @@ For $s>0$, \eqref{identity} and the angular average of $\log(y-\cos\theta)$, equ
 Indeed $\Re\Omega$ cannot vanish, since then $F(s)\in[-1,1]$ and some $J_\theta(s)$ would be singular. Thus $f=\Omega-a$ and $g_A=\Omega^2-a^2$ are Pick functions. The same holds for $H_{N,B}-1$ since the hyperbolic cosine has imaginary part
 \[
  \sinh\big((\Re\Omega+(B-A)/2)/N\big)\sin\big(\Im\Omega/N\big)>0 .
-\] All three functions are nonnegative on the positive axis and vanish at zero. Equation \eqref{branch} gives continuation up to the edge. Squaring $\Omega$ removes the singularity there since $(\ac y)^2$ is analytic at $1$. Finally $\Omega(s)=n\log s-\log\sqrt{UV}+O(1/s)$ uniformly near infinity in the upper half-plane, by continuing $\log(2F)+O(F^{-2})$ from the positive axis. For small $x>0$, $F(-1/x)$ is real with modulus above one, hence $\Im\Omega(-1/x+\ii0)=n\pi$. The densities of $\rho_f,\rho_{g_A}$ there are $n$ and $2n\Re\Omega(-1/x+\ii0)\sim2n^2\log(1/x)$. Neither measure has an atom at zero, since \eqref{cb} gives $\rho_h(\{0\})=\lim_{s\to\infty}h(s)/s=0$ for $h=f,g_A$. \qed
+\]
+All three functions are nonnegative on the positive axis and vanish at zero. Equation \eqref{branch} gives continuation up to the edge. Squaring $\Omega$ removes the singularity there since $(\ac y)^2$ is analytic at $1$.
+
+\step{Infinite support}
+Finally $\Omega(s)=n\log s-\log\sqrt{UV}+O(1/s)$ uniformly near infinity in the upper half-plane, by continuing $\log(2F)+O(F^{-2})$ from the positive axis. For small $x>0$, $F(-1/x)$ is real with modulus above one, hence $\Im\Omega(-1/x+\ii0)=n\pi$. The densities of $\rho_f,\rho_{g_A}$ there are $n$ and $2n\Re\Omega(-1/x+\ii0)\sim2n^2\log(1/x)$. Neither measure has an atom at zero, since \eqref{cb} gives $\rho_h(\{0\})=\lim_{s\to\infty}h(s)/s=0$ for $h=f,g_A$. \qed
 
 \lead{Physical realization}
 For a homogeneous ring of length $N$ and affinity $B$, write $H=D_i/c_i$. The one-step quadratic gives
@@ -265,9 +377,13 @@ For a homogeneous ring of length $N$ and affinity $B$, write $H=D_i/c_i$. The on
  f(s)=N\ac\!\big(H(s)\cosh(B/(2N))\big)-B/2 .
  \label{hom}
 \end{equation}
-Indeed the single-step transform $m$ satisfies $Hm=p_++(1-p_+)m^2$ with $p_+/(1-p_+)=e^{B/N}$. Take the root in $(0,1]$ and use $\phi=m^N$. Thus $H=H_{N,B}$. Any finitely supported positive measure $\rho$ in \eqref{cb} with mass $\rho_0>0$ at zero realizes $H=1+h$ with finite stars. Set $c=1/\rho_0$, split it into forward and backward rates in ratio $e^{B/N}$, and give each positive atom $x$ of mass $w$ a leaf with rates $cw/x$ out and $1/x$ back. Conversely \eqref{trap} gives this representation for every homogeneous star. Homogeneity means identical sites and attachments.
-\newpage
-\sect{6}{Every cost above the bound is attainable}
+Indeed the single-step transform $m$ satisfies $Hm=p_++(1-p_+)m^2$ with $p_+/(1-p_+)=e^{B/N}$. Take the root in $(0,1]$ and use $\phi=m^N$. Thus $H=H_{N,B}$.
+
+\step{From atoms to rates}
+Any finitely supported positive measure $\rho$ in \eqref{cb} with mass $\rho_0>0$ at zero realizes $H=1+h$ with finite stars. Set $c=1/\rho_0$, split it into forward and backward rates in ratio $e^{B/N}$, and give each positive atom $x$ of mass $w$ a leaf with rates $cw/x$ out and $1/x$ back. The zero atom supplies the linear term in \eqref{trap}. Conversely \eqref{trap} gives this representation for every homogeneous star. Homogeneity means identical sites and attachments.
+
+\sect{7}{Why every cost above the bound is attainable}
+\guide{For necessity we turn the two matrices into integrals of squares. For sufficiency we reverse the procedure. Quadrature gives a finite set of atoms and the construction in Section 6 turns them into physical rates.}
 If $h$ has representation \eqref{cb} with compact support, differentiation in \eqref{basis} gives
 \begin{equation}
  \B_h(P)=\int P(x)\,\frac{\rho_h(\dd x)}{Q(x)} .
@@ -281,17 +397,26 @@ For every $r$, the normalized derivative of $(1+sx)^{-1}$ in \eqref{basis} is $x
 \lead{A finite quadrature fact}
 If $K$ in \eqref{K} is positive definite for a functional $b$, a positive measure representing $b$ exists with an atom at zero and at most $\lfloor p/2\rfloor$ other nodes in $(0,\infty)$.
 
-For $p=2q$, subtract a small positive mass at zero, preserving strict positivity. For the residual functional $b'$ on polynomials use $\langle u,v\rangle=b'(uv)$ in degree below $q$ and define $T$ by $\langle Tu,v\rangle=b'(xuv)$. It is positive definite and self-adjoint. Since $T^j1=x^j$ for $j<q$, the vector $1$ is cyclic. Its spectral measure has $q$ positive nodes and integrates through degree $2q-1$. Split each monomial as $x^ix^j$ or $x^ix x^j$ with $i,j<q$. Restore the atom at zero.
+\step{Even list length $p=2q$}
+For this case, subtract a small positive mass at zero, preserving strict positivity. For the residual functional $b'$ on polynomials use $\langle u,v\rangle=b'(uv)$ in degree below $q$ and define $T$ by $\langle Tu,v\rangle=b'(xuv)$. It is positive definite and self-adjoint. Since $T^j1=x^j$ for $j<q$, the vector $1$ is cyclic. Its spectral measure has $q$ positive nodes and integrates through degree $2q-1$. Split each monomial as $x^ix^j$ or $x^ix x^j$ with $i,j<q$. Restore the atom at zero.
 
-For $p=2q+1$, use this construction without subtraction for $b(x\,\cdot)$, then divide its weights by the nodes and complete the mass at zero. The needed inner products are the shifted matrix and a principal block of the unshifted one. The mass at zero is positive by testing the square of the node polynomial normalized at zero. For $q=0$ put all the mass there. This is Gaussian and Gauss--Radau quadrature \cite{golub}. If the input measure has infinite support on $[0,R]$, the odd rule has all positive nodes strictly below $R$ by testing $x(R-x)P^2$ for $\deg P<q$.
+\step{Odd list length $p=2q+1$}
+Use this construction without subtraction for $b(x\,\cdot)$, then divide its weights by the nodes and complete the mass at zero. The needed inner products are the shifted matrix and a principal block of the unshifted one. The mass at zero is positive by testing the square of the node polynomial normalized at zero. For $q=0$ put all the mass there. This is Gaussian and Gauss--Radau quadrature \cite{golub}.
+
+If the input measure has infinite support on $[0,R]$, the odd rule has all positive nodes strictly below $R$ by testing $x(R-x)P^2$ for $\deg P<q$.
 
 \lead{Proof of sufficiency}
-Fix $B>A_{\min}$. For integer $N$ form the prescribed Taylor coefficients of $H_{N,B}$ in \eqref{positive} from the data of $f$. At a positive node the coefficients of $f$ follow by expanding $-\log\sum_j\Pr(C_r=j)z^j$ with $z=1-s/r$. By expansion at every node,
+Fix $B>A_{\min}$. For integer $N$ form the prescribed Taylor coefficients of $H_{N,B}$ in \eqref{positive} from the data of $f$. At a positive node the coefficients of $f$ follow by expanding $-\log\sum_j\Pr(C_r=j)z^j$ with $z=1-s/r$. The elementary identity
+\[
+ H_{N,B}-1=
+ \frac{2\sinh(f/(2N))\sinh((B+f)/(2N))}{\cosh(B/(2N))}
+\]
+gives, coefficient by coefficient at every node,
 \begin{equation}
              2N^2(H_{N,B}-1)\longrightarrow f^2+Bf=g_B .
  \label{limit}
 \end{equation}
-Hence $K(H_{N,B}-1)\succ0$ for large $N$ since $K(g_B)\succ0$. Apply the quadrature fact and multiply the resulting measure by $Q$. The construction in Section~5 realizes a ring with the required Taylor coefficients of $H$ at all nodes. Inverting \eqref{hom} preserves each observation since $B>0$. \qed
+Hence $K(H_{N,B}-1)\succ0$ for large $N$ since $K(g_B)\succ0$. Apply the quadrature fact and multiply the resulting measure by $Q$. The construction in Section~6 realizes a ring with the required Taylor coefficients of $H$ at all nodes. Inverting \eqref{hom} preserves each observation since $B>0$. \qed
 
 \lead{A distributional interpretation}
 At fixed $B>0$, a probability law on $[0,\infty)$ belongs to the weak closure over all ring lengths if and only if $g_B$ has representation \eqref{cb}. Necessity follows by closure. For sufficiency discretize its measure on expanding compact intervals and add a vanishing positive zero atom. For each resulting function $h$ realize $H=1+h/(2N^2)$ and let $N\to\infty$ in \eqref{hom}. The exponent tends to $\sqrt{B^2/4+h}-B/2$. A diagonal limit and the continuity theorem for Laplace transforms give the claim.
@@ -302,18 +427,226 @@ Equivalently the time has the law of $S_T$ for an independent subordinator $S$ o
 For the true finite model, $g_B$ satisfies \eqref{cb} exactly for $B\ge A$. Indeed $g_B=g_A+(B-A)f$. For $B<A$, $g_B'(-t)=(B-2L(t))L'(t)<0$ near $\lambda$ by \eqref{edge}, contradicting monotonicity on $(-\lambda,0)$ under \eqref{cb} and inversion.
 
 \lead{Grouping turns}
-Recording every $k$th net turn replaces $f$ by $kf$. For the same rate list the two matrices in \eqref{minimum} scale by $k^2$ and $k$, so the infimum per turn scales by $k$. The rate bound $A_{\min}/\mu$ is invariant. Repeating a realizing ring $k$ times proves sharpness even for a fixed grouping. This requires independent identical turns and a fixed integer $k$.
-\newpage
-\sect{7}{Which observations recover the true cost?}
-Write $\nu=\rho_f$, $\eta=\rho_{g_A}$ and use primes for their densities where defined. Their right support endpoints are $R=1/\lambda$ and $S=1/\Lambda<R$, where $\Lambda$ is the Taylor radius of $AL-L^2$. Indeed
+Recording every $k$th net turn replaces $f$ by $kf$. For the same rate list the two matrices in \eqref{minimum} scale by $k^2$ and $k$, so the infimum per recorded group scales by $k$. The rate bound $A_{\min}/\mu$ is invariant. Repeating a realizing ring $k$ times proves sharpness even for a fixed grouping. This requires independent identical turns and a fixed integer $k$.
+\partline{III}{How many exact observations are necessary?}
+\sect{8}{Reconstruction when the number of side states is bounded}
+\guide{The proof of Theorem 2 has two directions. This section gives a protocol that succeeds. Sections 9--10 construct pairs of physical models that defeat any shorter deterministic protocol.}
+In \eqref{identity} the rational function $2e^{-a}F$ is exactly $R_\rho$ in \eqref{ratio}. Each $D_i$ has at most as many simple poles as its local side states. Multilinearity bounds the denominator degree by their total count, and growth at infinity gives the degree difference $n$. All poles are negative. We may normalize $D(0)=1$. Moreover $P$ and $D$ have nonnegative coefficients. To see this for $P$, restore the eliminated side blocks in \eqref{identity} and take $\theta=\pi/2$ in the symmetrized matrix. Up to a positive factor the numerator before cancellation is the characteristic determinant $\det(sI+J)$ of a positive definite Hermitian matrix $J$. The side determinant has the same property. Cancelling common negative roots preserves coefficient positivity.
+
+The reduced denominator counts the pole orders left after any cancellations. For example, arbitrarily many leaves with the same return rate at one site contribute at most one. The leading term of $R_\rho$ is $s^n/U$. Also $\phi$ cannot be rational by the square root in \eqref{branch}. Consequently two different $\rho$ cannot give the same law, since subtracting the two identities would make $\phi$ rational. This extends the polynomial argument of \cite[Proposition 4.2]{edge478}.
+
+\lead{Known cost \enspace Interpolate one rational function}
+For $k=m+2d$ observations and $\phi(0)=1$, prescribe the corresponding $k+1$ values and derivatives of $1/\phi+\rho\phi$. Multiplication and reciprocation use only supplied coefficients. Two matching rational functions of type $(m+d,d)$ agree identically because their cross product difference has degree at most $k$ and at least $k+1$ zeros counted with multiplicity. With $\rho$ given this identifies $R_\rho$, hence $n,U,V$ and the smaller root of $\rho\phi^2-R_\rho\phi+1=0$. In particular the law can be recovered without reconstructing a single hidden rate. For numerical evaluation the smaller root is most conveniently written as
+\[
+ \phi(s)=\frac{2}{R_\rho(s)+\sqrt{R_\rho(s)^2-4\rho}}.
+\]
+
+\lead{Unknown cost \enspace Reduce the search to one parameter}
+Use any first $k$ observations. For a trial $b\in(0,1)$ form the homogeneous linear system $L(b)$ for the coefficients of polynomials $P,D$ of degrees at most $m+d,d$ by requiring
+\[
+ P-D(1/\phi+b\phi)=0 \quad\text{at the $k+1$ prescribed coefficients}.
+\]
+Only the $d+1$ denominator columns depend on $b$, and they are affine. The system has $k+1$ rows and $k+2$ columns. The zero row is just $P(0)=(1+b)D(0)$.
+
+Retain all $b$ admitting a solution $(P_*,D_*)$ with $D_*(0)=1$, $D_*>0$ and $P_*\ge(1+b)D_*$ on $[0,\infty)$, for which $P_*^2-4bD_*^2$ has a simple real zero. The true reduced pair qualifies by Section~5. The discriminant is strictly positive on $[0,\infty)$ because $1+b>2\sqrt b$. Each retained pair defines a nonrational analytic smaller root in $(0,1]$ on $[0,\infty)$, with the required initial derivatives. Two different $b$ cannot have identical roots by subtraction. Thus this larger candidate class can be used without testing microscopic realizability.
+
+At any retained $b$, every kernel pair satisfies $P D_*=P_*D$. This follows from the same zero count even if the trial denominator vanishes at a node.
+
+\lead{First extra value \enspace Obtain finitely many candidates}
+Write $r$ for the maximum rank of $L(b)$ on $(0,1)$. The rank is smaller at only finitely many $b$ by a nonzero minor. If the candidate set is finite, a single fresh positive frequency separates the distinct root functions. Otherwise take two retained values of rank $r$ and choose a fresh $s>0$ where their roots differ. On observing $y=\phi(s)$ append the row
+\[
+                        P(s)-(1/y+b y)D(s)=0 .
+\]
+At every surviving $b$, the augmented rank is at most $r$ because the row annihilates the previous kernel.
+
+At least one of the two selected values now has rank $r+1$ since $v\mapsto1/v+bv$ is injective on $(0,1]$. An augmented minor of order $r+1$ is therefore a nonzero polynomial of degree at most $d+1$. Its roots leave at most $d+1$ candidates. The bound $d+1$ here concerns the infinite-candidate case.
+
+\lead{Last value \enspace Separate the survivors}
+For each pair of distinct surviving root functions the coincidence set is discrete on $(0,\infty)$. A fresh positive rate outside the finite union of these sets separates all candidates.
+
+Analyticity permits rational frequencies. Enumerate them and use the first fresh one separating two maximal-rank candidates, or all candidates if finite. These tests are polynomial conditions with real quantifiers, so real quantifier elimination suffices with exact inputs. No conditioning guarantee is implied.
+
+\lead{A fixed design \enspace A useful linear uniqueness test}
+Here is a form of the $2k$ bound that will also work with noisy data. Take $2k$ entries and include the free value at zero. Suppose $X,Y$ are polynomials with $\deg X\le k$ and $\deg Y\le d$, and that $X+DY\phi$ vanishes to all prescribed orders. Then
+\[
+                   \rho X^2+PXY+D^2Y^2
+\]
+vanishes to those same orders by the quadratic equation. Its degree is at most $2k$ and there are $2k+1$ zeros counted with multiplicity. It vanishes identically. If $Y\ne0$, the rational function $-X/(DY)$ is one root of the quadratic, making both roots rational. This is impossible. Hence $Y=X=0$.
+
+For a second model with the same data use bars and take
+\[
+ X=\bar P D-P\bar D,\qquad Y=(\rho-\bar\rho)\bar D.
+\]
+Indeed $X+DY\phi=D\bar D[(1/\bar\phi+\bar\rho\bar\phi)-(1/\phi+\bar\rho\phi)]$ has the stated zeros. We obtain $\rho=\bar\rho$ and $R_\rho=\bar R_{\bar\rho}$. This argument proves uniqueness for any list of $2k$ entries. It does not determine the optimal fixed-list threshold.
+
+\sect{9}{What local dimension proves and what it leaves open}
+\guide{At $d$ distinct poles the model below has $k+1$ local coordinates. Holding $k$ answers fixed can therefore leave the affinity free. The difficult part is to preserve an additional answer. We prepare a one-parameter family for that purpose.}
+A scalar observation is always a value or the next derivative at a node, up to a known nonzero factor. The free value at zero is included in each divided difference. We may extend any shorter protocol to the stated length. A second model matching its transcript then follows the same choices by induction, regardless of the regularity of the decision rules \cite[Theorem L2]{edge478}.
+
+\lead{Open sets of physical parameters}
+Take $n=m$ and attach $l$ leaves at site 1, with distinct return rates $1/v_i$ and outward rates $b_i$. Use the coordinates
+\begin{equation}
+ R_\rho(s)=1+\rho+\sum_{j=1}^m a_j s^j+
+               \sum_{i=1}^l c_i\frac{s}{1+v_i s},\qquad
+ D(s)=\prod_{i=1}^l(1+v_i s).
+ \label{chart}
+\end{equation}
+The $a_j$ are polynomial coefficients and $c_i$ are partial-fraction coefficients, which can have either sign. These symbols are local to Sections 9--10. At zero attachments, the bare map to $(a_1,\ldots,a_m,\rho)$ has full rank for distinct positive $u_i$ and sufficiently small equal positive $w_i=\varepsilon$ \cite[Lemma 4.3]{edge478}. Indeed at zero backward rates the polynomial is $\prod_i(1+s/u_i)$, with invertible coefficient Jacobian in $u$ by the Vandermonde determinant. Vary also $w_m$. Since $\partial_{u_i}\rho=O(\varepsilon^m)$, the Schur complement in the last row is $\varepsilon^{m-1}/U+O(\varepsilon^m)$.
+
+By cofactor expansion at site 1,
+\[
+          c_i=b_i v_i W(-1/v_i)/U,
+\]
+where $W(s)$ is the principal minor deleting that site from the bare matrix in \eqref{identity}, independent of the tilt. Thus when these factors are nonzero the inverse function theorem supplies independent coordinates $(\rho,a_j,c_i,v_i)$ for small positive attachments. At zero outward rate use a signed local extension for the inverse function theorem, then restrict to the physical side.
+
+Near $u_i=1,w_i=0$, $W(s)$ is close to $(1+s)^{m-1}$. In particular the coefficient of a new leaf with $v$ in a compact subinterval of $(1,\infty)$ is positive for positive outward rate, uniformly. The other $v_i$ can be fixed distinct and small, with nonzero factors.
+
+\lead{A determinant test}
+Let $j=m+2l+1$. At full coordinates with $c_i\ne0$, the Jacobian of any $j$ observations is nonsingular precisely when
+\begin{equation}
+            [0,s_1,\ldots,s_j]\,D^2\phi\ne0 ,
+ \label{tangent}
+\end{equation}
+where brackets denote divided differences. Its determinant equals this expression times a continuous nonvanishing factor in the chart with the nodes fixed. Indeed differentiate \eqref{ratio} and clear poles to obtain
+\[
+ D^2(\rho-\phi^{-2})\,\delta\phi
+       =p+D^2(1-\phi)\delta\rho,\qquad p(0)=0,\quad\deg p\le j-1 .
+\]
+To verify this formula, differentiate $1/\phi+\rho\phi=R_\rho$. The $\rho$ derivative of the constant term of $R_\rho$ contributes the $1$ in $1-\phi$. The variations at fixed $\rho$ span every such $p$ by uniqueness of the simple and double partial fractions in \eqref{chart}. Multiplication on the left is triangular and invertible on the jets. The last divided difference kills the polynomial space and $D^2$, giving \eqref{tangent} up to sign. At fixed $\rho$, any $j-1$ observations determine those polynomial variations by interpolation.
+
+\step{Two lower bounds from the same coordinates}
+Take $l=d$, $k=m+2d$. The implicit function theorem lets us vary $\rho$ while holding $k$ answers fixed. This proves the bare lower bound. With $\rho$ fixed, $k-1$ answers leave a one-dimensional local level set by full row rank. Even the law varies there by uniqueness of the ordered partial fractions, proving sharpness for the known-cost problem.
+
+\lead{Adding a pole}
+For $d\ge1$, start with $d-1$ leaves and denominator $D_0$. Add a leaf with $E=1+vs$, coefficient $c$ and $\alpha=1-1/v\in(0,1)$. At $c=0$, \eqref{tangent} for $D_0$ tests regularity of the first $k-1$ outputs in the old coordinates. At fixed $v$, the test for $k$ outputs including the $c$ direction uses $D_0^2E$. The new direction $sD_0^2$ is nonzero at $-1/v$ while the old polynomial directions are divisible by $E$. For $c>0$ the full test of order $k+1$ uses $D_0^2 E^2$.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Answers held or tested & Variables used & Multiplier of $\phi$ in \eqref{tangent}\\
+\midrule
+$k-1$ & Original coordinates & $D_0^2$\\
+$k$ & Original coordinates and $c$, with $v$ fixed & $D_0^2E$\\
+$k+1$ & All coordinates, with $c>0$ & $D_0^2E^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two tests will keep a common set of answers fixed. The last test detects where the remaining answer reverses direction.
+
+\sect{10}{Why one more query can still leave two costs}
+\guide{The decision rules need no continuity. We first construct signs that hold uniformly over possible future nodes. Only after fixing the common answers do we use the node actually chosen by the protocol.}
+\lead{Step 1 \enspace Put all possible nodes in a compact interval} For $i=0,1,2$ put $j=k-1+i$, $s_0=0$, $x_a=(1+s_a)^{-1}$. Normalize each test by
+\[
+  \frac{(-1)^j [s_0,\ldots,s_j](D_0^2 E^i\phi)}
+       {v^i\prod_{a=0}^j x_a}
+  =[x_0,\ldots,x_j]\,x^{j-1}D_0(s)^2(E(s)/v)^i\phi(s),\quad s=1/x-1 .
+\]
+This follows from the distinct-node formula and continuity.
+
+\lead{Step 2 \enspace Compute the tests at a limiting chain}
+First compute at the limiting bare forward chain $u_a=1,w_a=0$ with $D_0=1$ and $\phi=x^m$. Write $h_r(X)$ for the coefficient of $t^r$ in $\prod_{x\in X}(1-xt)^{-1}$. The divided difference of $x^{j+r}$ is $h_r$. Thus test zero gives $h_{m-1}\ge1$. For $X=(x_0,\ldots,x_k)$ and $Z=(X,z)$, $z=x_{k+1}$, the next tests are
+\[
+ h_{m-2}(X)-\alpha h_{m-1}(X),\qquad
+ h_{m-3}(Z)-2\alpha h_{m-2}(Z)+\alpha^2 h_{m-1}(Z).
+\]
+\lead{Step 3 \enspace Make the sign change uniform}
+Fix the first node chosen by the protocol. Even allowing all later $x_a\in[0,1]$, $X$ contains $1$ and $x_1>0$. The first expression vanishes at $b=h_{m-2}(X)/h_{m-1}(X)\in(0,1)$. At $\alpha=0$ the second is positive. At $b$ it is
+\[
+ (1-bz)\,[h_{m-3}(Z)-b h_{m-2}(Z)]<0.
+\]
+Indeed $h_r$ is strictly log concave for two or more positive variables, and adjoining $z$ cannot increase $h_{r-1}/h_r$. Start with a geometric sequence and set $g_r=h_r+zg_{r-1}$, with negative indices zero. For $r\ge1$,
+\[
+ g_r^2-g_{r-1}g_{r+1}=g_r h_r-g_{r-1}h_{r+1}
+ =\sum_{j=0}^r z^j(h_{r-j}h_r-h_{r-j-1}h_{r+1}).
+\]
+Each term is nonnegative by log concavity of $h$, the last positive for $z>0$. Also $g_{r-1}/g_r\le h_{r-1}/h_r$ by the same ratio comparison term by term.
+
+By compactness choose $\epsilon>0$ so that on $\epsilon\le\alpha\le b-\epsilon$ the order-$k$ test is positive and the last test has opposite strict signs at the endpoints, uniformly in $X,z$. Here $b$ varies continuously with $X$ and is bounded strictly between zero and one, since the first queried rate is fixed and finite.
+
+\lead{Step 4 \enspace Choose one physical base before the remaining queries}
+These signs persist at a single physical base chosen before the later queries. Take the old $v_i$ small, then distinct $u_i$ close to one, backward rates and attachments small and positive. The function inside the normalized difference is
+\[
+ x^m\prod_{h=1}^{d-1}(x+v_h(1-x))^2(1-\alpha x)^i\phi(1/x-1).
+\]
+The order of the limits matters. With the forward-chain rates and zero attachments, first let the old $v_h$ tend to zero. The displayed polynomial then converges with all its derivatives to $x^{2m+2d-2}(1-\alpha x)^i$. Choose distinct small positive $v_h$ and keep them fixed. Now $T=x^mR_\rho(1/x-1)$ tends smoothly to one as the rates approach the forward chain. In this limit
+\[
+ \phi(1/x-1)=\frac{2x^m}{T+\sqrt{T^2-4\rho x^{2m}}}\longrightarrow x^m
+ \quad\text{in }C^{k+1}[0,1].
+\]
+The mean value bound for divided differences controls every order through $k+1$, including coalescing nodes. This permits a single nearby physical choice preserving the signs.
+
+\lead{Step 5 \enspace Force a common sequence of answers}
+Answer the first $k-1$ queries at this base. The protocol now specifies node $k$, so $X$ and $b$ are fixed. Let $y$ be the vector of the original coordinates together with $c$. Let $F_\alpha(y)$ be the first $k$ answers at these \emph{fixed} nodes. At the base $y_0$, $c=0$ and $F_\alpha(y_0)$ is independent of $\alpha$.
+
+The second test gives an invertible $D_y F_\alpha(y_0)$ throughout $[\epsilon,b-\epsilon]$. The parameter-dependent inverse function theorem gives
+\[
+ F_\alpha(y(\alpha,h))=F_\alpha(y_0)+h e_k,\qquad y(\alpha,0)=y_0 .
+\]
+A finite cover of the parameter interval and local uniqueness give one common range of $h$. By the first test, the cofactor giving $\partial_h c(\alpha,0)$ never vanishes. Its sign is constant. Choose one small $h$ of that sign so that $c>0$ everywhere. Uniformity in the final node preserves both endpoint signs. The new leaf has positive outward rate by Section 9.
+
+\lead{Step 6 \enspace Use the last node}
+Only now is the last rate chosen. The first $k$ answers are identical along the curve, so this rate is common to every model on it. Write $G_\alpha(y)$ for its answer. Differentiating at fixed $h$ gives the Schur complement
+\[
+ \frac{\dd}{\dd\alpha}G_\alpha(y(\alpha,h))=
+ \frac{\det D_{(y,\alpha)}(F,G)}{\det D_y F}.
+\]
+The denominator has constant nonzero sign. The last test gives opposite signs for the numerator at the two ends, up to a common orientation since $\dd v/\dd\alpha>0$. A continuous injective real function on an interval would be strictly monotone. Thus two parameters give the same last answer. Their moving poles are distinct and have nonzero coefficients. Their rational functions differ, so their costs must differ by the known-cost uniqueness in Section 8. \qed
+
+\sect{11}{When only the ring length is bounded}
+\guide{Fix a length ceiling $N$ but drop the bound on side states. The finite data again give a lower endpoint. Here the endpoint may be attained, so it needs a separate test.}
+For a trial cost $B>0$, use the entries of Section 2 to form
+\[
+ C=K(\cosh(f/N)-1),\qquad S=K(\sinh(f/N)),\qquad
+                 t=\tanh(B/(2N)).
+\]
+In particular $C+tS=K(H_{N,B}-1)$. Both matrices are computable from the data.
+
+\lead{Corollary \enspace Exact cost set at length $N$}
+A finite realization with $n\le N$ exists if and only if
+\[
+                     S\succ0,\qquad C+S\succ0 .
+\]
+If feasible, put
+\begin{equation}
+ t_*=\max\left\{0,\max_{u\ne0}\frac{-u^\top C u}{u^\top S u}\right\},
+ \qquad B_N=2N\at(t_*).
+ \label{fixedN}
+\end{equation}
+All $B>B_N$ are possible, none below. The endpoint is included precisely when $t_*>0$ and the functional $\B_{H_{N,B_N}-1}$ admits a positive representing measure on $[0,\infty)$ with positive mass at zero. All possible costs can also be realized with $n=N$ and identical stars.
+
+\lead{Proof}
+For a finite realization at $B$ with $n\le N$, the lemma in Section~6 gives $C+tS\succeq0$. Also $1-e^{-f/N}$ has representation \eqref{cb} since $0<\Im f<N\pi$ in the upper half-plane. Its measure has infinite support because the square root at $-\lambda$ persists. The identity
+\[
+ (1+t)\sinh(f/N)=(H_{N,B}-1)+(1-e^{-f/N})
+\]
+implies $S\succ0$. Since $t<1$, $C+S\succ0$ follows. Conversely, these two strict tests give $t_*<1$. For $t_*<t<1$ the matrix $C+tS$ is positive definite. Apply Section~7 to obtain an identical star realization at length $N$.
+
+\step{Endpoint test}
+At $t_*>0$ the matrix is singular. A representing measure must be supported on the zeros of $x^e P^2$, using any nonzero null polynomial $P$ of the block of parity $e$. Thus the endpoint test is finite. Solve for nonnegative masses there, requiring positive mass at zero.
+
+For an actual model with $n<N$, $H_{N,B}$ grows like a positive constant times $s^{n/N}$, forcing infinite support and hence strict positivity. At $n=N$ its linear growth gives a positive zero atom by \eqref{cb}. This proves necessity. Conversely, multiply the representing masses by $Q$ and use Section~6. \qed
+
+\lead{A controlled comparison}
+Suppose now the $N$ stars must be identical. At any interior cost the exact minimum number of leaves \emph{per site} is $\lfloor p/2\rfloor$. Indeed the odd block has this rank. Each positive atom contributes at most one and the zero atom contributes nothing. The quadrature in Section~7 attains the rank. Consequently, with at most $l$ leaves per identical site,
+\[
+          2l+2\ \text{exact observations are necessary and sufficient in the worst case.}
+\]
+With $2l+2$ entries only the endpoint can fit and the null polynomial fixes the support candidates. The weights are unique by interpolation. Up to $2l+1$ entries, every higher cost still fits by the same rank count, including along any deterministic transcript. For example, three identical sites with one leaf each need four queries. The same total of three leaves with unrestricted placement and unequal rates requires eleven by Theorem~2. The difference is the assumption of identical kinetics.
+
+\lead{Removing the length bound}
+The feasible sets increase with $N$. Their infima decrease to \eqref{minimum} by Section~7. In particular two moments at fixed $N$ give $v\ge(\mu^2/N)\coth(B/(2N))$ by the first two coefficients of $H_{N,B}$. Equality is possible at finite $N$. The unrestricted infimum $2\mu^2/v$ is always strict.
+\partline{IV}{Recovery from longer lists and richer models}
+\sect{12}{Which lists recover the true affinity?}
+\guide{Here the network is finite but its size is unknown. The question is whether the \emph{lower endpoints} computed from longer prefixes converge. The answer can differ from uniqueness given an entire infinite list.}
+Write $\nu=\rho_f$, $\eta=\rho_{g_A}$ and use primes for their densities where defined. Their right support endpoints are $R=1/\lambda$ and $S=1/\Lambda<R$, where $\Lambda$ is the Taylor radius of $AL-L^2$. Thus the measure for $g_A$ stops before the measure for $f$. This separation controls the rate at which the sharp bound improves. The coefficient identities are
 \begin{equation}
  [t^p]L=\int x^{p-1}\nu(\dd x),\qquad
  [t^p](AL-L^2)=\int x^{p-1}\eta(\dd x)
  \label{coeff}
 \end{equation}
-by \eqref{cb}. Taking roots identifies the endpoints, with strict separation by Section~5. For moments the last diagonal entry in \eqref{K} gives $A_p\ge b_p=[t^p]L^2/[t^p]L$, with $(A-b_p)^{1/p}\to S/R$.
+by \eqref{cb}. Taking roots identifies the endpoints, with strict separation by Section~6. For moments the last diagonal entry in \eqref{K} gives $A_p\ge b_p=[t^p]L^2/[t^p]L$, and hence $(A-b_p)^{1/p}\to S/R$. This one-coordinate test serves as a benchmark for the full matrix.
 
-\lead{Theorem 3 \enspace Sharp recovery for any observation list}
+\lead{Theorem 4 \enspace Sharp recovery for any observation list}
 Fix $R>0$, $0<q<1$ and any list from Section~2. Set
 \begin{equation}
  I=\sum_{i=1}^p \at\sqrt{\frac{1-q}{1+q R s_i}} .
@@ -324,17 +657,20 @@ Over finite models with this $R$ and $S/R\le q$, using only the list to compute 
  \boxed{\quad \sup\big(1-A_{\min}/A\big)\ \asymp_q\ (1+I)^{3/2}e^{-2I} .\quad}
  \label{speed}
 \end{equation}
-The constants depend only on $q$. Neither $R$ nor $q$ enters \eqref{minimum}. One homogeneous three-site ring at ratio $q$ gives the lower estimate for every list.
+Here $\asymp_q$ means upper and lower bounds by positive constant multiples. The constants depend only on $q$. Neither $R$ nor $q$ enters \eqref{minimum}. One homogeneous three-site ring at ratio $q$ gives the lower estimate for every list.
 
 For \emph{each} finite model and any infinite list, the nondecreasing bounds from the first $p$ entries converge to $A$ precisely when
 \begin{equation}
                \sum_{i\ge1}(1+s_i/s_*)^{-1/2}=\infty ,
  \label{series}
 \end{equation}
-where $s_*>0$ is any reference rate. Repetitions extend the list of moments or counts at the corresponding rate.
+where $s_*>0$ is any reference rate. Repetitions extend the list of moments or counts at the corresponding rate. Thus an observation at a very large rate contributes only on the scale $s_i^{-1/2}$ to the convergence test.
 
 \lead{Consequences}
-For all $s_i=0$ we recover $p^{3/2}r(q)^p$ with $r(q)=(1-\sqrt{1-q})/(1+\sqrt{1-q})<q$. At a fixed positive rate recovery is still geometric up to the same power of $p$. Without a common separation the supremum is one even at fixed $R$, by Theorem~2. For $s_i=i^\gamma/R$ with $\gamma>0$, recovery holds exactly for $\gamma\le2$. At $\gamma=2$ the sharp worst-case order is $(\log p)^{3/2}p^{-2\sqrt{(1-q)/q}}$, by summing \eqref{info}. These are population bounds, with no allowance for sampling error. For \eqref{original} the relative gaps are
+For all $s_i=0$ we recover $p^{3/2}r(q)^p$ with $r(q)=(1-\sqrt{1-q})/(1+\sqrt{1-q})<q$. At a fixed positive rate recovery is still geometric up to the same power of $p$. Without a common separation the supremum is one even at fixed $R$, by Theorem~3.
+
+\step{Example with increasing clock rates}
+For $s_i=i^\gamma/R$ with $\gamma>0$, recovery holds exactly for $\gamma\le2$. At $\gamma=2$ the sharp worst-case order is $(\log p)^{3/2}p^{-2\sqrt{(1-q)/q}}$, by summing \eqref{info}. These are population bounds, with no allowance for sampling error. For \eqref{original} the relative gaps are
 \[
  \begin{array}{l|rrr}
   &p=8&p=16&p=32\\ \hline
@@ -343,10 +679,12 @@ For all $s_i=0$ we recover $p^{3/2}r(q)^p$ with $r(q)=(1-\sqrt{1-q})/(1+\sqrt{1-
   \phi(4i^3),\ 1\le i\le p&0.182286&0.111674&0.077102
  \end{array}
 \]
+\lead{Uniqueness of the infinite record}
 Even for $\gamma>2$, the \emph{entire} sequence determines the finite-model law. By \eqref{identity},
 $\phi(s)=e^a/(F(s)+\sqrt{F(s)^2-1})$ is analytic in $1/s$ near infinity since $F$ is rational with a pole there. The identity theorem applies. Yet for $\gamma>2$ the prefix bounds converge to $A_\infty<A$. By Theorem~1 any fixed $B\in(A_\infty,A)$ fits every finite prefix through networks that can vary with the prefix.
 
-\lead{Proof of Theorem 3}
+\lead{Proof of Theorem 4 \enspace Turn the eigenvalue into an integral}
+The two measures have different supports. A polynomial that stays small on the shorter support and grows near the far endpoint of the longer one makes the following ratio small.
 Rescale time so $R=1$, replacing $s_i$ by $\xi_i=Rs_i$. Write $Q(x)=\prod_i(1+\xi_i x)$. Lift any measure $\zeta$ on $x$ to $\widehat\zeta$ by splitting each mass equally between $y=\pm\sqrt x$. By symmetry, even and odd parts are orthogonal. Thus \eqref{minimum} and \eqref{modified} give
 \begin{equation}
  1-\frac{A_{\min}}A=\min\left\{1,\ \min_{0\ne P,\,\deg P<p}
@@ -354,14 +692,15 @@ Rescale time so $R=1$, replacing $s_i$ by $\xi_i=Rs_i$. Write $Q(x)=\prod_i(1+\x
  {A\int P(y)^2/Q(y^2)\,\dd\widehat\nu}\right\}.
  \label{gap}
 \end{equation}
-The numerator sees only $|y|\le\sqrt q$. On $q<x<1$, $-g_A(-1/x)\ge a^2/x$ since $-g_A(-t)/t$ is increasing up to $1/q$ and equals $a^2$ at $t=1$. Inverting $f=\sqrt{a^2+g_A}-a$ gives $\nu' (x)\ge(a/\pi)\sqrt{1/x-1}$ there. Also $\int\dd\eta\le a^2$ by \eqref{cb} at $s=-1$.
-\newpage
-\sect{8}{A polynomial adapted to the clocks}
+The numerator sees only $|y|\le\sqrt q$. On $q<x<1$, $-g_A(-1/x)\ge a^2/x$ since $-g_A(-t)/t$ is increasing up to $1/q$ and equals $a^2$ at $t=1$. Inverting $f=\sqrt{a^2+g_A}-a$ gives $\nu' (x)\ge(a/\pi)\sqrt{1/x-1}$ there. The factor $\sqrt{1-x}$ near $x=1$ will account for the power $3/2$ in \eqref{speed}. Also $\int\dd\eta\le a^2$ by \eqref{cb} at $s=-1$.
+
+\sect{13}{A polynomial for the chosen clock rates}
+\guide{We need two estimates. An explicit polynomial gives the upper bound for every network. A converse inequality shows that no polynomial improves the order on one particular three-site ring.}
 For $0<b<1$ put $t=y/\sqrt b$, $u=\sqrt{t^2-1}$, $\ell_i=\sqrt{1+b\xi_i}$. For an index set $J$ write
 \[
  W_J^\pm=\prod_{i\in J}(\ell_i t\pm u),\qquad Q_J=\prod_{i\in J}(1+\xi_i y^2).
 \]
-Then $W_J^+W_J^-=Q_J$. On $|t|\le1$ both factors have modulus $\sqrt{Q_J}$. For $t>1$,
+Since $(\ell_i t+u)(\ell_i t-u)=1+\xi_i y^2$, we have $W_J^+W_J^-=Q_J$. On $|t|\le1$ both factors have modulus $\sqrt{Q_J}$. For $t>1$,
 \begin{equation}
  W_J^\pm/\sqrt{Q_J}=\exp(\pm I_{b,J}(y)),\qquad
  I_{b,J}(y)=\sum_{i\in J}\at\frac{\sqrt{1-b/y^2}}{\ell_i}.
@@ -374,7 +713,13 @@ Use $b=q$. If $\sum1/\ell_i<1$, $I$ is bounded and the claim follows. Otherwise 
 \[
  P=\frac{W_J^+-W_J^-}{2u}\,\frac{W_{J^c}^++W_{J^c}^-}{2},\qquad \deg P\le p-1 .
 \]
-Only even powers of $u$ remain. For moments alone $P=T_{p-1}(t)$. On $|t|\le1$, $|P|/\sqrt Q\le4$. The first factor normalized by $\sqrt{Q_J}$ is the sine of a sum of arguments divided by $|u|$. For $|t|<1/2$ use $1/|u|$. Otherwise bound the sine by the sum of the absolute sines, at most $|u|\sum_J1/(\ell_i|t|)$. At the endpoints use continuity. On $[y_0,1]$, \eqref{prod} gives $P/\sqrt Q\gtrsim_q e^{I_q(y)}$ since $I_{q,J}(y)\ge\sqrt{1-q/y_0^2}>0$. Restrict the denominator of \eqref{gap} to $1-(1-y_0)/(1+I)\le y\le1$. The density there is bounded below by a constant times $a\sqrt{1-y}$, and $I_q(y)\ge I-O_q(1)$. With $\int\dd\eta\le a^2$ this proves the upper bound.
+Only even powers of $u$ remain. For moments alone $P=T_{p-1}(t)$.
+
+\step{On the inner interval}
+On $|t|\le1$, $|P|/\sqrt Q\le4$. The first factor normalized by $\sqrt{Q_J}$ is the sine of a sum of arguments divided by $|u|$. For $|t|<1/2$ use $1/|u|$. Otherwise bound the sine by the sum of the absolute sines, at most $|u|\sum_J1/(\ell_i|t|)$. At the endpoints use continuity.
+
+\step{Near the outer edge}
+On $[y_0,1]$, \eqref{prod} gives $P/\sqrt Q\gtrsim_q e^{I_q(y)}$ since $I_{q,J}(y)\ge\sqrt{1-q/y_0^2}>0$. Restrict the denominator of \eqref{gap} to $1-(1-y_0)/(1+I)\le y\le1$. The density there is bounded below by a constant times $a\sqrt{1-y}$, and $I_q(y)\ge I-O_q(1)$. The interval width is of order $(1+I)^{-1}$. Integrating the square-root density over this interval gives a denominator at least a constant times $Aa e^{2I}(1+I)^{-3/2}$. The numerator is at most $16a^2$ since $\int\dd\eta\le a^2$. This proves the upper bound.
 
 \lead{A converse estimate}
 Normalize the numerator to one. Suppose $\eta'(x)\ge c\sqrt{b-x}$ on $(0,b)$ for some $c>0$. Then
@@ -387,25 +732,40 @@ Indeed the lifted density is $|y|\eta'(y^2)$. For $t=(z+z^{-1})/2$, $u=(z^{-1}-z
 \[
  D(z)=(1-z^2)yP(y)/W^+
 \]
-is analytic on the closed unit disk. Each $2z(\ell_i t+u)=\ell_i+1+(\ell_i-1)z^2$ has no zero there and $\deg(yP)\le p$. On $z=e^{\ii\theta}$, $y=\sqrt b\cos\theta$ and $|1-z^2|=2|\sin\theta|$, so $\int_0^{2\pi}|D(e^{\ii\theta})|^2\dd\theta$ equals $8/b$ times the integral in \eqref{weight}. Parseval and Cauchy--Schwarz give $|D(z)|\lesssim_{b,c}(1-|z|^2)^{-1/2}$. Taking $z=t-u$ and dividing by $y(1-z^2)$ gives $|P|/\sqrt Q\lesssim_{b,c,d} e^{I_b(y)}$ for $\sqrt b<d\le y\le1$.
+is analytic on the closed unit disk. Each $2z(\ell_i t+u)=\ell_i+1+(\ell_i-1)z^2$ has no zero there and $\deg(yP)\le p$. On $z=e^{\ii\theta}$, $y=\sqrt b\cos\theta$ and $|1-z^2|=2|\sin\theta|$, so $\int_0^{2\pi}|D(e^{\ii\theta})|^2\dd\theta$ equals $8/b$ times the integral in \eqref{weight}.
+
+Parseval and Cauchy--Schwarz give $|D(z)|\lesssim_{b,c}(1-|z|^2)^{-1/2}$. Taking $z=t-u$ and dividing by $y(1-z^2)$ gives $|P|/\sqrt Q\lesssim_{b,c,d} e^{I_b(y)}$ for $\sqrt b<d\le y\le1$.
 
 \lead{Matching order}
-Take $n=3$, rates $u_\pm=(1/\sqrt q\pm1)^2/4$ and no leaves. The edges in \eqref{hom} are $(\sqrt{u_+}\mp\sqrt{u_-})^2=1,1/q$. By inversion, on $(0,q)$ we have $\nu'=n$ and $\eta'=2n^2\ac((1/x-u_+-u_-)/(2\sqrt{u_+u_-}))\gtrsim_q\sqrt{q-x}$. On $(q,1)$, $\nu'\lesssim_q\sqrt{1-x}$. Finite edge values and sublinear growth exclude atoms. Use the converse with $b=q$ on $[y_0,1]$. This part of the denominator is at most $O_q(e^{2I}(1+I)^{-3/2})$ by integrating $\sqrt{1-y}\exp(-c_q I(1-y))$.
+Take $n=3$, rates $u_\pm=(1/\sqrt q\pm1)^2/4$ and no leaves. The edges in \eqref{hom} are $(\sqrt{u_+}\mp\sqrt{u_-})^2=1,1/q$. Inversion on $(0,q)$ gives
+\[
+ \nu'=n,\qquad
+ \eta'=2n^2\ac\!\left(\frac{1/x-u_+-u_-}{2\sqrt{u_+u_-}}\right)
+        \gtrsim_q\sqrt{q-x}.
+\] On $(q,1)$, $\nu'\lesssim_q\sqrt{1-x}$. Finite edge values and sublinear growth exclude atoms. Use the converse with $b=q$ on $[y_0,1]$. This part of the denominator is at most $O_q(e^{2I}(1+I)^{-3/2})$ by integrating $\sqrt{1-y}\exp(-c_q I(1-y))$.
 
-Choose $b<q$ close enough to $q$ that $\rho=\sqrt{q(1-b/y_0^2)/(b(1-q))}<1$. Since $(1+q\xi_i)/(1+b\xi_i)\le q/b$, each argument of $\at$ at $(b,y_0)$ is at most $\rho$ times its value at $(q,1)$. Convexity gives $I_b(y_0)\le\rho I$. Use the converse on $[d,y_0]$ with $\sqrt b<d<\sqrt q$ and $\nu'\lesssim_q\eta'$ on $0<x\le d^2$. Reflect $P$ for negative $y$. This proves \eqref{speed}.
+\step{Control of the remaining interval}
+Take $b<q$ sufficiently close to $q$ that
+\[
+ \chi=\sqrt{\frac{q(1-b/y_0^2)}{b(1-q)}}<1.
+\]
+Indeed $y_0<1$ gives a strict inequality at $b=q$. Since $(1+q\xi_i)/(1+b\xi_i)\le q/b$, each argument of $\at$ at $(b,y_0)$ is at most $\chi$ times its value at $(q,1)$. Convexity and $\at(0)=0$ give $I_b(y_0)\le\chi I$. Use the converse on $[d,y_0]$ with $\sqrt b<d<\sqrt q$ and $\nu'\lesssim_q\eta'$ on $0<x\le d^2$. Reflect $P$ for negative $y$. This proves \eqref{speed}.
 
 \lead{Necessity at each model}
-If \eqref{series} fails, choose $0<b<S/(4R)$ small enough that $\nu'\le\eta'$ on $(0,4b]$ and the converse applies, by Section~5. There is no atom at zero, so the $\widehat\nu$ integral in \eqref{gap} over $|y|\le2\sqrt b$ is at most one. On $2\sqrt b\le |y|\le1$ the converse bounds $|P|/\sqrt Q$ uniformly since $I_b(1)\lesssim_b\sum_i(1+\xi_i)^{-1/2}<\infty$. Also $\nu$ has finite mass $f'(0)$. Thus the gap stays positive. Divergence gives recovery by \eqref{speed} with $q=S/R$. \qed
-\newpage
-\sect{9}{Where excess dissipation can hide}
-We prove Theorem~2. For weak convergence at fixed $(N,B)$, the functions $g_B$ and $H_{N,B}-1$ of the limiting law must satisfy \eqref{cb} by closure. The full-transform criterion in Section~6 forces $B\ge A$. The second function grows as a positive constant times $s^{n/N}$ and can grow at most linearly by \eqref{cb}. Thus $N\ge n$.
+If \eqref{series} fails, choose $0<b<S/(4R)$ small enough that $\nu'\le\eta'$ on $(0,4b]$ and the converse applies, by Section~6. There is no atom at zero, so the $\widehat\nu$ integral in \eqref{gap} over $|y|\le2\sqrt b$ is at most one. On $2\sqrt b\le |y|\le1$ the converse bounds $|P|/\sqrt Q$ uniformly since $I_b(1)\lesssim_b\sum_i(1+\xi_i)^{-1/2}<\infty$. Also $\nu$ has finite mass $f'(0)$. Thus the gap stays positive. Divergence gives recovery by \eqref{speed} with $q=S/R$. \qed
+
+\sect{14}{How reversible side states hide additional dissipation}
+\guide{Proof of Theorem 3. We first locate an extra mass at the edge of a representing measure. Finite observations cannot see it. We then move it to interior nodes by quadrature, preserving the observations and the edge.}
+\lead{Necessary conditions} For weak convergence at fixed $(N,B)$, the functions $g_B$ and $H_{N,B}-1$ of the limiting law must satisfy \eqref{cb} by closure. The full-transform criterion in Section~7 forces $B\ge A$. The second function grows as a positive constant times $s^{n/N}$ and can grow at most linearly by \eqref{cb}. Thus $N\ge n$.
 
 \lead{One invisible atom}
 Assume these inequalities. If both are equalities use the original model. Otherwise form $H=H_{N,B}$ from the target law $\mathsf P$ and let $\rho=\rho_{H-1}$, $R=1/\lambda$. For a homogeneous realization at the new parameters the required edge value is $h=\sech(B/(2N))$. Yet
 \[
  H(-\lambda)=h\cosh((B-A)/(2N))\ge h .
 \]
-The measure $\rho$ has infinite support. If $B>A$, $H$ retains the square-root singularity at the edge. If $N>n$, its unbounded sublinear growth precludes a rational function. Finiteness at the edge implies $\int(1-\lambda x)^{-1}\rho(\dd x)<\infty$ by monotone convergence. Define
+The measure $\rho$ has infinite support. If $B>A$, $H$ retains the square-root singularity at the edge. If $N>n$, its unbounded sublinear growth precludes a rational function.
+
+Finiteness at the edge implies $\int(1-\lambda x)^{-1}\rho(\dd x)<\infty$ by monotone convergence. Define
 \begin{equation}
  \boxed{\quad
  \sigma(\dd x)=\frac{\rho(\dd x)}{1-\lambda x}
@@ -421,24 +781,40 @@ The total mass is $(1-h)/\lambda$. At every $s>-\lambda$ we have
 At $x=R$ the integrand vanishes for $s>-\lambda$. At $s=-\lambda$ it is undefined there. Quadrature moves the mass below $R$ while preserving the finite constraints.
 
 \lead{Exact finite realizations}
-The prescribed coefficients of $H$ and the mass of $\sigma$ determine the moments of $\sigma/Q$ through degree $p$. Indeed the test polynomials are $Q$ and $(1-\lambda x)$ times the basis in \eqref{basis}. They are independent since $Q(R)>0$. For $d=\lceil p/2\rceil$ apply the odd rule of Section~6 to $\sigma/Q$ through degree $2d$, using the given target measure also for any extra moment. Multiply the weights back by $Q$. The new measure $\sigma_d$ has a positive zero atom and $d$ positive nodes strictly below $R$.
+The prescribed coefficients of $H$ and the mass of $\sigma$ determine the moments of $\sigma/Q$ through degree $p$. Indeed the test polynomials are $Q$ and $(1-\lambda x)$ times the basis in \eqref{basis}. They are independent since $Q(R)>0$.
 
-Use $\rho_d=(1-\lambda x)\sigma_d$ in Section~5. All prescribed data agree, and $H_d(-\lambda)=1-\lambda\int\dd\sigma_d=h$. Since $H_d$ is strictly increasing before its first pole, this is the first edge. Conversely any such identical-star model with the same edge must have every positive node below $R$ and must reproduce those moments. The shifted $d\times d$ moment matrix for $\sigma/Q$, from orders $1$ through $2d-1$, is positive definite. Each positive node contributes rank one, a zero node nothing. Thus at least $d$ leaves are needed.
+For $d=\lceil p/2\rceil$ apply the odd rule of Section~7 to $\sigma/Q$ through degree $2d$, using the given target measure also for any extra moment. Multiply the weights back by $Q$. The new measure $\sigma_d$ has a positive zero atom and $d$ positive nodes strictly below $R$.
+
+Use $\rho_d=(1-\lambda x)\sigma_d$ in Section~6. All prescribed data agree, and $H_d(-\lambda)=1-\lambda\int\dd\sigma_d=h$. Since $H_d$ is strictly increasing before its first pole, this is the first edge.
+
+\step{Why this leaf count is minimal}
+Conversely any such identical-star model with the same edge must have every positive node below $R$ and must reproduce those moments. The shifted $d\times d$ moment matrix for $\sigma/Q$, from orders $1$ through $2d-1$, is positive definite. Each positive node contributes rank one, a zero node nothing. Thus at least $d$ leaves are needed.
 
 \lead{Convergence}
-Increase $d$ with $Q$ fixed. Polynomial approximation on $[0,R]$ gives weak convergence of $\sigma_d$ to $\sigma$, hence $H_d\to H$ pointwise on $s\ge0$. The waits are finite exponential mixtures by the diagonal resolvent in Section~4 (see Section~10). Their mixing laws are tight by the uniformly bounded means $H_d'(0)$ and converge weakly by uniqueness of Stieltjes transforms. The limit has no atom at zero since $H(+\infty)=\infty$.
+Increase $d$ with $Q$ fixed. Polynomial approximation on $[0,R]$ gives weak convergence of $\sigma_d$ to $\sigma$, hence $H_d\to H$ pointwise on $s\ge0$. The waits are finite exponential mixtures by the diagonal resolvent in Section~5 (see Section~15). Their mixing laws are tight by the uniformly bounded means $H_d'(0)$ and converge weakly by uniqueness of Stieltjes transforms. The limit has no atom at zero since $H(+\infty)=\infty$.
 
-At every $t>0$, $y^{-1}e^{-t/y}$ extends by zero to a bounded continuous function of the scale $y$. Thus wait densities converge pointwise and in $L^1$ by equal mass. Conditional on $K$ jumps the period distance is at most $K$ times the wait distance, and $\E K=N/\tanh(B/(2N))$. This gives total variation convergence to $\mathsf P$ by \eqref{hom}.
+At every $t>0$, $y^{-1}e^{-t/y}$ extends by zero to a bounded continuous function of the scale $y$. The densities of the waiting times therefore converge pointwise. Their integrals all equal one, so they also converge in $L^1$. Conditional on $K$ jumps the period distance is at most $K$ times the wait distance, and $\E K=N/\tanh(B/(2N))$. This gives total variation convergence to $\mathsf P$ by \eqref{hom}.
 
-On bounded intervals this gives weighted convergence. For the tails use $w(t)e^{-\lambda t}\to0$ and the fixed integrals $e^{B/2},e^{A/2}$. At the critical weight, $\mathsf P_j\wedge\mathsf P$ converges to $\mathsf P$ in variation and is dominated by $\mathsf P$. Its weighted mass tends to $e^{A/2}$. Subtract twice this from the sum of the masses to obtain \eqref{critical}. \qed
-\newpage
-\sect{10}{When the full distribution ceases to identify the cost}
+On bounded intervals this gives weighted convergence. For the tails use $w(t)e^{-\lambda t}\to0$ and the fixed integrals $e^{B/2},e^{A/2}$.
+
+\step{The critical weight}
+At the critical weight, $\mathsf P_j\wedge\mathsf P$ converges to $\mathsf P$ in variation and is dominated by $\mathsf P$. Its weighted mass tends to $e^{A/2}$. For positive measures the variation identity is
+\[
+ |\dd\mathsf P_j-\dd\mathsf P|=\dd\mathsf P_j+\dd\mathsf P-
+                  2\dd(\mathsf P_j\wedge\mathsf P).
+\]
+Integrating at the critical weight leaves $e^{B/2}+e^{A/2}-2e^{A/2}$ in the limit, as claimed in \eqref{critical}. \qed
+
+\sect{15}{When even the full law can leave the affinity undetermined}
+\guide{We now enlarge the model. Finite mixtures reproduce the previous class. Allowing an infinite mixture can turn approximation at a higher cost into exact equality of laws.}
 At each visit to site $i$, draw a fresh scale $Y_i\in(0,\infty)$, wait an exponential time of that mean, and jump independently with probabilities $p_i^\pm>0$. Write $\psi_i(s)=\E(1+sY_i)^{-1}$. We keep the cycle affinity $A=\sum_i\log(p_i^+/p_i^-)>0$. Waiting factors at internal visits cancel on reversal \cite{ertel}. The rate interpretation requires a finite mean. We infer this cycle affinity, which may omit dissipation in an unobserved implementation.
 
 \lead{Finite mixtures}
-Precisely the same jump and waiting laws arise from finite reversible side networks and finitely supported scales. Indeed $c_i/D_i$ in Section~4 is a positive sum of resolvent fractions by spectral decomposition, normalized at zero. Conversely, with $m$ distinct scales the $m-1$ zeros of $\psi_i$ are simple and interlace its poles by strict decrease between poles. Set $c_i=\E(1/Y_i)$. Then $c_i/\psi_i$ has leading slope one, negative residues and value $c_i$ at zero, giving \eqref{trap}. Take $u_i=c_i p_i^+$, $w_{i-1}=c_i p_i^-$. These factors cancel around the ring. Internal networks need not be unique.
+Precisely the same jump and waiting laws arise from finite reversible side networks and finitely supported scales. Indeed $c_i/D_i$ in Section~5 is a positive sum of resolvent fractions by spectral decomposition, normalized at zero.
 
-\lead{Theorem 4 \enspace Exact realizations with arbitrary scale laws}
+Conversely, with $m$ distinct scales the $m-1$ zeros of $\psi_i$ are simple and interlace its poles by strict decrease between poles. Set $c_i=\E(1/Y_i)$. Then $c_i/\psi_i$ has leading slope one, negative residues and value $c_i$ at zero, giving \eqref{trap}. Take $u_i=c_i p_i^+$, $w_{i-1}=c_i p_i^-$. These factors cancel around the ring. Internal networks need not be unique.
+
+\lead{Theorem 5 \enspace Exact realizations with arbitrary scale laws}
 For a law on $(0,\infty)$ with exponent $f=-\log\phi$, an $N$-site realization at $B>0$ exists exactly when $f$ extends analytically to the slit plane and, throughout the upper half-plane,
 \begin{equation}
        \boxed{\qquad \Re f\ge-B/2,\qquad 0\le\Im f\le N\pi .\qquad}
@@ -447,21 +823,32 @@ For a law on $(0,\infty)$ with exponent $f=-\log\phi$, an $N$-site realization a
 Identical sites suffice. These are the weak limits of finite networks at fixed $(N,B)$ among laws on $(0,\infty)$. For a finite-network target $(n,A)$, the exact choices are $N\ge n$ and $B\ge A$, even with bounded scales. The finite-data answer \eqref{minimum} is unchanged for arbitrary scale laws whenever the requested moments exist.
 
 \lead{Proof}
+\step{Necessity and closure}
 Approximate each scale law by finite mixtures. Conditioning on the almost surely finite jump path gives weak convergence. For any weakly converging sequence of finite models at $(N,B)$ the exponents converge locally uniformly on the slit plane. Indeed \eqref{cb} and bounded values at one give local boundedness since $s(1+x)/(1+sx)$ is locally bounded uniformly in $x\ge0$. Normality and uniqueness give the claim. Thus \eqref{strip} passes to \eqref{rectangle2}.
 
-Conversely the inequalities are strict in the interior by nonconstancy. As in Section~5, $H=H_{N,B}$ has $H-1$ Pick. Hence $1-1/H$ has representation \eqref{cb}, say with measure $\omega$. Its limit at infinity is one since $\tau>0$. Monotone convergence gives $\omega(\{0\})=0$ and $\int\omega(\dd x)/x=1$. Thus
+\step{A realizing waiting law}
+Conversely the inequalities are strict in the interior by nonconstancy. As in Section~6, $H=H_{N,B}$ has $H-1$ Pick. Hence $1-1/H$ has representation \eqref{cb}, say with measure $\omega$. Its limit at infinity is one since $\tau>0$. Monotone convergence gives $\omega(\{0\})=0$ and $\int\omega(\dd x)/x=1$. Thus
 \[
        1/H(s)=\int_{(0,\infty)}\frac{1}{1+sx}\,\frac{\omega(\dd x)}{x}.
 \]
-This wait with odds $e^{B/N}$ realizes the law by \eqref{hom}. Analyticity at zero gives bounded scales by inversion. For a finite target, \eqref{strip} suffices at $(n,A)$. The real part tends to $-A/2$ at the first edge and the imaginary part reaches $n\pi$ in the boundary limit at large negative arguments by Section~5. Both restrictions are necessary.
+This wait with odds $e^{B/N}$ realizes the law by \eqref{hom}. Analyticity at zero gives bounded scales by inversion.
+
+\step{Finite target}
+For a finite target, \eqref{strip} suffices at $(n,A)$. The real part tends to $-A/2$ at the first edge and the imaginary part reaches $n\pi$ in the boundary limit at large negative arguments by Section~6. Both restrictions are necessary.
 
 Finally $f,g_B$ satisfy \eqref{cb} by \eqref{rectangle2}. Both diverge and grow at most as $O(\log^2 s)$ since a forward path with bounded scales has positive probability. Their measures therefore have infinite support. Formula \eqref{modified} still holds by differentiation, using monotone limits at zero for the specified moments. Strict positivity follows, and the finite constructions already give sufficiency. \qed
 
 \lead{What a single clock recovers}
-Put $B_*=-2\inf_{\Im s>0}\Re f(s)\ge0$. At one positive rate, \eqref{minimum} tends to $B_*$ as the count prefix grows. Indeed every $B>B_*$ is feasible at the original length by \eqref{rectangle2}. If the limit were smaller, fix a positive $B<B_*$ above that limit. Finite realizations at $B$ match increasingly many derivatives at the clock rate. Their transforms, bounded by one on $\Re s>0$, converge along a subsequence to $\phi$ by normality and analytic uniqueness. Closure gives \eqref{cb} for $g_B$, impossible since $\Im g_B=(B+2\Re f)\Im f$.
-\newpage
-\sect{11}{Passive states change the fluctuation bounds}
-Use the affinity normalization of \cite{wb,ly}. Write $x=Av/(2\mu^2)>1$, $\mathcal C_j=A^{j/2-1}\kappa_j/v^{j/2}$ and $C_i=\binom{2i}i/(i+1)$.
+Put $B_*=-2\inf_{\Im s>0}\Re f(s)\ge0$. At one positive rate, \eqref{minimum} tends to $B_*$ as the count prefix grows. Indeed every $B>B_*$ is feasible at the original length by \eqref{rectangle2}.
+
+If the limit were smaller, fix a positive $B<B_*$ above that limit. Finite realizations at $B$ match increasingly many derivatives at the clock rate. Their transforms, bounded by one on $\Re s>0$, converge along a subsequence to $\phi$ by normality and analytic uniqueness. Closure gives \eqref{cb} for $g_B$, impossible since $\Im g_B=(B+2\Re f)\Im f$.
+
+\sect{16}{Passive states change the fluctuation bounds}
+The sharp bounds for bare rings \cite{ly,edge477} use the absence of side excursions. We now derive the joint lower envelope when such excursions are allowed. Use the normalization of \cite{wb,ly} and the Catalan numbers $C_i$,
+\[
+ x=\frac{Av}{2\mu^2}>1,\qquad
+ \mathcal C_j=\frac{A^{j/2-1}\kappa_j}{v^{j/2}},\qquad C_i=\frac{1}{i+1}\binom{2i}{i}.
+\]
 
 \lead{Corollary \enspace A common lower envelope}
 For every $j\ge3$, at fixed $A,\mu,v$,
@@ -470,14 +857,19 @@ For every $j\ge3$, at fixed $A,\mu,v$,
    \sum_{i=0}^{j-1}\binom{j-1}i C_i(x-1)^{j-1-i}.
  \label{catenv}
 \end{equation}
-One sequence of finite rings approaches equality at every order. For Section~10 the same bounds hold through any order with finite moments, using truncated series.
+One sequence of finite rings approaches equality at every order. For Section~15 the same bounds hold through any order with finite moments, using truncated series.
 
 \lead{Proof}
-The measure of $g_A$ in \eqref{coeff} has mass $A\mu$ and mean coordinate $\xi=v/(2\mu)-\mu/A$ after normalization. By Jensen, coefficientwise,
+The measure of $g_A$ in \eqref{coeff} has mass $A\mu$ and mean coordinate $\xi=v/(2\mu)-\mu/A$ after normalization. Expanding the kernel in \eqref{cb} turns the higher coefficients into moments of the same positive measure. Jensen's inequality therefore gives the following coefficientwise bound, denoted by $\succeq$.
 \[
  AL(t)-L(t)^2\succeq\frac{A\mu t}{1-\xi t}.
 \]
-Infinite support gives strict inequality from degree three on. The inverse of $u\mapsto u-u^2$ at zero is $\sum_{i\ge0} C_i u^{i+1}$. Apply it to the series divided by $A^2$ and put $y=\mu t/A$. The input on the right becomes $y/(1-(x-1)y)$, giving \eqref{catenv}.
+Infinite support gives strict inequality from degree three on. The inverse of $u\mapsto u-u^2$ at zero is $\sum_{i\ge0} C_i u^{i+1}$. Apply it to the series divided by $A^2$ and put $y=\mu t/A$. The input on the right becomes $y/(1-(x-1)y)$, so that
+\[
+ [y^j]\left(\frac{y}{1-(x-1)y}\right)^{i+1}
+       =\binom{j-1}{i}(x-1)^{j-1-i}\quad(0\le i<j).
+\]
+Substitution gives \eqref{catenv}.
 
 \lead{One leaf per site}
 For fixed length $N$, expand $H=H_{N,A}$ from \eqref{positive} at zero. The measure of $H-1$ has mass $b$ and normalized mean $\xi_N$ given by
@@ -490,7 +882,9 @@ Thus $\xi_N\ge0$ is necessary. Equality forces $H=1+bs$. If $\xi_N>0$ use
  H_\theta(s)=1+bs\left(\theta+\frac{1-\theta}{1+s\xi_N/(1-\theta)}\right),\qquad 0<\theta<1.
  \label{onestar}
 \end{equation}
-This realizes the exact mean and variance by Section~5. At fixed $N$, letting $\theta\downarrow0$ gives the simultaneous infima. Indeed Jensen minimizes the coefficients of $1-H(-t)$ at a single atom, and $a-N\ac((1-u)\cosh(a/N))$ has positive Taylor coefficients from degree one since its derivative is $N[(1-u)^2-\sech^2(a/N)]^{-1/2}$. A single positive atom would keep $H$ bounded, impossible since $\tau>0$ implies $f(s)\to\infty$. As $\theta\uparrow1$, every higher cumulant diverges. Continuity gives the full open range for each when $\xi_N>0$.
+This realizes the exact mean and variance by Section~6. At fixed $N$, letting $\theta\downarrow0$ gives the simultaneous infima. Indeed Jensen minimizes the coefficients of $1-H(-t)$ at a single atom, and $a-N\ac((1-u)\cosh(a/N))$ has positive Taylor coefficients from degree one since its derivative is $N[(1-u)^2-\sech^2(a/N)]^{-1/2}$. A single positive atom would keep $H$ bounded, impossible since $\tau>0$ implies $f(s)\to\infty$.
+
+As $\theta\uparrow1$, every higher cumulant diverges. Continuity gives the full open range for each when $\xi_N>0$.
 
 For large $N$, $\xi_N\to\xi>0$. Taking $\theta=1/N$ gives $2N^2(1-H_\theta(-t))\to A\mu t/(1-\xi t)$ coefficientwise. Since $L=a-N\ac(H_\theta(-t)\cosh(a/N))$, expansion of $\ac^2$ at one gives the same limit for $AL-L^2$. This proves simultaneous sharpness. \qed
 
@@ -506,12 +900,16 @@ These infima ($3.722419\ldots$ and $22.5$) occur in the envelope at $x=\sqrt3$ a
 \lead{Joint optimization}
 Any nonzero finite nonnegative combination of the bounds has a unique minimum on $x>1$. Indeed the sum in \eqref{catenv} is $\sum_{i=0}^{j-1}\binom{j-1}i r_i x^{j-1-i}$ where $\sum r_i z^i=(1-\sqrt{(1-3z)/(1+z)})/(2z)$ by the binomial transform. Differentiating gives $r_0=1,r_1=0$ and $(i+1)r_i=(i-1)(2r_{i-1}+3r_{i-2})$. Thus $P_j$ is strictly convex in $\log x$, diverges at infinity and has negative derivative at one since $(j-1)C_{j-2}<jC_{j-1}/2$.
 
-\lead{Six states}
-The bare-ring infima are approximately $3.909729$ and $25.09134$ \cite{ly}. Add one leaf per site to \eqref{original}, at rates $39$ out and $1$ back. Equation \eqref{hom} gives $(\mu,v,\kappa_3,\kappa_4)=(15,123,2019,53631)$, hence $(\mathcal C_3,\mathcal C_4)\simeq(3.79994,23.36691)$. Both bare-ring bounds fail without changing the affinity.
-\newpage
-\sect{12}{One clock for inference and model checks}
+\lead{A six-state example below both bare-ring bounds}
+The bare-ring infima are about $3.909729$ and $25.09134$ \cite{ly}. See also \cite{edge477} for skewness. Add one leaf per site to \eqref{original}, at rates $39$ out and $1$ back. Equation \eqref{hom} gives $(\mu,v,\kappa_3,\kappa_4)=(15,123,2019,53631)$, hence $(\mathcal C_3,\mathcal C_4)\simeq(3.79994,23.36691)$. Both bare-ring bounds fail without changing the affinity.
+\par\bigskip\needspace{14\baselineskip}\phantomsection\pdfbookmark[0]{What a finite sample can establish}{partV}
+\noindent{\sffamily\small\bfseries\color{sea}PART V\hspace{1em}WHAT A FINITE SAMPLE CAN ESTABLISH\par}
+\sect{17}{From a sample of turns to a confidence bound}
+\guide{We now observe $\ell$ independent completed turns. The entries in Section 2 must be estimated. Throughout Sections 17--20 the number of side states is unrestricted. The companion note studies how a known degree bound changes the conclusion.}
 \lead{Upper limits}
-Fix $0<\delta<1$. Any uniformly valid upper limit $U_\ell$ for $A$ at confidence $1-\delta$ from $\ell$ independent periods is infinite with probability at least $1-\delta$ at every finite model, even given $n,\lambda$ and finite data from Section~2. Apply coverage at each $B>A$ in Theorem~2. Product laws converge in variation, giving $\Pr_{\mathsf P}(U_\ell\ge B)\ge1-\delta$. Send $B$ to infinity. With arbitrary mixtures the same conclusion follows directly from Theorem~4.
+Allow unrestricted side networks and fix $0<\delta<1$. Any uniformly valid upper limit $U_\ell$ for $A$ at confidence $1-\delta$ from $\ell$ independent periods is infinite with probability at least $1-\delta$ at every finite model, even given $n,\lambda$ and finite data from Section~2.
+
+To prove this, apply coverage at each $B>A$ in Theorem~3. Product laws converge in variation, giving $\Pr_{\mathsf P}(U_\ell\ge B)\ge1-\delta$. Send $B$ to infinity. With arbitrary mixtures the same conclusion follows directly from Theorem~5.
 
 \lead{Two observation protocols}
 Fix one rate $r>0$. For each turn record $Z_j=\mathbf1_{\{C_r=j\}}$ or, if time itself is observed, use
@@ -519,10 +917,10 @@ Fix one rate $r>0$. For each turn record $Z_j=\mathbf1_{\{C_r=j\}}$ or, if time 
  Z_j=e^{-r\tau}(r\tau)^j/j!,\qquad 0\le Z_j\le M_j=j^j e^{-j}/j!,\quad M_0=1 .
  \label{scores}
 \end{equation}
-This conditional expectation removes the extra Poisson variance. Use $M_j=1$ for counts. In both cases $\E Z_j=p_j$. We assume i.i.d. turns.
+The statistic in \eqref{scores} is the conditional expectation of the count indicator given the exact duration. It removes the additional variance of the Poisson clock. It requires access to durations. Use $M_j=1$ for counts. In both cases $\E Z_j=p_j$. We assume i.i.d. turns.
 
 \lead{Simultaneous probability intervals}
-Allocate error $\epsilon$ to the box. Write $d(u\Vert v)$ for binary relative entropy, $\hat z_j$ for the mean of $Z_j/M_j$ over $\ell$ turns and $b=\lfloor\log_2\ell\rfloor$. Keep candidate probabilities $0\le p_j\le M_j$ satisfying
+We need intervals valid across both sample sizes and count categories. Allocate error probability $\epsilon$ to their Cartesian product, called the box. Write $d(u\Vert v)$ for binary relative entropy, $\hat z_j$ for the mean of $Z_j/M_j$ over $\ell$ turns and $b=\lfloor\log_2\ell\rfloor$. Keep candidate probabilities $0\le p_j\le M_j$ satisfying
 \begin{equation}
   2^b d(\hat z_j\Vert p_j/M_j)
        <\log\frac{2(b+1)(b+2)(j+1)(j+2)}{\epsilon} .
@@ -532,23 +930,32 @@ These intervals cover every $j$ at every time with probability at least $1-\epsi
 \[
   \frac{\exp(t\sum_{i=1}^{\ell} V_i)}{(1-p+p e^t)^\ell}
 \]
-is a nonnegative supermartingale by convexity \cite{hoeff,howard}. For either boundary $u$ of \eqref{kl} in the sample mean choose the log odds ratio $t=\log(u(1-p)/(p(1-u)))$. Reaching or crossing $u$ at $\ell\ge2^b$ makes the log process at least $2^b d(u\Vert p)$. The maximal inequality bounds its probability by the reciprocal exponential. Use limits at endpoints and omit impossible crossings. Sum over both tails, epochs and coordinates by telescoping. Summability also gives eventual inclusion almost surely.
+is a nonnegative supermartingale by convexity \cite{hoeff,howard}.
+
+For either boundary $u$ of \eqref{kl} in the sample mean choose the log odds ratio $t=\log(u(1-p)/(p(1-u)))$. Reaching or crossing $u$ at $\ell\ge2^b$ makes the log process at least $2^b d(u\Vert p)$. The maximal inequality bounds its probability by the reciprocal exponential. Use limits at endpoints and omit impossible crossings. Sum over both tails, epochs and coordinates by telescoping. Summability also gives eventual inclusion almost surely.
 
 \lead{From a box to a decision}
+There are two ways to use these intervals. The first defines the ideal lower limit. The second gives a conservative computation with interval arithmetic.
+
+\step{Ideal optimization}
 Use the first $m_\ell$ categories, with deterministic $m_\ell\to\infty$. The infimum of \eqref{minimum} over vectors with $0<p_j<M_j$ in the box with sum below one and $K(f)\succ0$ gives a lower confidence sequence (zero for an empty set). Rational vectors suffice by continuity. For computation measure time in units $1/r$. This sets $r=1$ and removes a common diagonal congruence from both matrices, leaving \eqref{minimum} unchanged.
 
+\step{Computable outer bounds}
 Apply interval arithmetic to Section~2 for each prefix. If the lower endpoint for $p_0$ is zero, abstain and report zero. A symmetric matrix in an interval with midpoint $M$ and radii $E$ lies between $M\pm\operatorname{diag}(E\mathbf1)$ in quadratic form order by $2|v_i v_j|\le v_i^2+v_j^2$. Thus on coverage
 \begin{equation}
    0\prec X=K(f)\preceq X^+,\qquad Y^-\preceq Y=K(-f^2)\prec A X\preceq A X^+ .
    \label{safe}
 \end{equation}
-Reject the model class if any $X^+$ fails positive definiteness. A fixed negative eigenvalue of a prefix ensures eventual rejection. The test cannot identify the mechanism. Otherwise take the largest bound \eqref{minimum} using $Y^-,X^+$ over all prefixes. Both lower sequences converge almost surely to $B_*$, equal to $A$ for finite networks. Indeed each fixed prefix has vanishing widths by \eqref{kl}, so its bound converges by continuity. Use eventual inclusion and Section~10 for the upper limit, and take arbitrarily long fixed prefixes for the lower limit.
+Reject the model class if any $X^+$ fails positive definiteness. A fixed negative eigenvalue of a prefix ensures eventual rejection. The test cannot identify the mechanism. Otherwise take the largest bound \eqref{minimum} using $Y^-,X^+$ over all prefixes.
+
+\step{Consistency}
+Both lower sequences converge almost surely to $B_*$, equal to $A$ for finite networks. Indeed each fixed prefix has vanishing widths by \eqref{kl}, so its bound converges by continuity. Use eventual inclusion and Section~15 for the upper limit, and take arbitrarily long fixed prefixes for the lower limit.
 
 \lead{A two-route check}
 Consider Erlang waits of shape eight with means $1/10$ and $2$, mixed in proportions $1/4,3/4$. They have $\mu=61/40$, $v=3367/3200$ and $z=4961/64000>0$, yet $2\mu z<3v^2$. For a rate-one counter, the first three probabilities rounded to counts out of $10^6$ give $(352179,223682,182436)$. At $\epsilon=0.05$, the third prefix fails the $X^+$ test. The counts here are deterministic.
-\newpage
-\sect{13}{What the pulse counter alone can resolve}
-Use \eqref{original} with $r=4$, $\ell=10^4$ and $\delta=0.05$. Eight exact count probabilities give $A_{\min}\simeq6.591552$ against $A=6\log3$. What survives sampling error?
+
+\sect{18}{Why equally wide probability intervals lose information}
+Return to the three-site ring in \eqref{original}. Take $r=4$, $\ell=10^4$ and $\delta=0.05$. Eight exact probabilities give $A_{\min}\simeq6.591552$, close to the true $6\log3$. With sampled counts, wide boxes can still contain a much cheaper model. We first quantify this loss, then exploit dependence between the bins.
 
 \lead{A limitation of equal-width intervals}
 Let $N_j$ count turns with $j$ ticks. For the first $m$ categories the Hoeffding box \cite{hoeff} uses radius
@@ -562,11 +969,14 @@ around each $N_j/\ell$. Write $L_m$ for the infimum of \eqref{minimum} over feas
 \end{equation}
 This caps even the exact box calculation at $33.2\%$ of $A$ on that event.
 
+\step{A competitor inside every box}
 For a uniform 12-site ring with rates $165,275/2$, the step transform at $4(1-z)$ solves
 \[
  (275/2)b^2-(165+275/2+4-4z)b+165=0,\qquad b(0)=10/11.
 \]
-Set $q_j=[z^j]b^{12}$. If $|N_j/\ell-q_j|<e_{j+1}$ for $0\le j<8$ and $\sum_{j\ge8}N_j\le353$, this competitor lies in every box since $\sum_{j\ge8}q_j<0.025$ and $353/\ell<e_9$. Summing binomial tail bounds for these nine conditions gives failure probability below $0.004369$. No independence between bins is used. Rates $8448/685,704/137$ on three sites give the cap $3\log(12/5)\simeq2.62641$ with probability above $0.9967$.
+Set $q_j=[z^j]b^{12}$. If $|N_j/\ell-q_j|<e_{j+1}$ for $0\le j<8$ and $\sum_{j\ge8}N_j\le353$, this competitor lies in every box since $\sum_{j\ge8}q_j<0.025$ and $353/\ell<e_9$.
+
+Summing binomial tail bounds for these nine conditions gives failure probability below $0.004369$. No independence between bins is used. Rates $8448/685,704/137$ on three sites give the cap $3\log(12/5)\simeq2.62641$ with probability above $0.9967$.
 
 \lead{A direct contrast}
 Let $V=\mathbf1_{\{C_r=1\}}-\mathbf1_{\{C_r=0\}}/4$. At any rate the sharp upper endpoint of its mean under affinity $B$ is
@@ -575,21 +985,21 @@ Let $V=\mathbf1_{\{C_r=1\}}-\mathbf1_{\{C_r=0\}}/4$. At any rate the sharp upper
  \qquad h_B(a)=a(B+a)/(B+2a).
  \label{contrast}
 \end{equation}
-Indeed \eqref{twoclocks} is equivalent to $p_1<p_0h_B(-\log p_0)$ for feasible pairs at $B$. Every positive $p_1$ below it is attainable since $h_B(a)<a$ and $1+a<e^a$ (Theorem~1). The maximizer solves $h_B-h_B'=1/4$ uniquely since $h_B$ is increasing and concave. Thus $G$ increases strictly.
+Indeed \eqref{twoclocks} is equivalent to $p_1<p_0h_B(-\log p_0)$ for feasible pairs at $B$. Every positive $p_1$ below it is attainable since $h_B(a)<a$ and $1+a<e^a$ (Theorem~1). The derivative of the objective has the sign of $h_B'-h_B+1/4$. The maximizer solves $h_B-h_B'=1/4$ uniquely since $h_B$ is increasing and concave. Thus $G$ increases strictly.
 
 Allocate half the error to \eqref{kl} and half to this contrast. Define
 \[
   W_\ell=\exp\left(\frac{\log(\delta/2)+\sum_{i=1}^{\ell}\log(20+V_i)}{\ell}\right)-20,\qquad
   L_{\rm c}=\sup\{B>0:G(B)<W_\ell\},
 \]
-with empty supremum zero and an optional cap at $\ell$. The product of $(20+V_i)/(20+\E V)$ is a mean-one martingale \cite{howard,betting}. Hence $W_\ell\le\E V<G(A)$ simultaneously except with probability at most $\delta/2$. The maximum with the matrix limit retains coverage and consistency by the strong law and Section~12.
+with empty supremum zero and an optional cap at $\ell$. The product of $(20+V_i)/(20+\E V)$ is a mean-one martingale \cite{howard,betting}. Hence $W_\ell\le\E V<G(A)$ simultaneously except with probability at most $\delta/2$. Combine the contrast and matrix limits by taking their maximum. The error split preserves coverage. By the strong law the limiting geometric mean cannot exceed the arithmetic mean. Section 17 supplies consistency from below.
 
 \lead{Paired comparison}
 We have $G(2.2)<0.192$ and $G(2.6265)<0.2$. Conditional on $N_0=k$, $N_1$ is binomial with parameters $\ell-k$ and $p_1/(1-p_0)$. The event $W_\ell>z$ is exactly
 \[
  N_1\log(21/20)>\ell\log(1+z/20)+\log40+k\log(80/79).
 \]
-Summing over $2650\le k\le3550$ gives probabilities above $0.967269$ and $0.605690$ at $z=0.192,0.2$. Put $L_{\max}=\max_{1\le m\le\ell}L_m$. Since $12\log(6/5)<2.188$, a union bound with \eqref{slow} gives
+Summing the conditional tails weighted by the law of $N_0$ over $2650\le k\le3550$ gives probabilities above $0.967269$ and $0.605690$ at $z=0.192,0.2$. Put $L_{\max}=\max_{1\le m\le\ell}L_m$. Since $12\log(6/5)<2.188$, a union bound with \eqref{slow} gives
 \[
   \Pr\{L_{\rm c}>L_{\max}\}>0.9629,\qquad
   \Pr\{L_{\rm c}>1.2L_{\max}\}>0.6013 .
@@ -597,9 +1007,9 @@ Summing over $2650\le k\le3550$ gives probabilities above $0.967269$ and $0.6056
 
 \lead{Certificates}
 For a binomial on $0,\ldots,n$, start with weight $10^{26}$ at a mode. Multiply outwards by mass ratios $\le1$, rounding down. Each weight loses at most $n$ units. Add $n(n+1)$ to their sum for a safe denominator in the ancillary code.
-\newpage
-\sect{14}{A sharper bound from three probabilities}
-To use the dependence among three probability estimates, write $x=p_0$, $u=p_1$, $v=p_2$ and $\alpha=-\log x$. With $d=u/x$ and $e=v/x-d^2/2$ define
+
+\sect{19}{A sharper bound from three probabilities}
+The first three bins share a normalization constraint and a common underlying time. We can use their joint structure to avoid separate worst-case substitutions. In this section write $x=p_0$, $u=p_1$, $v=p_2$. Here $v$ denotes a probability. Set $\alpha=-\log x$, $d=u/x$ and $e=v/x-d^2/2$. Define
 \begin{equation}
    T=\frac12+\frac{x(u-v)}{u^2}-\frac1\alpha .
    \label{triple}
@@ -619,10 +1029,14 @@ Indeed in the unit-rate coordinates $f(1-z)=\alpha-dz-ez^2+O(z^3)$. In the basis
  (B+2\alpha)d&(B+2\alpha)(d-e)+d^2
  \end{pmatrix}.
 \]
-Its determinant gives \eqref{direct}, and the even block for $f$ gives $T>0$. The odd entries for $f$ and $g_B$ are $e$ and $(B+2\alpha)e-d^2$, respectively. This proves both assertions by Section~6.
+The determinant simplifies to
+\[
+ d^2\left[\alpha(B+\alpha)(B+2\alpha)T-\alpha^2\right].
+\]
+Indeed $T=(d-e)/d^2-1/\alpha$. The even block for $f$ has determinant $\alpha d^2T$, and the odd entries for $f$ and $g_B$ are $e$ and $(B+2\alpha)e-d^2$. Positivity of these four quantities gives the two assertions by Section 7.
 
 \lead{A bounded observation from exact times}
-Set $Z=Z_0-Z_1+3Z_2$ using \eqref{scores}. Then $0\le Z\le1$ since $0<1-t+3t^2/2\le e^t$ for $t\ge0$ by the cubic Taylor bound. Write $w=\E Z=x-u+3v$. If $w>x$, completing a square gives
+Set $Z=Z_0-Z_1+3Z_2$ using \eqref{scores}. Then $0\le Z\le1$ since $0<1-t+3t^2/2\le e^t$ for $t\ge0$ by the cubic Taylor bound. The difference between that cubic and the numerator is $t(2-t+t^2/6)\ge0$. Write $w=\E Z=x-u+3v$. If $w>x$, completing a square gives
 \begin{equation}
    T=\frac12+\frac{x(2u-(w-x))}{3u^2}-\frac1\alpha
    \ \le\ D(x,w)=\frac12+\frac{x}{3(w-x)}-\frac1\alpha .
@@ -630,7 +1044,9 @@ Set $Z=Z_0-Z_1+3Z_2$ using \eqref{scores}. Then $0\le Z\le1$ since $0<1-t+3t^2/2
 \end{equation}
 Equality holds at $u=w-x$, or $3v=2u$. This suggests choosing the rate on a separate pilot by matching these last two quantities. Conditional on the pilot, all inference uses fresh turns.
 
-Given $L\le x\le U<w_0\le w$, $L>0$, set $D_*=\max\{D(L,w_0),D(U,w_0)\}$. Then $T\le D_*$. Indeed $D$ decreases in $w$. Its derivative in $x$ changes sign at most once, from negative to positive, since $\sqrt x(-\log x)/(w_0-x)$ increases. To see this, logarithmic differentiation reduces the claim to $-\log x>2(w_0-x)/(w_0+x)$, which follows from $w_0\le1$ and the series for $\at$. Thus $D_*\le0$ excludes the class. Otherwise $F$ decreases in $T$ and is concave in $\alpha$, so a lower bound is
+Given $L\le x\le U<w_0\le w$, $L>0$, set $D_*=\max\{D(L,w_0),D(U,w_0)\}$. Then $T\le D_*$. Indeed $D$ decreases in $w$. Its derivative in $x$ changes sign at most once, from negative to positive, since $\sqrt x(-\log x)/(w_0-x)$ increases. To see this, logarithmic differentiation reduces the claim to $-\log x>2(w_0-x)/(w_0+x)$, which follows from $w_0\le1$ and the series for $\at$.
+
+Thus $D_*\le0$ excludes the class. Otherwise $F$ decreases in $T$ and is concave in $\alpha$, so a lower bound is
 \begin{equation}
   \max\{0,\min\{F(-\log L,D_*), F(-\log U,D_*)\}\}.
   \label{joint}
@@ -643,51 +1059,72 @@ Use $\epsilon=\delta/2$ in \eqref{kl}, and for a fixed finite set $\mathcal C$ o
  \left\{\exp\!\left(\frac{\sum_{i=1}^{\ell}\log(c+\mathcal Z_i)+\log(\delta/(2|\mathcal C|))}{\ell}\right)-c\right\},
  \label{bet}
 \end{equation}
-where $\mathcal Z_i$ denotes $Z$ on turn $i$. As in Section~13, $\prod_{i\le\ell}[(c+\mathcal Z_i)/(c+w)]$ is a mean-one martingale for each $c$ \cite{betting}. The maximal inequality and a union bound justify combining \eqref{joint} and Section~12 by a maximum, skipping \eqref{joint} unless $0<L\le U<w_0$. Eventual inclusion follows by the strong law and strict Jensen inequality, with the constant case immediate.
+where $\mathcal Z_i$ denotes $Z$ on turn $i$. As in Section~18, $\prod_{i\le\ell}[(c+\mathcal Z_i)/(c+w)]$ is a mean-one martingale for each $c$ \cite{betting}. The maximal inequality and a union bound justify combining \eqref{joint} and Section~17 by a maximum, skipping \eqref{joint} unless $0<L\le U<w_0$. Eventual inclusion follows by the strong law and strict Jensen inequality, with the constant case immediate.
 
 \lead{Scope of the gain}
-The loss from using one scalar bound in \eqref{score} is exactly
+The loss from replacing the three probabilities by the two summaries $x,w$ can be read directly from the completed square,
 \[
        D(x,w)-T=\frac{x(2u-3v)^2}{3u^2(w-x)} .
 \]
 This explains both the rate choice and its sensitivity. Fixed positive shifts in \eqref{bet} can leave a Jensen gap even with unlimited data. Consistency comes from retaining the growing matrix prefixes.
-\newpage
-\sect{15}{What can be learned in a finite experiment?}
+
+\sect{20}{Five procedures on the same simulated turns}
 In \eqref{original}, we simulated the jump count $K$ needed to advance three sites with forward probability $0.9$, then drew a gamma time of shape $K$ and rate $10$. Each of 256 independent streams supplies both exact times and Poisson counts at $r=4$. We compare five procedures, each calibrated at $95\%$ simultaneously over time.
 
-\begin{center}
+\needspace{16\baselineskip}\begin{center}
  \includegraphics[width=\linewidth]{figures/sampling.pdf}
 \end{center}
 \vspace{-7pt}
 {\small\noindent\textbf{Figure 2.} \textbf{a} Median lower limits at 22 sample sizes. Shading gives the 10th to 90th percentiles for the joint procedure. The dashed reference is the population value $2\mu^2/v$. \textbf{b} Results for 256 new streams at fixed sample size. Each point uses one specified rate. Bars show the same percentiles. The last point selects the rate on 512 pilot turns, then uses the remaining 99,488. The spread across streams describes sampling variability.\par}
 
 \lead{Design}
-For $b=\lfloor\log_2\ell\rfloor$ use $m_\ell=1+\lfloor\sqrt b\rfloor$. All curves use \eqref{safe} and the second bound in \eqref{twoclocks} at $\alpha=-\log\underline p_0$, $d=\underline p_1/\overline p_0$ if $0\le d<\alpha$. This is conservative since $d^2/(\alpha-d)+d-\alpha$ increases in $d$ and decreases in $\alpha$. For counts use the Hoeffding baseline of Section~13, \eqref{kl} alone, or \eqref{kl} with the contrast. For times use \eqref{kl} alone or add \eqref{joint} with $\mathcal C=\{1,4,16\}$. Use the full error budget for a single method and equal halves in each combination. All tuning used the specified model or separate exploratory runs. All limits are rounded down to mesh $1/\ell$ and capped at $\ell$.
+For $b=\lfloor\log_2\ell\rfloor$ use $m_\ell=1+\lfloor\sqrt b\rfloor$. All curves use \eqref{safe} and the second bound in \eqref{twoclocks} at $\alpha=-\log\underline p_0$, $d=\underline p_1/\overline p_0$ if $0\le d<\alpha$. This is conservative since $d^2/(\alpha-d)+d-\alpha$ increases in $d$ and decreases in $\alpha$.
+
+For counts use the Hoeffding baseline of Section~18, \eqref{kl} alone, or \eqref{kl} with the contrast. For times use \eqref{kl} alone or add \eqref{joint} with $\mathcal C=\{1,4,16\}$. Use the full error budget for a single method and equal halves in each combination. All tuning used the specified model or separate exploratory runs. All limits are rounded down to mesh $1/\ell$ and capped at $\ell$.
 
 \lead{Results}
-In that order, the medians at 10,000 turns were $0.48,1.07,2.70,1.49,4.00$. At 100,000 turns they were $1.90,2.33,3.15,2.62,5.13$. The joint median first crossed $4.8$ at the sampled grid point 32,768, with 188 of 256 limits above it. The three-count statistic gave the gain. No higher prefix overtook it at 100,000 turns. The other procedures never crossed $4.8$ on this grid.
+The table gives the median lower limit over the 256 streams. The two timing procedures require resolved durations. The first three use only pulse counts.
+
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Observation & Lower confidence procedure & 10,000 turns & 100,000 turns\\
+\midrule
+Count & Equal-width intervals & 0.48 & 1.90\\
+Count & Binary relative entropy & 1.07 & 2.33\\
+Count & Relative entropy and contrast & 2.70 & 3.15\\
+Time & Binary relative entropy & 1.49 & 2.62\\
+Time & Relative entropy and joint statistic & 4.00 & 5.13\\
+\bottomrule
+\end{tabular}
+\end{center}
+The median for the joint procedure first exceeded $4.8$ at the sampled grid point $32{,}768$, with 188 of 256 limits above it. At $100{,}000$ turns no higher prefix overtook the three-count statistic. None of the other four medians crossed $4.8$ on this grid.
 
 \lead{Choosing the clock}
-In the independent panel \textbf{b}, the joint median falls from $5.12$ at $r=4$ to $2.75$ at $r=2$ and $1.77$ at $r=8$. On the pilot, we solve $3\bar Z_2=2\bar Z_1$ by doubling and bisection, starting at the reciprocal pilot mean. For positive times the sign is negative at small rates and positive at large rates. The median selected rate was $4.19$. The held-out median was $5.41$, with 251 of 256 limits above $4.8$. Scanning rates on the inference data and reporting the best of the points in panel \textbf{b} would require simultaneous calibration across rates.
+In the independent panel \textbf{b}, the joint median falls from $5.12$ at $r=4$ to $2.75$ at $r=2$ and $1.77$ at $r=8$.
+
+On the pilot, we solve $3\bar Z_2=2\bar Z_1$ by doubling and bisection, starting at the reciprocal pilot mean. For positive times the sign is negative at small rates and positive at large rates. The median selected rate was $4.19$. The held-out median was $5.41$, with 251 of 256 limits above $4.8$. Scanning rates on the inference data and reporting the best of the points in panel \textbf{b} would require simultaneous calibration across rates.
 
 \lead{Interpretation}
 The benchmark $4.8$ is computed with the exact mean and variance. The experiment compares a confidence limit with this population reference. No claim about the relative coverage or power of two finite-sample estimators follows. The gain from timing requires resolved durations. With ticks alone, even the improved median stays below $4.8$ throughout panel \textbf{a}.
 
 \lead{Reproducibility}
-Ancillary code reproduces both figures and supplies separate outward-rounded calculations and rational matrix tests.
-\newpage
-\sect{16}{How the spectral edge restores identification}
+The ancillary programs regenerate both figures. They also supply separate calculations with outward rounding and rational matrix tests. The four files in \texttt{data/} contain stream-level values and summaries for both panels. The Monte Carlo points illustrate finite experiments. The coverage statements follow from the preceding inequalities.
+\par\bigskip\needspace{16\baselineskip}\phantomsection\pdfbookmark[0]{What the tail adds}{partVI}
+\noindent{\sffamily\small\bfseries\color{sea}PART VI\hspace{1em}WHAT THE TAIL ADDS\par}
+\sect{21}{When does the spectral edge identify the cost?}
+\guide{There are three different pieces of information. The location $\lambda$ fixes a tail rate. The value $M(\lambda)$ gives the critical exponential moment. The next singularity tells us whether the square root was removed. Keeping them distinct resolves the apparent conflict between Sections 4 and 15.}
 \lead{One law, two costs}
 Take \eqref{original} and set $N=3$, $B=2A$. Equation \eqref{positive} gives
 \[
  H(s)=\frac{5(s+10)+4\sqrt{(s+4)(s+16)}}{82}.
 \]
-In Section~9 the missing mass in \eqref{atom} is $3/82$ at $1/4$. In Section~10 we can instead use the exact waiting transform $1/H$. Its exponential \emph{rates} $k$ have density
+In Section~14 the missing mass in \eqref{atom} is $3/82$ at $1/4$. In Section~15 we can instead use the exact waiting transform $1/H$. Its exponential \emph{rates} $k$ have density
 \begin{equation}
  \frac{328\sqrt{(k-4)(16-k)}}{\pi k[25(10-k)^2+16(k-4)(16-k)]},\qquad 4<k<16 .
  \label{density}
 \end{equation}
-Indeed Stieltjes inversion gives $-\Im(1/H(-k+\ii0))/(\pi k)$. Outside this interval the two terms of $H$ have the same sign, with the square root continued from positive $s$. Neither endpoint is a pole of $1/H$. This doubles the affinity without changing any time statistic, even with scales bounded away from both zero and infinity.
+Indeed Stieltjes inversion gives $-\Im(1/H(-k+\ii0))/(\pi k)$. Outside this interval the two terms of $H$ have the same sign, with the square root continued from positive $s$. Neither endpoint is a pole of $1/H$. Thus the same target that could only be approximated at higher cost by finite networks is now realized exactly. This doubles the affinity without changing any time statistic, even with scales bounded away from both zero and infinity.
 
 \lead{An edge criterion}
 For any mixture model with $0<\lambda<\infty$ let $\Lambda$ be the Taylor radius of $AL-L^2$. Then $\Lambda\ge\lambda$. On $0<t<\lambda$ we have $(A-2L(t))L'(t)=g_A'(-t)>0$ by \eqref{cb} and inversion. This holds for every positive compatible affinity, so
@@ -696,45 +1133,116 @@ For any mixture model with $0<\lambda<\infty$ let $\Lambda$ be the Taylor radius
   \Lambda>\lambda\quad\Longrightarrow\quad 2L(\lambda)=B_*=A .
   \label{restored}
 \end{equation}
-Here $L(\lambda)$ is finite by monotone convergence. With separation, strict inequality $2L(\lambda)<A$ would analytically continue $L$ by the quadratic formula, contradicting the positive-axis singularity of $M$ as in Section~4. In particular, the larger cost in \eqref{density} must have $\Lambda=\lambda$.
+Here $L(\lambda)$ is finite by monotone convergence. With separation, strict inequality $2L(\lambda)<A$ would analytically continue $L$ by the quadratic formula, contradicting the positive-axis singularity of $M$ as in Section~5. In particular, the larger cost in \eqref{density} must have $\Lambda=\lambda$.
 
 \lead{If the tail rate is known}
-Given $R=1/\lambda$ and $B>0$, define on degree at most $p$
+Suppose $\lambda>0$ is known exactly. Keep the size unrestricted for now. For a trial $B>0$ put $R=1/\lambda$ and add one constraint to the functional of Section 2. Define $\mathcal L_B$ through degree $p$ by
 \begin{equation}
  \mathcal L_B(Q)=\frac{B^2}{4\lambda},\qquad
  \mathcal L_B((1-\lambda x)P)=\B_{g_B}(P)\quad(\deg P<p).
  \label{extra}
 \end{equation}
-For finite networks and for the mixtures of Section~10, existence is equivalent to $\mathcal L_B>0$ on nonzero polynomials nonnegative on $[0,R]$. For $\lambda/\Lambda\le q$ with $0<q<1$ use $[0,qR]$. With just the mean and tail rate the two endpoint tests give
+These prescriptions determine a unique functional because $Q(R)>0$. For finite networks and for the mixtures of Section~15, existence is equivalent to $\mathcal L_B>0$ on nonzero polynomials nonnegative on $[0,R]$. For $\lambda/\Lambda\le q$ with $0<q<1$ use $[0,qR]$. With just the mean and tail rate the two endpoint tests give
 \begin{equation}
  B>4\lambda\mu\quad\text{without separation},\qquad
  4\lambda\mu<B<\frac{4\lambda\mu}{1-q}\quad\text{with separation}.
  \label{both}
 \end{equation}
-Indeed $\rho_{g_B}/((1-\lambda x)Q)$ has infinite support. Its $Q$ integral is $-g_B(-\lambda)/\lambda\le B^2/(4\lambda)$. Add mass at $R$ to fill the deficit without changing the other constraints. Under separation the deficit is zero by \eqref{restored} and the support lies in $[0,qR]$. Conversely replace $g_B,B^2/4$ by $2N^2(H_{N,B}-1),2N^2(1-\sech(B/(2N)))$. By \eqref{limit} strict positivity persists for large $N$ on a fixed slightly shorter interval. Otherwise a subsequence of violating polynomials with unit coefficient norm would contradict strict positivity in the limit.
+\step{Necessity}
+For the true law, $\rho_{g_B}/((1-\lambda x)Q)$ has infinite support. Its $Q$ integral is $-g_B(-\lambda)/\lambda\le B^2/(4\lambda)$. Add mass at $R$ to fill the deficit without changing the other constraints. Under separation the deficit is zero by \eqref{restored} and the support lies in $[0,qR]$.
 
-Subtract a small multiple of Lebesgue measure there. By separation and compactness the remainder lies in the closed cone generated by $(1,x,\ldots,x^p)$. Restore Lebesgue mass for infinite support. Multiply the measure by $Q/(2N^2)$ and apply Section~9 to realize the data and edge. Under separation the nodes stay uniformly below $qR$ and the mass is $O(N^{-2})$. Thus $H\to1$ uniformly on $[-1/(qR),0]$ by \eqref{hidden}. Hence $g_B=N^2\ac^2(H\cosh(B/(2N)))-B^2/4$ extends analytically there. Inversion gives the required support.
+\step{Sufficiency}
+Conversely replace $g_B,B^2/4$ by $2N^2(H_{N,B}-1),2N^2(1-\sech(B/(2N)))$. By \eqref{limit} strict positivity persists for large $N$ on a fixed slightly shorter interval. Otherwise a subsequence of violating polynomials with unit coefficient norm would contradict strict positivity in the limit.
+
+Subtract a small multiple of Lebesgue measure there. By separation and compactness the remainder lies in the closed cone generated by $(1,x,\ldots,x^p)$. Restore Lebesgue mass for infinite support. Multiply the measure by $Q/(2N^2)$ and apply Section~14 to realize the data and edge. Under separation the nodes stay uniformly below $qR$ and the mass is $O(N^{-2})$. Thus $H\to1$ uniformly on $[-1/(qR),0]$ by \eqref{hidden}. Hence $g_B=N^2\ac^2(H\cosh(B/(2N)))-B^2/4$ extends analytically there. Inversion gives the required support.
+
+\lead{Mean, exact edge and a length ceiling}
+We can sharpen the first inequality of \eqref{both} when $n\le N$ is known. Keep side states unrestricted. For $\mu,\lambda>0$, feasibility requires $\lambda\mu<N$. In that case the full cost set is
+\[
+ \boxed{\qquad B\ \ge\ 4N\at(\lambda\mu/N).\qquad}
+\]
+To prove necessity, take $H=H_{N,B}$ for a realizing model and $h=\sech(B/(2N))$. By \eqref{edge}, $H(-\lambda)=h$. Write $\sigma=\rho_{H-1}/(1-\lambda x)$ as in Section 14. This measure has mass $(1-h)/\lambda$. Therefore
+\[
+ \frac{\mu}{N}\tanh(B/(2N))
+ =H'(0)=\int(1-\lambda x)\,\sigma(\dd x)
+ \le\frac{1-h}{\lambda}.
+\]
+The ratio $(1-h)/\tanh(B/(2N))$ equals $\tanh(B/(4N))$. Equality forces $\sigma$ to be concentrated at zero and is realized by the homogeneous bare ring of length $N$ with $H(s)=1+s(1-h)/\lambda$. Every larger cost follows from Theorem 3 applied to that ring with the mean as the sole observation. The unrestricted strict threshold $4\lambda\mu$ follows again as $N\to\infty$.
 
 \lead{What the measurement identifies}
 With finite networks, the edge value in \eqref{edge} fixes the cost. With arbitrary mixtures, all count probabilities at a single rate identify the smallest compatible cost $B_*$ in the sense of an infimum. Strict separation ensures that this equals the generating cost. It follows that the worst-case rate in \eqref{speed} still holds for mixtures with $S/R\le q<1$. Its upper proof only needs \eqref{cb} and the edge equality, and the lower example is finite.
-\newpage
-\lead{Relation to previous work}
-We use forward turns, building on passage identities \cite{gh}, splitting probabilities \cite{neri,raghu} and waiting-time inference \cite{skin,meer,nitz}. Driven side cycles, bypasses or missed turns can invalidate the model.
 
-Wampler and Barato \cite{wb} studied standardized passage cumulants. Our spectral argument shares angular averaging with Li and Yeroushalmi \cite{ly}. Section~11 shows how reversible excursions change their bare-ring bounds.
+\lead{Main conclusion}
+A bound on the number of side states turns a lower-bound problem into finite reconstruction. Without that bound the lower endpoint can be sharp to many decimals while the upper end remains infinite. The first question for an experiment is therefore which structural constraints are known independently of its timing record.
+\partline{VII}{An exact counterexample and references}
+\begingroup\linespread{1.005}\selectfont\setlength{\parskip}{1.5pt}
+\sect{A}{One side state and six identical moments}
+We construct two positive-rate models in three steps. We first generate six moments, then solve for a second compatible cost, and finally check that it comes from physical rates. Consider $m=3,d=1$. Put $u=(9/10,1,11/10)$, $w_i=1/100$, and attach one leaf at site 1 with outward rate $b=1/500$ and return rate $1/v=10/11$. Write $a,x,y$ for the three ring exit rates $u_i+w_{i-1}$ and $t_i=u_i w_i$. Set
+\[
+ W(s)=(s+x)(s+y)-t_2=s^2+Gs+H,\qquad G=53/25,\quad H=11111/10000.
+\]
+From \eqref{identity}, with $U=\prod u_i$ and $\rho=1/990000$,
+\[
+ U R_\rho(s)=\left(s+a+\frac{bvs}{1+vs}\right)W(s)-t_1(s+y)-t_3(s+x).
+\]
+Let $R_j=[s^j]R_\rho$ and $q_j=[s^j]\phi$. Starting at $q_0=1$, compute
+\[
+ (1-\rho) q_j=\rho\sum_{i=1}^{j-1}q_iq_{j-i}-\sum_{i=1}^{j}R_i q_{j-i}.
+\]
+Thus equality of $q_j$ through order six is exactly equality of the first six moments.
 
-All count probabilities identify the time law \cite{tei}. The series in \eqref{series} reflects the Blaschke condition \cite{blas,van} since $1-\sqrt{(\ell_i-1)/(\ell_i+1)}\asymp1/\ell_i$.
+\lead{The competing cost}
+For a trial parameter $\rho'=\rho+\delta$, the required coefficients through order six are $r_j=R_j+\delta q_j$. A denominator $1+v's$ requires $r_5+v'r_4=r_6+v'r_5=0$. Elimination gives
+\[
+ 0=r_4r_6-r_5^2
+   =\delta(R_4q_6+R_6q_4-2R_5q_5)+\delta^2(q_4q_6-q_5^2),
+\]
+since the constant term vanishes for the original model. The nonzero solution is
+\[
+ \delta=-\frac{R_4 q_6+R_6 q_4-2R_5 q_5}{q_4 q_6-q_5^2},
+ \qquad 6.1993\cdot10^{-8}<\rho'<6.1994\cdot10^{-8}.
+\]
+Here $v'=-r_5/r_4>0$. At order seven $R_7+\delta q_7+v'r_6\ne0$, so the seventh moment resolves the ambiguity. The two affinities are approximately $13.80546$ and $16.59623$.
+
+\lead{A positive realization}
+Keep $W$ fixed. Matching the polynomial and simple pole in \eqref{chart} determines the new forward product $U'$, outward rate $b'$ and first exit rate $a'$ by
+\[
+ c'=-r_4/(v')^3,\quad U'=(r_3-c'(v')^2)^{-1},\quad
+ b'=\frac{c'U'}{v' W(-1/v')},\quad a'=U'(r_2+c'v')-G-b'.
+\]
+All are positive. The required sum of the first and third edge products and their weighted sum are
+\[
+ S=a'G+H+b'(G-1/v')-U'(r_1-c'),\qquad T=a'H-U'(1+\rho').
+\]
+For $19/20\le z\le1$ choose the remaining exit rates $z,G-z$ and edge products
+\[
+ L=\frac{T-Sz}{G-2z},\qquad J=z(G-z)-H,\qquad S-L .
+\]
+The three edge products are positive since $S>0$, $1<T/S<G-1$ and $J(19/20)>0$. The residual $LJ(S-L)-\rho'(U')^2$ is negative at $19/20$ and positive at $1$. These strict comparisons use only fractions and can be checked with \texttt{anc/budget.py}. At a root their product equals $\rho'(U')^2$.
+
+\needspace{9\baselineskip}
+\lead{Recovering positive rates}
+Choose forward entries with product $U'$ and reverse entries giving the three edge products. Let $M_*$ have diagonal $(a',z,G-z)$ and the negatives of these entries off diagonal. Its determinant vanishes by the definition of $T$. Its lower principal block has positive inverse because its determinant is $H>0$ and its two off-diagonal entries are negative. Set the first component of a null vector $z_*$ to one and solve the last two rows. Both remaining components are positive. Then
+\[
+ \operatorname{diag}(z_*)^{-1}M_*\operatorname{diag}(z_*)
+\]
+has zero row sums and preserves each edge product and the product around the ring. Its off-diagonal negatives are the desired rates. Adding the specified leaf completes the physical model. \qed
+\endgroup\par\bigskip\phantomsection\pdfbookmark[1]{Notes and references}{endnotes}
+\lead{Related work}
+Fluctuation relations, splitting probabilities and waiting times provide several ways to infer entropy production \cite{gh,neri,raghu,skin,meer,nitz}. Our observable is the time to the next net forward turn. For bare rings, EDGE-Public \cite{edge478} derives the exact affinity threshold and studies microscopic reconstruction, interventions and near-stall risk. Theorem 2 extends the threshold to a bounded number of reversible side states or surviving pole orders. It recovers the affinity and timing law while generally leaving individual rates undetermined.
+
+Wampler and Barato \cite{wb}, Li and Yeroushalmi \cite{ly} and EDGE-Public \cite{edge477} study bare-ring fluctuations. Section 16 shows how passive excursions change the bounds. All count probabilities at one rate determine the law \cite{tei}. Criterion \eqref{series} reflects the Blaschke condition \cite{blas,van} since $1-\sqrt{(\ell_i-1)/(\ell_i+1)}\asymp1/\ell_i$.
 
 \lead{Acknowledgment}
 We thank a reader of an earlier draft for deriving the two constants in \eqref{passive} and identifying the finite-sample limitation of equal-width intervals.
 
 \lead{AI use disclosure}
-OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and manuscript drafting.
+OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and manuscript drafting. This local review edition also used OpenAI Codex for exposition, algebraic checks and computational reproduction. The separate research note contains proposed extensions for review.
 
-\begingroup\fontsize{9.6}{11.2}\selectfont
+\clearpage\begingroup\fontsize{9.8}{11.4}\selectfont
 \phantomsection\pdfbookmark[1]{References}{refs}
 \renewcommand{\refname}{\large\color{ink}References}
-\begin{thebibliography}{21}
+\begin{thebibliography}{23}
 \raggedright
 \setlength{\itemsep}{0.6pt}\setlength{\parskip}{0pt}
 \bibitem{bs} A. C. Barato and U. Seifert, \href{https://doi.org/10.1103/PhysRevLett.114.158101}{Thermodynamic uncertainty relation for biomolecular processes}, \emph{Phys. Rev. Lett.} \textbf{114}, 158101 (2015).
@@ -758,6 +1266,8 @@ OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, liter
 \bibitem{ertel} B. Ertel, J. van der Meer and U. Seifert, \href{https://doi.org/10.1103/PhysRevE.105.044113}{Operationally accessible uncertainty relations for thermodynamically consistent semi-Markov processes}, \emph{Phys. Rev. E} \textbf{105}, 044113 (2022).
 \bibitem{howard} S. R. Howard, A. Ramdas, J. McAuliffe and J. Sekhon, \href{https://doi.org/10.1214/18-PS321}{Time-uniform Chernoff bounds via nonnegative supermartingales}, \emph{Probab. Surv.} \textbf{17}, 257--317 (2020).
 \bibitem{betting} I. Waudby-Smith and A. Ramdas, \href{https://doi.org/10.1093/jrsssb/qkad009}{Estimating means of bounded random variables by betting}, \emph{J. R. Stat. Soc. B} \textbf{86}, 1--27 (2024).
+\bibitem{edge477} EDGE-Public, \href{https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-entropy-skewness-envelope/paper.md}{\emph{Sharp Entropy First-Passage Skewness Bounds for Unicyclic Markov Chains}}, manuscript 477, 26 November 2026, revision e8c8bff.
+\bibitem{edge478} EDGE-Public, \href{https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md}{\emph{Information, Kinetics, and Statistical Cost of Net-Cycle Timing}}, manuscript 478, 28 November 2026, revision e8c8bff, Sections 3--4 and Theorems L1--L2.
 \end{thebibliography}
 \endgroup
 \end{document}

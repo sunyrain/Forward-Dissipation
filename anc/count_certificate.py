@@ -1,4 +1,4 @@
-"""Reproduce all probabilities in Section 13 by rational inequalities.
+"""Reproduce all probabilities in Section 18 by rational inequalities.
 No Monte Carlo, external files or floating-point decisions. Run with assertions on.
 """
 from fractions import Fraction as F

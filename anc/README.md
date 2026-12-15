@@ -1,4 +1,4 @@
-# The least dissipation compatible with forward cycle times
+# When forward cycle times determine dissipation
 
 Jiangjie Qiu, Yaotian Yang and Honghao Chen
 
@@ -16,13 +16,23 @@ python anc/reproduce.py
 
 The tested versions are CPython 3.12.10 and the package versions in
 `requirements.txt`. The runner uses fixed seeds for the simulated data and writes the
-transcript to standard output. Compare with [checks.txt](checks.txt).
-The runner writes both PDFs to [figures](../figures), where the manuscript
-reads them. Font rendering and PDF metadata may depend on the host.
-Run `python data/export_tables.py` from the repository root to regenerate the
-four Figure 2 tables separately.
+transcript to standard output. Compare with `anc/checks.txt`. It regenerates both figure PDFs, or a local figures directory if the ancillary files are
+downloaded separately. Font rendering and PDF metadata may depend on the host.
 
-## Targeted checks for Sections 11 and 13
+## Exact reconstruction with a bound on side states
+
+Run `python anc/budget.py` for the new computations in Sections 3, 8 to
+10 and Appendix A. The four-state example uses exact fractions. It finds
+the second root of the degree-two compatibility equation, checks the signs
+needed for a positive-rate realization and recomputes both Taylor series.
+The logarithms in the printed output are for orientation. No root-finding
+with rounded rates enters the certificate. An additional 270 checks exercise
+the limiting signs on repeated and mixed lists. The last test uses symbolic
+arithmetic over the square root of 13 to verify the nine-state example.
+The code illustrates the proof, including an exact distinction at the
+seventh moment. It is not a general real quantifier elimination solver.
+
+## Fluctuations and finite-sample checks
 
 Run these from the source root with assertions enabled.
 
@@ -31,14 +41,14 @@ python anc/fluctuations.py
 python anc/count_certificate.py
 ```
 
-* Section 11. The first program expands the one-step quadratic before
+* Section 16. The first program expands the one-step quadratic before
   taking its logarithm. It checks the six-state cumulants in exact fractions
   and brackets the two normalized statistics. It verifies the coefficient
   transform through order 33 and uses 110 decimal digits to illustrate the
   common lower envelope at orders 3 through 12. These finite checks supplement
   the proof. They cannot establish the statement at all orders. The last
   example computes the infimum from eight population probabilities twice.
-* Section 13. The second program requires only the Python standard library.
+* Section 18. The second program requires only the Python standard library.
   It bounds both competing laws and the new contrast using rational
   inequalities. It uses the first eight probabilities and one tail event
   to handle all prefix lengths at once. Mode-centered binomial weights are
@@ -98,7 +108,7 @@ print(mp.nstr(o.information(decay=4,ratio='0.25'), 10))
 
 Separate groups at distinct rates, moments and scalar zero-count clocks
 may be combined in one call. The method `information` uses the extra
-parameters only to evaluate the analytic rate in Theorem 3. The method
+parameters only to evaluate the analytic rate in Theorem 4. The method
 `infimum` never uses them. To repeat a positive rate r, extend its list to
 include higher counts. Repetition of an identical zero-count probability
 does not add a constraint. Joint counts at different rates are not inputs.
@@ -124,7 +134,7 @@ print(from_times(["0.33", "0.11", "0.72"], rate="4"))
 
 Both examples of histograms use rounded population frequencies. The first
 is the three-site model. The second is the two-route illustration in
-Section 12. Always include overflow in the denominator. For growing n choose
+Section 17. Always include overflow in the denominator. For growing n choose
 a deterministic diverging number of bins. The function prefix_length in
 confidence.py returns 1 + isqrt(floor(log2 n)). The time procedure uses at
 least three bins. For the count procedure supply the counts starting at zero.
@@ -137,7 +147,7 @@ The time procedure accepts positive decimal strings, fractions or the actual
 values of binary floating-point inputs. It assumes exact times, without
 detector error. Pilot observations are excluded from its argument. By default
 it spends half of delta on the epoch KL box and half on the three fixed
-shifts in Section 14. The optional joint=False uses only the box. For from_counts
+shifts in Section 19. The optional joint=False uses only the box. For from_counts
 the full error budget goes to the box. The new procedures share the two-bin
 and matrix computations with the Hoeffding baseline below.
 
@@ -171,7 +181,7 @@ allowance. The shift 20 and weight 1/4 are fixed before sampling. Neither
 requires the true network parameters. Use the combined procedure with a
 growing prefix for consistency. The two-bin component alone can saturate.
 The illustration above uses a rounded histogram, so it is distinct from the
-probability comparison over all random histograms in Section 13.
+probability comparison over all random histograms in Section 18.
 
 ### Figure 2 and simulation design
 
@@ -187,7 +197,7 @@ medians in panel a are counts with the equal-width box, counts with the KL
 box, counts with the combined contrast, exact times with the KL box, and exact
 times with the joint procedure. At 10000 turns these medians are 0.48170,
 1.07075, 2.70165, 1.49115 and 3.99650. The baseline curve is the computable
-conservative bound. Section 13 compares against even the exact optimization
+conservative bound. Section 18 compares against even the exact optimization
 over the full equal-width box.
 
 At each jump the probability of going right is 0.9. Each left jump requires
@@ -210,7 +220,7 @@ not be consistent. The growing matrix prefixes supply consistency.
 ### Hoeffding baseline for one counter
 
 
-For the baseline in Section 13, choose one rate before collecting independent turns.
+For the baseline in Section 18, choose one rate before collecting independent turns.
 Keep the number of turns with each tick count from 0 up to m-1. Include
 all other turns in the total n. Fix delta across sample sizes and specify m
 as a deterministic function of n. Retain earlier counts to recover newly
@@ -242,7 +252,7 @@ For z=(x-1)/(x+1) it sums the first k terms of twice the atanh series,
 bounding the remainder by 2 z^(2k+1)/((2k+1)(1-z^2)). The box radius is
 rounded up. Power series intervals are rounded outwards on a dyadic grid.
 For each prefix use the row sums of the entrywise radii as diagonal
-corrections, as in (35). Rational positive pivots test X+ and then
+corrections, as in (40). Rational positive pivots test X+ and then
 (j/n) X+ - Y- in bisection over j from 0 to n^2. The maximum certified
 value over all prefixes is also compared with (7) on the same box, using
 -log(lower_p0) for alpha and lower_p1/upper_p0 for d. This uses no extra
@@ -251,17 +261,17 @@ error budget. The result is rounded down to mesh 1/n and capped at n.
 ### Reconstructing Figure 1
 
 For the three-site example at twice its original affinity, the target is
-H(s)=(5(s+10)+4 sqrt((s+4)(s+16)))/82. In Section 9 the edge value is
+H(s)=(5(s+10)+4 sqrt((s+4)(s+16)))/82. In Section 14 the edge value is
 h=9/41 and the mass of sigma is 8/41, including 3/82 at 1/4.
 Its moments satisfy `a_i - 4 a_(i+1) = [t^(i+1)](1-H(-t))`.
 For two matched moments the positive node is a_2/a_1 = 29/128.
 The masses of rho_1 at zero and that node are 136/1189 and 9/1189.
-These give the rates in Section 3. The rational checks extend to order 16.
+These give the rates in Section 4. The rational checks extend to order 16.
 
 ### Known tail rate
 
 The optional argument `decay` of `gram` fixes the tail rate. With it,
-`ratio=q` also restricts the ratio of convergence radii from Section 7.
+`ratio=q` also restricts the ratio of convergence radii from Section 12.
 The augmented functional uses the interval [0,C] with C=q/decay. The local
 positivity tests are the truncated Hausdorff conditions. For degree 2d test
 squares of degree at most d and x(C-x) times squares of degree at most d-1.
@@ -284,7 +294,7 @@ Strict positivity of every nonempty matrix is required.
   p=2 through 16. It constructs exact rational reciprocal waiting transforms
   at twice the original affinity using the shifted moment matrices. It checks
   the edge equation, positivity, the transformed series and the one-leaf
-  rates in Section 3. The endpoint moment problem uses the odd rule through
+  rates in Section 4. The endpoint moment problem uses the odd rule through
   degree 2d. Root finding is unnecessary for the certificates.
 * `verify.py` uses 96-digit arithmetic. It computes nonuniform examples with
   one to four ring sites, eliminating distinct reversible leaves. It checks
@@ -298,7 +308,7 @@ Strict positivity of every nonempty matrix is required.
   the two homogeneous spectral densities independently of the determinant.
   It checks the single-clock binomial transform with a separate series
   recurrence, both parity blocks against the symmetric matrix, and the
-  polynomial products in the proof. It recomputes the table in Section 7
+  polynomial products in the proof. It recomputes the table in Section 12
   at both 130 and 185 decimal digits. This is numerical evidence only.
 * `confidence.py` checks rounding, grid search, exception handling and 30
   pairs of matrix enclosures against independent population series. Its
@@ -310,6 +320,6 @@ Strict positivity of every nonempty matrix is required.
   may be sensitive near the boundary, particularly with many nearly
   coincident clock rates. Increase precision and examine the margins. The
   infimum for exact inputs is not a confidence limit for sample estimates.
-  Use `certify_clock.py` for Sections 12 and 14 with finite samples.
+  Use `certify_clock.py` for Sections 17 and 19 with finite samples.
 
 All examples are synthetic. No empirical data or external services are needed.

@@ -1,4 +1,4 @@
-"""Section 11. Independently expand the one-step hitting-time quadratic.
+"""Section 16. Independently expand the one-step hitting-time quadratic.
 Integer/rational checks for the six-state example and coefficient identities.
 High-precision illustration of simultaneous approximation at orders 3 to 12.
 """
