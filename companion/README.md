@@ -1,6 +1,6 @@
 # One bit per turn for forward dissipation
 
-[Research note (PDF)](extensions.pdf) · [LaTeX](extensions.tex) · [Main manuscript](../Forward_Dissipation_v8.pdf) · [Repository overview](../README.md)
+[Research note (PDF)](extensions.pdf) · [LaTeX](extensions.tex) · [Main manuscript](../Forward_Dissipation.pdf) · [Repository overview](../README.md)
 
 This companion note uses the spectral identity in Section 5 of the main manuscript. Its theorems are numbered separately. Section references marked § point to the main manuscript.
 

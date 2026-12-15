@@ -4,7 +4,7 @@ Jiangjie Qiu · Yaotian Yang · Honghao Chen
 
 Department of Chemical Engineering, Tsinghua University
 
-[**Zenodo preprint**](https://doi.org/10.5281/zenodo.25220876) · [PDF · v8](Forward_Dissipation_v8.pdf) · [中文导读](docs/zh.md) · [Reproduce](#reproduce-the-results) · [Lean proofs](lean/README.md) · [Data](data/README.md) · [Cite](#citation-and-versions)
+[**Zenodo preprint**](https://doi.org/10.5281/zenodo.25220876) · [PDF](Forward_Dissipation.pdf) · [中文导读](docs/zh.md) · [Reproduce](#reproduce-the-results) · [Lean proofs](lean/README.md) · [Data](data/README.md) · [Cite](#citation-and-license)
 
 **Two motors can have the same first eight moments of forward cycle time and the same tail decay rate. Yet one produces twice as much entropy per turn.** How can a stopwatch tell them apart?
 
@@ -140,16 +140,16 @@ The companion note asks what a detector can recover if it retains only one bit p
 
 ### Related work
 
-The bare-ring threshold for $3\le n\le m$ is due to [EDGE-Public 478, Theorems L1–L2](https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md?plain=1#L990-L1082). Section 16 compares with [Li and Yeroushalmi's bare-ring fluctuation bounds](https://github.com/brandonlign/first-passage/blob/2969fc12c4dd505bc0089cf03a950e9d5b83ce81/paper/main.tex#L251-L280). Related inverse problems include [inference from a resolved transition pair](https://github.com/cct1123/markov-thermodynamic-identifiability/blob/710b992dc8b34c449e994a37bf899f3af149a8db/manuscript/main.tex#L287-L299) and [hidden Markov realizations](https://arxiv.org/abs/2609.14623v2).
+The bare-ring threshold for $3\le n\le m$ is due to [EDGE-Public 478, Theorems L1–L2](https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md?plain=1#L990-L1082). Section 16 compares with [Li and Yeroushalmi's bare-ring fluctuation bounds](https://github.com/brandonlign/first-passage/blob/2969fc12c4dd505bc0089cf03a950e9d5b83ce81/paper/main.tex#L251-L280). Related inverse problems include [inference from a resolved transition pair](https://github.com/cct1123/markov-thermodynamic-identifiability/blob/710b992dc8b34c449e994a37bf899f3af149a8db/manuscript/main.tex#L287-L299) and [hidden Markov realizations](https://arxiv.org/abs/2609.14623).
 
-## Citation and versions
+## Use of large language models (LLMs)
 
-Jiangjie Qiu, Yaotian Yang and Honghao Chen (2026). *When forward cycle times determine dissipation*. Zenodo, preprint. [doi:10.5281/zenodo.25220876](https://doi.org/10.5281/zenodo.25220876)
+OpenAI GPT (Astra) assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and writing. OpenAI Codex assisted with exposition, the side-state bounds in Section 14, algebra checks, reproduction and typesetting.
 
-[BibTeX](docs/citation.bib) · [Citation metadata](CITATION.cff) · [Code and data for v8](https://github.com/sunyrain/Forward-Dissipation/tree/v8)
+## Citation and license
 
-The manuscript in the GitHub **v8** snapshot is identical to **v1** on Zenodo, the first deposit on 15 December 2026. Use the DOI above to cite this version. The [all-versions DOI](https://doi.org/10.5281/zenodo.25220875) tracks the latest deposit.
+Jiangjie Qiu, Yaotian Yang and Honghao Chen (2026). *When forward cycle times determine dissipation*. [First Zenodo deposit](https://doi.org/10.5281/zenodo.25220876) · [BibTeX](docs/citation.bib) · [Citation metadata](CITATION.cff).
 
-The [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) for this deposit applies to the main PDF only.
+The DOI above identifies the original deposit. The [current PDF](Forward_Dissipation.pdf) has been typeset again. Use the [concept DOI](https://doi.org/10.5281/zenodo.25220875) for the work across deposits and the Git commit for the source, data and Lean proofs.
 
-Previous versions with their matching source and code are available for [v7](https://github.com/sunyrain/Forward-Dissipation/tree/bfca189d2fc3841212cab0a69079f1e8e717475f) and [v5](https://github.com/sunyrain/Forward-Dissipation/tree/9c41b53e9c7370a61379f8044ad33ca061f44e57).
+The [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) covers the main PDF only. The code, data and companion note are outside this grant.

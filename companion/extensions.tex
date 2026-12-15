@@ -1,25 +1,27 @@
-\documentclass[12pt,a4paper]{article}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,microtype}
-\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt]{geometry}
 \usepackage{hyperref}
 \definecolor{navy}{HTML}{143453}
-\definecolor{teal}{HTML}{006D68}
+\definecolor{teal}{HTML}{164658}
 \definecolor{muted}{HTML}{516679}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
 pdftitle={One bit per turn for forward dissipation},pdfsubject={Companion note to When forward cycle times determine dissipation}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{navy}\bfseries FORWARD DISSIPATION\hspace{8pt}\normalfont\sffamily\color{muted}Measurement design}
-\fancyhead[R]{\sffamily\small\color{muted}15 December 2026}
-\fancyfoot[L]{\sffamily\small\color{muted}One bit per turn for forward dissipation}
-\fancyfoot[R]{\sffamily\color{navy}\bfseries\thepage}
-\renewcommand{\headrulewidth}{0.35pt}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\fancyhead[L]{\small\itshape One bit per turn for forward dissipation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.25em}
+\setlength\parskip{1.4pt plus .7pt}
+\setlength\emergencystretch{1.8em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
 \setlist{leftmargin=1.4em,nosep,itemsep=4pt}
 \allowdisplaybreaks
 \raggedbottom
-\newcommand{\head}[2]{\par{\sffamily\bfseries\color{teal}\small #1\par}\vspace{2pt}{\sffamily\bfseries\LARGE\color{navy}#2\par}\vspace{4pt}}
-\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\color{navy}#1}\enspace}
+\newcommand{\head}[2]{\par{\bfseries\small #1\par}\vspace{2pt}{\bfseries\large#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries#1}\enspace}
 \newcommand{\EE}{\mathbb E}
 \newcommand{\PP}{\mathbb P}
 \newcommand{\R}{\mathbb R}
@@ -37,11 +39,17 @@ pdftitle={One bit per turn for forward dissipation},pdfsubject={Companion note t
 \newcommand{\edge}{\href{https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md}{EDGE-Public 478}}
 \begin{document}
 \pdfbookmark[0]{One bit per turn}{summary}
-{\sffamily\small\bfseries\color{teal}COMPANION NOTE \enspace / \enspace MEASUREMENT DESIGN\par}
-\vspace{8pt}
-{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{navy}One bit per turn for\\forward dissipation\par}
-\vspace{6pt}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries One bit per turn for forward dissipation\par}
+\vspace{7pt}
+{\large Companion note to \emph{When forward cycle times determine dissipation}\par}
+{\small Measurement design\par}
+{\small 15 December 2026\par}
+\end{center}
+\begingroup\small\noindent\textbf{Abstract.}\enspace
 A detector can report whether a Poisson clock ticked at least once during a net forward turn. How much precision does that single bit retain? When a preassigned pilot can guide the choice of clock rate for a second batch, the answer is the full timing \emph{rate} of estimation, even with unknown reversible side networks.
+\par\endgroup
 
 \sub{Theorem 1 \enspace Two batches versus a fixed design.}
 Take $\ell$ independent completed turns on the bounded class $\calC$ on page 2. Measure performance by the worst normalized squared risk
@@ -605,7 +613,7 @@ The script generates one-leaf examples at $m=5,9,11$, using dyadic values of $\p
 Run \texttt{python -B check\_extensions.py --csv} in this folder. Only the Python standard library is used. The final conversions to decimals and the asymptotic comparisons use floating point. To typeset this note run \texttt{pdflatex} twice on \texttt{extensions.tex}.
 
 \sub{Sources and division of results.}
-J. Qiu, Y. Yang and H. Chen, \emph{When forward cycle times determine dissipation}, give the deterministic adaptive threshold for reversible side states in Theorem~2. Section references to the main text use that paper's numbering. \edge, \emph{Information, Kinetics, and Statistical Cost of Net-Cycle Timing}, revision \texttt{e8c8bff}, treats bare-ring exact queries (L1--L2), complete timing near stall (S1--S2), and time budgets. For Fisher information in communication-constrained estimation, see \href{https://jmlr.org/papers/v21/19-737.html}{Barnes, Han and Özgür (JMLR, 2020)}. Here the stopped-path likelihood gives the integrated bound (VII).
+J. Qiu, Y. Yang and H. Chen, \emph{When forward cycle times determine dissipation}, give the deterministic adaptive threshold for reversible side states in Theorem~2. Section references to the main text use that paper's numbering. \edge, \emph{Information, Kinetics, and Statistical Cost of Net-Cycle Timing}, treats bare-ring exact queries (L1--L2), complete timing near stall (S1--S2), and time budgets. For Fisher information in communication-constrained estimation, see \href{https://jmlr.org/papers/v21/19-737.html}{Barnes, Han and Özgür (JMLR, 2020)}. Here the stopped-path likelihood gives the integrated bound (VII).
 
 \newpage
 \pdfbookmark[0]{One bit in a known three-site family}{note18}
@@ -647,4 +655,7 @@ The gain relative to a unit clock is concentrated very close to stall. At $A=1$ 
 
 {\small\color{muted}Run \texttt{python -B one\_bit\_demo.py --csv} with NumPy and SciPy for all 24 rows. This example evaluates the known-family inverse and does not test unknown-network performance.}
 
+
+\sub{Use of large language models (LLMs).}
+OpenAI Codex assisted with typesetting this note and running the companion checks.
 \end{document}

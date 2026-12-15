@@ -1,6 +1,6 @@
 # Lean 验证范围与复现
 
-[英文说明](README.md) · [主文 v8](../Forward_Dissipation_v8.pdf) · [中文导读](../docs/zh.md) · [运行记录](checks.txt)
+[英文说明](README.md) · [主文](../Forward_Dissipation.pdf) · [中文导读](../docs/zh.md) · [运行记录](checks.txt)
 
 **可以严格区分“下界等于真值”和“真值唯一”。** 参考马达每净转产生的熵是 $6\log 3$。已知有三个环位点时，均值和方差给出的下界正好等于这个值。允许可逆支态后，另一组正速率能让前八阶矩完全相同，每圈熵产生却翻倍。
 

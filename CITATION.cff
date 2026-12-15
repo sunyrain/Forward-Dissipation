@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the Zenodo preprint below. For computations or Lean proofs, also identify the GitHub v8 snapshot."
+message: "Please cite the Zenodo preprint below. For computations or Lean proofs, also identify the Git commit."
 type: software
 title: "When forward cycle times determine dissipation"
 authors:
@@ -15,7 +15,6 @@ authors:
     given-names: Honghao
     orcid: "https://orcid.org/0009-0001-6218-2845"
     affiliation: "Tsinghua University"
-version: "v8"
 date-released: "2026-12-15"
 repository-code: "https://github.com/sunyrain/Forward-Dissipation"
 keywords:
@@ -47,4 +46,4 @@ preferred-citation:
   doi: "10.5281/zenodo.25220876"
   url: "https://doi.org/10.5281/zenodo.25220876"
   license: CC-BY-4.0
-  notes: "Preprint. Manuscript v8 is the first Zenodo deposit (v1)."
+  notes: "This DOI identifies the first public deposit. Cite the commit for the typeset manuscript and supporting code in this repository."

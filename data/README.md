@@ -1,6 +1,6 @@
 # The finite-sample experiment in Figure 2
 
-[Figure 2 (PDF)](../figures/sampling.pdf) · [Manuscript, §20](../Forward_Dissipation_v8.pdf) · [Simulation code](../anc/sampling.py) · [Design and assumptions](../anc/README.md#figure-2-and-simulation-design)
+[Figure 2 (PDF)](../figures/sampling.pdf) · [Manuscript, §20](../Forward_Dissipation.pdf) · [Simulation code](../anc/sampling.py) · [Design and assumptions](../anc/README.md#figure-2-and-simulation-design)
 
 The synthetic motor is the three-site ring with forward rate 9 and reverse rate 1. Its entropy production per net turn is $6\log 3\approx 6.592$ in units of $k_{\mathrm B}$. The exact mean and variance give a lower bound of 4.8 when network size is unrestricted. We use 4.8 as a benchmark.
 

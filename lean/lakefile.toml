@@ -1,5 +1,4 @@
 name = "forward_dissipation"
-version = "0.1.0"
 defaultTargets = ["ForwardDissipation"]
 
 [[lean_lib]]

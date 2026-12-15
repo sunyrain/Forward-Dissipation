@@ -1,6 +1,6 @@
 # 什么时候只看正向周期时间就能确定耗散？
 
-[**Zenodo 预印本**](https://doi.org/10.5281/zenodo.25220876) · [主文 v8（PDF）](../Forward_Dissipation_v8.pdf) · [English](../README.md) · [论文源码](../paper.tex) · [复现说明](../anc/README.md) · [Lean 验证](../lean/zh.md) · [引用与版本](#引用与版本)
+[**Zenodo 预印本**](https://doi.org/10.5281/zenodo.25220876) · [主文（PDF）](../Forward_Dissipation.pdf) · [English](../README.md) · [论文源码](../paper.tex) · [复现说明](../anc/README.md) · [Lean 验证](../lean/zh.md) · [引用与许可](#引用与许可)
 
 **一台马达每转一圈究竟产生多少熵？** 假设你手上只有一只秒表。你看不见马达经过了哪些内部状态，也分不清它是在回退，还是停下来等了一会儿。你能看到的，只有它每净前进一圈花了多长时间。
 
@@ -124,14 +124,14 @@ python verify_revision.py --full
 - [配套论文](../companion/extensions.pdf)讨论每圈只记录“是否出现脉冲”以及计数器饱和时的统计代价。文中的定理单独编号，近停转时的风险界以完成的圈数为预算。[适用条件与脚本](../companion/README.md)。
 - 裸环的既有重建门槛见 [EDGE-Public 478](https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md?plain=1#L990-L1082)。主稿定理 2 给出加入可逆支态后的精确门槛。
 
-## 引用与版本
+## 大语言模型（LLM）使用说明
 
-Jiangjie Qiu、Yaotian Yang、Honghao Chen（2026），*When forward cycle times determine dissipation*，Zenodo 预印本。[doi:10.5281/zenodo.25220876](https://doi.org/10.5281/zenodo.25220876)
+OpenAI GPT（Astra）协助数学推导、证明核查、文献检索、计算与绘图程序及写作。OpenAI Codex 协助调整行文、推导第 14 节侧状态界、核对代数、复算和排版。
 
-[BibTeX](citation.bib) · [引用元数据](../CITATION.cff) · [v8 代码和数据](https://github.com/sunyrain/Forward-Dissipation/tree/v8)
+## 引用与许可
 
-2026 年 12 月 15 日，论文 **v8** 首次存入 Zenodo，平台将此次存档标为 **v1**。两处的主文 PDF 完全相同。引用这一版请用上面的 DOI。要跟踪后续版本，可使用[全版本 DOI](https://doi.org/10.5281/zenodo.25220875)。
+Jiangjie Qiu、Yaotian Yang、Honghao Chen（2026），*When forward cycle times determine dissipation*。[Zenodo 首次存档](https://doi.org/10.5281/zenodo.25220876) · [BibTeX](citation.bib) · [引用元数据](../CITATION.cff)。
 
-Zenodo 记录中的 [CC BY 4.0 许可](https://creativecommons.org/licenses/by/4.0/) 仅适用于主文 PDF。代码、数据及配套论文不在这次授权范围内。
+该 DOI 对应首次存档。仓库的[主文 PDF](../Forward_Dissipation.pdf) 已重新排版。可用[概念 DOI](https://doi.org/10.5281/zenodo.25220875) 引用该工作，引用具体的源码、数据或 Lean 证明时请注明 Git 提交号。
 
-早期稿件与对应代码见 [v7](https://github.com/sunyrain/Forward-Dissipation/tree/bfca189d2fc3841212cab0a69079f1e8e717475f) 和 [v5](https://github.com/sunyrain/Forward-Dissipation/tree/9c41b53e9c7370a61379f8044ad33ca061f44e57)。
+[CC BY 4.0 许可](https://creativecommons.org/licenses/by/4.0/) 仅适用于主文 PDF。代码、数据及配套论文不在本次授权范围内。

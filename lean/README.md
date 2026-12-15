@@ -1,6 +1,6 @@
 # Lean checks for forward dissipation
 
-[中文验证说明](zh.md) · [Manuscript](../Forward_Dissipation_v8.pdf) · [Run log](checks.txt)
+[中文验证说明](zh.md) · [Manuscript](../Forward_Dissipation.pdf) · [Run log](checks.txt)
 
 **The two explicit cycle-time transforms agree through derivative eight at zero and differ at derivative nine.** Lean proves this for real functions, with exact constants. The checks cover selected parts of the paper. The stochastic derivation of the transforms and the full set of five main theorems remain outside this formalization.
 

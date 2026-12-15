@@ -2,7 +2,7 @@
 
 Jiangjie Qiu, Yaotian Yang and Honghao Chen
 
-[Main paper](../Forward_Dissipation_v8.pdf) · [Simulation tables](../data/README.md) · [Lean proofs](../lean/README.md) · [Repository overview](../README.md)
+[Main paper](../Forward_Dissipation.pdf) · [Simulation tables](../data/README.md) · [Lean proofs](../lean/README.md) · [Repository overview](../README.md)
 
 ## Compare two motors
 

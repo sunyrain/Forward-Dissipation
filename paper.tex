@@ -1,15 +1,15 @@
 % Compile three times with pdfLaTeX from the repository root.
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,fancyhdr}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,needspace}
 \usepackage{accsupp}
 \newcommand{\partline}[2]{\clearpage\phantomsection\label{part:#1}\pdfbookmark[0]{#2}{part#1}%
- {\sffamily\small\bfseries\color{sea}PART #1\hspace{1em}\MakeUppercase{#2}\par}
+ {\small\bfseries PART #1\hspace{1em}\MakeUppercase{#2}\par}
  \vspace{6pt}}
-\newcommand{\step}[1]{\par\needspace{3.4\baselineskip}\smallskip\noindent{\itshape\color{ink}#1.}\enspace\ignorespaces}
-\newcommand{\guide}[1]{\par\smallskip\noindent{\color{slate}#1\par}\smallskip}
+\newcommand{\step}[1]{\par\needspace{3.4\baselineskip}\smallskip\noindent{\itshape#1.}\enspace\ignorespaces}
+\newcommand{\guide}[1]{\par\smallskip\noindent{#1\par}\smallskip}
 \newcommand{\go}[2]{\hyperlink{sec#1}{#2}}
 \newcommand{\partentry}[3]{\textbf{#1} & \hyperref[part:#1]{#2} & #3 & \pageref{part:#1}\\}
 % Preserve the bar on the second model when copying mathematics from the PDF.
@@ -19,23 +19,22 @@
   \BeginAccSupp{method=hex,unicode,ActualText=\modelcode 0305}%
   \overline{#1}\EndAccSupp{}\endgroup}
 \definecolor{ink}{HTML}{152936}
-\definecolor{sea}{HTML}{00635E}
+\definecolor{sea}{HTML}{164658}
 \definecolor{slate}{HTML}{546570}
 \usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Jiangjie Qiu, Yaotian Yang, Honghao Chen},pdfkeywords={First passage, entropy production, stochastic thermodynamics, moment problem},pdftitle={When forward cycle times determine dissipation}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{slate}Forward cycle times and dissipation}
-\fancyhead[R]{\small\sffamily\color{slate}\thepage}
-\renewcommand{\headrulewidth}{0pt}
-\setlength{\parindent}{1.18em}
-\setlength{\parskip}{2.45pt plus .3pt minus .2pt}
-\setlength{\emergencystretch}{1.3em}
-\renewcommand{\arraystretch}{1.15}
-\linespread{1.027}\selectfont
-\widowpenalty=10000 \clubpenalty=10000
+\fancyhead[L]{\small\itshape Forward cycle times and dissipation}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.25em}
+\setlength\parskip{1.4pt plus .7pt}
+\setlength\emergencystretch{1.8em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
 \raggedbottom
+\renewcommand{\arraystretch}{1.15}
 \newcommand{\sect}[2]{\par\needspace{9\baselineskip}\addvspace{14pt}\hypertarget{sec#1}{}\phantomsection\pdfbookmark[1]{#1. #2}{sct#1}%
- \noindent{\sffamily\large\bfseries\color{ink}#1\quad #2}\par\nopagebreak\smallskip\noindent\ignorespaces}
-\newcommand{\lead}[1]{\par\needspace{4\baselineskip}\smallskip\noindent{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+ \noindent{\large\bfseries#1\hspace{.7em}#2}\par\nopagebreak\smallskip\noindent\ignorespaces}
+\newcommand{\lead}[1]{\par\needspace{4\baselineskip}\smallskip\noindent{\bfseries#1.}\enspace\ignorespaces}
 \newcommand{\qed}{\unskip\nobreak\hfill\ensuremath{\square}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\ph}{\varphi}
@@ -50,40 +49,28 @@
 \newcommand{\dd}{\mathrm d}
 \newcommand{\ii}{\mathrm i}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
-\title{When forward cycle times determine dissipation}
-\author{Jiangjie Qiu\qquad Yaotian Yang\qquad Honghao Chen}
-\date{}
-\newcommand{\affiliation}{Department of Chemical Engineering, Tsinghua University, Beijing, China}
-\makeatletter
-\renewcommand{\maketitle}{%
-  \thispagestyle{empty}%
-  \begingroup
-  \centering
-  {\bfseries\fontsize{17.28}{21}\selectfont\color{ink}\@title\par}
-  \vspace{7pt}
-  {\large\@author\par}
-  \vspace{1pt}
-  {\small\itshape\affiliation\par}
-  \vspace{4pt}
-  {\small\sffamily\color{sea}15 December 2026\par}
-  \endgroup
-  \vspace{10pt}%
-}
-\makeatother
 \begin{document}
 \setlength{\abovedisplayshortskip}{3pt plus 1pt}
 \setlength{\belowdisplayshortskip}{5pt plus 1pt}
 \setlength{\abovedisplayskip}{6.2pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{6.2pt plus 1pt minus 1pt}
-\maketitle
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries When forward cycle times determine dissipation\par}
+\vspace{7pt}
+{\large Jiangjie Qiu\qquad Yaotian Yang\qquad Honghao Chen\par}
+{\small Department of Chemical Engineering, Tsinghua University\par}
+{\small 15 December 2026\quad\ensuremath{\cdot}\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\end{center}
 \pdfbookmark[0]{Overview}{overview}
-\noindent\textbf{Abstract.}
+\begingroup\small\noindent\textbf{Abstract.}\enspace
 How much entropy must a motor produce to explain the time it takes to advance one net turn? We study finite Markov rings on which reversible excursions can delay a turn. With unrestricted network size, the affinities compatible with a feasible finite list of moments and Laplace observations form an open half-line. A generalized eigenvalue gives its lower endpoint, and we construct a finite network at every higher affinity. Even when the ring length and tail decay rate are known, a sharp lower bound can equal the true affinity while the compatible costs remain unbounded above.
 
 The full timing law determines the affinity through a critical exponential moment. For any prescribed finite list from that law and any higher cost, we construct finite networks that match the list and approach the law in total variation. With ring length fixed, the minimum number of side states needed to match the list and the tail rate grows linearly with the number of entries. If the ring has at most $m\ge3$ sites and at most $d\ge1$ side states, exactly $m+2d+2$ deterministic adaptive queries are necessary and sufficient in the worst case. We also characterize recovery from growing lists and give lower confidence limits for a single pulse counter.
 
+\par\endgroup
 \medskip
-\noindent{\sffamily\large\bfseries\color{ink}Eight exact moments, three answers}\par
+\noindent{\large\bfseries Eight exact moments, three answers}\par
 \smallskip
 \noindent Take a three-site ring with forward rate $9$ and reverse rate $1$ on each edge. Its entropy production per net turn, in units of $k_{\rm B}$, is $A_0=6\log3\approx6.591674$. Withhold the rates and give three observers the same first eight moments of the turn time. They differ only in what they know about the network.
 
@@ -106,7 +93,7 @@ Three ring sites, no side states & $\{A_0\}$ & \go{3}{\S3}\\
 
 \medskip
 \noindent\begin{minipage}{\linewidth}
-\small\sffamily
+\small
 \renewcommand{\arraystretch}{1.12}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rllr@{}}
 \textbf{Part} & \textbf{Contents} & \textbf{Sections} & \textbf{Page}\\
@@ -1041,7 +1028,7 @@ Any nonzero finite nonnegative combination of the bounds has a unique minimum on
 \lead{A six-state example below both bare-ring bounds}
 The bare-ring infima are about $3.909729$ and $25.09134$ \cite{ly}. See also \cite{edge477} for skewness. Add one leaf per site to \eqref{original}, at rates $39$ out and $1$ back. Equation \eqref{hom} gives $(\mu,v,\kappa_3,\kappa_4)=(15,123,2019,53631)$, hence $(\mathcal C_3,\mathcal C_4)\simeq(3.79994,23.36691)$. Both bare-ring bounds fail without changing the affinity. Thus a violation of these bare-ring bounds can arise from passive waiting alone. The example requires no additional driven cycle.
 \par\bigskip\needspace{14\baselineskip}\phantomsection\label{part:V}\pdfbookmark[0]{What a finite sample can establish}{partV}
-\noindent{\sffamily\small\bfseries\color{sea}PART V\hspace{1em}WHAT A FINITE SAMPLE CAN ESTABLISH\par}
+\noindent{\small\bfseries PART V\hspace{1em}WHAT A FINITE SAMPLE CAN ESTABLISH\par}
 \sect{17}{From a sample of turns to a confidence bound}
 \guide{The measurements in the preceding sections were exact population quantities. In the laboratory the observer has $\ell$ independent completed turns. We keep the number of side states unrestricted. Theorem 3 then has a direct implication for any claim of confidence about the cost.}
 \lead{Upper limits}
@@ -1251,7 +1238,7 @@ The three numbers $4.8$, $5.13$ and $6.591674$ answer different questions. The f
 \lead{Reproducibility}
 The ancillary programs regenerate both figures. They also supply separate calculations with outward rounding and rational matrix tests. The four files in \texttt{data/} contain stream-level values and summaries for both panels. The Monte Carlo points illustrate finite experiments. The coverage statements follow from the preceding inequalities.
 \par\bigskip\needspace{16\baselineskip}\phantomsection\label{part:VI}\pdfbookmark[0]{What the tail adds}{partVI}
-\noindent{\sffamily\small\bfseries\color{sea}PART VI\hspace{1em}WHAT THE TAIL ADDS\par}
+\noindent{\small\bfseries PART VI\hspace{1em}WHAT THE TAIL ADDS\par}
 \sect{21}{What does knowing the tail add?}
 \guide{The reference motors in Section 4 agree on the tail decay rate $4$ but have critical moments $27$ and $729$. Here we separate what follows from the rate alone, what requires the critical moment, and what changes if the waiting-time law may be an infinite mixture.}
 \lead{One law, two costs}
@@ -1381,12 +1368,12 @@ Wampler and Barato \cite{wb}, Li and Yeroushalmi \cite{ly} and EDGE-Public \cite
 \lead{Acknowledgment}
 We thank a reader for deriving the two constants in \eqref{passive} and identifying the finite-sample limitation of equal-width intervals.
 
-\lead{AI use disclosure}
-OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and writing the manuscript. OpenAI Codex also assisted with restructuring the exposition, deriving the side-state bounds in Section 14, checking algebra and reproducing computations.
+\lead{Use of large language models (LLMs)}
+OpenAI GPT (Astra) assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and writing the manuscript. OpenAI Codex also assisted with restructuring the exposition, deriving the side-state bounds in Section 14, checking algebra and reproducing computations and preparing the submission files.
 
 \clearpage\begingroup\fontsize{9.8}{11.4}\selectfont
 \phantomsection\pdfbookmark[1]{References}{refs}
-\renewcommand{\refname}{\large\color{ink}References}
+\renewcommand{\refname}{\large References}
 \begin{thebibliography}{23}
 \raggedright
 \setlength{\itemsep}{0.6pt}\setlength{\parskip}{0pt}
@@ -1404,7 +1391,7 @@ OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, liter
 \bibitem{skin} D. J. Skinner and J. Dunkel, \href{https://doi.org/10.1103/PhysRevLett.127.198101}{Estimating entropy production from waiting time distributions}, \emph{Phys. Rev. Lett.} \textbf{127}, 198101 (2021).
 \bibitem{meer} J. van der Meer, B. Ertel and U. Seifert, \href{https://doi.org/10.1103/PhysRevX.12.031025}{Thermodynamic inference in partially accessible Markov networks: A unifying perspective from transition-based waiting time distributions}, \emph{Phys. Rev. X} \textbf{12}, 031025 (2022).
 \bibitem{nitz} E. Nitzan, A. Ghosal and G. Bisker, \href{https://doi.org/10.1103/PhysRevResearch.5.043251}{Universal bounds on entropy production inferred from observed statistics}, \emph{Phys. Rev. Research} \textbf{5}, 043251 (2023).
-\bibitem{wb} T. Wampler and A. C. Barato, \href{https://doi.org/10.1088/1751-8121/ac3b0c}{Skewness and kurtosis in stochastic thermodynamics}, \emph{J. Phys. A} \textbf{55}, 014002 (2022). \href{https://arxiv.org/abs/2110.14540v1}{arXiv:2110.14540v1}.
+\bibitem{wb} T. Wampler and A. C. Barato, \href{https://doi.org/10.1088/1751-8121/ac3b0c}{Skewness and kurtosis in stochastic thermodynamics}, \emph{J. Phys. A} \textbf{55}, 014002 (2022). \href{https://arxiv.org/abs/2110.14540}{arXiv:2110.14540}.
 \bibitem{ly} B. Li and E. Yeroushalmi, \emph{Sharp lower bounds on first-passage skewness and kurtosis in unicyclic networks}, manuscript, 24 November 2026, Theorems 2--4, Sections 3--4 and Discussion.
 \sourceurl{https://github.com/brandonlign/first-passage/blob/2969fc12c4dd505bc0089cf03a950e9d5b83ce81/paper/main.tex}
 \bibitem{tei} H. Teicher, \href{https://doi.org/10.1214/aoms/1177705987}{On the mixture of distributions}, \emph{Ann. Math. Statist.} \textbf{31}, 55--73 (1960).
