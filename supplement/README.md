@@ -28,7 +28,7 @@ python supplement/one_bit_demo.py --csv
 python supplement/linear_inference.py
 ```
 
-- [check_extensions.py](check_extensions.py) uses rational arithmetic for selected interpolation matrices, a matched mean–variance–tail example, and [information at stall](stall_information.csv). The last conversions to decimals use floating point.
+- [check_extensions.py](check_extensions.py) uses rational arithmetic for selected interpolation matrices, a matched mean–variance–tail example, the nonrational three-site test for Proposition E, and [information at stall](stall_information.csv). The last conversions to decimals use floating point.
 - [one_bit_demo.py](one_bit_demo.py) computes [24 risk comparisons](one_bit_risk.csv) by summing binomial probabilities in a known homogeneous three-site family. This worked example uses its analytic inverse. The pilot constants were selected after exploration.
 - [linear_inference.py](linear_inference.py) exercises the calibration and two confidence programs. Floating-point solver results are diagnostic. At small sample sizes the confidence set may span the entire range.
 

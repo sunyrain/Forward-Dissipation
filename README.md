@@ -143,7 +143,7 @@ The bare-ring threshold for $3\le n\le m$ is due to [EDGE-Public 478, Theorems L
 
 ## Use of large language models (LLMs)
 
-OpenAI GPT (Astra) assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and writing. OpenAI Codex assisted with exposition, the side-state bounds in Section 14, algebra checks, reproduction and typesetting.
+OpenAI GPT (Astra) assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and writing. OpenAI Codex assisted with exposition, the side-state bounds in Section 14, algebra checks, reproduction and typesetting. In the companion note it also assisted with Proposition E and the nonuniform ring example.
 
 ## Citation and license
 

@@ -153,6 +153,45 @@ def check_mean_tail():
     print(f"Matched higher cost: exp(-B) = {((1-a)/(1+a))**6}, variance = {variance}.")
 
 
+def check_inhomogeneous_edge():
+    """A nonrational bare ring and a positive two-node Radau rule at its true edge."""
+    rates = (2, 4, 8)
+    d = [u+1 for u in rates]
+    def det(s):
+        return ((s+d[0])*(s+d[1])*(s+d[2])
+                -sum(u*(s+d[(i+2)%3]) for i,u in enumerate(rates)))
+    # The two cubics are identical by interpolation. The putative affine g
+    # has the correct constant and leading terms but a different quadratic.
+    for s in (0, 1, 2, 3):
+        assert det(s) == s**3 + 17*s*s + 73*s + 65
+    g0, slope = Q(5, 4), Q(1, 4)
+    assert 4*g0**3-3*g0 == Q(65,16) and 4*slope**3 == Q(1,16)
+    assert 12*g0*slope**2 == Q(15,16) != Q(17,16)
+    # det(-lambda) = 16. Its derivative in lambda is negative on [0,1].
+    lo, hi = Q(0), Q(1)
+    assert det(-lo)>16>det(-hi) and 34<73
+    for _ in range(80):
+        mid = (lo+hi)/2
+        if det(-mid)>16:
+            lo = mid
+        else:
+            hi = mid
+    # First two coefficients of g, hence b = H'(0), c = -H''(0)/2.
+    linear = 12*g0**2-3
+    g1 = Q(73,16)/linear
+    g2 = (Q(17,16)-12*g0*g1*g1)/linear
+    b, c = g1/g0, -g2/g0
+    # Outward bounds for the moments m_j of sigma in Proposition E.
+    low, high = Q(1,5)/hi, Q(1,5)/lo
+    l1, h1 = (low-b)/hi, (high-b)/lo
+    l2, h2 = (l1-c)/hi, (h1-c)/lo
+    assert b>0 and c>0 and low>b and l1>c and l2>0
+    assert low*l2>h1**2 and hi*h2<l1
+    # Hence the weights m_1^2/m_2 and m_0-m_1^2/m_2 are positive,
+    # with the nonzero node m_2/m_1 strictly below 1/lambda.
+    print("Inhomogeneous three-site ring: nonrational H, interior node and positive weights verified.")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Python assertions must be enabled.")
@@ -163,6 +202,7 @@ def main():
         p,r,b=one_leaf(m)
         print(f"m={m}, d=1, p={p}, exact jet rank={r}/{m+5}, leaf rate={b}")
     check_mean_tail()
+    check_inhomogeneous_edge()
     vals,limit=fisher([4,16,64,256,1024,4096])
     print("cap   tail        clipped_mean     Fisher       Fisher/sqrt(cap)")
     for j,t,mean,i,ratio in vals:
