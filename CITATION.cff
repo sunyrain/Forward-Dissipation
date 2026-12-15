@@ -1,14 +1,20 @@
 cff-version: 1.2.0
-message: "For the mathematical results, please cite the manuscript below. Include the version when referring to computations or Lean proofs."
+message: "Please cite the Zenodo preprint below. For computations or Lean proofs, also identify the GitHub v8 snapshot."
 type: software
 title: "When forward cycle times determine dissipation"
 authors:
   - family-names: Qiu
     given-names: Jiangjie
+    orcid: "https://orcid.org/0009-0002-3658-4733"
+    affiliation: "Tsinghua University"
   - family-names: Yang
     given-names: Yaotian
+    orcid: "https://orcid.org/0009-0009-7841-4442"
+    affiliation: "Tsinghua University"
   - family-names: Chen
     given-names: Honghao
+    orcid: "https://orcid.org/0009-0001-6218-2845"
+    affiliation: "Tsinghua University"
 version: "v8"
 date-released: "2026-12-15"
 repository-code: "https://github.com/sunyrain/Forward-Dissipation"
@@ -24,12 +30,21 @@ preferred-citation:
   authors:
     - family-names: Qiu
       given-names: Jiangjie
+      orcid: "https://orcid.org/0009-0002-3658-4733"
+      affiliation: "Tsinghua University"
     - family-names: Yang
       given-names: Yaotian
+      orcid: "https://orcid.org/0009-0009-7841-4442"
+      affiliation: "Tsinghua University"
     - family-names: Chen
       given-names: Honghao
+      orcid: "https://orcid.org/0009-0001-6218-2845"
+      affiliation: "Tsinghua University"
   year: 2026
-  version: "v8"
+  publisher:
+    name: "Zenodo"
   date-released: "2026-12-15"
-  url: "https://github.com/sunyrain/Forward-Dissipation/blob/v8/Forward_Dissipation_v8.pdf"
-  notes: "Manuscript, 15 December 2026. Code, data and selected Lean proofs are included in the v8 repository snapshot."
+  doi: "10.5281/zenodo.25220876"
+  url: "https://doi.org/10.5281/zenodo.25220876"
+  license: CC-BY-4.0
+  notes: "Preprint. Manuscript v8 is the first Zenodo deposit (v1)."

@@ -4,7 +4,7 @@ Jiangjie Qiu · Yaotian Yang · Honghao Chen
 
 Department of Chemical Engineering, Tsinghua University
 
-[**Paper · v8 (PDF)**](Forward_Dissipation_v8.pdf) · [中文导读](docs/zh.md) · [Reproduce](#reproduce-the-results) · [Lean proofs](lean/README.md) · [Data](data/README.md) · [Cite](#citation-and-versions)
+[**Zenodo preprint**](https://doi.org/10.5281/zenodo.25220876) · [PDF · v8](Forward_Dissipation_v8.pdf) · [中文导读](docs/zh.md) · [Reproduce](#reproduce-the-results) · [Lean proofs](lean/README.md) · [Data](data/README.md) · [Cite](#citation-and-versions)
 
 **Two motors can have the same first eight moments of forward cycle time and the same tail decay rate. Yet one produces twice as much entropy per turn.** How can a stopwatch tell them apart?
 
@@ -144,6 +144,12 @@ The bare-ring threshold for $3\le n\le m$ is due to [EDGE-Public 478, Theorems L
 
 ## Citation and versions
 
-Jiangjie Qiu, Yaotian Yang and Honghao Chen. *When forward cycle times determine dissipation*. Manuscript, v8, 15 December 2026. [Citation metadata](CITATION.cff) · [Versioned source and data](https://github.com/sunyrain/Forward-Dissipation/tree/v8)
+Jiangjie Qiu, Yaotian Yang and Honghao Chen (2026). *When forward cycle times determine dissipation*. Zenodo, preprint. [doi:10.5281/zenodo.25220876](https://doi.org/10.5281/zenodo.25220876)
+
+[BibTeX](docs/citation.bib) · [Citation metadata](CITATION.cff) · [Code and data for v8](https://github.com/sunyrain/Forward-Dissipation/tree/v8)
+
+The manuscript in the GitHub **v8** snapshot is identical to **v1** on Zenodo, the first deposit on 15 December 2026. Use the DOI above to cite this version. The [all-versions DOI](https://doi.org/10.5281/zenodo.25220875) tracks the latest deposit.
+
+The [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) for this deposit applies to the main PDF only.
 
 Previous versions with their matching source and code are available for [v7](https://github.com/sunyrain/Forward-Dissipation/tree/bfca189d2fc3841212cab0a69079f1e8e717475f) and [v5](https://github.com/sunyrain/Forward-Dissipation/tree/9c41b53e9c7370a61379f8044ad33ca061f44e57).

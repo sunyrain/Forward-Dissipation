@@ -1,6 +1,6 @@
 # 什么时候只看正向周期时间就能确定耗散？
 
-[**主文 v8（PDF）**](../Forward_Dissipation_v8.pdf) · [English](../README.md) · [论文源码](../paper.tex) · [复现说明](../anc/README.md) · [Lean 验证](../lean/zh.md) · [引用信息](../CITATION.cff)
+[**Zenodo 预印本**](https://doi.org/10.5281/zenodo.25220876) · [主文 v8（PDF）](../Forward_Dissipation_v8.pdf) · [English](../README.md) · [论文源码](../paper.tex) · [复现说明](../anc/README.md) · [Lean 验证](../lean/zh.md) · [引用与版本](#引用与版本)
 
 **一台马达每转一圈究竟产生多少熵？** 假设你手上只有一只秒表。你看不见马达经过了哪些内部状态，也分不清它是在回退，还是停下来等了一会儿。你能看到的，只有它每净前进一圈花了多长时间。
 
@@ -126,4 +126,12 @@ python verify_revision.py --full
 
 ## 引用与版本
 
-Jiangjie Qiu、Yaotian Yang、Honghao Chen，*When forward cycle times determine dissipation*，v8，2026 年 12 月 15 日。[引用元数据](../CITATION.cff) · [v8 固定版本](https://github.com/sunyrain/Forward-Dissipation/tree/v8) · [v7](https://github.com/sunyrain/Forward-Dissipation/tree/bfca189d2fc3841212cab0a69079f1e8e717475f) · [v5](https://github.com/sunyrain/Forward-Dissipation/tree/9c41b53e9c7370a61379f8044ad33ca061f44e57)
+Jiangjie Qiu、Yaotian Yang、Honghao Chen（2026），*When forward cycle times determine dissipation*，Zenodo 预印本。[doi:10.5281/zenodo.25220876](https://doi.org/10.5281/zenodo.25220876)
+
+[BibTeX](citation.bib) · [引用元数据](../CITATION.cff) · [v8 代码和数据](https://github.com/sunyrain/Forward-Dissipation/tree/v8)
+
+2026 年 12 月 15 日，论文 **v8** 首次存入 Zenodo，平台将此次存档标为 **v1**。两处的主文 PDF 完全相同。引用这一版请用上面的 DOI。要跟踪后续版本，可使用[全版本 DOI](https://doi.org/10.5281/zenodo.25220875)。
+
+Zenodo 记录中的 [CC BY 4.0 许可](https://creativecommons.org/licenses/by/4.0/) 仅适用于主文 PDF。代码、数据及配套论文不在这次授权范围内。
+
+早期稿件与对应代码见 [v7](https://github.com/sunyrain/Forward-Dissipation/tree/bfca189d2fc3841212cab0a69079f1e8e717475f) 和 [v5](https://github.com/sunyrain/Forward-Dissipation/tree/9c41b53e9c7370a61379f8044ad33ca061f44e57)。
