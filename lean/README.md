@@ -1,6 +1,6 @@
 # Lean checks for forward dissipation
 
-[中文验证说明](zh.md) · [Manuscript](../Forward-Dissipation.pdf) · [Run log](checks.txt)
+[Manuscript](../Forward-Dissipation.pdf) · [Run log](checks.txt)
 
 **The two explicit cycle-time transforms agree through derivative eight at zero and differ at derivative nine.** Lean proves this for real functions, with exact constants. The checks cover selected parts of the paper. The stochastic derivation of the transforms and the full set of five main theorems remain outside this formalization.
 
@@ -32,6 +32,19 @@ Both $K$ and the coefficient multiplying $t^9$ on the right are analytic and non
 **Reading the degree bound.** If the numerator degrees are at most $m+r,m+s$ and the denominator degrees at most $r,s$, different costs imply $p+1\le2(m+r+s)$. The extra observation is the known value at zero. For equal ring lengths $m=n$ this gives $s\ge\max(0,\lfloor p/2\rfloor+1-n-r)$. The passage from denominator degree to the number of hidden states uses the model reduction in the paper. Taking $r=s=d$ proves the **sufficient fixed design** of $2(m+2d)$ observations.
 
 **Remaining dependencies.** These proofs do not derive the spectral reduction from continuous-time Markov chains, prove the general positive-measure or quadrature constructions, establish the optimal adaptive threshold, or formalize the approximation theorem, recovery transition, semi-Markov characterization, all-order cumulant bounds or confidence-sequence coverage. In particular the upper-limit theorem assumes the approximation property of observation laws. The companion note is separate.
+
+### Interpreting the clock and the tail bound
+
+The reference mean is $3/8$, the variance is $15/256$ and the third cumulant is $177/8192$. A sharp lower bound on the per-turn affinity need not identify the affinity uniquely. The ninth derivative separates this particular pair. The example gives no universal nine-moment identification rule.
+
+For the positive-measure construction in [Tail.lean](ForwardDissipation/Tail.lean), put $M=H'(0)$ and $T=(1-H(-L))/L$. With $0<M\le T$, choose
+
+$$
+a=\frac{MT}{2T-M},\qquad b=\frac{M(T-M)}{2T-M},\qquad
+x=\frac{2T-M}{2TL}.
+$$
+
+Then $H(s)=1+s(a+b/(1+sx))$ has the prescribed derivative and value at $-L$, with $a>0$, $b\ge0$ and $0<Lx<1$. Equality $M=T$ gives a bare ring. Otherwise one leaf at each ring site suffices.
 
 ## Reproduce
 

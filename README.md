@@ -3,7 +3,7 @@
 **Jiangjie Qiu · Yaotian Yang · Honghao Chen**<br>
 Department of Chemical Engineering, Tsinghua University · 15 December 2026
 
-[Paper · 36 pages](Forward-Dissipation.pdf) · [简体中文](README.zh-CN.md) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Companion note](supplement/Forward-Dissipation-Companion.pdf) · [First Zenodo deposit](https://doi.org/10.5281/zenodo.25220876)
+[Paper · 36 pages](Forward-Dissipation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Companion note](supplement/Forward-Dissipation-Companion.pdf) · [First Zenodo deposit](https://doi.org/10.5281/zenodo.25220876)
 
 **Two motors can have the same first eight moments of forward cycle time and the same tail decay rate. Yet one produces twice as much entropy per turn.** How can a stopwatch tell them apart?
 

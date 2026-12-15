@@ -1,6 +1,6 @@
 # Reproducing the paper
 
-[Paper](../Forward-Dissipation.pdf) · [Overview](../README.md) · [简体中文](../README.zh-CN.md) · [Citation](../CITATION.cff)
+[Paper](../Forward-Dissipation.pdf) · [Overview](../README.md) · [Citation](../CITATION.cff)
 
 The numerical tests regenerate both figures and compare six CSV files. Lean checks the eight-moment example and parts of the inverse problem. The interpretation of the transforms as physical first-passage laws requires separate justification.
 
