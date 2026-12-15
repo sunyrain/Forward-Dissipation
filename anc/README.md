@@ -20,10 +20,23 @@ discriminants stay positive for all real $t<4$.
 From the source root, run `pdflatex paper.tex` three times. The two supplied
 figures are sufficient for typesetting. No external code is executed by TeX.
 
-To reproduce the results, use a fresh Python environment and run
+To check the paper, regenerate the two figures and compare all six CSV
+files in a temporary directory, use a fresh Python environment and run
+
+```sh
+python -m pip install -r anc/requirements.txt
+python verify_revision.py --full
+```
+
+This command includes the companion examples. It checks the row and column
+counts, labels and numerical entries. The comparison allows a relative
+tolerance of `1e-10` or an absolute tolerance of `1e-12` for floating-point
+differences between platforms. Omit `--full` for a quick check of the
+manuscript identities and the 32 summaries in Figure 2.
+
+To keep regenerated figures and tables in the working directory, run
 
 ```
-python -m pip install -r anc/requirements.txt
 python verify_revision.py
 python anc/reproduce.py
 python data/export_tables.py

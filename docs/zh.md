@@ -111,17 +111,14 @@ $$
 python anc/certify.py
 ```
 
-在 Python 3.12 环境中安装依赖后，可以核对两台马达的跳数、等待时间和临界矩，验证四状态反例并重建图表。
+在 Python 3.12 环境中安装依赖后，加上 `--full` 即可在临时目录里跑完主文与配套论文的算例，重新生成两幅主图，并逐项比对六份 CSV。仓库中的原文件保持不变。
 
 ```sh
 python -m pip install -r anc/requirements.txt
-python verify_revision.py
-python anc/reproduce.py
-python data/export_tables.py
-python verify_revision.py
+python verify_revision.py --full
 ```
 
-两次运行 `verify_revision.py` 分别核对仓库中保存的结果和重新模拟的结果。`export_tables.py` 会覆盖四份 CSV。安装指定版本的 Lean 后，在仓库根目录运行 `python lean/check.py --fetch` 即可下载依赖、审计公理并逐模块回放证明。
+省去 `--full` 可以快速核对正文公式、反例和图 2 的全部 32 行汇总数据。安装指定版本的 Lean 后，在仓库根目录运行 `python lean/check.py --fetch` 即可下载依赖、审计公理并逐模块回放证明。
 
 - [复现记录](../anc/checks.txt)和[示例代码](../anc/README.md)涵盖精确总体数据、计数器读数和实际计时三种输入。
 - [配套论文](../companion/extensions.pdf)讨论每圈只记录“是否出现脉冲”以及计数器饱和时的统计代价。文中的定理单独编号，近停转时的风险界以完成的圈数为预算。[适用条件与脚本](../companion/README.md)。

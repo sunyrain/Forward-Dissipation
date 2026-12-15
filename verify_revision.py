@@ -1,10 +1,16 @@
 """Check identities in the manuscript and compare with saved data.
 
-Run from the repository root with python -B verify_revision.py.
+Run from the repository root with python -B verify_revision.py. Add --full
+to rerun the study and companion examples in a temporary directory.
 All algebraic equalities below use exact arithmetic. No theorem is certified.
 """
+import argparse
 import csv
 import re
+import shutil
+import subprocess
+import sys
+import tempfile
 from fractions import Fraction as F
 from math import isclose, isfinite
 from pathlib import Path
@@ -206,10 +212,62 @@ def check_source():
     print("All 21 section numbers, Appendix A, 51 equation labels, two figures and 23 references present.")
 
 
+def compare_csv(saved, generated):
+    """Require the same rows and labels, allowing platform roundoff in numbers."""
+    with saved.open(encoding="utf-8", newline="") as a, generated.open(encoding="utf-8", newline="") as b:
+        for line, (left, right) in enumerate(zip(csv.reader(a), csv.reader(b), strict=True), 1):
+            for col, (x, y) in enumerate(zip(left, right, strict=True), 1):
+                if x == y:
+                    continue
+                try:
+                    if isclose(float(x), float(y), rel_tol=1e-10, abs_tol=1e-12):
+                        continue
+                except ValueError:
+                    pass
+                raise AssertionError(f"{saved.name} row {line}, column {col}: {x!r} vs {y!r}")
+
+
+def reproduce():
+    """Generate all outputs away from the archived reference files."""
+    with tempfile.TemporaryDirectory(prefix="forward-dissipation-") as tmp:
+        work = Path(tmp)
+        shutil.copyfile(ROOT / "paper.tex", work / "paper.tex")
+        (work / "figures").mkdir()
+        for directory in ("anc", "data", "companion"):
+            target = work / directory
+            target.mkdir()
+            for source in (ROOT / directory).glob("*.py"):
+                shutil.copyfile(source, target / source.name)
+        for command in [
+            ["anc/eight_moments.py"],
+            ["anc/reproduce.py"],
+            ["data/export_tables.py"],
+            ["companion/check_extensions.py", "--csv"],
+            ["companion/one_bit_demo.py", "--csv"],
+            ["companion/linear_inference.py"],
+        ]:
+            print("Running", *command, flush=True)
+            subprocess.run([sys.executable, "-B", *command], check=True, cwd=work)
+        for figure in ("cost.pdf", "sampling.pdf"):
+            assert (work / "figures" / figure).read_bytes().startswith(b"%PDF-")
+        files = [Path("data") / f"figure2{panel}_{kind}.csv"
+                 for panel in ("a", "b") for kind in ("streams", "summary")]
+        files += [Path("companion") / name for name in ("one_bit_risk.csv", "stall_information.csv")]
+        for path in files:
+            compare_csv(ROOT / path, work / path)
+            print("Verified", path)
+        print("Both figures regenerated. All six CSV files match within numerical tolerance.")
+
+
 if __name__=="__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--full", action="store_true", help="also reproduce all six CSV files in temporary storage")
+    args = parser.parse_args()
     if not __debug__: raise RuntimeError("Run without optimization.")
     check_source()
     check_reference_motors()
     check_matching_polynomial()
     check_polynomials()
     check_tables()
+    if args.full:
+        reproduce()

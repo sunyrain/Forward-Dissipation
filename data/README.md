@@ -30,7 +30,7 @@ A fresh set of 256 streams uses seed 100039. Within each row the nine fixed rate
 
 ## Reproduce and check
 
-With [the pinned Python packages](../anc/requirements.txt) installed, run these commands from the repository root.
+With [the pinned Python packages](../anc/requirements.txt) installed, run `python verify_revision.py --full` for a comparison in temporary storage. To overwrite the four tables with regenerated data, run these commands from the repository root.
 
 ```sh
 python verify_revision.py

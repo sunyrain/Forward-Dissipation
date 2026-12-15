@@ -96,9 +96,10 @@ In [Figure 2](figures/sampling.pdf), we simulated the three-site motor. The exac
 | Compare the two motors | `python anc/eight_moments.py` | Equal first eight moments, unequal ninth moments, critical values 27 and 729 |
 | Bracket the sharp endpoints | `python anc/certify.py` | Both bounds in the row `p= 8` round to 6.591671 |
 | Check the paper and stored tables | `python verify_revision.py` | Polynomial identities and all 32 simulation summaries |
+| Rerun the study in temporary storage | `python verify_revision.py --full` | Both figures regenerated and six CSV files compared with their originals |
 | Replay the formal proofs | `python lean/check.py --fetch` | [Build, axiom audit and kernel checks](lean/checks.txt) |
 
-The first two commands use the Python standard library. For the third and the complete study, use Python 3.12 with [the pinned packages](anc/requirements.txt) and assertions enabled. The Lean check uses [its own toolchain](lean/README.md#reproduce).
+The first two commands use the Python standard library. For the paper checks and complete study, use Python 3.12 with assertions enabled and install the dependencies with `python -m pip install -r anc/requirements.txt`. The Lean check uses [its own toolchain](lean/README.md#reproduce). The [manual workflow](.github/workflows/verify.yml) lists the same checks for Linux.
 
 <details>
 <summary>Regenerate the figures, all four data tables and the paper</summary>
