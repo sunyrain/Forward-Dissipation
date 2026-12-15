@@ -1,6 +1,9 @@
 # 什么时候只看正向周期时间就能确定耗散？
 
-[**Zenodo 预印本**](https://doi.org/10.5281/zenodo.25220876) · [主文（PDF）](../Forward_Dissipation.pdf) · [English](../README.md) · [论文源码](../paper.tex) · [复现说明](../anc/README.md) · [Lean 验证](../lean/zh.md) · [引用与许可](#引用与许可)
+**Jiangjie Qiu · Yaotian Yang · Honghao Chen**<br>
+清华大学化学工程系 · 2026 年 12 月 15 日
+
+[英文论文（36 页）](Forward-Dissipation.pdf) · [English](README.md) · [论文源码](source/main.tex) · [复现指南](docs/README.md) · [Lean 证明](lean/README.md) · [引用](CITATION.cff) · [配套论文](supplement/Forward-Dissipation-Companion.pdf) · [Zenodo 首次存档](https://doi.org/10.5281/zenodo.25220876)
 
 **一台马达每转一圈究竟产生多少熵？** 假设你手上只有一只秒表。你看不见马达经过了哪些内部状态，也分不清它是在回退，还是停下来等了一会儿。你能看到的，只有它每净前进一圈花了多长时间。
 
@@ -9,14 +12,14 @@
 在仓库根目录运行下面这条命令，就能逐项比较两台马达。程序只用 Python 3.10 及以上版本的标准库，所有矩都以精确分数给出。
 
 ```sh
-python anc/eight_moments.py
+python calculations/eight_moments.py
 ```
 
-这对马达的差异第一次出现在第九阶矩。[查看算例源码](../anc/eight_moments.py)
+这对马达的差异第一次出现在第九阶矩。[查看算例源码](calculations/eight_moments.py)
 
 ## 一圈怎样计时？
 
-![三个位点的环，位点 2 可往返于支态 H。右图显示一次包含停留和回退的净转，净位移第一次达到 3 时停止计时。](turn.png)
+![三个位点的环，位点 2 可往返于支态 H。右图显示一次包含停留和回退的净转，净位移第一次达到 3 时停止计时。](docs/figures/turn.png)
 
 从位点 1 启动计时器。沿绿色箭头前进一步记为 +1，反向一步记为 −1。马达还可以从位点 2 进入橙色支态 H 再返回，这段时间照计，净位移不变。右图的净位移依次为 **0 → 1 → 0 → 1 → 2 → 3**。回到 0 时继续计时，第一次到达 +3 时停表。实验只保存总时长 $\tau$，中间路径通常不可见。
 
@@ -57,7 +60,7 @@ $$
 
 如果要求匹配前八个矩，换用每个位点有四个支态的构造，仍能让耗散翻倍，还能保持相同的尾衰减率 $\lambda=4$。第 4 节给出例子，第 14 节给出一般构造。
 
-[![左图展示随观测矩数量增加，最优下界迅速逼近真实值。右图展示耗散翻倍的模型在临界矩附近与原模型分离。](cost.png)](../figures/cost.pdf)
+[![左图展示随观测矩数量增加，最优下界迅速逼近真实值。右图展示耗散翻倍的模型在临界矩附近与原模型分离。](docs/figures/cost.png)](source/figures/cost.pdf)
 
 **左图**展示下界逼近真实值的速度。**右图**的三条暖色曲线对应匹配 2、6、16 个矩的模型。横轴每向右一个单位，距离临界点就缩短到原来的十分之一。
 
@@ -87,11 +90,11 @@ $$
 
 这里的一次查询是一个**精确总体统计量**，例如下一个矩、一个拉普拉斯变换值，或已测频率处的下一阶导数。实际观测七圈只能得到七个随机样本。用这些样本估计总体量时，必须另外处理统计误差。
 
-为什么一个支态就能让问题变难？附录 A 构造了两个只有四个状态的网络。它们的前六个矩完全一样，耗散却分别约为 13.80546 和 16.59623，第七个矩才能分开这两个模型。[算例程序](../anc/budget.py)用精确分数核查这组数据。第 9–10 节进一步论证了任意确定性自适应方案的最坏情况。
+为什么一个支态就能让问题变难？附录 A 构造了两个只有四个状态的网络。它们的前六个矩完全一样，耗散却分别约为 13.80546 和 16.59623，第七个矩才能分开这两个模型。[算例程序](calculations/budget.py)用精确分数核查这组数据。第 9–10 节进一步论证了任意确定性自适应方案的最坏情况。
 
 ## 从真实的计时记录能推断多少？
 
-实验中，我们能拿到的是一圈圈的计时记录。第 17–20 节给出了随独立样本增加而持续有效的耗散下置信限。[图 2](../figures/sampling.pdf)用这台三位点马达做了模拟。这里有三个容易混淆的数字。
+实验中，我们能拿到的是一圈圈的计时记录。第 17–20 节给出了随独立样本增加而持续有效的耗散下置信限。[图 2](source/figures/sampling.pdf)用这台三位点马达做了模拟。这里有三个容易混淆的数字。
 
 | 数值 | 回答的问题 |
 | --- | --- |
@@ -99,29 +102,29 @@ $$
 | 5.13 | 每次记录 10 万圈的完整时长，用联合统计量推断时，256 次模拟得到的下置信限中位数是多少？ |
 | 6.591674 | 生成这些数据的马达每净转一圈，实际产生多少熵？ |
 
-在考察的 22 个样本量中，中位数第一次超过 4.8 出现在 32,768 圈。此时 256 次模拟中有 188 次超过这条线。这个结果取决于马达、记录方式和所选的样本量。[模拟数据与列名说明](../data/README.md)
+在考察的 22 个样本量中，中位数第一次超过 4.8 出现在 32,768 圈。此时 256 次模拟中有 188 次超过这条线。这个结果取决于马达、记录方式和所选的样本量。[模拟数据与列名说明](calculations/data/README.md)
 
 ## 自己复算
 
-[Lean 验证说明](../lean/zh.md)给出了另一组明确的正速率，每个环位点接一条含四个支态的可逆链。Lean 证明了这对显式变换在零点的前八阶导数相同、第九阶不同，也验证了支态数下界的关键推导。说明中逐项列出了所需假设和仍待形式化的部分。[运行记录](../lean/checks.txt)
+[Lean 验证说明](lean/zh.md)给出了另一组明确的正速率，每个环位点接一条含四个支态的可逆链。Lean 证明了这对显式变换在零点的前八阶导数相同、第九阶不同，也验证了支态数下界的关键推导。说明中逐项列出了所需假设和仍待形式化的部分。[运行记录](lean/checks.txt)
 
 用 Python 标准库即可复算矩下界。输出中 `p= 8` 一行给出了八矩下界的精确区间。
 
 ```sh
-python anc/certify.py
+python calculations/certify.py
 ```
 
 在 Python 3.12 环境中安装依赖后，加上 `--full` 即可在临时目录里跑完主文与配套论文的算例，重新生成两幅主图，并逐项比对六份 CSV。仓库中的原文件保持不变。
 
 ```sh
-python -m pip install -r anc/requirements.txt
-python verify_revision.py --full
+python -m pip install -r requirements.txt
+python verify.py --full
 ```
 
-省去 `--full` 可以快速核对正文公式、反例和图 2 的全部 32 行汇总数据。安装指定版本的 Lean 后，在仓库根目录运行 `python lean/check.py --fetch` 即可下载依赖、审计公理并逐模块回放证明。
+运行 `python checks/reproduce.py` 可以快速核对正文公式、反例和图 2 的全部 32 行汇总数据。安装指定版本的 Lean 后，在仓库根目录运行 `python lean/check.py --fetch` 即可下载依赖、审计公理并逐模块回放证明。
 
-- [复现记录](../anc/checks.txt)和[示例代码](../anc/README.md)涵盖精确总体数据、计数器读数和实际计时三种输入。
-- [配套论文](../companion/extensions.pdf)讨论每圈只记录“是否出现脉冲”以及计数器饱和时的统计代价。文中的定理单独编号，近停转时的风险界以完成的圈数为预算。[适用条件与脚本](../companion/README.md)。
+- [复现记录](checks/verification.txt)和[示例代码](calculations/README.md)涵盖精确总体数据、计数器读数和实际计时三种输入。
+- [配套论文](supplement/Forward-Dissipation-Companion.pdf)讨论每圈只记录“是否出现脉冲”以及计数器饱和时的统计代价。文中的定理单独编号，近停转时的风险界以完成的圈数为预算。[适用条件与脚本](supplement/README.md)。
 - 裸环的既有重建门槛见 [EDGE-Public 478](https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md?plain=1#L990-L1082)。主稿定理 2 给出加入可逆支态后的精确门槛。
 
 ## 大语言模型（LLM）使用说明
@@ -130,8 +133,12 @@ OpenAI GPT（Astra）协助数学推导、证明核查、文献检索、计算�
 
 ## 引用与许可
 
-Jiangjie Qiu、Yaotian Yang、Honghao Chen（2026），*When forward cycle times determine dissipation*。[Zenodo 首次存档](https://doi.org/10.5281/zenodo.25220876) · [BibTeX](citation.bib) · [引用元数据](../CITATION.cff)。
+Jiangjie Qiu、Yaotian Yang、Honghao Chen（2026），*When forward cycle times determine dissipation*。[Zenodo 首次存档](https://doi.org/10.5281/zenodo.25220876) · [BibTeX](docs/citation.bib) · [引用元数据](CITATION.cff)。
 
-该 DOI 对应首次存档。仓库的[主文 PDF](../Forward_Dissipation.pdf) 已重新排版。可用[概念 DOI](https://doi.org/10.5281/zenodo.25220875) 引用该工作，引用具体的源码、数据或 Lean 证明时请注明 Git 提交号。
+该 DOI 对应首次存档。仓库的[主文 PDF](Forward-Dissipation.pdf) 已重新排版。可用[概念 DOI](https://doi.org/10.5281/zenodo.25220875) 引用该工作，引用具体的源码、数据或 Lean 证明时请注明 Git 提交号。
 
 [CC BY 4.0 许可](https://creativecommons.org/licenses/by/4.0/) 仅适用于主文 PDF。代码、数据及配套论文不在本次授权范围内。
+
+## 同项目的其他论文
+
+[AB-Annihilation](https://github.com/sunyrain/AB-Annihilation) · [Large-Z-Exchange](https://github.com/sunyrain/Large-Z-Exchange) · [Planar-LJ-Crystallization](https://github.com/sunyrain/Planar-LJ-Crystallization)

@@ -1,32 +1,34 @@
-# Python environments and caches
+# Local work and deposit files
+/Zenodo/
+/build/
+/tmp/
 .venv/
 venv/
+.lake/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+*.olean
+*.ilean
+*.zip
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
 
-# Local typesetting output
+# TeX intermediates and local previews
 *.aux
-*.log
 *.out
+*.log
 *.toc
+*.xdv
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-/paper.pdf
-/build/
-/tmp/
-
-# Local submission and revision files
-*.zip
+/source/*.pdf
+!checks/*.log
 /00README.json
 /*_metadata.txt
 /*_CN.md
 /README_CN.txt
-/SHA256SUMS.txt
-
-# Machine-specific files
-.DS_Store
-Thumbs.db
-.env
-/Zenodo/

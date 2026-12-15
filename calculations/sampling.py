@@ -21,7 +21,7 @@ RATE=4
 D=5
 NAMES=["count_H","count_KL","count_contrast","time_KL","time_joint"]
 ROOT=Path(__file__).resolve().parent
-OUT=ROOT.parent/'figures' if (ROOT.parent/'paper.tex').is_file() else ROOT/'figures'
+OUT=ROOT.parent/'source'/'figures'
 
 def turns(rng,n):
     # For three required successes, every reverse step adds another

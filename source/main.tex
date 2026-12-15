@@ -1,4 +1,4 @@
-% Compile three times with pdfLaTeX from the repository root.
+% Compile three times with pdfLaTeX from the source directory.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=28mm,top=27mm,bottom=27mm,headheight=15pt,headsep=12pt,footskip=26pt]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,fancyhdr}
@@ -1236,7 +1236,7 @@ On the pilot, we solve $3\bar Z_2=2\bar Z_1$ by doubling and bisection, starting
 The three numbers $4.8$, $5.13$ and $6.591674$ answer different questions. The first is the unrestricted lower endpoint from the exact mean and variance. The second is a median lower confidence limit from $100{,}000$ simulated turns using resolved durations. The third is the generating affinity. Passing the first benchmark does not compare the coverage of two estimators. With only the pulse counts, even the improved median stays below $4.8$ throughout panel \textbf{a}.
 
 \lead{Reproducibility}
-The ancillary programs regenerate both figures. They also supply separate calculations with outward rounding and rational matrix tests. The four files in \texttt{data/} contain stream-level values and summaries for both panels. The Monte Carlo points illustrate finite experiments. The coverage statements follow from the preceding inequalities.
+The ancillary programs regenerate both figures. They also supply separate calculations with outward rounding and rational matrix tests. The four files in \texttt{calculations/data/} contain stream-level values and summaries for both panels. The Monte Carlo points illustrate finite experiments. The coverage statements follow from the preceding inequalities.
 \par\bigskip\needspace{16\baselineskip}\phantomsection\label{part:VI}\pdfbookmark[0]{What the tail adds}{partVI}
 \noindent{\small\bfseries PART VI\hspace{1em}WHAT THE TAIL ADDS\par}
 \sect{21}{What does knowing the tail add?}
@@ -1350,7 +1350,7 @@ For $19/20\le z\le1$ choose the remaining exit rates $z,G-z$ and edge products
 \[
  L=\frac{T-Sz}{G-2z},\qquad J=z(G-z)-H,\qquad S-L .
 \]
-The three edge products are positive since $S>0$, $1<T/S<G-1$ and $J(19/20)>0$. The residual $LJ(S-L)-\rho'(U')^2$ is negative at $19/20$ and positive at $1$. These strict comparisons use only fractions and can be checked with \texttt{anc/budget.py}. At a root their product equals $\rho'(U')^2$.
+The three edge products are positive since $S>0$, $1<T/S<G-1$ and $J(19/20)>0$. The residual $LJ(S-L)-\rho'(U')^2$ is negative at $19/20$ and positive at $1$. These strict comparisons use only fractions and can be checked with \texttt{calculations/budget.py}. At a root their product equals $\rho'(U')^2$.
 
 \needspace{9\baselineskip}
 \lead{Recovering positive rates}

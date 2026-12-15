@@ -1,6 +1,6 @@
 """Compare two three-site motors using exact rational arithmetic.
 
-Run python anc/eight_moments.py from the repository root. No dependencies.
+Run python calculations/eight_moments.py from the repository root. No dependencies.
 Section 4 describes the bare motor and Section 14 constructs the second clock.
 """
 

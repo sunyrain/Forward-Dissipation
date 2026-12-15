@@ -1,5 +1,5 @@
 * text=auto eol=lf
 *.pdf binary
 *.png binary
-*.csv text eol=crlf
-anc/checks.txt text eol=crlf
+*.sh text eol=lf
+*.csv text eol=lf

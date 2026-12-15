@@ -1,6 +1,6 @@
 # One bit per turn for forward dissipation
 
-[Research note (PDF)](extensions.pdf) · [LaTeX](extensions.tex) · [Main manuscript](../Forward_Dissipation.pdf) · [Repository overview](../README.md)
+[Research note (PDF)](Forward-Dissipation-Companion.pdf) · [LaTeX](Forward-Dissipation-Companion.tex) · [Main manuscript](../Forward-Dissipation.pdf) · [Repository overview](../README.md)
 
 This companion note uses the spectral identity in Section 5 of the main manuscript. Its theorems are numbered separately. Section references marked § point to the main manuscript.
 
@@ -20,16 +20,16 @@ The note also studies exact fixed and randomized queries (pp. 3–5), two-sided 
 
 ## Reproduce the examples
 
-From the repository root, with the dependencies in [anc/requirements.txt](../anc/requirements.txt) installed, run
+From the repository root, with the dependencies in [requirements.txt](../requirements.txt) installed, run
 
 ```sh
-python companion/check_extensions.py --csv
-python companion/one_bit_demo.py --csv
-python companion/linear_inference.py
+python supplement/check_extensions.py --csv
+python supplement/one_bit_demo.py --csv
+python supplement/linear_inference.py
 ```
 
 - [check_extensions.py](check_extensions.py) uses rational arithmetic for selected interpolation matrices, a matched mean–variance–tail example, and [information at stall](stall_information.csv). The last conversions to decimals use floating point.
 - [one_bit_demo.py](one_bit_demo.py) computes [24 risk comparisons](one_bit_risk.csv) by summing binomial probabilities in a known homogeneous three-site family. This worked example uses its analytic inverse. The pilot constants were selected after exploration.
 - [linear_inference.py](linear_inference.py) exercises the calibration and two confidence programs. Floating-point solver results are diagnostic. At small sample sizes the confidence set may span the entire range.
 
-These checks cover explicit examples. The general bounds require the proofs in the note. To typeset the PDF, run `pdflatex extensions.tex` twice inside this directory.
+These checks cover explicit examples. The general bounds require the proofs in the note. To typeset the PDF, run `pdflatex Forward-Dissipation-Companion.tex` twice inside this directory.

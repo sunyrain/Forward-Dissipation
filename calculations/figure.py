@@ -9,7 +9,7 @@ from matplotlib.ticker import FixedLocator, NullLocator
 from certify import bounds,exact_clock,coeffs,convolution
 mp.mp.dps=80
 root=Path(__file__).resolve().parent.parent
-out=root/'figures' if (root/'paper.tex').is_file() else root/'anc'/'figures'
+out=root/'source'/'figures'
 out.mkdir(exist_ok=True)
 def real(x):
     return mp.mpf(x.numerator)/x.denominator

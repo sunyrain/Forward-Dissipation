@@ -2,11 +2,11 @@
 
 Jiangjie Qiu, Yaotian Yang and Honghao Chen
 
-[Main paper](../Forward_Dissipation.pdf) · [Simulation tables](../data/README.md) · [Lean proofs](../lean/README.md) · [Repository overview](../README.md)
+[Main paper](../Forward-Dissipation.pdf) · [Simulation tables](data/README.md) · [Lean proofs](../lean/README.md) · [Repository overview](../README.md)
 
 ## Compare two motors
 
-From the repository root, run `python anc/eight_moments.py`. The script uses the
+From the repository root, run `python calculations/eight_moments.py`. The script uses the
 Python standard library and exact fractions. It constructs the second clock
 with [certify.py](certify.py), then expands both one-step quadratics to order
 nine and cubes the resulting series. The first eight raw moments agree.
@@ -17,43 +17,43 @@ discriminants stay positive for all real $t<4$.
 
 ## Run
 
-From the source root, run `pdflatex paper.tex` three times. The two supplied
+From the repository root, run `python source/build.py`. The two supplied
 figures are sufficient for typesetting. No external code is executed by TeX.
 
 To check the paper, regenerate the two figures and compare all six CSV
 files in a temporary directory, use a fresh Python environment and run
 
 ```sh
-python -m pip install -r anc/requirements.txt
-python verify_revision.py --full
+python -m pip install -r requirements.txt
+python verify.py --full
 ```
 
 This command includes the companion examples. It checks the row and column
 counts, labels and numerical entries. The comparison allows a relative
 tolerance of `1e-10` or an absolute tolerance of `1e-12` for floating-point
-differences between platforms. Omit `--full` for a quick check of the
+differences between platforms. Run `python checks/reproduce.py` for a quick check of the
 manuscript identities and the 32 summaries in Figure 2.
 
 To keep regenerated figures and tables in the working directory, run
 
 ```
-python verify_revision.py
-python anc/reproduce.py
-python data/export_tables.py
-python verify_revision.py
+python checks/reproduce.py
+python calculations/reproduce.py
+python calculations/data/export_tables.py
+python checks/reproduce.py
 ```
 
 The tested versions are CPython 3.12.10 and the package versions in
 `requirements.txt`. The runner uses fixed seeds for the simulated data and writes the
-transcript to standard output. Compare with [checks.txt](checks.txt). The runner
+transcript to standard output. Compare with [verification.txt](../checks/verification.txt). The runner
 regenerates both figure PDFs. Font rendering and PDF metadata may depend on the host.
 The exporter overwrites the four Figure 2 tables. The two calls to
-[`verify_revision.py`](../verify_revision.py) check the archived and regenerated
+[`checks/reproduce.py`](../checks/reproduce.py) check the archived and regenerated
 tables against the individual streams, alongside exact identities from the paper.
 
 ## Exact reconstruction with a bound on side states
 
-Run `python anc/budget.py` for the new computations in Sections 3, 8 to
+Run `python calculations/budget.py` for the new computations in Sections 3, 8 to
 10 and Appendix A. The four-state example uses exact fractions. It finds
 the second root of the degree-two compatibility equation, checks the signs
 needed for a positive-rate realization and recomputes both Taylor series.
@@ -69,8 +69,8 @@ seventh moment. It is not a general real quantifier elimination solver.
 Run these from the source root with assertions enabled.
 
 ```
-python anc/fluctuations.py
-python anc/count_certificate.py
+python calculations/fluctuations.py
+python calculations/count_certificate.py
 ```
 
 * Section 16. The first program expands the one-step quadratic before
@@ -93,7 +93,7 @@ python anc/count_certificate.py
 
 ## Work with your own population inputs
 
-From within the ancillary directory, the following computes sharp costs,
+From within `calculations/`, the following computes sharp costs,
 checks a proposed cost with a known tail rate, and realizes a ring.
 
 ```python
@@ -150,7 +150,7 @@ does not add a constraint. Joint counts at different rates are not inputs.
 Use a fixed independent clock or exact times from independent complete turns.
 Select the rate in advance or on independent pilot data. Keep earlier records
 to count newly added categories. Do not discard long or zero-count turns.
-The examples below run inside anc. No external package is required for these
+The examples below run inside `calculations`. No external package is required for these
 two routines.
 
 ```python
@@ -217,7 +217,7 @@ probability comparison over all random histograms in Section 18.
 
 ### Figure 2 and simulation design
 
-Run `python sampling.py` inside anc to regenerate the second vector figure
+Run `python sampling.py` inside `calculations` to regenerate the second vector figure
 and the printed table. The seeds are 5170441 and 100039. Panel a uses 256
 independent streams of 262144 periods, each observed at the 22 grid points
 specified in GRID. Panel b uses 256 fresh streams of 100000 periods for a

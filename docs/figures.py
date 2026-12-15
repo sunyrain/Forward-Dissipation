@@ -1,6 +1,6 @@
 """Build the README trajectory and a web preview of manuscript Figure 1.
 
-Run from the repository root with python docs/illustrations.py.
+Run from the repository root with python docs/figures.py.
 The trajectory is a schematic, not one of the simulated records.
 """
 from math import hypot
@@ -84,16 +84,16 @@ def draw_turn():
     label(788, 278, "Backstep", GREY, 11.8, align="right")
     arrow((x0, 356), (stop, 356), INK, 1.35, "<->")
     label((x0+stop)/2, 388, r"Measured time  $\tau$", INK, 14, bold=True)
-    fig.savefig(HERE/"turn.png", dpi=200, facecolor="white")
+    fig.savefig(HERE/"figures"/"turn.png", dpi=200, facecolor="white")
     plt.close(fig)
 
 
 def draw_cost():
     # Reuse the exact same calculation and axes as in the manuscript.
-    anc = HERE.parent/"anc"
-    sys.path.insert(0, str(anc))
-    fig = runpy.run_path(str(anc/"figure.py"))["fig"]
-    fig.savefig(HERE/"cost.png", dpi=300, facecolor="white", pad_inches=0.08,
+    calculations = HERE.parent/"calculations"
+    sys.path.insert(0, str(calculations))
+    fig = runpy.run_path(str(calculations/"figure.py"))["fig"]
+    fig.savefig(HERE/"figures"/"cost.png", dpi=300, facecolor="white", pad_inches=0.08,
                 bbox_inches="tight")
     plt.close(fig)
 

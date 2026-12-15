@@ -1,6 +1,6 @@
 # The finite-sample experiment in Figure 2
 
-[Figure 2 (PDF)](../figures/sampling.pdf) · [Manuscript, §20](../Forward_Dissipation.pdf) · [Simulation code](../anc/sampling.py) · [Design and assumptions](../anc/README.md#figure-2-and-simulation-design)
+[Figure 2 (PDF)](../../source/figures/sampling.pdf) · [Manuscript, §20](../../Forward-Dissipation.pdf) · [Simulation code](../sampling.py) · [Design and assumptions](../README.md#figure-2-and-simulation-design)
 
 The synthetic motor is the three-site ring with forward rate 9 and reverse rate 1. Its entropy production per net turn is $6\log 3\approx 6.592$ in units of $k_{\mathrm B}$. The exact mean and variance give a lower bound of 4.8 when network size is unrestricted. We use 4.8 as a benchmark.
 
@@ -30,12 +30,12 @@ A fresh set of 256 streams uses seed 100039. Within each row the nine fixed rate
 
 ## Reproduce and check
 
-With [the pinned Python packages](../anc/requirements.txt) installed, run `python verify_revision.py --full` for a comparison in temporary storage. To overwrite the four tables with regenerated data, run these commands from the repository root.
+With [the pinned Python packages](../../requirements.txt) installed, run `python verify.py --full` for a comparison in temporary storage. To overwrite the four tables with regenerated data, run these commands from the repository root.
 
 ```sh
-python verify_revision.py
-python data/export_tables.py
-python verify_revision.py
+python checks/reproduce.py
+python calculations/data/export_tables.py
+python checks/reproduce.py
 ```
 
-The first command checks all 32 rows of summaries against the archived stream data. The exporter reruns both simulations and overwrites the four CSV files. The last command checks the regenerated data. Run `python anc/sampling.py` to regenerate the figure itself.
+The first command checks all 32 rows of summaries against the archived stream data. The exporter reruns both simulations and overwrites the four CSV files. The last command checks the regenerated data. Run `python calculations/sampling.py` to regenerate the figure itself.

@@ -1,11 +1,11 @@
 """Regenerate Figure 2 tables from the supplied simulation code.
-Run from the repository root with python data/export_tables.py.
+Run from the repository root with python calculations/data/export_tables.py.
 """
 import csv, sys
 from pathlib import Path
 import numpy as np
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(HERE.parent/"anc"))
+sys.path.insert(0,str(HERE.parent))
 import sampling as sim
 
 def write(name,rows):

@@ -1,5 +1,5 @@
 """Exact checks for Sections 3, 8--10 and the four-state construction.
-Run python anc/budget.py with assertions enabled. No downloaded data.
+Run python calculations/budget.py with assertions enabled. No downloaded data.
 """
 from fractions import Fraction as F
 from math import prod, log

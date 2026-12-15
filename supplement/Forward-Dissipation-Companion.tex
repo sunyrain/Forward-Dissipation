@@ -610,7 +610,7 @@ Limit & & & & $\sqrt{\pi}/(4\sqrt{9/2})=0.20889$\\
 The script generates one-leaf examples at $m=5,9,11$, using dyadic values of $\phi(1)$ to keep all Taylor coefficients rational. For $m=5$ take forward and reverse rates $2,1$ and a leaf with outward rate $769/1312$ and return rate $1$. Then $\phi(1)=1/16$. The matrices of (3) have exact ranks $10,14,16$ with $12,16,18$ entries, respectively. These checks exercise repeated nodes. They are numerical examples of the conclusions and cannot establish the uniform bounds.
 
 \sub{Reproduction.}
-Run \texttt{python -B check\_extensions.py --csv} in this folder. Only the Python standard library is used. The final conversions to decimals and the asymptotic comparisons use floating point. To typeset this note run \texttt{pdflatex} twice on \texttt{extensions.tex}.
+Run \texttt{python -B check\_extensions.py --csv} in this folder. Only the Python standard library is used. The final conversions to decimals and the asymptotic comparisons use floating point. To typeset this note run \texttt{pdflatex} twice on \texttt{Forward-Dissipation-Companion.tex}.
 
 \sub{Sources and division of results.}
 J. Qiu, Y. Yang and H. Chen, \emph{When forward cycle times determine dissipation}, give the deterministic adaptive threshold for reversible side states in Theorem~2. Section references to the main text use that paper's numbering. \edge, \emph{Information, Kinetics, and Statistical Cost of Net-Cycle Timing}, treats bare-ring exact queries (L1--L2), complete timing near stall (S1--S2), and time budgets. For Fisher information in communication-constrained estimation, see \href{https://jmlr.org/papers/v21/19-737.html}{Barnes, Han and Özgür (JMLR, 2020)}. Here the stopped-path likelihood gives the integrated bound (VII).

@@ -1,4 +1,4 @@
-name: Verify
+name: Verify paper and calculations
 
 on: workflow_dispatch
 
@@ -22,13 +22,13 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: anc/requirements.txt
+          cache-dependency-path: requirements.txt
       - name: Compare the motors using only the standard library
-        run: python -S anc/eight_moments.py
+        run: python -S calculations/eight_moments.py
       - name: Install the numerical dependencies
-        run: python -m pip install -r anc/requirements.txt
+        run: python -m pip install -r requirements.txt
       - name: Reproduce the calculations and compare all six tables
-        run: python verify_revision.py --full
+        run: python verify.py --full
 
   proofs:
     name: Lean build, axiom audit and kernel replay

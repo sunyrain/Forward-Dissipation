@@ -1,6 +1,6 @@
 """Check identities in the manuscript and compare with saved data.
 
-Run from the repository root with python -B verify_revision.py. Add --full
+Run from the repository root with python -B checks/reproduce.py. Add --full
 to rerun the study and companion examples in a temporary directory.
 All algebraic equalities below use exact arithmetic. No theorem is certified.
 """
@@ -17,9 +17,10 @@ from pathlib import Path
 from statistics import median, quantiles
 import sympy as s
 
-from anc.certify import bounds, coeffs, exact_clock
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from calculations.certify import bounds, coeffs, exact_clock
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parent.parent
 
 
 def zero(expr):
@@ -141,7 +142,7 @@ def check_polynomials():
 
 
 def table(name):
-    with (ROOT / "data" / f"{name}.csv").open(newline="", encoding="utf-8") as fp:
+    with (ROOT / "calculations/data" / f"{name}.csv").open(newline="", encoding="utf-8") as fp:
         return list(csv.DictReader(fp))
 
 
@@ -200,7 +201,7 @@ def check_tables():
 
 
 def check_source():
-    text=(ROOT/"paper.tex").read_text(encoding="utf-8")
+    text=(ROOT/"source/main.tex").read_text(encoding="utf-8")
     labels=re.findall(r"\\label\{(?!part:)([^}]+)\}",text)
     parts=re.findall(r"\\partentry\{([IV]+)\}",text)
     assert parts==["I","II","III","IV","V","VI","VII"]
@@ -231,28 +232,29 @@ def reproduce():
     """Generate all outputs away from the archived reference files."""
     with tempfile.TemporaryDirectory(prefix="forward-dissipation-") as tmp:
         work = Path(tmp)
-        shutil.copyfile(ROOT / "paper.tex", work / "paper.tex")
-        (work / "figures").mkdir()
-        for directory in ("anc", "data", "companion"):
+        (work / "source").mkdir()
+        shutil.copyfile(ROOT / "source/main.tex", work / "source/main.tex")
+        (work / "source/figures").mkdir()
+        for directory in ("calculations", "calculations/data", "supplement"):
             target = work / directory
             target.mkdir()
             for source in (ROOT / directory).glob("*.py"):
                 shutil.copyfile(source, target / source.name)
         for command in [
-            ["anc/eight_moments.py"],
-            ["anc/reproduce.py"],
-            ["data/export_tables.py"],
-            ["companion/check_extensions.py", "--csv"],
-            ["companion/one_bit_demo.py", "--csv"],
-            ["companion/linear_inference.py"],
+            ["calculations/eight_moments.py"],
+            ["calculations/reproduce.py"],
+            ["calculations/data/export_tables.py"],
+            ["supplement/check_extensions.py", "--csv"],
+            ["supplement/one_bit_demo.py", "--csv"],
+            ["supplement/linear_inference.py"],
         ]:
             print("Running", *command, flush=True)
             subprocess.run([sys.executable, "-B", *command], check=True, cwd=work)
         for figure in ("cost.pdf", "sampling.pdf"):
-            assert (work / "figures" / figure).read_bytes().startswith(b"%PDF-")
-        files = [Path("data") / f"figure2{panel}_{kind}.csv"
+            assert (work / "source/figures" / figure).read_bytes().startswith(b"%PDF-")
+        files = [Path("calculations/data") / f"figure2{panel}_{kind}.csv"
                  for panel in ("a", "b") for kind in ("streams", "summary")]
-        files += [Path("companion") / name for name in ("one_bit_risk.csv", "stall_information.csv")]
+        files += [Path("supplement") / name for name in ("one_bit_risk.csv", "stall_information.csv")]
         for path in files:
             compare_csv(ROOT / path, work / path)
             print("Verified", path)
