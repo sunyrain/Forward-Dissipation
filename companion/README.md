@@ -1,8 +1,8 @@
 # One bit per turn for forward dissipation
 
-[Research note (PDF)](extensions.pdf) · [LaTeX](extensions.tex) · [Main manuscript](../Forward_Dissipation_v7.pdf) · [Repository overview](../README.md)
+[Research note (PDF)](extensions.pdf) · [LaTeX](extensions.tex) · [Main manuscript](../Forward_Dissipation_v8.pdf) · [Repository overview](../README.md)
 
-This research draft contains proposed extensions for independent mathematical review. Its results are numbered separately. References to v6 identify the manuscript version used for the derivations. The [v7 review draft](../Forward_Dissipation_v7.pdf) keeps the same section numbers.
+This research draft contains proposed extensions for independent mathematical review. Its results are numbered separately. References to v6 identify the manuscript version used for the derivations. The v7 and v8 drafts keep the same section numbers.
 
 ## What can a detector record?
 

@@ -1,4 +1,4 @@
-% Local review edition based on the supplied v6. Compile three times with pdfLaTeX.
+% Review draft 8. Compile three times with pdfLaTeX from the repository root.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=26mm,top=23mm,bottom=24mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,fancyhdr}
@@ -16,7 +16,7 @@
 \usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={Jiangjie Qiu, Yaotian Yang, Honghao Chen},pdfkeywords={First passage, entropy production, stochastic thermodynamics, moment problem},pdftitle={When forward cycle times determine dissipation}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{slate}Forward cycle times and dissipation}
-\fancyhead[R]{\small\sffamily\color{slate}Review draft 7\qquad\thepage}
+\fancyhead[R]{\small\sffamily\color{slate}Review draft 8\qquad\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \setlength{\parindent}{1.18em}
 \setlength{\parskip}{2.45pt plus .3pt minus .2pt}
@@ -67,53 +67,56 @@
 \setlength{\belowdisplayskip}{6.2pt plus 1pt minus 1pt}
 \maketitle
 \begin{center}
-{\sffamily\small\color{sea}REVIEW DRAFT 7\quad $\cdot$\quad 15 DECEMBER 2026}
+{\sffamily\small\color{sea}REVIEW DRAFT 8\quad $\cdot$\quad 15 DECEMBER 2026}
 \end{center}
 \pdfbookmark[0]{Overview}{overview}
 \noindent\textbf{Abstract.}
-How much entropy does a motor produce per net turn if only forward completion times are observed? On a continuous-time Markov ring, reversible side excursions delay motion without carrying stationary current. We show exactly how their number changes what timing data determine. Suppose there are at most $m\ge3$ ring sites and at most $d$ side states in total. A query returns one exact moment, Laplace value or successive derivative. For $d\ge1$, the minimum worst-case number of deterministic adaptive queries is $m+2d+2$. The same threshold holds if $d$ bounds only the reduced denominator degree. The last query resolves an ambiguity that persists beyond the parameter count. For bare rings the known threshold is $m+1$.
+How much entropy must a motor produce to explain the time it takes to advance one net turn? We study finite Markov rings on which reversible excursions can delay a turn. With unrestricted network size, the affinities compatible with a feasible finite list of moments and Laplace observations form an open half-line. A generalized eigenvalue gives its lower endpoint, and we construct a finite network at every higher affinity. Even when the ring length and tail decay rate are known, a sharp lower bound can equal the true affinity while the compatible costs remain unbounded above.
 
-With no size bound, feasible affinities form an open half-line. A generalized eigenvalue gives its endpoint. Even at fixed length and fixed tail rate, a finite list from a finite network permits arbitrarily large affinity if side states are unrestricted. The full distribution determines affinity through a critical exponential moment, yet this identity can fail for infinite mixtures of waiting times. We characterize which growing lists recover the true cost and give time-uniform lower confidence limits from a pulse counter.
+The full timing law determines the affinity through a critical exponential moment. For any prescribed finite list from that law and any higher cost, we construct finite networks that match the list and approach the law in total variation. With ring length fixed, the minimum number of side states needed to match the list and the tail rate grows linearly with the number of entries. If the ring has at most $m\ge3$ sites and at most $d\ge1$ side states, exactly $m+2d+2$ deterministic adaptive queries are necessary and sufficient in the worst case. We also characterize recovery from growing lists and give lower confidence limits for a single pulse counter.
 
 \medskip
-\noindent{\sffamily\bfseries\color{ink}What information does an experiment supply?}
-\begin{center}\small
-\begin{tabular}{@{}p{.30\linewidth}p{.52\linewidth}r@{}}
+\noindent{\sffamily\large\bfseries\color{ink}Eight exact moments, three answers}\par
+\smallskip
+\noindent Take a three-site ring with forward rate $9$ and reverse rate $1$ on each edge. Its entropy production per net turn, in units of $k_{\rm B}$, is $A_0=6\log3\approx6.591674$. Withhold the rates and give three observers the same first eight moments of the turn time. They differ only in what they know about the network.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.48}\small
+\begin{tabular}{@{}p{.46\linewidth}p{.36\linewidth}r@{}}
 \toprule
-Available information & What it determines & Sections\\
+What the observer knows & Compatible affinities & See\\
 \midrule
-Finite exact list, size unknown & The sharp lower endpoint and every feasible affinity & \go{2}{2}, \go{7}{7}\\
-Bounds on ring and side states & The exact number of queries needed for recovery & \go{3}{3}, \go{8}{8--10}\\
-Length alone & A lower endpoint that can be attained & \go{11}{11}\\
-Increasing lists & A recovery criterion and a sharp error rate & \go{12}{12--13}\\
-Full law or tail information & An identity for finite networks and its limits for mixtures & \go{14}{14--15}, \go{21}{21}\\
-A finite sample of turns & A lower confidence limit and tests of model assumptions & \go{17}{17--20}\\
+Only that the network is finite & $(A_8,\infty)$, $A_8\approx6.591671$ & \go{2}{\S2}\\
+Three ring sites, side states allowed & $[A_0,\infty)$ & \go{4}{\S4}\\
+Three ring sites, no side states & $\{A_0\}$ & \go{3}{\S3}\\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent\textbf{Reading guide.}
-Sections 1--4 introduce the inverse problems through a common example. Sections 5--7 explain the two transforms of the timing law. For the observation threshold, continue with Sections 8--10 and Appendix A. For experiments, Sections 17--20 can be read after Section 2. Section 16 treats fluctuation bounds separately.
+\noindent For the second observer the smallest compatible cost equals the true cost. Yet a motor dissipating twice as much fits every one of those measurements. How can a reversible detour hide a change in the driving force, and what information rules it out?
+
+\medskip
+\noindent{\small\textbf{Reading guide.} The example runs through \go{1}{Sections 1--4}. The \go{5}{spectral identity} explains where the missing information lies. The \go{8}{reconstruction proof} and the \go{14}{higher-cost construction} give the two sides of the answer. For data from actual turns, see \go{17}{Sections 17--20}.}
 
 \medskip\noindent{\small\textbf{Keywords.} First passage, entropy production, hidden states, moment problem.}
 
-\partline{I}{What forward times determine}
-\sect{1}{One observable, three levels of information}
-Consider a molecular motor whose internal states cannot be resolved. The observer records the time to advance one net turn, including any backward motion. At fixed mean duration, low variance requires high dissipation \cite{bs,gh}. When do timing measurements determine the dissipation exactly?
+\partline{I}{How much dissipation do the data require?}
+\sect{1}{What a forward clock can see}
+Imagine a detector that starts when a molecular motor passes a mark and stops when it first reaches the same mark one full revolution ahead. The motor can step backward, revisit the mark, or spend time in an internal state. All these events lengthen the record. The detector reports a single duration $\tau$.
 
-Distinguish three experiments. A full distribution is an ideal mathematical object. A finite list contains exact features of that distribution, such as its first two moments. A finite sample consists of realized turns and makes even those moments uncertain. Sections 2--4 concern exact features. Section 17 returns to sampling error.
+A short and reproducible period can already imply a large entropy cost. The thermodynamic uncertainty relation gives a lower bound from the mean and variance \cite{bs,gh}. We ask the inverse question. Given the recorded features of a turn, which costs can an actual motor realize?
 
 \lead{Model}
 Lift an $n$-site ring to a nearest-neighbor walk on $\mathbb Z$. The rates across edge $(i,i+1)$ are $u_i$ forward and $w_i$ backward. All rates are positive, periodic and time independent. A finite side network may attach to a single ring site. It is connected and satisfies detailed balance with positive weights including that site. A side excursion can delay a turn but carries no stationary current. A \emph{leaf} is a single such side state. For $n=2$ keep the parallel channels distinct. For $n=1$ count the two winding events separately.
 
-Start at a ring site. Let $\tau$ be the first time the walk reaches the site $n$ steps ahead. The strong Markov property splits $\tau$ into $n$ independent one-step passage times, one per phase \cite{wc}. Changing the starting site permutes these terms. Successive completed turns have the same law $\mathsf P$ and are independent. The affinity $A$ is the entropy produced per net turn in units of $k_{\rm B}$. Orient the ring so that
+Start at a ring site. Let $\tau$ be the first time the walk reaches the site $n$ steps ahead. The strong Markov property splits $\tau$ into $n$ independent one-step passage times, one per phase \cite{wc}. Changing the starting site permutes these terms. Successive completed turns have the same law $\mathsf P$ and are independent. The affinity $A$ gives the mean entropy production per net turn in units of $k_{\rm B}$. We choose the forward orientation so that
 \begin{equation}
  A=\sum_{i=1}^n\log(u_i/w_i)>0,\qquad
  \dot S_{\rm tot}/k_{\rm B}=A/\E\tau .
  \label{entropy}
 \end{equation}
-The stationary current equals the reciprocal mean period (Section 5). Stationary weights telescope around the ring and side excursions have zero net affinity. We use \emph{cost} for $A$ throughout. A rate of entropy production also requires the mean time.
+The stationary current equals the reciprocal mean period (Section 5). Stationary weights telescope around the ring, and every side excursion has zero net affinity. We call $A$ the cost of a turn. A stronger bias on the ring can reduce the time lost to backward steps. Reversible excursions can restore that time without changing the bias. In the examples below, the additional entropy is produced on the ring.
 
-\lead{The full law}
+\lead{What would the complete timing law reveal?}
 Use a Laplace transform for ordinary measurements and a moment generating function to study long turns. Write
 \[
  \begin{aligned}
@@ -127,13 +130,13 @@ Thus $f(-t)=-L(t)$ wherever the continuation exists. For every finite network in
  n=\lim_{s\to\infty}\frac{f(s)}{\log s}.\qquad}
  \label{edge}
 \end{equation}
-The two limits use opposite ends of the distribution. Very fast turns reveal the number of forward steps. Long turns reveal the affinity through the \emph{value} of $M$ at the edge $\lambda$. The edge itself is the exponential decay rate of $\Pr(\tau>t)$. Knowing its location does not determine $M(\lambda)$.
+Very fast turns reveal the number of forward steps. Long turns reveal the affinity through the \emph{value} of $M$ at its convergence boundary. The location $\lambda$ is the exponential decay rate of $\Pr(\tau>t)$. Two motors can share that rate and still have different critical values $M(\lambda)$.
 
-\lead{Two tools for finite observations}
-The rational transform $R_\rho=1/\phi+\rho\phi$, $\rho=e^{-A}$, has bounded degree when the number of states is bounded. This makes exact interpolation possible. The quadratic transform $g_A=f^2+Af$ removes the first square-root singularity and has a positive integral representation. This gives a sharp inequality even when the network size is unknown.
+\lead{What can be learned with less information?}
+We first suppose that a finite list of features of $\mathsf P$ is known exactly. We seek all compatible costs, then ask which restrictions on hidden states reduce that set to a point. A sample of $\ell$ completed turns presents a further difficulty. Even its first moment is uncertain. Section 17 returns to this distinction.
 
-\sect{2}{Which affinities fit a finite list?}
-\guide{Allow any finite number of sites and side states. The calculation has three steps. Encode the data, form two matrices, then solve a generalized eigenvalue problem.}
+\sect{2}{The least cost compatible with a finite list}
+\guide{Consider the first observer on page 1, who has no size bound. For each trial affinity $B$ we ask whether a finite motor could produce the given numbers. All the tests reduce to positivity of a matrix that depends linearly on $B$.}
 
 \lead{Step 1 \enspace Encode the observations}
 Specify a list $s_1,\ldots,s_p\ge0$ with $p\ge1$. Repeating a rate requests a new coefficient at that rate. A rate $r$ appearing $m_r$ times specifies the following exact population quantities.
@@ -147,7 +150,9 @@ Specify a list $s_1,\ldots,s_p\ge0$ with $p\ge1$. Repeating a rate requests a ne
 At a positive rate the given probabilities must be positive and sum to less than one. The first gives $\phi(r)$. Repetitions give successive Taylor coefficients, since $\Pr(C_r=j)=(-r)^j\phi^{(j)}(r)/j!$. At zero we know $\phi(0)=1$ for free. In either case we obtain the first $m_r$ coefficients of $f(s)/s$ about $r$. For example, the list $(0,r,r)$ specifies the mean and the probabilities of zero and one tick.
 
 \lead{Step 2 \enspace Form the matrices}
-Let $Q(x)=\prod_{i=1}^p(1+s_ix)$. For a function $h$ analytic near zero and the nodes with $h(0)=0$, define a linear functional $\B_h$ on polynomials of degree less than $p$ by prescribing its values on a basis.
+For a trial cost $B$, put $g_B=f^2+Bf$. At the true cost $A$ the square root at the critical point disappears from $g_A=(f+A/2)^2-A^2/4$. Section 6 shows that $g_A(s)/s$ is a positive mixture of kernels $(1+sx)^{-1}$. We now turn this positivity into a test on the supplied coefficients.
+
+Let $Q(x)=\prod_{i=1}^p(1+s_ix)$. For a function $h$ analytic near zero and the nodes with $h(0)=0$, define a linear functional $\B_h$ on polynomials of degree less than $p$ by its values on a basis.
 \begin{equation}
  \B_h\!\left(\frac{x^j Q(x)}{(1+rx)^{j+1}}\right)
  =\frac{(-1)^j}{j!}\left(\frac{\dd}{\dd s}\right)^{\!j}
@@ -178,7 +183,7 @@ The data are feasible exactly when $K(f)\succ0$. In that case the set of compati
 \end{equation}
 Both matrices are computed from observations. Only the largest generalized eigenvalue is needed. Indeed $K(g_B)=B K(f)-K(-f^2)$, so $B>A_{\min}$ is precisely strict positivity of this matrix for $B>0$. Section 7 proves necessity and constructs a realizing ring at every sufficiently large length, with identical rates and at most $\lfloor p/2\rfloor$ leaves per site. If $\mu=\E\tau$ is given, the infimum of the entropy production rate in units of $k_{\rm B}$ is $A_{\min}/\mu$.
 
-\lead{Moments}
+\lead{What the third moment adds}
 For $p$ moments alone let $A_p=A_{\min}$, $v=\mathrm{Var}(\tau)$ and $z=\kappa_3$. Then
 \begin{equation}
  A_2=\frac{2\mu^2}{v},\qquad A_3=\max\left\{\frac{2\mu^2}{v},\sqrt{\frac{12\mu^4}{2\mu z-3v^2}}\right\}.
@@ -192,6 +197,8 @@ To see where the two terms come from, use the first three coordinates of the fun
 \]
 For $\mu,v>0$ the third cumulant is feasible precisely when $2\mu z>3v^2$. It improves the thermodynamic uncertainty bound \cite{bs,gh} precisely when $z<3v^2/\mu$.
 
+For the motor on page 1, $\mu=3/8$, $v=15/256$ and $z=177/8192$. Formula \eqref{three} raises the lower endpoint from $4.8$ to $\sqrt{1728/43}\approx6.339247$. No matter how far this endpoint rises, every larger cost still has a finite realization.
+
 \lead{Two bounded observations}
 For two rates $r,cr$ with $r>0,c>1$, put $\alpha=f(r)$, $\beta=f(cr)$. Feasibility implies $\alpha<\beta<c\alpha$. The tests reduce to $g_B(r)<g_B(cr)<c g_B(r)$. Alternatively use one rate $r$ and record $p_j=\Pr(C_r=j)$ for $j=0,1$. Here $\delta=p_1/p_0=rf'(r)<\alpha$. The respective infima are
 \begin{equation}
@@ -201,8 +208,10 @@ For two rates $r,cr$ with $r>0,c>1$, put $\alpha=f(r)$, $\beta=f(cr)$. Feasibili
 \end{equation}
 The second follows from $0<rg_B'(r)<g_B(r)$. Both tend to $A_2$ as $r\downarrow0$.
 
-\sect{3}{How many exact observations determine the cost?}
-A length bound alone leaves the cost unbounded above. Now suppose $n\le m$ with $m\ge3$, and suppose the \emph{total} number of off-ring states in one period is at most $d\ge0$. A query adds one entry to the list in Section 2. It returns one exact population number. The protocol may choose its next rate as a deterministic function of earlier answers. A repeated node requests the next coefficient. The value $\phi(0)=1$ is free.
+\sect{3}{When do the measurements determine a single cost?}
+If the three sites on page 1 are the entire motor, four moments already determine the cost. A single possible side state raises the worst-case query count from four to seven. To explain this jump we distinguish the number of sites from the number of hidden states.
+
+Suppose $n\le m$ with $m\ge3$, and let $d\ge0$ bound the \emph{total} number of off-ring states per period. A query adds one entry to the list in Section 2. It returns one exact population number. The next rate may depend deterministically on earlier answers. A repeated node requests the next coefficient. The value $\phi(0)=1$ is free.
 
 \lead{Theorem 2 \enspace Finite reconstruction}
 The minimum worst-case number of queries to identify $A$ is
@@ -230,10 +239,10 @@ in reduced form. Thus $d$ counts the maximum number of surviving poles with mult
 \[
  \rho=-\Delta(1/\phi)/\Delta\phi .
 \]
-The denominator is nonzero. The mean value formula for repeated nodes gives sign $(-1)^{m+1}$ from $\phi^{(m+1)}$. For $D=1$ the polynomial $P$ has degree $n$ and leading coefficient $1/U$. A surviving pole invalidates the polynomial cancellation. For $m=3$, one side state raises the worst-case threshold from four to seven. Appendix A gives two four-state models with the same first six moments, distinct seventh moments and costs about $13.80546$ and $16.59623$.
+The denominator is nonzero. The mean value formula for repeated nodes gives sign $(-1)^{m+1}$ from $\phi^{(m+1)}$. For $D=1$ the polynomial $P$ has degree $n$ and leading coefficient $1/U$. A surviving pole invalidates the polynomial cancellation. For $m=3$, Appendix A gives two four-state models with the same first six moments, distinct seventh moments and costs about $13.80546$ and $16.59623$.
 
-\lead{Four moments and two costs}
-Here is a smaller example of why the prior matters. Four moments identify the cost of a bare three-site ring with forward and reverse rates $(9,1)$ among bare rings of length at most three. Keep three sites but change the rates to $(10611/1184,131/1184)$. Give each site two leaves with outward and return rates paired by the same sign,
+\lead{What goes wrong if we assume the ring is bare?}
+The bare reconstruction is unique in its own class. To see how it can mislead when side states are present, return to the ring of rates $(9,1)$. Keep three sites but change the rates to $(10611/1184,131/1184)$. Give each site two leaves with outward and return rates paired by the same sign,
 \[
  d_\pm=\frac{1845}{4847}\pm\frac{5634\sqrt{13}}{63011},
  \qquad h_\pm=\frac{768\pm64\sqrt{13}}{131}.
@@ -249,26 +258,65 @@ Indeed in \eqref{trap} the modified $D_i(s)/(u_i+w_{i-1})$ is
 \]
 This function first reaches $9/41$ at $s=-4$ as $s$ decreases from zero. Expanding \eqref{hom} gives the displayed moments. The bare-ring formula returns $\rho=1/729$ for both lists. In the second system the true ratio is $(131/10611)^3=1/531441$. Thus the cost doubles from $6\log3$ to $12\log3$.
 
-\sect{4}{A nearly exact lower bound can coexist with twice the cost}
-Return to the bare three-site ring of rates $9,1$ in Section~3. Its affinity is $A=6\log3$, its tail rate is $\lambda=4$, and
+\sect{4}{An exact lower bound can leave the cost unbounded above}
+We now give the second observer the ring length but allow arbitrary finite side networks. For the reference motor of rates $(9,1)$, the cost is $A_0=6\log3$, the tail rate is $\lambda=4$ and
 \begin{equation}
  \phi(s)=\left(\frac{s+10-\sqrt{(s+4)(s+16)}}{2}\right)^3 .
  \label{original}
 \end{equation}
-Eight exact moments bring the unrestricted lower endpoint within $3\cdot10^{-6}$ of the true cost. The entries below are rounded.
+\lead{What eight moments buy}
+With no size information, the first eight moments bring the lower endpoint within $3\cdot10^{-6}$ of the true cost. The entries below are rounded.
 \[
 \begin{array}{c|rrrr|r}
  p&2&3&4&8&\text{true }A\\ \hline
  A_p&4.800000&6.339247&6.557256&6.591671&6.591674
 \end{array}
 \]
-A second model can match all eight moments, the length and the tail rate, yet have \emph{twice} the affinity. It needs only four leaves per site. To match two moments, one leaf per site suffices. For example, use ring rates $(2349/272,29/272)$ and leaf rates $144/493$ outward and $128/29$ back. Both models have mean $3/8$ and variance $15/256$. Their critical exponential moments are $27$ and $729$.
+\lead{What the ring length buys}
+If the ring has three sites, just the mean and variance force $B\ge A_0$ for every compatible cost $B$. Indeed Section 11 gives
+\[
+  \coth(B/6)\le\frac{3v}{\mu^2}
+   =\frac{3(15/256)}{(3/8)^2}=\frac54=\coth(\log3).
+\]
+Since $\coth$ is decreasing on $(0,\infty)$ and the reference motor attains equality, we have found the smallest possible cost exactly. Can additional moments exclude twice that cost?
+
+\lead{How the motor can spend the same time at twice the cost}
+Start with just the mean and variance. Change the forward and reverse rates to $(2349/272,29/272)$ and give each site one leaf with rates $144/493$ out and $128/29$ back. The ring rate ratio rises from $9$ to $81$, doubling the affinity. The more strongly biased motor makes fewer backward steps. It also waits longer between ring jumps.
+
+Let $K$ count the ring jumps in a turn and $W$ be the time to the next ring jump, including excursions. In both homogeneous models, the successive waits are independent copies of $W$, independent of the jump directions. Thus
+\[
+ \E\tau=\E K\,\E W,\qquad
+ \mathrm{Var}(\tau)=\E K\,\mathrm{Var}(W)+\mathrm{Var}(K)(\E W)^2.
+\]
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Motor & $\E K$ & $\E W$ & $\E\tau$ & $\mathrm{Var}(\tau)$ & Affinity\\
+\midrule
+Bare ring           & $15/4$   & $1/10$ & $3/8$ & $15/256$ & $6\log 3$\\
+One leaf per site   & $123/40$ & $5/41$ & $3/8$ & $15/256$ & $12\log 3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the check, let $u,w$ be the ring rates and $b,h$ the outward and return rates of a leaf. Set $b=0$ for the bare ring, $c=u+w$ and $j=(u-w)/c$. The first two derivatives of the generating function of $K$ and the transform of $W$ give
+\[
+ \E K=\frac3j,\quad \mathrm{Var}(K)=\frac{3(1-j^2)}{j^3},\qquad
+ \E W=\frac{1+b/h}{c},\quad
+ \mathrm{Var}(W)=(\E W)^2+\frac{2b}{ch^2}.
+\]
+Indeed the one-site passage count has generating function $q=z[(1+j)+(1-j)q^2]/2$, so $\E z^K=q^3$. Section 5 gives $\E e^{-sW}=c/(c+s+bs/(s+h))$.
+
+To match eight moments, a different construction uses four leaves per site. Both constructions also preserve $\lambda=4$. Their critical moment is $729$, whereas the original motor gives $27$.
 
 \needspace{16\baselineskip}\begin{center}
 \includegraphics[width=\linewidth]{figures/cost.pdf}
 \end{center}
 \vspace{-7pt}
-{\small\noindent\textbf{Figure 1.} \textbf{a} Relative shortfall of the sharp moment bound and of the single-coefficient bound in Section~12. \textbf{b} The three upper curves match the indicated number of moments and have affinity $2A$. All have the same tail rate as the original ring. The discrepancy moves toward $t=\lambda$ as more data are matched. Each horizontal unit reduces $\lambda-t$ tenfold. Section~14 gives the construction.\par}
+{\small\noindent\textbf{Figure 1.} \textbf{a} With unknown network size, the sharp lower endpoint approaches the true affinity faster than the single-coefficient bound of Section 12. \textbf{b} Three motors at twice the affinity match 2, 6 or 16 moments of the original. Each horizontal unit divides $\lambda-t$ by ten. The curves separate near the edge, where \eqref{edge} reads off the cost. Section 14 gives the construction.\par}
+
+\needspace{20\baselineskip}
+\lead{Can sufficiently precise timing separate the motors?}
+Matching moments leaves open the possibility that other features of the law easily separate the two costs. The next result addresses even this possibility. We can match the chosen statistics exactly and make the entire timing laws arbitrarily close in total variation.
 
 \lead{Theorem 3 \enspace Matching finite data while changing the cost}
 Let $\mathsf P$ be the law of a finite model in Section~1 with parameters $(n,A,\lambda)$. Fix any finite list of its data from Section~2. A sequence of finite models with ring length $N$ and affinity $B$ can match the data and $\lambda$ exactly while its laws $\mathsf P_j$ converge weakly to $\mathsf P$ if and only if
@@ -284,10 +332,22 @@ One can achieve, simultaneously for every nonnegative locally bounded measurable
 \end{equation}
 Here $|\dd\mathsf P_j-\dd\mathsf P|$ is the full variation measure. In particular the first convergence includes total variation and all subcritical exponential weights. For $B>A$, matching just the $p$ observations and $\lambda$ takes exactly $\lceil p/2\rceil$ leaves per site in the smallest realization with identical stars at all $N$ sites. Increasing their number allows the convergence above.
 
-Taking $N=n$ and any $B>A$ separates two claims. The full law identifies $A$ by \eqref{edge}. Yet higher-cost laws can approximate it in total variation and preserve every entry of a specified finite list. Consequently, when the number of side states is unrestricted, a uniform upper confidence limit must usually be infinite even if $n$ and $\lambda$ are known. Section 17 makes this precise.
-\partline{II}{From the timing law to a sharp lower bound}
-\sect{5}{The spectral identity and the tail}
-We first replace each side network by a site-dependent waiting time. At site $i$ write $c_i=u_i+w_{i-1}$ and $p_i^+=u_i/c_i$. The two ring exits have a constant hazard ratio whenever they are available. The next ring direction is therefore independent of the waiting time, including all intervening side excursions. Its waiting-time transform is $c_i/D_i(s)$ with
+\lead{The answer for the three observers}
+Apply Theorem 3 with $N=n=3$. For the reference motor and every finite $p\ge2$,
+\[
+ \boxed{\ \{B:\text{same first $p$ moments, three ring sites, }\lambda=4\}
+   =[A_0,\infty).\ }
+\]
+The variance inequality gives the left endpoint. Theorem 3 supplies every higher cost. Dropping the tail-rate constraint leaves this interval unchanged. The first observer, who has no size information, obtains the open interval in Theorem 1. The third observer excludes side states, so Theorem 2 gives a singleton for $p\ge4$.
+
+The competitor can change as $p$ increases. A single finite competitor that matches \emph{every} moment must have the same timing law and hence the same cost. We will see why more hidden states are needed to keep a different cost compatible with a longer record.
+
+\lead{Why the critical moment matters}
+For the doubled-cost example, the second limit in \eqref{critical} is $729-27=702$. The first limit says that the discrepancy tends to zero with any fixed weight $e^{t\tau}$ for $t<4$. Thus the disagreement survives at precisely the weight that gives the cost. We next derive that identity from the dynamics.
+\partline{II}{Where the timing law records dissipation}
+\sect{5}{The full law distinguishes the two motors}
+\guide{In Section 4, $M(4)$ changed from 27 to 729 although the tail rate stayed fixed. We derive the identity behind this separation. First we remove the side states while retaining their effect on the waiting time.}
+At site $i$ write $c_i=u_i+w_{i-1}$ and $p_i^+=u_i/c_i$. The two ring exits have a constant hazard ratio whenever they are available. The next ring direction is therefore independent of the waiting time, including all intervening side excursions. Its waiting-time transform is $c_i/D_i(s)$ with
 \begin{equation}
  D_i(s)=c_i+s+\sum_j d_{ij}\frac{s}{s+h_{ij}},\qquad d_{ij},h_{ij}>0 .
  \label{trap}
@@ -328,7 +388,7 @@ Now $F(-\lambda)=1$, so $L(\lambda)=a$ by monotone convergence. At infinity $F(s
 Finally $S(t)=\Pr(\tau>t)$ satisfies $S(t+v)\ge c S(t)S(v)$ with $c=(\min_i(1-p_i^+))^n$. On survival at $t$, require the next $n$ ring jumps to go backward. At least one fresh period is then needed. Superadditivity of $\log(cS)$ and integration against exponentials give $-\lim_{t\to\infty}t^{-1}\log S(t)=\lambda$.
 
 \sect{6}{Why the quadratic transform removes the edge}
-\guide{Write $\Omega=A/2+f$. Then $g_A=\Omega^2-(A/2)^2$. At the first edge $\Omega$ vanishes like a square root. Squaring removes that singularity. The argument below also proves the positivity needed in Section 2.}
+\guide{The edge identity evaluates an exponential moment to which extremely long turns contribute. How can ordinary moments at zero give rigorous information about that edge? At the true cost $A$, the function $g_A=(A/2+f)^2-A^2/4$ continues through the first singularity. The positivity proved below lets us detect this cancellation from a finite list.}
 Call $h$ a complete Bernstein function vanishing at zero if
 \begin{equation}
  h(s)=s\int_{[0,\infty)}\frac{\rho_h(\dd x)}{1+sx},\qquad
@@ -383,7 +443,7 @@ Indeed the single-step transform $m$ satisfies $Hm=p_++(1-p_+)m^2$ with $p_+/(1-
 Any finitely supported positive measure $\rho$ in \eqref{cb} with mass $\rho_0>0$ at zero realizes $H=1+h$ with finite stars. Set $c=1/\rho_0$, split it into forward and backward rates in ratio $e^{B/N}$, and give each positive atom $x$ of mass $w$ a leaf with rates $cw/x$ out and $1/x$ back. The zero atom supplies the linear term in \eqref{trap}. Conversely \eqref{trap} gives this representation for every homogeneous star. Homogeneity means identical sites and attachments.
 
 \sect{7}{Why every cost above the bound is attainable}
-\guide{For necessity we turn the two matrices into integrals of squares. For sufficiency we reverse the procedure. Quadrature gives a finite set of atoms and the construction in Section 6 turns them into physical rates.}
+\guide{The mixture representation explains why a real motor must pass the matrix test. To show the bound is sharp, we need the reverse implication. We turn the positive matrices into a finite set of atoms and each positive atom into a physical leaf.}
 If $h$ has representation \eqref{cb} with compact support, differentiation in \eqref{basis} gives
 \begin{equation}
  \B_h(P)=\int P(x)\,\frac{\rho_h(\dd x)}{Q(x)} .
@@ -423,14 +483,16 @@ At fixed $B>0$, a probability law on $[0,\infty)$ belongs to the weak closure ov
 
 Equivalently the time has the law of $S_T$ for an independent subordinator $S$ of exponent $g_B$ and the time $T$ for Brownian motion of drift $B$ and variance rate $2$ to hit $1$. The transform of $T$ at $q$ is $\exp(B/2-\sqrt{B^2/4+q})$ by the exponential martingale.
 
-\lead{Identification}
+\lead{Why the test has only a lower endpoint}
 For the true finite model, $g_B$ satisfies \eqref{cb} exactly for $B\ge A$. Indeed $g_B=g_A+(B-A)f$. For $B<A$, $g_B'(-t)=(B-2L(t))L'(t)<0$ near $\lambda$ by \eqref{edge}, contradicting monotonicity on $(-\lambda,0)$ under \eqref{cb} and inversion.
+
+Thus even if we apply the positivity test to the full function, it admits every $B\ge A$. It describes a closure of laws. Exact equality with the law of a \emph{finite} network imposes the additional edge identity \eqref{edge}. Section 14 will make this distinction explicit at fixed ring length.
 
 \lead{Grouping turns}
 Recording every $k$th net turn replaces $f$ by $kf$. For the same rate list the two matrices in \eqref{minimum} scale by $k^2$ and $k$, so the infimum per recorded group scales by $k$. The rate bound $A_{\min}/\mu$ is invariant. Repeating a realizing ring $k$ times proves sharpness even for a fixed grouping. This requires independent identical turns and a fixed integer $k$.
-\partline{III}{How many exact observations are necessary?}
+\partline{III}{When a bound on hidden states restores uniqueness}
 \sect{8}{Reconstruction when the number of side states is bounded}
-\guide{The proof of Theorem 2 has two directions. This section gives a protocol that succeeds. Sections 9--10 construct pairs of physical models that defeat any shorter deterministic protocol.}
+\guide{The construction in Section 7 can use ever larger networks. A bound on their size changes the inverse problem. With such a bound a rational function has only finitely many coefficients to determine. We first prove sufficiency in Theorem 2, then construct pairs that defeat any shorter deterministic protocol.}
 In \eqref{identity} the rational function $2e^{-a}F$ is exactly $R_\rho$ in \eqref{ratio}. Each $D_i$ has at most as many simple poles as its local side states. Multilinearity bounds the denominator degree by their total count, and growth at infinity gives the degree difference $n$. All poles are negative. We may normalize $D(0)=1$. Moreover $P$ and $D$ have nonnegative coefficients. To see this for $P$, restore the eliminated side blocks in \eqref{identity} and take $\theta=\pi/2$ in the symmetrized matrix. Up to a positive factor the numerator before cancellation is the characteristic determinant $\det(sI+J)$ of a positive definite Hermitian matrix $J$. The side determinant has the same property. Cancelling common negative roots preserves coefficient positivity.
 
 The reduced denominator counts the pole orders left after any cancellations. For example, arbitrarily many leaves with the same return rate at one site contribute at most one. The leading term of $R_\rho$ is $s^n/U$. Also $\phi$ cannot be rational by the square root in \eqref{branch}. Consequently two different $\rho$ cannot give the same law, since subtracting the two identities would make $\phi$ rational. This extends the polynomial argument of \cite[Proposition 4.2]{edge478}.
@@ -467,7 +529,7 @@ For each pair of distinct surviving root functions the coincidence set is discre
 Analyticity permits rational frequencies. Enumerate them and use the first fresh one separating two maximal-rank candidates, or all candidates if finite. These tests are polynomial conditions with real quantifiers, so real quantifier elimination suffices with exact inputs. No conditioning guarantee is implied.
 
 \lead{A fixed design \enspace A useful linear uniqueness test}
-Here is a form of the $2k$ bound that will also work with noisy data. Take $2k$ entries and include the free value at zero. Suppose $X,Y$ are polynomials with $\deg X\le k$ and $\deg Y\le d$, and that $X+DY\phi$ vanishes to all prescribed orders. Then
+The same polynomial argument will also quantify the hidden states needed to keep two costs compatible in Section 14. Take $2k$ entries and include the free value at zero. Suppose $X,Y$ are polynomials with $\deg X\le k$ and $\deg Y\le d$, and that $X+DY\phi$ vanishes to all prescribed orders. Then
 \[
                    \rho X^2+PXY+D^2Y^2
 \]
@@ -593,7 +655,7 @@ Only now is the last rate chosen. The first $k$ answers are identical along the 
 The denominator has constant nonzero sign. The last test gives opposite signs for the numerator at the two ends, up to a common orientation since $\dd v/\dd\alpha>0$. A continuous injective real function on an interval would be strictly monotone. Thus two parameters give the same last answer. Their moving poles are distinct and have nonzero coefficients. Their rational functions differ, so their costs must differ by the known-cost uniqueness in Section 8. \qed
 
 \sect{11}{When only the ring length is bounded}
-\guide{Fix a length ceiling $N$ but drop the bound on side states. The finite data again give a lower endpoint. Here the endpoint may be attained, so it needs a separate test.}
+\guide{Suppose an independent experiment determines the length but leaves the number of side states unknown. This is the second observer on page 1. Unlike the open interval of Theorem 1, the compatible half-line can now include its lower endpoint.}
 For a trial cost $B>0$, use the entries of Section 2 to form
 \[
  C=K(\cosh(f/N)-1),\qquad S=K(\sinh(f/N)),\qquad
@@ -635,9 +697,15 @@ With $2l+2$ entries only the endpoint can fit and the null polynomial fixes the 
 
 \lead{Removing the length bound}
 The feasible sets increase with $N$. Their infima decrease to \eqref{minimum} by Section~7. In particular two moments at fixed $N$ give $v\ge(\mu^2/N)\coth(B/(2N))$ by the first two coefficients of $H_{N,B}$. Equality is possible at finite $N$. The unrestricted infimum $2\mu^2/v$ is always strict.
-\partline{IV}{Recovery from longer lists and richer models}
+
+For the inequality, expand $H_{N,B}-1$ at zero. Its first derivative is $\mu\tanh(B/(2N))/N$ and its second derivative is
+\[
+ H_{N,B}''(0)=\mu^2/N^2-(v/N)\tanh(B/(2N)).
+\]
+The representation \eqref{cb} forces this second derivative to be nonpositive. For the reference motor it vanishes at $N=3$, $B=A_0$. At a larger $B$ it becomes strictly negative, leaving room for positive atoms and hence reversible excursions.
+\partline{IV}{Why a longer record can still leave ambiguity}
 \sect{12}{Which lists recover the true affinity?}
-\guide{Here the network is finite but its size is unknown. The question is whether the \emph{lower endpoints} computed from longer prefixes converge. The answer can differ from uniqueness given an entire infinite list.}
+\guide{Fix a finite motor but allow networks of any finite size when computing each lower endpoint. Two questions arise. Does the endpoint approach the true cost? Can a larger cost survive every finite test? The answers can both be yes.}
 Write $\nu=\rho_f$, $\eta=\rho_{g_A}$ and use primes for their densities where defined. Their right support endpoints are $R=1/\lambda$ and $S=1/\Lambda<R$, where $\Lambda$ is the Taylor radius of $AL-L^2$. Thus the measure for $g_A$ stops before the measure for $f$. This separation controls the rate at which the sharp bound improves. The coefficient identities are
 \begin{equation}
  [t^p]L=\int x^{p-1}\nu(\dd x),\qquad
@@ -679,7 +747,18 @@ For $s_i=i^\gamma/R$ with $\gamma>0$, recovery holds exactly for $\gamma\le2$. A
   \phi(4i^3),\ 1\le i\le p&0.182286&0.111674&0.077102
  \end{array}
 \]
-\lead{Uniqueness of the infinite record}
+
+\lead{Every finite list versus a single motor}
+For the first $p$ moments of a finite target of length $n$, tail rate $\lambda$ and affinity $A$, let $\mathcal S_p$ be the compatible affinities among finite networks with that same $n$ and $\lambda$. Let $\mathcal S_{\rm all}$ require one such network to match all moments at once. Then
+\[
+ \boxed{\qquad \bigcap_{p\ge1}\mathcal S_p=[A,\infty),
+       \qquad \mathcal S_{\rm all}=\{A\}.\qquad}
+\]
+Indeed Theorem 3 puts every $B\ge A$ in each $\mathcal S_p$. The unrestricted lower endpoint tends to $A$ by Theorem 4, excluding every $B<A$ eventually. In contrast, equality of all moments gives equality of the moment generating functions near zero, since $\lambda>0$. The law is then unique and \eqref{edge} gives its cost.
+
+For example, for each $p$ a different three-site motor can imitate the first $p$ moments of the reference law at cost $2A_0$. No finite motor at cost $2A_0$ can do this for all $p$. Section 14 quantifies how the size must grow.
+
+\lead{A different issue for widely spaced clocks}
 Even for $\gamma>2$, the \emph{entire} sequence determines the finite-model law. By \eqref{identity},
 $\phi(s)=e^a/(F(s)+\sqrt{F(s)^2-1})$ is analytic in $1/s$ near infinity since $F$ is rational with a pole there. The identity theorem applies. Yet for $\gamma>2$ the prefix bounds converge to $A_\infty<A$. By Theorem~1 any fixed $B\in(A_\infty,A)$ fits every finite prefix through networks that can vary with the prefix.
 
@@ -755,7 +834,7 @@ Indeed $y_0<1$ gives a strict inequality at $b=q$. Since $(1+q\xi_i)/(1+b\xi_i)\
 If \eqref{series} fails, choose $0<b<S/(4R)$ small enough that $\nu'\le\eta'$ on $(0,4b]$ and the converse applies, by Section~6. There is no atom at zero, so the $\widehat\nu$ integral in \eqref{gap} over $|y|\le2\sqrt b$ is at most one. On $2\sqrt b\le |y|\le1$ the converse bounds $|P|/\sqrt Q$ uniformly since $I_b(1)\lesssim_b\sum_i(1+\xi_i)^{-1/2}<\infty$. Also $\nu$ has finite mass $f'(0)$. Thus the gap stays positive. Divergence gives recovery by \eqref{speed} with $q=S/R$. \qed
 
 \sect{14}{How reversible side states hide additional dissipation}
-\guide{Proof of Theorem 3. We first locate an extra mass at the edge of a representing measure. Finite observations cannot see it. We then move it to interior nodes by quadrature, preserving the observations and the edge.}
+\guide{We now prove Theorem 3. To increase the affinity while keeping the timing data fixed, we need to change a critical exponential moment. An extra mass at the edge of a representing measure accounts for the difference. We then replace that measure by finitely many atoms and count the required side states.}
 \lead{Necessary conditions} For weak convergence at fixed $(N,B)$, the functions $g_B$ and $H_{N,B}-1$ of the limiting law must satisfy \eqref{cb} by closure. The full-transform criterion in Section~7 forces $B\ge A$. The second function grows as a positive constant times $s^{n/N}$ and can grow at most linearly by \eqref{cb}. Thus $N\ge n$.
 
 \lead{One invisible atom}
@@ -778,7 +857,7 @@ The total mass is $(1-h)/\lambda$. At every $s>-\lambda$ we have
                   H(s)=1+s\int\frac{1-\lambda x}{1+sx}\,\sigma(\dd x).
  \label{hidden}
 \end{equation}
-At $x=R$ the integrand vanishes for $s>-\lambda$. At $s=-\lambda$ it is undefined there. Quadrature moves the mass below $R$ while preserving the finite constraints.
+At $x=R$ the numerator vanishes for every $s>-\lambda$, while at $s=-\lambda$ the fraction becomes $0/0$. This is where the critical moment can change without changing the given coefficients. The extra atom is a device for constructing the measure. The finite motor will have all its positive nodes strictly below $R$.
 
 \lead{Exact finite realizations}
 The prescribed coefficients of $H$ and the mass of $\sigma$ determine the moments of $\sigma/Q$ through degree $p$. Indeed the test polynomials are $Q$ and $(1-\lambda x)$ times the basis in \eqref{basis}. They are independent since $Q(R)>0$.
@@ -805,8 +884,23 @@ At the critical weight, $\mathsf P_j\wedge\mathsf P$ converges to $\mathsf P$ in
 \]
 Integrating at the critical weight leaves $e^{B/2}+e^{A/2}-2e^{A/2}$ in the limit, as claimed in \eqref{critical}. \qed
 
+\lead{How many side states must a higher-cost motor use?}
+Fix a target of length $n$ with reduced denominator degree $r$ in \eqref{ratio}. Fix $B>A$ and any list of $p$ entries. Write $d_p(B)$ for the minimum \emph{total} number of side states of a finite competitor with the same $n$, the same $\lambda$, the specified entries and cost $B$. The placement and kinetics of its side networks are unrestricted. Then
+\[
+ \boxed{\quad
+ \max\{0,\lfloor p/2\rfloor+1-n-r\}
+ \ \le\ d_p(B)\ \le\ n\lceil p/2\rceil .\quad}
+\]
+The upper bound is the construction above. For the lower bound compare the two rational functions as in Section 8, writing $\bar r$ for the competitor's reduced denominator degree. With $X=\bar P D-P\bar D$ and $Y=(\rho-\bar\rho)\bar D$, we have $\deg X\le n+r+\bar r$ and $Y\ne0$. The polynomial
+\[
+                 \rho X^2+PXY+D^2Y^2
+\]
+has at least $p+1$ zeros counted with multiplicity, including the free value at zero. It cannot vanish identically, since that would give a rational root of the quadratic for $\phi$. Its degree is at most $2(n+r+\bar r)$. Thus $p+1\le2(n+r+\bar r)$, and the number of side states is at least $\bar r$. This proves the bound. \qed
+
+For fixed target and length, the minimum grows linearly in the number of matched entries. The exact count $\lceil p/2\rceil$ \emph{per site} above applies to identical stars. The two-sided bound here allows unequal sites and does not assert an exact minimum for that larger class.
+
 \sect{15}{When even the full law can leave the affinity undetermined}
-\guide{We now enlarge the model. Finite mixtures reproduce the previous class. Allowing an infinite mixture can turn approximation at a higher cost into exact equality of laws.}
+\guide{The higher-cost competitors of Section 14 require more and more side states as the list grows. What if we allow their limiting waiting-time distribution as part of the model? In that larger class a single motor can reproduce the complete law at a higher cost.}
 At each visit to site $i$, draw a fresh scale $Y_i\in(0,\infty)$, wait an exponential time of that mean, and jump independently with probabilities $p_i^\pm>0$. Write $\psi_i(s)=\E(1+sY_i)^{-1}$. We keep the cycle affinity $A=\sum_i\log(p_i^+/p_i^-)>0$. Waiting factors at internal visits cancel on reversal \cite{ertel}. The rate interpretation requires a finite mean. We infer this cycle affinity, which may omit dissipation in an unobserved implementation.
 
 \lead{Finite mixtures}
@@ -838,12 +932,15 @@ For a finite target, \eqref{strip} suffices at $(n,A)$. The real part tends to $
 
 Finally $f,g_B$ satisfy \eqref{cb} by \eqref{rectangle2}. Both diverge and grow at most as $O(\log^2 s)$ since a forward path with bounded scales has positive probability. Their measures therefore have infinite support. Formula \eqref{modified} still holds by differentiation, using monotone limits at zero for the specified moments. Strict positivity follows, and the finite constructions already give sufficiency. \qed
 
+For the moment experiment of Section 12, allowing arbitrary exponential mixtures changes $\mathcal S_{\rm all}$ from $\{A\}$ to $[A,\infty)$. All moments still determine the same timing law. Theorem 5 changes which physical descriptions of that law are admitted.
+
 \lead{What a single clock recovers}
 Put $B_*=-2\inf_{\Im s>0}\Re f(s)\ge0$. At one positive rate, \eqref{minimum} tends to $B_*$ as the count prefix grows. Indeed every $B>B_*$ is feasible at the original length by \eqref{rectangle2}.
 
 If the limit were smaller, fix a positive $B<B_*$ above that limit. Finite realizations at $B$ match increasingly many derivatives at the clock rate. Their transforms, bounded by one on $\Re s>0$, converge along a subsequence to $\phi$ by normality and analytic uniqueness. Closure gives \eqref{cb} for $g_B$, impossible since $\Im g_B=(B+2\Re f)\Im f$.
 
-\sect{16}{Passive states change the fluctuation bounds}
+\sect{16}{What fluctuation bounds survive reversible delays?}
+The same freedom that lets one motor mimic another also limits inference from a few cumulants. We can reverse the problem in Section 2. Fix the affinity, mean and variance, and ask how small the higher cumulants can be. The answer gives a direct test of what the bare-ring assumption contributes.
 The sharp bounds for bare rings \cite{ly,edge477} use the absence of side excursions. We now derive the joint lower envelope when such excursions are allowed. Use the normalization of \cite{wb,ly} and the Catalan numbers $C_i$,
 \[
  x=\frac{Av}{2\mu^2}>1,\qquad
@@ -901,15 +998,17 @@ These infima ($3.722419\ldots$ and $22.5$) occur in the envelope at $x=\sqrt3$ a
 Any nonzero finite nonnegative combination of the bounds has a unique minimum on $x>1$. Indeed the sum in \eqref{catenv} is $\sum_{i=0}^{j-1}\binom{j-1}i r_i x^{j-1-i}$ where $\sum r_i z^i=(1-\sqrt{(1-3z)/(1+z)})/(2z)$ by the binomial transform. Differentiating gives $r_0=1,r_1=0$ and $(i+1)r_i=(i-1)(2r_{i-1}+3r_{i-2})$. Thus $P_j$ is strictly convex in $\log x$, diverges at infinity and has negative derivative at one since $(j-1)C_{j-2}<jC_{j-1}/2$.
 
 \lead{A six-state example below both bare-ring bounds}
-The bare-ring infima are about $3.909729$ and $25.09134$ \cite{ly}. See also \cite{edge477} for skewness. Add one leaf per site to \eqref{original}, at rates $39$ out and $1$ back. Equation \eqref{hom} gives $(\mu,v,\kappa_3,\kappa_4)=(15,123,2019,53631)$, hence $(\mathcal C_3,\mathcal C_4)\simeq(3.79994,23.36691)$. Both bare-ring bounds fail without changing the affinity.
+The bare-ring infima are about $3.909729$ and $25.09134$ \cite{ly}. See also \cite{edge477} for skewness. Add one leaf per site to \eqref{original}, at rates $39$ out and $1$ back. Equation \eqref{hom} gives $(\mu,v,\kappa_3,\kappa_4)=(15,123,2019,53631)$, hence $(\mathcal C_3,\mathcal C_4)\simeq(3.79994,23.36691)$. Both bare-ring bounds fail without changing the affinity. Thus a violation of these bare-ring bounds can arise from passive waiting alone. The example requires no additional driven cycle.
 \par\bigskip\needspace{14\baselineskip}\phantomsection\pdfbookmark[0]{What a finite sample can establish}{partV}
 \noindent{\sffamily\small\bfseries\color{sea}PART V\hspace{1em}WHAT A FINITE SAMPLE CAN ESTABLISH\par}
 \sect{17}{From a sample of turns to a confidence bound}
-\guide{We now observe $\ell$ independent completed turns. The entries in Section 2 must be estimated. Throughout Sections 17--20 the number of side states is unrestricted. The companion note studies how a known degree bound changes the conclusion.}
+\guide{The measurements in the preceding sections were exact population quantities. In the laboratory the observer has $\ell$ independent completed turns. We keep the number of side states unrestricted. Theorem 3 then has a direct implication for any claim of confidence about the cost.}
 \lead{Upper limits}
 Allow unrestricted side networks and fix $0<\delta<1$. Any uniformly valid upper limit $U_\ell$ for $A$ at confidence $1-\delta$ from $\ell$ independent periods is infinite with probability at least $1-\delta$ at every finite model, even given $n,\lambda$ and finite data from Section~2.
 
 To prove this, apply coverage at each $B>A$ in Theorem~3. Product laws converge in variation, giving $\Pr_{\mathsf P}(U_\ell\ge B)\ge1-\delta$. Send $B$ to infinity. With arbitrary mixtures the same conclusion follows directly from Theorem~5.
+
+The contrast with the exact identity $A=2\log M(\lambda)$ is sharp. Even if the observer knows where the exponential moment becomes critical, a finite sample may fail to register the rare long turns that change its value. We therefore seek a lower limit that remains valid whenever the observer decides to stop.
 
 \lead{Two observation protocols}
 Fix one rate $r>0$. For each turn record $Z_j=\mathbf1_{\{C_r=j\}}$ or, if time itself is observed, use
@@ -955,7 +1054,7 @@ Both lower sequences converge almost surely to $B_*$, equal to $A$ for finite ne
 Consider Erlang waits of shape eight with means $1/10$ and $2$, mixed in proportions $1/4,3/4$. They have $\mu=61/40$, $v=3367/3200$ and $z=4961/64000>0$, yet $2\mu z<3v^2$. For a rate-one counter, the first three probabilities rounded to counts out of $10^6$ give $(352179,223682,182436)$. At $\epsilon=0.05$, the third prefix fails the $X^+$ test. The counts here are deterministic.
 
 \sect{18}{Why equally wide probability intervals lose information}
-Return to the three-site ring in \eqref{original}. Take $r=4$, $\ell=10^4$ and $\delta=0.05$. Eight exact probabilities give $A_{\min}\simeq6.591552$, close to the true $6\log3$. With sampled counts, wide boxes can still contain a much cheaper model. We first quantify this loss, then exploit dependence between the bins.
+Take the reference motor \eqref{original} with $r=4$, $\ell=10^4$ and $\delta=0.05$. Eight exact count probabilities give $A_{\min}\simeq6.591552$ against $A_0=6\log3$. These are clock probabilities, distinct from the eight moments on page 1. What survives if we have to estimate the probabilities from the sample? A wide box can still contain a much cheaper model. We first quantify this loss and then exploit dependence between bins.
 
 \lead{A limitation of equal-width intervals}
 Let $N_j$ count turns with $j$ ticks. For the first $m$ categories the Hoeffding box \cite{hoeff} uses radius
@@ -1069,7 +1168,7 @@ The loss from replacing the three probabilities by the two summaries $x,w$ can b
 This explains both the rate choice and its sensitivity. Fixed positive shifts in \eqref{bet} can leave a Jensen gap even with unlimited data. Consistency comes from retaining the growing matrix prefixes.
 
 \sect{20}{Five procedures on the same simulated turns}
-In \eqref{original}, we simulated the jump count $K$ needed to advance three sites with forward probability $0.9$, then drew a gamma time of shape $K$ and rate $10$. Each of 256 independent streams supplies both exact times and Poisson counts at $r=4$. We compare five procedures, each calibrated at $95\%$ simultaneously over time.
+We return to the motor on page 1, this time with only simulated observations. We generated the jump count $K$ needed to advance three sites with forward probability $0.9$, then drew a gamma time of shape $K$ and rate $10$. Each of 256 independent streams supplies both exact durations and Poisson counts at $r=4$. We compare five procedures, each calibrated at $95\%$ simultaneously over time.
 
 \needspace{16\baselineskip}\begin{center}
  \includegraphics[width=\linewidth]{figures/sampling.pdf}
@@ -1106,14 +1205,14 @@ In the independent panel \textbf{b}, the joint median falls from $5.12$ at $r=4$
 On the pilot, we solve $3\bar Z_2=2\bar Z_1$ by doubling and bisection, starting at the reciprocal pilot mean. For positive times the sign is negative at small rates and positive at large rates. The median selected rate was $4.19$. The held-out median was $5.41$, with 251 of 256 limits above $4.8$. Scanning rates on the inference data and reporting the best of the points in panel \textbf{b} would require simultaneous calibration across rates.
 
 \lead{Interpretation}
-The benchmark $4.8$ is computed with the exact mean and variance. The experiment compares a confidence limit with this population reference. No claim about the relative coverage or power of two finite-sample estimators follows. The gain from timing requires resolved durations. With ticks alone, even the improved median stays below $4.8$ throughout panel \textbf{a}.
+The three numbers $4.8$, $5.13$ and $6.591674$ answer different questions. The first is the unrestricted lower endpoint from the exact mean and variance. The second is a median lower confidence limit from $100{,}000$ simulated turns using resolved durations. The third is the generating affinity. Passing the first benchmark does not compare the coverage of two estimators. With only the pulse counts, even the improved median stays below $4.8$ throughout panel \textbf{a}.
 
 \lead{Reproducibility}
 The ancillary programs regenerate both figures. They also supply separate calculations with outward rounding and rational matrix tests. The four files in \texttt{data/} contain stream-level values and summaries for both panels. The Monte Carlo points illustrate finite experiments. The coverage statements follow from the preceding inequalities.
 \par\bigskip\needspace{16\baselineskip}\phantomsection\pdfbookmark[0]{What the tail adds}{partVI}
 \noindent{\sffamily\small\bfseries\color{sea}PART VI\hspace{1em}WHAT THE TAIL ADDS\par}
-\sect{21}{When does the spectral edge identify the cost?}
-\guide{There are three different pieces of information. The location $\lambda$ fixes a tail rate. The value $M(\lambda)$ gives the critical exponential moment. The next singularity tells us whether the square root was removed. Keeping them distinct resolves the apparent conflict between Sections 4 and 15.}
+\sect{21}{What does knowing the tail add?}
+\guide{The reference motors in Section 4 agree on the tail decay rate $4$ but have critical moments $27$ and $729$. Here we separate what follows from the rate alone, what requires the critical moment, and what changes if the waiting-time law may be an infinite mixture.}
 \lead{One law, two costs}
 Take \eqref{original} and set $N=3$, $B=2A$. Equation \eqref{positive} gives
 \[
@@ -1156,6 +1255,7 @@ Conversely replace $g_B,B^2/4$ by $2N^2(H_{N,B}-1),2N^2(1-\sech(B/(2N)))$. By \e
 
 Subtract a small multiple of Lebesgue measure there. By separation and compactness the remainder lies in the closed cone generated by $(1,x,\ldots,x^p)$. Restore Lebesgue mass for infinite support. Multiply the measure by $Q/(2N^2)$ and apply Section~14 to realize the data and edge. Under separation the nodes stay uniformly below $qR$ and the mass is $O(N^{-2})$. Thus $H\to1$ uniformly on $[-1/(qR),0]$ by \eqref{hidden}. Hence $g_B=N^2\ac^2(H\cosh(B/(2N)))-B^2/4$ extends analytically there. Inversion gives the required support.
 
+\needspace{30\baselineskip}
 \lead{Mean, exact edge and a length ceiling}
 We can sharpen the first inequality of \eqref{both} when $n\le N$ is known. Keep side states unrestricted. For $\mu,\lambda>0$, feasibility requires $\lambda\mu<N$. In that case the full cost set is
 \[
@@ -1169,11 +1269,15 @@ To prove necessity, take $H=H_{N,B}$ for a realizing model and $h=\sech(B/(2N))$
 \]
 The ratio $(1-h)/\tanh(B/(2N))$ equals $\tanh(B/(4N))$. Equality forces $\sigma$ to be concentrated at zero and is realized by the homogeneous bare ring of length $N$ with $H(s)=1+s(1-h)/\lambda$. Every larger cost follows from Theorem 3 applied to that ring with the mean as the sole observation. The unrestricted strict threshold $4\lambda\mu$ follows again as $N\to\infty$.
 
+For the motor on page 1, $N=3$, $\lambda=4$ and $\mu=3/8$ give $\lambda\mu/N=1/2$. We recover $4N\at(1/2)=6\log3$ using the tail rate in place of the variance. Both observations lead to the same closed half-line. Even knowing both leaves the upper end unrestricted by Theorem 3.
+
 \lead{What the measurement identifies}
 With finite networks, the edge value in \eqref{edge} fixes the cost. With arbitrary mixtures, all count probabilities at a single rate identify the smallest compatible cost $B_*$ in the sense of an infimum. Strict separation ensures that this equals the generating cost. It follows that the worst-case rate in \eqref{speed} still holds for mixtures with $S/R\le q<1$. Its upper proof only needs \eqref{cb} and the edge equality, and the lower example is finite.
 
-\lead{Main conclusion}
-A bound on the number of side states turns a lower-bound problem into finite reconstruction. Without that bound the lower endpoint can be sharp to many decimals while the upper end remains infinite. The first question for an experiment is therefore which structural constraints are known independently of its timing record.
+\lead{What the clock leaves unresolved}
+Return to the two motors in Section 4. A turn of mean duration $3/8$ can consist of more steps with shorter waits or fewer steps with longer waits. The difference in their entropy production comes from the bias on the ring. The clock records the sum of the waits. Matching more moments forces a higher-cost explanation to use more hidden states, but no finite list rules out every such explanation when their number is unrestricted.
+
+There are two ways to settle the ambiguity for finite networks. The complete timing law reveals the cost at its critical exponential moment. Independent bounds on the ring and its side states allow finitely many exact measurements to determine it instead. For a finite list of exact timing statistics with unrestricted network size, the endpoint tells us how much entropy the observations require. The three-site example shows why even a tight bound cannot establish that a motor operates at that limit.
 \partline{VII}{An exact counterexample and references}
 \begingroup\linespread{1.005}\selectfont\setlength{\parskip}{1.5pt}
 \sect{A}{One side state and six identical moments}
@@ -1237,7 +1341,7 @@ Wampler and Barato \cite{wb}, Li and Yeroushalmi \cite{ly} and EDGE-Public \cite
 We thank a reader of an earlier draft for deriving the two constants in \eqref{passive} and identifying the finite-sample limitation of equal-width intervals.
 
 \lead{AI use disclosure}
-OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and manuscript drafting. This local review edition also used OpenAI Codex for exposition, algebraic checks and computational reproduction. The separate research note contains proposed extensions for review.
+OpenAI GPT-6.3 Astra assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and manuscript drafting. OpenAI Codex also assisted with restructuring the exposition, deriving the side-state bounds in Section 14, checking algebra and reproducing computations. The separate research note contains proposed extensions for review.
 
 \clearpage\begingroup\fontsize{9.8}{11.4}\selectfont
 \phantomsection\pdfbookmark[1]{References}{refs}

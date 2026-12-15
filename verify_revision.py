@@ -5,8 +5,11 @@ All algebraic equalities below use exact arithmetic. No theorem is certified.
 """
 import csv
 import re
+from fractions import Fraction as F
 from pathlib import Path
 import sympy as s
+
+from anc.certify import bounds, coeffs, exact_clock
 
 ROOT=Path(__file__).resolve().parent
 
@@ -14,6 +17,80 @@ ROOT=Path(__file__).resolve().parent
 def zero(expr):
     z=s.factor(s.together(expr))
     if z!=0: raise AssertionError(z)
+
+
+def check_reference_motors():
+    """Check the v8 opening example independently of the printed decimals."""
+    mu,half_var=coeffs(2)
+    var=2*half_var
+    assert (mu,var)==(F(3,8),F(15,256))
+    # coth(A0/6) = coth(log 3) and tanh(A0/12) = tanh((log 3)/2).
+    assert 3*var/mu**2==F(9+1,9-1)==F(5,4)
+    assert 4*mu/3==F(3-1,3+1)==F(1,2)
+
+    # A0 = 12 atanh(1/2). Enclose the omitted terms by a geometric sum.
+    n=40
+    low=12*sum(F(1,2**k*k) for k in range(1,2*n,2))
+    high=low+F(16,2**(2*n+1)*(2*n+1))
+    lo8,hi8=bounds(8)
+    assert 0<low-hi8<=high-lo8<F(3,10**6)
+    for lo,hi,rounded in [(low,high,6591674),(lo8,hi8,6591671)]:
+        assert round(lo*10**6)==round(hi*10**6)==rounded
+
+    # Extract jump-count and waiting-time moments from their transforms.
+    # The count generating function below uses the root equal to 1 at z=1.
+    z,t=s.symbols('z t')
+    motors=[(9,1,0,1,F(15,4),F(1,10),27),
+            (F(2349,272),F(29,272),F(144,493),F(128,29),F(123,40),F(5,41),729)]
+    for u,w,b,h,k0,w0,critical in motors:
+        u,w,b,h=map(s.Rational,(u,w,b,h))
+        c=u+w
+        K=((c-s.sqrt(c**2-4*u*w*z**2))/(2*w*z))**3
+        D=c+t+b*t/(t+h)
+        W=c/D
+        mK=K.diff(z).subs(z,1)
+        vK=K.diff(z,2).subs(z,1)+mK-mK**2
+        mW=-W.diff(t).subs(t,0)
+        vW=W.diff(t,2).subs(t,0)-mW**2
+        zero(mK-k0)
+        zero(mW-w0)
+        zero(mK*mW-mu)
+        zero(mK*vW+vK*mW**2-var)
+        # D is increasing up to the edge. Only the second model has a pole.
+        assert b==0 or h>4
+        zero(s.cancel(D).subs(t,-4)-2*s.sqrt(u*w))
+        zero((u/w)**3-critical**2)
+
+    print("Three-site example: 8-moment gap < 3e-6, exact length bound, "
+          "equal means and variances, edge 4, critical moments 27 and 729.")
+
+
+def check_matching_polynomial():
+    """Test the Section 14 zero count on two actual higher-cost models."""
+    x=s.Symbol("x")
+    rho=s.Rational(1,729)
+    P=((10+x)**3-27*(10+x))/729  # bare length-three model, D=1
+
+    def to_poly(coeffs_at_minus_x):
+        return sum(v*(-x)**i for i,v in enumerate(coeffs_at_minus_x))
+
+    for leaves in (1,4):
+        U,D=exact_clock(leaves)
+        # The doubled-cost model has exp(-B)=rho**2. Apply T_3(z)=4z^3-3z
+        # to H(x) cosh(B/6) with cosh(B/6)=41/9 to form its rational pair.
+        c=s.Rational(41,9)*to_poly(U)
+        den=to_poly(D)
+        P1=2*rho*(4*c**3-3*c*den**2)
+        D1=den**3
+        assert s.gcd(P1,D1)==1
+        X=P1-P*D1
+        Y=(rho-rho**2)*D1
+        poly=s.Poly(rho*X**2+P*X*Y+Y**2,x)
+        order=min(i for (i,) in poly.monoms())
+        assert not poly.is_zero and order==2*leaves+1
+        assert order<=poly.degree()<=2*(3+s.degree(D1,x))
+        print(f"{2*leaves} moments matched: polynomial vanishes to order "
+              f"{order} at zero, degree {poly.degree()}.")
 
 
 def check_polynomials():
@@ -73,5 +150,7 @@ def check_source():
 if __name__=="__main__":
     if not __debug__: raise RuntimeError("Run without optimization.")
     check_source()
+    check_reference_motors()
+    check_matching_polynomial()
     check_polynomials()
     check_tables()
