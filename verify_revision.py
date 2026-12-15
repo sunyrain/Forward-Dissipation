@@ -6,7 +6,9 @@ All algebraic equalities below use exact arithmetic. No theorem is certified.
 import csv
 import re
 from fractions import Fraction as F
+from math import isclose, isfinite
 from pathlib import Path
+from statistics import median, quantiles
 import sympy as s
 
 from anc.certify import bounds, coeffs, exact_clock
@@ -132,18 +134,63 @@ def check_polynomials():
     print("Exact identities passed for Sections 2, 8, 10, 14, 19, 21 and the one-bit inversion.")
 
 
+def table(name):
+    with (ROOT / "data" / f"{name}.csv").open(newline="", encoding="utf-8") as fp:
+        return list(csv.DictReader(fp))
+
+
+def compare(row, key, value):
+    if not isclose(float(row[key]), value, rel_tol=0, abs_tol=1e-12):
+        raise AssertionError((row, key, value))
+
+
 def check_tables():
-    with (ROOT/"data"/"figure2a_summary.csv").open(encoding="utf-8") as fp:
-        rows={int(row[0]):row[1:] for row in list(csv.reader(fp))[1:]}
+    # Recompute every summary from the stored streams, independently of NumPy.
+    methods = ("count_H", "count_KL", "count_contrast", "time_KL", "time_joint")
+    grid = sorted({round(2**(j/2)) for j in range(18, 37)} | {1000, 10000, 100000})
+    runs = table("figure2a_streams")
+    assert [(int(r["stream"]), int(r["turns"])) for r in runs] == [
+        (i, n) for i in range(1, 257) for n in grid]
+    summary = table("figure2a_summary")
+    assert [int(r["turns"]) for r in summary] == grid
+    rows = {}
+    for j, row in enumerate(summary):
+        sample = runs[j::len(grid)]
+        for method in methods:
+            values = [float(r[method]) for r in sample]
+            assert all(isfinite(x) and x >= 0 for x in values)
+            compare(row, "median_" + method, median(values))
+        joint = [float(r["time_joint"]) for r in sample]
+        deciles = quantiles(joint, n=10, method="inclusive")
+        compare(row, "time_joint_p10", deciles[0])
+        compare(row, "time_joint_p90", deciles[-1])
+        assert int(row["time_joint_above_4_8"]) == sum(x > 4.8 for x in joint)
+        rows[grid[j]] = [float(row["median_" + key]) for key in methods]
     for turns,expected in [(10000,[.48,1.07,2.70,1.49,4.00]),
                            (100000,[1.90,2.33,3.15,2.62,5.13])]:
-        assert [round(float(x),2) for x in rows[turns][:5]]==expected
-    assert min(n for n in rows if float(rows[n][4])>4.8)==32768
-    assert int(rows[32768][-1])==188
-    with (ROOT/"data"/"figure2b_summary.csv").open(encoding="utf-8") as fp:
-        pilot=list(csv.reader(fp))[-1]
-    assert pilot[0]=="pilot" and round(float(pilot[3]),2)==5.41 and int(pilot[-1])==251
-    print("Section 20 table, grid crossing and pilot summaries agree with the supplied CSVs.")
+        assert [round(x, 2) for x in rows[turns]] == expected
+    assert min(n for n in grid if rows[n][4] > 4.8) == 32768
+    assert int(summary[grid.index(32768)]["time_joint_above_4_8"]) == 188
+    assert all(max(rows[n][:4]) <= 4.8 for n in grid)
+
+    runs = table("figure2b_streams")
+    assert [int(r["stream"]) for r in runs] == list(range(1, 257))
+    summary = table("figure2b_summary")
+    rates = ["1.0", "2.0", "3.0", "3.5", "4.0", "4.5", "5.0", "6.0", "8.0", "pilot"]
+    assert [r["rate"] for r in summary] == rates
+    for row in summary:
+        rate = row["rate"]
+        assert int(row["turns_for_inference"]) == (99488 if rate == "pilot" else 100000)
+        limits = [float(r["rate_" + rate]) for r in runs]
+        assert all(isfinite(x) and x >= 0 for x in limits)
+        deciles = quantiles(limits, n=10, method="inclusive")
+        compare(row, "p10", deciles[0])
+        compare(row, "median", median(limits))
+        compare(row, "p90", deciles[-1])
+        assert int(row["above_4_8"]) == sum(x > 4.8 for x in limits)
+    pilot = summary[-1]
+    assert round(float(pilot["median"]), 2) == 5.41 and int(pilot["above_4_8"]) == 251
+    print("Section 20: all 22 grid points and 10 rate summaries agree with the individual streams.")
 
 
 def check_source():

@@ -1,10 +1,18 @@
 # 什么时候只看正向周期时间就能确定耗散？
 
-[English](../README.md) · [英文主稿 v8](../Forward_Dissipation_v8.pdf) · [论文源码](../paper.tex) · [Lean 验证](../lean/zh.md) · [复现说明](../anc/README.md)
+[**主文 v8（PDF）**](../Forward_Dissipation_v8.pdf) · [English](../README.md) · [论文源码](../paper.tex) · [复现说明](../anc/README.md) · [Lean 验证](../lean/zh.md) · [引用信息](../CITATION.cff)
 
 **一台马达每转一圈究竟产生多少熵？** 假设你手上只有一只秒表。你看不见马达经过了哪些内部状态，也分不清它是在回退，还是停下来等了一会儿。你能看到的，只有它每净前进一圈花了多长时间。
 
-我们发现了一件有些反直觉的事。**你可以把这台马达的最低耗散算得分毫不差，却依然无法排除另一台耗散翻倍的马达。**
+**两台马达的正向周期时间，前八阶矩和尾衰减率可以完全相同，每圈耗散却相差一倍。** 即使从这些数据算出的最低耗散恰好等于真实值，你仍然无法排除任何更高的耗散。
+
+在仓库根目录运行下面这条命令，就能逐项比较两台马达。程序只用 Python 3.10 及以上版本的标准库，所有矩都以精确分数给出。
+
+```sh
+python anc/eight_moments.py
+```
+
+这对马达的差异第一次出现在第九阶矩。[查看算例源码](../anc/eight_moments.py)
 
 ## 一圈怎样计时？
 
@@ -30,7 +38,7 @@ $$
 | --- | --- |
 | 只知道网络有限 | $(A_8,\infty)$，其中 $A_8\approx6.591671$ |
 | 知道主环有三个位点，支态数不限 | $[A_0,\infty)$ |
-| 知道是三位点裸环 | $\{A_0\}$ |
+| 知道是三位点裸环 | 只有 $A_0$ |
 
 第一位算出的下界离真值不到百万分之三。第二位已经精确找到了真值所在的下端点。只有第三位能断言，**马达实际产生的熵就这么多**。
 
@@ -63,7 +71,7 @@ $$
 A=2\log M(\lambda).
 $$
 
-两台马达的尾衰减率都是 4，但临界矩 $M(4)$ 分别为 27 和 729。要看到区别，需要知道临界点处的函数值。第 15 节另行讨论允许无限指数混合等待时间的情形。
+两台马达的尾衰减率都是 4，但临界点处的 $M(4)$ 分别为 27 和 729。代入公式就能看出，因为 $729=27^2$，第二台马达每圈的耗散恰好翻倍。第 15 节另行讨论允许无限指数混合等待时间的情形。
 
 实际实验中，我们很难直接掌握完整分布。还有一条出路。如果能通过独立实验限制隐藏状态的数量，有限个精确统计量就够了。
 
@@ -81,11 +89,23 @@ $$
 
 为什么一个支态就能让问题变难？附录 A 构造了两个只有四个状态的网络。它们的前六个矩完全一样，耗散却分别约为 13.80546 和 16.59623，第七个矩才能分开这两个模型。[算例程序](../anc/budget.py)用精确分数核查这组数据。第 9–10 节进一步论证了任意确定性自适应方案的最坏情况。
 
+## 从真实的计时记录能推断多少？
+
+实验中，我们能拿到的是一圈圈的计时记录。第 17–20 节给出了随独立样本增加而持续有效的耗散下置信限。[图 2](../figures/sampling.pdf)用这台三位点马达做了模拟。这里有三个容易混淆的数字。
+
+| 数值 | 回答的问题 |
+| --- | --- |
+| 4.8 | 不限制网络规模，只知道精确均值和方差时，耗散至少有多大？ |
+| 5.13 | 每次记录 10 万圈的完整时长，用联合统计量推断时，256 次模拟得到的下置信限中位数是多少？ |
+| 6.591674 | 生成这些数据的马达每净转一圈，实际产生多少熵？ |
+
+在考察的 22 个样本量中，中位数第一次超过 4.8 出现在 32,768 圈。此时 256 次模拟中有 188 次超过这条线。这个结果取决于马达、记录方式和所选的样本量。[模拟数据与列名说明](../data/README.md)
+
 ## 自己复算
 
 [Lean 验证说明](../lean/zh.md)给出了另一组明确的正速率，每个环位点接一条含四个支态的可逆链。Lean 证明了这对显式变换在零点的前八阶导数相同、第九阶不同，也验证了支态数下界的关键推导。说明中逐项列出了所需假设和仍待形式化的部分。[运行记录](../lean/checks.txt)
 
-在仓库根目录运行下面的命令。第一项只需要 Python 标准库，输出中 `p= 8` 一行给出了八矩下界的精确区间。
+用 Python 标准库即可复算矩下界。输出中 `p= 8` 一行给出了八矩下界的精确区间。
 
 ```sh
 python anc/certify.py
@@ -95,13 +115,18 @@ python anc/certify.py
 
 ```sh
 python -m pip install -r anc/requirements.txt
-python anc/budget.py
+python verify_revision.py
 python anc/reproduce.py
 python data/export_tables.py
 python verify_revision.py
 ```
 
+两次运行 `verify_revision.py` 分别核对仓库中保存的结果和重新模拟的结果。`export_tables.py` 会覆盖四份 CSV。安装指定版本的 Lean 后，在仓库根目录运行 `python lean/check.py --fetch` 即可下载依赖、审计公理并逐模块回放证明。
+
 - [复现记录](../anc/checks.txt)和[示例代码](../anc/README.md)涵盖精确总体数据、计数器读数和实际计时三种输入。
-- [图 2](../figures/sampling.pdf)比较五种有限样本方法。模拟数据和汇总表在 [data](../data/)，均为合成数据。
 - [配套论文](../companion/extensions.pdf)讨论每圈只记录“是否出现脉冲”以及计数器饱和时的统计代价。文中的定理单独编号，近停转时的风险界以完成的圈数为预算。[适用条件与脚本](../companion/README.md)。
 - 裸环的既有重建门槛见 [EDGE-Public 478](https://github.com/LUOLINGc325/EDGE-Public/blob/e8c8bff0bca32ec571aef5a1fe9fbc52a1880491/papers/unicyclic-passage-inverse-geometry/paper.md?plain=1#L990-L1082)。主稿定理 2 给出加入可逆支态后的精确门槛。
+
+## 引用与版本
+
+Jiangjie Qiu、Yaotian Yang、Honghao Chen，*When forward cycle times determine dissipation*，v8，2026 年 12 月 15 日。[引用元数据](../CITATION.cff) · [v8 固定版本](https://github.com/sunyrain/Forward-Dissipation/tree/v8) · [v7](https://github.com/sunyrain/Forward-Dissipation/tree/bfca189d2fc3841212cab0a69079f1e8e717475f) · [v5](https://github.com/sunyrain/Forward-Dissipation/tree/9c41b53e9c7370a61379f8044ad33ca061f44e57)

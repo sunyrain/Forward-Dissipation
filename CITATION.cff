@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "For the mathematical results, please cite the manuscript below. Include the version when referring to computations or Lean proofs."
+type: software
+title: "When forward cycle times determine dissipation"
+authors:
+  - family-names: Qiu
+    given-names: Jiangjie
+  - family-names: Yang
+    given-names: Yaotian
+  - family-names: Chen
+    given-names: Honghao
+version: "v8"
+date-released: "2026-12-15"
+repository-code: "https://github.com/sunyrain/Forward-Dissipation"
+keywords:
+  - stochastic thermodynamics
+  - first passage
+  - entropy production
+  - hidden states
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "When forward cycle times determine dissipation"
+  authors:
+    - family-names: Qiu
+      given-names: Jiangjie
+    - family-names: Yang
+      given-names: Yaotian
+    - family-names: Chen
+      given-names: Honghao
+  year: 2026
+  version: "v8"
+  date-released: "2026-12-15"
+  url: "https://github.com/sunyrain/Forward-Dissipation/blob/v8/Forward_Dissipation_v8.pdf"
+  notes: "Manuscript, 15 December 2026. Code, data and selected Lean proofs are included in the v8 repository snapshot."

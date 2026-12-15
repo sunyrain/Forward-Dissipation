@@ -2,6 +2,19 @@
 
 Jiangjie Qiu, Yaotian Yang and Honghao Chen
 
+[Main paper](../Forward_Dissipation_v8.pdf) · [Simulation tables](../data/README.md) · [Lean proofs](../lean/README.md) · [Repository overview](../README.md)
+
+## Compare two motors
+
+From the repository root, run `python anc/eight_moments.py`. The script uses the
+Python standard library and exact fractions. It constructs the second clock
+with [certify.py](certify.py), then expands both one-step quadratics to order
+nine and cubes the resulting series. The first eight raw moments agree.
+The ninth moment of the higher-cost motor is larger by
+$100442349/87960930222080$. The same script checks the double roots at
+$t=4$. [Eight.lean](../lean/ForwardDissipation/Eight.lean) proves that both
+discriminants stay positive for all real $t<4$.
+
 ## Run
 
 From the source root, run `pdflatex paper.tex` three times. The two supplied
@@ -11,13 +24,19 @@ To reproduce the results, use a fresh Python environment and run
 
 ```
 python -m pip install -r anc/requirements.txt
+python verify_revision.py
 python anc/reproduce.py
+python data/export_tables.py
+python verify_revision.py
 ```
 
 The tested versions are CPython 3.12.10 and the package versions in
 `requirements.txt`. The runner uses fixed seeds for the simulated data and writes the
-transcript to standard output. Compare with `anc/checks.txt`. It regenerates both figure PDFs, or a local figures directory if the ancillary files are
-downloaded separately. Font rendering and PDF metadata may depend on the host.
+transcript to standard output. Compare with [checks.txt](checks.txt). The runner
+regenerates both figure PDFs. Font rendering and PDF metadata may depend on the host.
+The exporter overwrites the four Figure 2 tables. The two calls to
+[`verify_revision.py`](../verify_revision.py) check the archived and regenerated
+tables against the individual streams, alongside exact identities from the paper.
 
 ## Exact reconstruction with a bound on side states
 
