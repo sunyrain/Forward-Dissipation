@@ -1,0 +1,12 @@
+name = "forward_dissipation"
+version = "0.1.0"
+defaultTargets = ["ForwardDissipation"]
+
+[[lean_lib]]
+name = "ForwardDissipation"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# mathlib v4.36.0
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"

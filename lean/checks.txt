@@ -1,0 +1,21 @@
+Lean 4.36.0
+Build passed with warnings treated as errors.
+Dependency audit passed for 275 declarations in 7 proof modules.
+'ForwardDissipation.Eight.eight_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Chain.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Opening.cubic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Elimination.fixed_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Observations.side_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Observations.fixed_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Tail.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Tail.one_leaf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Sampling.upper_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Sampling.pilot_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for ForwardDissipation.Chain.
+Kernel replay passed for ForwardDissipation.Eight.
+Kernel replay passed for ForwardDissipation.Elimination.
+Kernel replay passed for ForwardDissipation.Observations.
+Kernel replay passed for ForwardDissipation.Opening.
+Kernel replay passed for ForwardDissipation.Sampling.
+Kernel replay passed for ForwardDissipation.Tail.
+Checked 65 public theorems and 11 private lemmas in 7 modules.

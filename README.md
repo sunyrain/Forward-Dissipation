@@ -4,7 +4,7 @@ Jiangjie Qiu · Yaotian Yang · Honghao Chen
 
 Department of Chemical Engineering, Tsinghua University
 
-[**Read the manuscript · v8 (PDF)**](Forward_Dissipation_v8.pdf) · [中文导读](docs/zh.md) · [LaTeX](paper.tex) · [Code and examples](anc/README.md) · [Simulation data](data/)
+[**Read the manuscript · v8 (PDF)**](Forward_Dissipation_v8.pdf) · [中文导读](docs/zh.md) · [LaTeX](paper.tex) · [Lean proofs](lean/README.md) · [Code and examples](anc/README.md) · [Simulation data](data/)
 
 **Can a sharp lower bound equal the true dissipation and still leave room for twice as much?** Yes. Take a motor moving around a three-site ring. A second motor can match its mean turn time, variance and even its first eight moments while producing twice as much entropy per turn. The two motors can also share the same tail decay rate.
 
@@ -46,6 +46,8 @@ First match just two moments. Give each ring site one reversible leaf and change
 | One leaf per site | $123/40$ | $5/41$ | $3/8$ | $15/256$ | $12\log 3$ |
 
 To match **eight** moments at twice the cost, a different motor uses four leaves per site. Each time we ask for more moments, we can build a new finite competitor. Section 14 proves that for a fixed target and ring length the minimum total number of side states needed to maintain a higher cost and the same tail rate grows linearly with the list length.
+
+The [Lean verification](lean/README.md) gives another realization with a four-state path at each site. It proves that the two explicit transforms have identical derivatives through order eight and different ninth derivatives. It also checks the degree argument behind the lower bound. The [scope and hypotheses](lean/README.md#scope-of-each-proof) identify which steps still rely on the paper.
 
 [![Left panel shows the gap between the true affinity and the lower bound shrinking as more moments are matched. Right panel shows higher-cost models separating from the original near the tail edge.](docs/cost.png)](figures/cost.pdf)
 
