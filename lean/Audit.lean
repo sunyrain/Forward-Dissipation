@@ -27,7 +27,7 @@ run_cmd do
         unless allowed.contains ax do
           throwError "Unexpected axiom {ax} in {decl.name}"
       checked := checked + 1
-  if modules < 7 ∨ checked = 0 then throwError "Incomplete project imports"
+  if modules < 8 ∨ checked = 0 then throwError "Incomplete project imports"
   logInfo m!"Dependency audit passed for {checked} declarations in {modules} proof modules."
 
 open ForwardDissipation
@@ -41,3 +41,14 @@ open ForwardDissipation
 #print axioms Tail.one_leaf_iff
 #print axioms Sampling.upper_infinite
 #print axioms Sampling.pilot_rule
+#print axioms Networks.shortcut_gap
+#print axioms Networks.diagonal
+#print axioms Networks.flux
+#print axioms Networks.mixture
+#print axioms Networks.growth_gap
+#print axioms Networks.leaf_factor
+#print axioms Networks.seed_bracket
+#print axioms Networks.seed_slope
+#print axioms Networks.seed_negative
+#print axioms Networks.seed_rank
+#print axioms Networks.two_turn_gap

@@ -45,7 +45,7 @@ pdftitle={One bit per turn for forward dissipation},pdfsubject={Companion note t
 \vspace{7pt}
 {\large Companion note to \emph{When forward cycle times determine dissipation}\par}
 {\small Measurement design\par}
-{\small 15 December 2026\par}
+{\small 17 December 2026\par}
 \end{center}
 \begingroup\small\noindent\textbf{Abstract.}\enspace
 A detector can report whether a Poisson clock ticked at least once during a net forward turn. How much precision does that single bit retain? When a preassigned pilot can guide the choice of clock rate for a second batch, the answer is the full timing \emph{rate} of estimation, even with unknown reversible side networks.
@@ -545,9 +545,9 @@ Conversely, take a realizing ring of length $n\le N$ and cost $A$. For $B\ge A$ 
 \]
 represents (14). The endpoint atom corrects the mass test and vanishes on all jet tests.
 
-If $B=A$ and $n=N$, the linear asymptotic in \vsec{6} gives $\rho(\{0\})=\lim_{s\to\infty}H(s)/s>0$. There is no endpoint mass. Finite support therefore suffices directly. For $B>A$ the square-root branch persists, and for $n<N$ growth is unbounded and sublinear. Either forces infinite support.
+If $\omega_0$ has finite support, so does $\rho$, hence $H$ is rational. For $B>A$ the square-root term persists at the edge. For $n<N$ growth is unbounded and sublinear. Both contradict rationality, so $B=A$ and $n=N$. The added endpoint mass then vanishes and \vsec{6} gives $\omega_0(\{0\})=\rho(\{0\})=\lim_{s\to\infty}H(s)/s>0$. Take $\omega=\omega_0$.
 
-In \emph{every} infinite-support case, including $n=N$ at equality, apply the zero-node rule of \vsec{7} to $\omega_0$ through degree $2d$, $d=\lceil p/2\rceil$, using its extra moment if needed. As in \vsec{14}, the weight at zero is positive and all $d$ other nodes lie in $(0,R)$. The shifted $d$-square moment matrix uses degrees $1$ through $2d-1\le p$ and is positive definite. Each positive node contributes rank one, so $d$ leaves are necessary in the stated class. \hfill$\square$
+If $\omega_0$ has infinite support, including possibly $B=A$ and $n=N$, apply the zero-node rule of \vsec{7} through degree $2d$, $d=\lceil p/2\rceil$, using the witness's extra moment if needed. As in \vsec{14}, the weight at zero is positive and the other $d$ nodes lie in $(0,R)$. For $B>A$ this case is forced. The shifted $d$-square moment matrix uses degrees $1$ through $2d-1\le p$ and is positive definite. Each positive node contributes rank one, so $d$ leaves are necessary in the stated class. \hfill$\square$
 
 \newpage
 \pdfbookmark[0]{Closed tests for one and two moments}{note16}

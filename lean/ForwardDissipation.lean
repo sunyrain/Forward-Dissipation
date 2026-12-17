@@ -7,3 +7,4 @@ public import ForwardDissipation.Observations
 public import ForwardDissipation.Tail
 public import ForwardDissipation.Opening
 public import ForwardDissipation.Sampling
+public import ForwardDissipation.Networks

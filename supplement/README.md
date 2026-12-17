@@ -4,6 +4,8 @@
 
 This companion note uses the spectral identity in Section 5 of the main manuscript. Its theorems are numbered separately. Section references marked § point to the main manuscript.
 
+The 17 December revision separates finite and infinite support in the proof of Proposition E. The [network research note](../research/README.md) discusses the fixed-list gap after Theorem B. The original main PDF is unchanged.
+
 ## What can a detector record?
 
 Suppose we observe $\ell$ independent completed turns. The detector can run a Poisson clock during each turn, even if the total duration is unavailable.

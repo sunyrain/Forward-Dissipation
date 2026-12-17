@@ -1,6 +1,6 @@
 Lean 4.36.0
 Build passed with warnings treated as errors.
-Dependency audit passed for 275 declarations in 7 proof modules.
+Dependency audit passed for 295 declarations in 8 proof modules.
 'ForwardDissipation.Eight.eight_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardDissipation.Chain.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardDissipation.Opening.cubic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -11,11 +11,23 @@ Dependency audit passed for 275 declarations in 7 proof modules.
 'ForwardDissipation.Tail.one_leaf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardDissipation.Sampling.upper_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ForwardDissipation.Sampling.pilot_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.shortcut_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.growth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.leaf_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.seed_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.seed_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.seed_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.seed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.two_turn_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 Kernel replay passed for ForwardDissipation.Chain.
 Kernel replay passed for ForwardDissipation.Eight.
 Kernel replay passed for ForwardDissipation.Elimination.
+Kernel replay passed for ForwardDissipation.Networks.
 Kernel replay passed for ForwardDissipation.Observations.
 Kernel replay passed for ForwardDissipation.Opening.
 Kernel replay passed for ForwardDissipation.Sampling.
 Kernel replay passed for ForwardDissipation.Tail.
-Checked 65 public theorems and 11 private lemmas in 7 modules.
+Checked 76 public theorems and 11 private lemmas in 8 modules.

@@ -3,7 +3,9 @@
 **Jiangjie Qiu · Yaotian Yang · Honghao Chen**<br>
 Department of Chemical Engineering, Tsinghua University · 15 December 2026
 
-[Paper · 36 pages](Forward-Dissipation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Companion note](supplement/Forward-Dissipation-Companion.pdf) · [First Zenodo deposit](https://doi.org/10.5281/zenodo.25220876)
+[Paper · 36 pages](Forward-Dissipation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Companion note](supplement/Forward-Dissipation-Companion.pdf) · [Zenodo · version 2](https://doi.org/10.5281/zenodo.25242186)
+
+[Research note](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md)
 
 **Two motors can have the same first eight moments of forward cycle time and the same tail decay rate. Yet one produces twice as much entropy per turn.** How can a stopwatch tell them apart?
 
@@ -88,6 +90,12 @@ Seven queries here mean seven exact population statistics. A detector that obser
 
 In [Figure 2](source/figures/sampling.pdf), we simulated the three-site motor. The exact mean and variance alone give a lower bound of **4.8** without a size constraint. Using the recorded durations, the median lower confidence limit first exceeded 4.8 at **32,768 turns** on the plotted grid. At that point, 188 of 256 simulated streams exceeded the benchmark. This crossing depends on the motor and the observation scheme. [Simulation design and data](calculations/data/README.md)
 
+## What one forward turn can identify
+
+The [network examples](research/Forward-Turns.pdf) include a pair with equal stationary single-turn laws but different affinities. Their two-turn total variances differ by $14/75$. The note also gives a proposed fixed-list lower bound for the original ring model. The [companion](supplement/README.md) now distinguishes finite and infinite support in the proof of Proposition E. The main paper is unchanged. The [detector study](experiments/README.md) separates data analysis from simulations.
+
+The [research note](research/README.md) is a separate draft for review. The full verification command below includes its finite checks.
+
 ## Reproduce the results
 
 | Goal | Command from the repository root | What to look for |
@@ -118,7 +126,7 @@ Run `python source/build.py` to build the [manuscript source](source/main.tex) w
 
 ### What Lean verifies
 
-[Seven Lean modules](lean/README.md#scope-of-each-proof) cover selected results. They include the exact agreement through derivative eight and separation at nine, a [four-state reversible path](lean/ForwardDissipation/Chain.lean) at each ring site realizing the same transform as the four-leaf example, and the degree argument behind the hidden-state lower bound. The stochastic derivation of the transforms and the optimal adaptive query count still rely on the mathematical proofs in the paper.
+[Eight Lean modules](lean/README.md#scope-of-each-proof) cover selected results. They include the exact agreement through derivative eight and separation at nine, a [four-state reversible path](lean/ForwardDissipation/Chain.lean) at each ring site realizing the same transform as the four-leaf example, and the degree argument behind the hidden-state lower bound. The stochastic derivation of the transforms and the optimal adaptive query count still rely on the mathematical proofs in the paper.
 
 ## Reading guide
 
@@ -143,13 +151,15 @@ The bare-ring threshold for $3\le n\le m$ is due to [EDGE-Public 478, Theorems L
 
 ## Use of large language models (LLMs)
 
+OpenAI Codex also assisted with the 17 December research note, computational checks, Lean extensions and release documentation.
+
 OpenAI GPT (Astra) assisted with mathematical derivations, proof checks, literature searches, code for calculations and plots, and writing. OpenAI Codex assisted with exposition, the side-state bounds in Section 14, algebra checks, reproduction and typesetting. In the companion note it also assisted with Proposition E and the nonuniform ring example.
 
 ## Citation and license
 
-Jiangjie Qiu, Yaotian Yang and Honghao Chen (2026). *When forward cycle times determine dissipation*. [First Zenodo deposit](https://doi.org/10.5281/zenodo.25220876) · [BibTeX](docs/citation.bib) · [Citation metadata](CITATION.cff).
+Jiangjie Qiu, Yaotian Yang and Honghao Chen (2026). *When forward cycle times determine dissipation*. [Zenodo · version 2](https://doi.org/10.5281/zenodo.25242186) · [BibTeX](docs/citation.bib) · [Citation metadata](CITATION.cff).
 
-The DOI above identifies the original deposit. The [current PDF](Forward-Dissipation.pdf) has been typeset again. Use the [concept DOI](https://doi.org/10.5281/zenodo.25220875) for the work across deposits and the Git commit for the source, data and Lean proofs.
+The [current PDF](Forward-Dissipation.pdf) is byte-identical to the main file in the second deposit. Use the [concept DOI](https://doi.org/10.5281/zenodo.25220875) for the work across deposits and the Git commit for the source, data and Lean proofs.
 
 The [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) covers the main PDF only. The code, data and companion note are outside this grant.
 

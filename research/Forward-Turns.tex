@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,fancyhdr,xcolor,microtype}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={What one forward turn can identify},pdfsubject={Research note for review, 17 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Forward passage and identification}
+\fancyhead[R]{\small\color{muted}Research note for review}
+\fancyfoot[L]{\footnotesize\color{muted}17 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.16em}
+\setlength\parskip{1.7pt plus .6pt}
+\setlength\emergencystretch{2.3em}
+\clubpenalty=5000 \widowpenalty=5000 \displaywidowpenalty=5000
+\raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{5pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the arguments, checks and presentation. This research note is for review. Independent mathematical assessment is pending.\par}}
+\linespread{1.13}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{What one forward turn can identify}{title}
+\noindent{\color{navy}\LARGE\bfseries What one forward turn can identify\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries Networks with hidden landing phases and a fixed-list query bound\par}
+\medskip
+\noindent A stationary one-turn histogram can conceal the affinity of a periodic network. In the example below, even the entire one-turn law agrees, but the variance of the time to complete two \emph{successive} turns differs by $14/75$. Page~2 gives a different obstruction with a single landing site. Pages~3--5 return to the original ring model and give a proposed lower bound for deterministic lists of observations fixed in advance.
+
+\head{Two elementary intervals.} Write $s\ge0$, $t=s+5/2$ and take the smaller root $z$ of $z+z^{-1}=t$. Then $0<z\le z_0=1/2$. Concatenate intervals between terminals $L,R$ on a line. For a special interval add a private interior vertex $I$. The two columns give the forward and reverse rates along each listed edge.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Interval & Edge & Forward & Reverse\\
+\midrule
+Plain & $L\to R$ & $2$ & $1/2$\\
+Special & $L\to R$ & $5/4$ & $1/5$\\
+ & $L\to I$ & $3/4$ & $1$\\
+ & $I\to R$ & $5/2$ & $3/10$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $X=z(z+1/2)/(1+z/2)$ and $[F]=F(z)/F(z_0)$. The first-passage transforms to the next terminal are $[z]$ and $[X]$. Indeed assign consecutive terminal values in ratio $1/[F]$ to the right and set the interior value to $(L+5R/2)/(s+7/2)$, using letters also for values. At a terminal normalized to one the left interval contributes $z$ to the sum of rates times neighbouring values, and the right contributes $1/z$, by substitution for either interval. The escape rate is $5/2$. The discounted backward equation follows. Normalize to one at the target. For $s>0$ the solution is bounded to its left. Stop the discounted solution at the target or time $T$ and send $T\to\infty$. Letting $s\downarrow0$ gives almost sure passage. Products now follow by the strong Markov property.
+
+\head{Counted segments.} In a segment, count entry into its right terminal from within as $+1$, the reverse as $-1$, and other traversals as zero. A net advance by one ends at that terminal. The embedded chain of landing phases cycles deterministically, so its invariant start is uniform over segments. This is sampling by turn index. Use $S,P$ for special and plain intervals, with commas separating segments.
+\[
+\begin{array}{ccll}
+&\text{Periodic word}&\text{One-turn transform}&\text{Affinity per segment}\\
+\mathrm{I}& S,S,S,S,PS & (4[X]+[zX])/5 & 2\log(5/2)+(2/5)\log2\\
+\mathrm{II}& PP,P & ([z^2]+[z])/2 & 3\log2
+\end{array}
+\]
+Both routes through $S$ have forward-to-reverse rate product $(5/2)^2$ and $P$ has $2^2$. Thus zero-winding loops have zero affinity. Dividing the period log ratio by the number of segments gives the displayed costs. They differ since $5^{10}>2^{23}$. Yet $X(z_0)=2/5$ and $(2+z)X=2z^2+z$, so both transforms are $2z^2+z$.
+
+\parttitle{paired}{What paired measurements recover}
+\head{Measuring two consecutive turns.} Write $T_1,T_2$ for their times. Conditional on the first phase their transforms multiply. Average products of consecutive entries of the cyclic list. In I, three phase pairs are of type $(S,S)$ and two contain the double segment. In II every pair contains both segments. The difference I minus II of the transforms of $T_1+T_2$ is therefore
+\begin{align*}
+ \Delta(s)
+ &=\frac{3[X]^2+2[X][zX]}5-[z^2][z]\\
+ &=\left(\frac{15}4+5z\right)X^2-8z^3
+   =\frac{3z^2(2z-1)^2(4z+5)}{4(z+2)^2}>0\quad(s>0).
+\end{align*}
+The root is analytic at zero with $z'(0)=-1/3$. Hence $\Delta(s)=7s^2/75+O(s^3)$. Since the two means agree, the variances of the two-turn sums differ by $14/75$, and the lag-one covariances by $7/75$. The difference would disappear if each turn were restarted independently at a new uniform phase. This calculation separates this pair of networks. A general reconstruction claim would require an additional argument.
+
+\head{A shortcut with one landing site.} Now use four consecutive edges of rates $(u,1)$ between successive roots, $u>1$. Also connect those roots directly with rates $(c,c/u^4)$, $c>0$. All routes have affinity $4\log u$. The direct connection crosses a period, so it lies outside the model with side networks attached at one site. Passage ends at the next root and may first go backwards. Set
+\[
+ \rho=u^{-4},\quad D_0=1,\quad D_1=s+u+1,\quad
+ D_j=(s+u+1)D_{j-1}-uD_{j-2}.
+\]
+For multiplier $y$ per period the determinant of $sI-L(y)$ is $P-B(y+\rho/y)$, where
+\[
+ P=(s+u+1+c(1+\rho))D_3-2uD_2,\qquad B=cD_3+u^4.
+\]
+Indeed the three internal vertices give $D_3$, the two root-edge returns give $-2uD_2$, and the two complete traversals give $-u^4y-1/y$. The direct edge modifies the root diagonal. The transform $\phi$ to the next root has multiplier $y=1/\phi$ by successive passages, so $P\phi=B(1+\rho\phi^2)$. Positive drift follows from the positive period affinity and the two forward channels. Equivalently the embedded walk on neighbouring roots has odds $u^4$ by reversal of a successful crossing. Thus $\phi(0)=1$. For $(u,c)=(2,1/2)$, expanding through order three gives the cumulants
+\[
+ (\mu,V,\kappa_3)=(128/47,15232/47^2,4316032/47^3).
+\]
+In the main paper's class the even block of the three-moment test requires
+\[
+ A^2>\frac{12\mu^4}{2\mu\kappa_3-3V^2}
+     =\frac{196608}{24955}>(14/5)^2.
+\]
+Here $A=\log16<14/5$, since the fourth Taylor polynomial for $\exp(7/10)$ exceeds two. For $(u,c)=(10,4)$ the same expansion even gives $2\mu\kappa_3-3V^2<0$, ruling out a match in that class.
+
+\parttitle{list}{Fixed lists in the original ring model}
+
+\noindent Return to the nearest-neighbour ring of the \href{https://doi.org/10.5281/zenodo.25242186}{main paper}, with positive rates and reversible side states attached at one site. Take $m\ge3$, $d\ge1$, $k=m+2d$. Each entry names a node $s_i\ge0$. A first positive node gives the Laplace transform $\phi(s_i)$ and repeats give successive derivatives. The entry $s_0=0$ with $\phi(0)=1$ is free, so paid zeros start at the first derivative. Poisson probabilities and moments amount to nonzero scalings of these jets. Passing from moments to cumulants is triangular and invertible.
+
+\head{Proposed fixed-list bound.} For any deterministic list of $k+2$ paid entries chosen before observing answers, two models with $m$ ring sites and $d$ leaves at one site give identical answers and different affinities. Thus $k+3$ entries are necessary for uniform identification by a fixed list. Together with Theorem~2 of the main paper and Theorem~B of the companion, this would give
+\[
+  p_{\rm adaptive}=k+2< k+3\le p_{\rm fixed}
+   \le\min\{2k,m+6d+1\}.
+\]
+In particular $8\le p_{\rm fixed}\le10$ at $(m,d)=(3,1)$. We do not decide among these three integers. The construction below depends on the entire list.
+
+\head{A regular chart.} Put $\rho=e^{-A}$ and use the determinant identity of the main paper, Sections~5 and~9, with distinct leaf return times $v_h$. Write
+\[
+ \frac1\phi+\rho\phi=R_\rho=1+\rho+\sum_{i=1}^m a_i s^i+
+          \sum_{h=1}^d c_h\frac{s}{1+v_hs},
+ \qquad D=\prod_h(1+v_hs).
+\]
+Suppose first that all $c_h$ are nonzero and the physical parameters give independent coordinates $(a_i,c_h,v_h,\rho)$. We verify this at the required models on page~5. A variation gives
+\begin{equation}
+ D^2(\rho-\phi^{-2})\delta\phi=p+D^2(1-\phi)\delta\rho,\quad
+ p(0)=0,\quad \deg p\le k. \tag{1}
+\end{equation}
+At fixed $\rho$ the $k$ variations span the indicated polynomial space. Indeed the double poles of $p/D^2$ determine the $\delta v_h$, the simple poles then determine the $\delta c_h$, and the polynomial determines the $\delta a_i$. Multiplication by $D^2(\rho-\phi^{-2})$ is invertible on the jets since $D>0$ and $0<\phi\le1$ for $s\ge0$. Hermite interpolation at the first $k$ paid entries and the free zero determines $p$ uniquely. The first $k$ answers $b$ and $\rho$ therefore give local coordinates.
+
+\head{Two scalar tests.} Put $j=k+1$ and let $G(b,\rho)$ give the last two answers. Use prefix divided differences, with consecutive derivatives divided by the corresponding factorial at repeated nodes. Define
+\[
+ T_i=[s_0,\ldots,s_i](D^2\phi),\qquad i=j,j+1.
+\]
+Holding $b$ fixed, differentiate in $\rho$ in (1). The first $k+1$ jets on the left vanish, including the free value. The two divided differences kill $p$ and $D^2$ and give $-T_i$.
+
+\parttitle{seed}{From a stationary point to two models}
+
+\noindent The map from the last two jets of $\partial_\rho\phi$ to the two prefix differences on the left of (1) is triangular with nonzero diagonal. Multiplication on jets is triangular, and the new coefficient in Newton interpolation divides by the product of nonzero differences from the other nodes, with their multiplicities. The factor at a repeated node is the nonzero leading jet of the Newton product there. Thus $\partial_\rho G$ is a smooth invertible matrix times $(T_j,T_{j+1})^\top$. At a common zero their Jacobians have the same rank.
+
+\head{Why transversality matters.} Suppose the two tests vanish with rank two in $(b,\rho)$. Define the smooth map
+\[
+ \mathcal S(b,\rho,h)=\int_0^1\partial_\rho G(b,\rho+\theta h)\dd\theta.
+\]
+For $h\ne0$ this is $(G(b,\rho+h)-G(b,\rho))/h$. At $h=0$ the derivative in two of the chart coordinates has rank two. The implicit function theorem gives nearby zeros for small $h\ne0$. Both endpoints stay in the same open physical chart and agree on the entire list, while their $\rho$ values differ. A zero derivative alone would not justify this conclusion.
+
+\head{Constructing a transverse zero.} First collapse all nodes to zero. At a limiting forward chain take
+\[
+ D=1+vs,\qquad \phi=\frac{1+vs}{(1+xs)(1+s)^3},\qquad x>v>1.
+\]
+Put $t=-s$ and define
+\[
+ g_n=[t^n]\frac{(1-vt)^3}{(1-t)^3},\qquad
+ h_n=[t^n]\frac{(1-vt)^3}{(1-xt)(1-t)^3}.
+\]
+Up to signs the tests are $h_j,h_{j+1}$. As $h_{j+1}-xh_j=g_{j+1}$, first solve $g_{j+1}=0$. Writing $u=v-1$ and expanding $(1-ut/(1-t))^3$ gives
+\[
+ g_{j+1}=u q(u),\qquad q(u)=-3+3ju-\binom{j}{2}u^2.
+\]
+On $[0,2/j]$ the derivative of $q$ is positive. Its endpoint values are $-3$ and $1+2/j$. Choose the unique interior root. Then $g_{j+1}$ has a simple zero in $v$, independent of $x$. At $x=v$ the other test is
+\[
+ h_j=1-2ju+\binom{j}{2}u^2=ju-2<0.
+\]
+In $h_j$ the coefficient of $(x-v)^\ell$ is
+\[
+ [t^{j-\ell}](1-vt)^{2-\ell}(1-t)^{-3}.
+\]
+It is positive for $2\le\ell\le j$. Strict convexity and the positive leading coefficient give a unique zero for $x>v$, with positive derivative. Thus $(h_j,g_{j+1})$ has rank two. At a common zero replacing $g_{j+1}$ by $h_{j+1}=g_{j+1}+xh_j$ preserves rank. This is a boundary construction so far.
+
+\parttitle{realization}{Positive rates and an arbitrary list}
+
+\head{A forward site with leaves.} For forward rate $w$, leaf launch rates $b_h$ and return rates $1/v_h$, first-step conditioning gives the reciprocal one-site transform
+\[
+ H=1+s/w+\sum_h\frac{b_h}{w}\frac{s}{s+1/v_h}
+   =1+s/w+\sum_h\frac{b_h v_h}{w}\frac{s}{1+v_hs}.
+\]
+Here $b_h$ is an actual rate. In particular the coefficient in the second expression includes the mean return time $v_h$. To make $H=(1+xs)(1+ys)/(1+vs)$ take
+\[
+ v_1=v,\qquad 1/w=xy/v,\qquad b_1 v/w=(v-y)(x-v)/v.
+\]
+These rates are positive for $0<y<v<x$. At $y=1$ take two further bare sites with unit time scales. With reverse rates set to zero the transform is $1/(H\prod_{i=2}^m(1+\tau_i s))$ with bare times $\tau_i$. Extra time scales and extra $v_h$ initially vanish, as do the extra launches. This gives the seed.
+
+\head{Separating the factors.} Keep the full $D$ in the tests. By the product formula the tests extend smoothly in these time scales down to zero. They keep a transverse zero by adjustment of $x,v$. Split $y$ and the two unit times into three distinct nearby values. Choose the other bare times positive, distinct and small, and the remaining $v_h$ distinct, positive and smaller still. With the extra launches zero, $HD$ has the two factors of scales $x,y$ and the extra leaf factors. All are simple and disjoint from the bare-site factors. Now make the extra launches sufficiently small and positive. Transversality and simplicity persist. At $s=-1/v_h$ only the term with that launch survives in $HD$, so a pole cannot cancel.
+
+\head{Full rank.} For fixed $v_h$ the $d+1$ coefficients $1/w,b_h v_h/w$ independently vary all nonconstant coefficients of $HD$ by partial fractions. Multiplying by the bare factors still gives independent coefficients. In a zero variation evaluate at each simple bare root first to force its time-scale variation to vanish. This gives full rank for the numerator, hence also for $(a_i,c_h)$ at fixed poles. Adding the $v_h$ gives $k$ independent coordinates. Turn on all reverse rates at $\epsilon>0$, keeping the transverse zero by the same implicit argument. The finite determinant and the regular branch at $\phi(0)=1$ give smoothness. Vary one reverse rate independently. If $U$ is the forward product then its derivative of $\rho$ is $\epsilon^{m-1}/U$, whereas the old derivatives of $\rho$ are $O(\epsilon^m)$. The other block stays invertible with bounded inverse. The Schur complement is nonzero.
+
+\head{Restoring the nodes.} In this physical chart use nodes $\lambda s_i$ for small $\lambda>0$. Divided differences extend smoothly to $\lambda=0$ by the convergent Taylor series, including multiplicities. The rank-two zero persists. Apply the preceding secant argument, then multiply all rates of both models by $1/\lambda$. The transforms become $\phi(\lambda s)$ and jets gain the same factors on both sides. This proves the proposed collision for the prescribed list.
+
+\review
+\end{document}

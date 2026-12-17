@@ -15,7 +15,7 @@ authors:
     given-names: Honghao
     orcid: "https://orcid.org/0009-0001-6218-2845"
     affiliation: "Tsinghua University"
-date-released: "2026-12-15"
+version: "2026.12.17"
 repository-code: "https://github.com/sunyrain/Forward-Dissipation"
 keywords:
   - stochastic thermodynamics
@@ -43,7 +43,7 @@ preferred-citation:
   publisher:
     name: "Zenodo"
   date-released: "2026-12-15"
-  doi: "10.5281/zenodo.25220876"
-  url: "https://doi.org/10.5281/zenodo.25220876"
+  doi: "10.5281/zenodo.25242186"
+  url: "https://doi.org/10.5281/zenodo.25242186"
   license: CC-BY-4.0
-  notes: "This DOI identifies the first public deposit. Cite the commit for the typeset manuscript and supporting code in this repository."
+  notes: "The main PDF matches the second deposit. Identify the repository commit separately for the companion, network note, code and data."

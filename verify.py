@@ -19,7 +19,19 @@ def check_files():
             raise SystemExit(f"SHA-256 mismatch: {name}")
         seen.add(path)
     for name in ("Forward-Dissipation.pdf", "source/main.tex", "README.md", "CITATION.cff",
-                 "lean/lean-toolchain", "lean/checks.txt", "verify.py"):
+                 "lean/lean-toolchain", "lean/checks.txt", "verify.py",
+                 "research/check_networks.py",
+                 "research/Forward-Turns.pdf",
+                 "research/Forward-Turns.tex",
+                 "research/README.md",
+                 "experiments/requirements.txt",
+                 "experiments/README.md",
+                 "experiments/replay.py",
+                 "experiments/observations.npz",
+                 "lean/ForwardDissipation/Networks.lean",
+                 "supplement/Forward-Dissipation-Companion.tex",
+                 "supplement/Forward-Dissipation-Companion.pdf",
+                 ):
         if ROOT / name not in seen:
             raise SystemExit(f"Missing manifest entry: {name}")
     print(f"Verified {len(seen)} files.", flush=True)
@@ -29,6 +41,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="rerun the numerical or symbolic checks")
     parser.add_argument("--lean", action="store_true", help="check formal proofs using the pinned toolchain")
+    parser.add_argument("--experiments", action="store_true", help="regenerate the exploratory tables in temporary storage")
     args = parser.parse_args()
     if not __debug__:
         parser.error("Please enable Python assertions.")
@@ -36,6 +49,9 @@ def main():
     python = [sys.executable, "-B"]
     if args.full:
         subprocess.run([*python, "checks/reproduce.py", "--full"], cwd=ROOT, check=True)
+        subprocess.run([*python, "research/check_networks.py"], cwd=ROOT, check=True)
+    if args.experiments:
+        subprocess.run([*python, "experiments/replay.py"], cwd=ROOT, check=True)
     if args.lean:
         subprocess.run([*python, "check.py"], cwd=ROOT / "lean", check=True)
 
