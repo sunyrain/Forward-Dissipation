@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={How many consecutive turns determine affinity?},pdfsubject={Research note for review, 18 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Forward passage and hidden phases\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}18 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.10}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{How many consecutive turns determine affinity?}{title}
+\noindent{\color{navy}\LARGE\bfseries How many turns determine affinity?\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries A sharp length for a common phase bound and obstructions under stationary starts\par}
+\medskip
+\noindent The two examples in \emph{What one forward turn can identify} have the same stationary one-turn law and different two-turn variances. How long a record would be enough in general? Here the observations are \emph{exact population laws}. Within the single-affinity class below, the required number of consecutive turns grows linearly with a bound on the number of landing phases. Even independence throughout a prescribed finite observation window can be misleading.
+
+\head{Model.} Take a finite irreducible continuous-time chain, allowing distinct channels with the same endpoints. Each jump channel $e:i\to j$ has rate $w_e>0$, a reverse $\bar e$, and a count $d_e\in\{-1,0,1\}$ with $d_{\bar e}=-d_e$. Let $J_t$ be the accumulated count, initially zero, and $X_t$ the phase. Assume some closed walk has nonzero count and, for constants $u_i$ and $A>0$,
+\begin{equation}
+ \log(w_e/w_{\bar e})=A d_e+u_i-u_j. \tag{1}
+\end{equation}
+Thus the log ratio on every closed walk is $A$ times its count. With stationary probabilities $\pi_i$, the mean count rate $j$ is positive. Indeed $A j$ is the sum over reverse pairs of
+$(\pi_iw_e-\pi_jw_{\bar e})\log(\pi_iw_e/(\pi_jw_{\bar e}))$.
+The potential and stationary weights telescope by balance. Equality would imply detailed balance and contradict the closed walk. The ergodic theorem gives $J_t/t\to j$.
+
+Write $\tau_n=\inf\{t:J_t=n\}$, $\tau_0=0$, $T_n=\tau_n-\tau_{n-1}$. There is no overshoot. Let $q$ bound the number of possible phases immediately after a positive crossing. Use a common starting distribution on these phases for every length within each model, for instance the invariant distribution at crossing times. The choice may differ between models.
+
+\head{Proposition.} Write $N(u,v)$ for the least length whose joint law always distinguishes different affinities in two such models with at most $u$ and $v$ landing phases. Then
+\[
+ \boxed{\quad N(q,q)=2q-1,\qquad u+v-\gcd(u,v)\le N(u,v)\le u+v-1.\quad}
+\]
+The upper bound is also sharp if $u,v$ are coprime or if decreasing either bound by one gives a coprime positive pair. A split crossing on page 6 resolves the common-bound case. The upper bound needs only the separate laws of $\tau_n$, $1\le n\le u+v-1$. The lower construction chooses the initial phase.
+
+\head{Stationary starts.} Let $N_{\rm st}(q)$ impose stationarity by turn index and the same bound $q$ for both models. Then $\lfloor q/3\rfloor+1\le N_{\rm st}(q)\le 2q-1$. For each $L\ge1$, networks with $3L$ and $2L$ landing phases agree through length $L$ and separate at $L+1$. Another pair has a common product law through $L$ with a fixed cost gap and $6^L$ phases each.
+
+\head{Scope.} This is a question about hidden phases of successive landings. It differs from counting scalar observations of an independent turn law in the main paper. If (1) fails, an independent dissipative cycle carrying zero count could change the entropy rate without changing the recorded passage times.
+
+\parttitle{upper}{From finitely many time laws to the affinity}
+\head{Step 1. A finite recurrence.} For $s>0$ put
+\[
+ K_{ij}(s)=\mathbb E_i[e^{-s\tau_1}\mathbf 1_{\{X_{\tau_1}=j\}}],
+ \qquad h_n(s)=\mathbb E_\alpha e^{-s\tau_n}=\alpha K(s)^n\mathbf 1 .
+\]
+The last identity follows by translation of the count and the strong Markov property. Only landing phases index $K$. Given two models with $q_1,q_2$ landing phases, the difference sequence at fixed $s$ is a matrix coefficient of powers of $\operatorname{diag}(K_1,K_2)$. Cayley--Hamilton gives a monic recurrence of order $q_1+q_2$, including for singular or reducible $K_i$. Equality for $n=0,\ldots,q_1+q_2-1$ therefore gives equality for all $n$. The zero entry $h_0=1$ is free.
+
+\head{Step 2. The growing eigenfunction.} On all phases set
+\[
+ (\mathcal L_\theta f)_i=\sum_{e:i\to j}w_e(e^{\theta d_e}f_j-f_i).
+\]
+Its spectral bound $\Lambda(\theta)$ is a simple real eigenvalue with positive right eigenvector $r_\theta$, by adding a sufficiently large scalar multiple of the identity and applying Perron--Frobenius. Simplicity gives real analyticity on the entire real axis. With $D=\operatorname{diag}(e^{u_i})$, (1) gives
+\[
+ \mathcal L_\theta=D\mathcal L_{-A-\theta}^{\mathsf T}D^{-1},
+ \qquad \Lambda(\theta)=\Lambda(-A-\theta).
+\]
+Also $\Lambda(0)=0$ and $\Lambda'(0)=\pi\mathcal L'_0\mathbf 1=j>0$.
+For all sufficiently small $s>0$ let $\theta>0$ be the inverse branch $\Lambda(\theta)=s$. The generator equation makes
+$e^{\theta J_t-st}r_\theta(X_t)$ a martingale. Up to $\tau_n$ it is bounded by $e^{n\theta}\max r_\theta$. Stop at $\tau_n\wedge t$ and let $t\to\infty$. Thus
+\[
+  \mathbb E_i[e^{-s\tau_n}r_\theta(X_{\tau_n})]
+        =e^{-n\theta}r_\theta(i),\qquad
+  \theta=-\lim_{n\to\infty}n^{-1}\log h_n(s).
+\]
+The positive minimum and finite maximum of $r_\theta$ justify the limit for every starting distribution above.
+
+\head{Step 3. Identifiability.} Equality of the laws in the proposition now forces equality of the two inverse branches and hence, by real analyticity, of the two functions $\Lambda$ on $\R$. This function is convex. Indeed the tilted semigroup and the positive eigenvector give $\Lambda(\theta)=\lim_{t\to\infty}t^{-1}\log\mathbb E_i e^{\theta J_t}$, and each function in the limit is convex by H\"older. Two distinct centers of reflection would make it periodic, impossible for a convex function with positive derivative at zero. Thus the centers $-A/2$ agree. This identification argument gives no stability guarantee for noisy data.
+
+\parttitle{periods}{A lower bound with a prescribed initial phase}
+
+\noindent Use a line with rate two to the right and one to the left on every bond. Group the bonds into segments of lengths two or three. Repeat a word of $u$ such segments periodically and identify points one full period apart. Count $+1$ on the last bond of each segment to the right, $-1$ in reverse, and zero elsewhere. Start immediately before the first segment. Periods of two bonds use distinct channels on the same two vertices.
+
+There are $u$ possible landing phases. The total log rate ratio on one period of $m$ bonds is $m\log2$. Its count is $u$, so (1) holds with $A=(m/u)\log2$. Indeed the residual increments sum to zero on the period and therefore have a potential. At each first advance the endpoint is prescribed. The successive times are independent and their laws are those of the time to advance by the respective numbers of bonds on the line. A single bond has transform $x\in(0,1)$ given by $x+2/x=s+3$, by the first jump decomposition $(s+3)x=2+x^2$. Thus a segment of length $l$ has transform $x^l$.
+
+\head{Coprime lengths.} Let $\gcd(u,v)=1$. Make a bipartite graph with $u$ left vertices and $v$ right vertices. For each $t=0,\ldots,u+v-2$ join
+\[
+     (t\bmod u)_{\rm left}\quad\text{to}\quad(t\bmod v)_{\rm right}.
+\]
+This graph is connected. For $t=0,\ldots,u-2$, edges $t$ and $t+v$ connect left residues $t$ and $t+v\bmod u$. Adding $v$ is one cycle on the left, and these links omit only its last source. This also covers a single left vertex. Every right vertex occurs. With $u+v-1$ edges the graph is a tree.
+
+Delete the last edge. Assign length three to the vertices of one component and two to the other. Read the left and right arrays in residue order as the two periodic words. The first $u+v-2$ letters agree and the next letters differ. The fractions of threes differ as well. Otherwise $k/u=l/v$ for the two counts, forcing both fractions to be zero or both one by coprimality. This contradicts the two nonempty components. Hence the affinities differ. Agreement holds for the entire joint law up to the common prefix, with distinct cumulative transforms at the next step.
+
+\head{A common divisor.} For $g=\gcd(u,v)$ use the coprime construction at $u/g,v/g$. Insert $g-1$ length-two segments immediately \emph{before} each old segment, including the first. The difference of fractions is divided by $g$ and the first differing turn is number $g(u/g+v/g-1)=u+v-g$. This proves the stated lower bound.
+
+\head{Example.} At bounds $(4,3)$ the words $(2,2,3,2)$ and $(2,2,3)$ have common prefix $(2,2,3,2,2)$ and separate on turn six. Uniform random starting points would already distinguish their one-turn means. The stationary case requires a different example.
+
+\head{One more common turn.} For $v\ge2$ and $\gcd(u,v-1)=1$, apply the graph construction to $u,w=v-1$. The letters at index $-1$ also differ, since adding that edge instead of the deleted last edge gives the same tree up to a shift of the residues. Call the two letters $P,S$ so that the right word has $S$ there. Start both words at $-1$, using page 6 to split this occurrence in the right word only. Its first visit produces the $P$ law. Indices $0,\ldots,u+w-3$ still agree, and the next one differs. Thus the first distinction is at turn $u+w=u+v-1$. The fractions of $S$ differ, giving different costs by the formula on page 6 with $1/q$ replaced by the fraction. Exchange left and right for the other case.
+
+\parttitle{construction}{A family with a delayed first distinction}
+\head{Two interval types.} Concatenate the following intervals in a periodic line, identifying the right terminal $R$ of each with the next left terminal $L_0$. Interior vertices $I$ are private. The two rates are written in the indicated order and its reverse.
+\begin{center}
+\begin{tabular}{@{}llrrc@{}}
+\toprule
+Type & Channel & Forward & Reverse & Ratio along a full route\\
+\midrule
+Plain $P$ & $L_0\to R$ & $2$ & $1$ & $2$\\
+Special $S$ & $L_0\to R$ & $3/2$ & $2/3$ & $9/4$\\
+ & $L_0\to I$ & $1/2$ & $2$ & \\
+ & $I\to R$ & $3$ & $1/3$ & $(1/4)\cdot9=9/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A counted segment consists of one or more intervals. Count $+1$ on entry into its right terminal from that segment, $-1$ on reversal, zero otherwise. Quotient by the full period. All routes across an interval have the same log ratio. Subtracting the period log ratio per segment times $d_e$ leaves zero sum on every cycle, hence a potential difference as in (1). A first net advance crosses precisely the next segment, allowing arbitrary earlier excursions to the left. Its landing phase advances deterministically. The invariant distribution by turn index is uniform.
+
+\head{Passage transforms.} For $s>0$ let $x\in(0,1)$ solve $x+2/x=s+3$ and set
+\[
+ y=\frac{3x(x+1)}{2(x+2)}.
+\]
+The interval transforms are $x$ for $P$ and $y$ for $S$, regardless of adjacent types. Assign values increasing to the right by factors $1/x$ or $1/y$, normalized to one at the target. At an interior vertex with terminal values $l,r$ assign $i(l,r)=(2l+3r)/(s+5)$. At a terminal of value one, the contributions of the left and right intervals to the discounted equation are respectively
+\[
+ x=\tfrac23 y+\tfrac13 i(y,1),\qquad
+ 2/x=\tfrac{3}{2y}+\tfrac12 i(1,1/y).
+\]
+The escape rate is three. This proves the equation in all four cases. Values are bounded to the left, so stopping the discounted solution at the target or time $t$, then letting $t\to\infty$, proves the assertion. Conditional on the starting phase, consecutive segment times are independent by the strong Markov property.
+
+\head{The basic mixture.} Use the two circular lists of segments $(S,S,PS)$ and $(P,PP)$. Their transforms are $(y,y,xy)$ and $(x,x^2)$. Under the uniform start they agree in one turn since
+\[
+ \frac{2y+xy}{3}=\frac{x+x^2}{2}.
+\]
+Their costs differ by $g=\log(9/4)+\tfrac13\log2-\tfrac32\log2>0$, since $e^{6g}=3^{12}/2^{19}=531441/524288$.
+
+\parttitle{delay}{The joint law on an arbitrary finite window}
+\head{Linear number of phases.} After each segment of either basic list insert $L-1$ separate plain segments. Call the original segments marked. There are now $3L$ and $2L$ landing phases, with cost difference $g/L$. In a stationary window of exactly $L$ turns there is one marked position, uniform among the $L$ slots. Given this position the mark is uniform over the original list. Every other turn has the plain law. Thus, writing $x_i=x(s_i)$, the \emph{joint} transform in both models is
+\[
+ \frac1L\sum_{a=1}^L \frac{x_a+x_a^2}{2}\prod_{i\ne a} x_i .
+\]
+The shorter laws agree by marginalization. At length $L+1$, the two endpoints are both marked with probability $1/L$. All other patterns still contain one mark and cancel. The difference of the transforms of the sums, first model minus second, is
+\[
+ \frac{x^{L-1}}{L}\left(\frac{1+2x}{3}y^2-x^3\right)
+ =\frac{x^{L+1}(1-x)^2(2x+3)}{4L(x+2)^2}>0 .
+\]
+Since $x'(0)=-1$, the variance gap is $5/(18L)$ and the lag-$L$ covariance gap is $5/(36L)$. The construction also works for $L=1$. Taking $L=\lfloor q/3\rfloor$ gives the lower bound for $q\ge3$. For $q=1,2$ it follows from the absence of any data at length zero.
+
+\head{A product law with a fixed cost gap.} Take a cyclic word in six letters whose length-$L$ windows contain every ordered $L$-tuple once. To construct it, use length-$(L-1)$ words as vertices and each length-$L$ word as an edge from its prefix to its suffix. Appending letters reaches any vertex, and every vertex has equal indegree and outdegree. An Euler circuit gives the required word, including the one-vertex case $L=1$.
+
+In the first network map four letters to $S$ and two to $PS$. In the second map three to $P$ and three to $PP$. Each has $6^L$ crossing phases before any reduction. Under the uniform start the $L$ letters are independent and uniform. The passage times on the window are consequently independent with common transform $(x+x^2)/2$ in both models. The cost difference is now $g$, independent of $L$. The sharp length for stationary starts remains open in general.
+
+\head{Context and checks.} The connection between current fluctuations and large-threshold passage times is developed by \href{https://arxiv.org/abs/1706.09027}{Gingrich and Horowitz (2017)}. See also the \href{https://doi.org/10.1088/1751-8121/adbfe2}{Perron martingale approach}. Here the finite bound uses the recurrence in the number of landings. The accompanying \texttt{check\_phases.py} checks the local equations, cost and variance gaps, the residue construction and both stationary families.
+\parttitle{reset}{One extra landing phase hides one extra turn}
+
+\noindent We now prove $N(q,q)=2q-1$. The two networks have different affinities even though \emph{all} the durations in their common prefix are independent. The first starting phase in one network differs from the law subsequently selected at the same cut.
+
+\head{Code for a periodic word.} Use the two interval types and the functions $x,y$ of page 4. Each letter is a pair of intervals, a leading interval followed by a body. The leading interval is $P$ and the body is $P$ or $S$ according to the letter. Put the count $+1$ on \emph{departure} from the left terminal into the leading interval and $-1$ in reverse. In this ordinary code each letter has a single landing at the right terminal of its lead. From that landing through the next positive first passage the duration has transform
+\[
+                       F=x^2\quad(P),\qquad G=xy\quad(S) .
+\]
+
+\head{A split lead.} At one designated $S$ letter interchange the two intervals. The leading $S$ is counted on both departures $L_0\to R,I$. The body is now $P$. This cut has two possible landings. To see the entrance law, start at the left terminal of a lead. The total forward rate is two and the escape rate is three. Excursions through the preceding interval return a discounted contribution $x$ by the left identity on page 4. Thus the transform $u$ of time to the first forward departure satisfies $(s+3)u=2+xu$, giving $u=x$. At a split, the forward choice has probabilities $3/4,1/4$ for $R,I$, independently of this waiting time and all the earlier record.
+
+Starting with this natural mixture, the residual transform to $R$ is $y/x$ by factoring the passage through $S$ at the first departure. Explicitly,
+\[
+ \tfrac34+\tfrac14\,\frac{2y+3}{s+5}=\frac yx.
+\]
+An excursion from $I$ back to the left terminal decreases the count and must regain it before further advance. The next record still requires reaching $R$ first. The complete duration thus has transform $(y/x)x^2=G$. Starting instead at the particular landing $R$ gives $F$ on the first visit. On every later visit the natural mixture is restored. Independence of the forward choice and the strong Markov property give independent durations with these transforms. The split adds one landing, keeps both route ratios and leaves the period count unchanged.
+
+\head{Equal bounds.} For $q\ge2$ use the ordinary word $P^{q-1}S$ and the word $SP^{q-2}$ with the $S$ split. Start each at the right end of its first lead. The first sequence has $G$ at $q,2q,\ldots$ and the second at $q,2q-1,\ldots$, with $F$ elsewhere. This includes $q=2$ since the second period still has two intervals. As $G-F=x^2(x-1)/(2(x+2))<0$ for $s>0$, the laws first differ at $2q-1$. The affinities are
+\[
+       \log4+\frac{\log(9/8)}q,\qquad
+       \log4+\frac{\log(9/8)}{q-1}.
+\]
+They differ for every $q$. This proves the sharp lower bound together with the trivial $q=1$ case. The specified start is important. This example gives no stationary lower bound.
+\review
+\end{document}

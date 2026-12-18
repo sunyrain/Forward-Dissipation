@@ -1,0 +1,53 @@
+Forward-Dissipation 2026-12-18T11:05:18.439186+00:00 python verify.py --lean
+Verified 95 files.
+Lean 4.36.0
+Build passed with warnings treated as errors.
+Dependency audit passed for 295 declarations in 8 proof modules.
+'ForwardDissipation.Eight.eight_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Chain.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Opening.cubic_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Elimination.fixed_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Observations.side_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Observations.fixed_design' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Tail.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Tail.one_leaf_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Sampling.upper_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Sampling.pilot_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.shortcut_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.growth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.leaf_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.seed_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.seed_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.seed_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.seed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForwardDissipation.Networks.two_turn_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for ForwardDissipation.Chain.
+Kernel replay passed for ForwardDissipation.Eight.
+Kernel replay passed for ForwardDissipation.Elimination.
+Kernel replay passed for ForwardDissipation.Networks.
+Kernel replay passed for ForwardDissipation.Observations.
+Kernel replay passed for ForwardDissipation.Opening.
+Kernel replay passed for ForwardDissipation.Sampling.
+Kernel replay passed for ForwardDissipation.Tail.
+Checked 76 public theorems and 11 private lemmas in 8 modules.
+'LandingPhases.silent_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingPhases.descending' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingPhases.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingPhases.all_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingPhases.compare_orbits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingPhases.marked_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingPhases.split_landing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LandingPhases.equal_prefix' depends on axioms: [propext, Quot.sound]
+'LandingPhases.first_distinction' depends on axioms: [propext, Quot.sound]
+'FixedQueries.order_bound' depends on axioms: [propext, Quot.sound]
+'FixedQueries.band_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedQueries.retained_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedQueries.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedQueries.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedQueries.seed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedQueries.seed_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-18T11:10:30.956245+00:00
+Exit 0

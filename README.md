@@ -5,7 +5,7 @@ Department of Chemical Engineering, Tsinghua University · 15 December 2026
 
 [Paper · 36 pages](Forward-Dissipation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Companion note](supplement/Forward-Dissipation-Companion.pdf) · [Zenodo · version 2](https://doi.org/10.5281/zenodo.25242186)
 
-[Research note](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md)
+[Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
 **Two motors can have the same first eight moments of forward cycle time and the same tail decay rate. Yet one produces twice as much entropy per turn.** How can a stopwatch tell them apart?
 
@@ -84,6 +84,8 @@ Suppose the ring has at most $m\ge 3$ sites and at most $d$ reversible side stat
 
 Theorem 2 gives this threshold. With just one allowed side state, [two four-state networks](calculations/budget.py) have **the same first six moments** but affinities of approximately 13.80546 and 16.59623. Their seventh moments differ. Appendix A works out this pair. Sections 9–10 prove the lower bound for arbitrary deterministic adaptive protocols.
 
+If all queries must be fixed before any answer, the [new proof draft](research/Fixed-Queries.pdf) gives **eight** for $m=3,d=1$, compared with seven adaptive queries. It uses the signs of the surviving spectral residues and revisits the seven-entry collision. The general upper bound for $d\ge1$ becomes $\min(2m+4d-2,m+6d+1)$. Independent review is pending.
+
 ## What can a finite experiment establish?
 
 Seven queries here mean seven exact population statistics. A detector that observes seven turns has seven random samples. Sections 17–20 give lower confidence limits that remain valid as more independent turns arrive.
@@ -94,7 +96,9 @@ In [Figure 2](source/figures/sampling.pdf), we simulated the three-site motor. T
 
 The [network examples](research/Forward-Turns.pdf) include a pair with equal stationary single-turn laws but different affinities. Their two-turn total variances differ by $14/75$. The note also gives a proposed fixed-list lower bound for the original ring model. The [companion](supplement/README.md) now distinguishes finite and infinite support in the proof of Proposition E. The main paper is unchanged. The [detector study](experiments/README.md) separates data analysis from simulations.
 
-The [research note](research/README.md) is a separate draft for review. The full verification command below includes its finite checks.
+With at most $q$ landing phases and a freely chosen fixed start, the [consecutive-turn result](research/Landing-Phases.pdf) gives a sharp length of $2q-1$. Separate stationary examples agree on an arbitrarily long prescribed window. These results concern exact laws in the single-affinity class.
+
+The [research notes](research/README.md) are separate drafts for review. Run `python verify.py --full` for the finite checks and `python verify.py --lean` for the Lean checks, including the supplementary lemmas.
 
 ## Reproduce the results
 

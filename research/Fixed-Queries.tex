@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Eight fixed queries for a three-site ring with one hidden state},pdfsubject={Research note for review, 18 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Forward passage and fixed observations\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}18 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.10}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Eight fixed queries for a three-site ring with one hidden state}{title}
+\noindent{\color{navy}\LARGE\bfseries Eight fixed queries suffice\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries A sharp threshold for three ring sites and one possible hidden state\par}
+\medskip
+\noindent For a finite nearest-neighbour Markov ring with reversible networks attached at individual sites, let $n\le m$ be the number of ring sites, $m\ge3$. Let $d\ge1$ bound the total number of side states per period. It also suffices to bound the reduced denominator degree below. Use the first forward passage through one net period, of duration $\tau$, and write
+\[
+ A=\sum_{i=1}^n\log(u_i/w_i)>0,\quad \rho=e^{-A},\quad
+ \phi(s)=\EE e^{-s\tau},\quad R(s)=1/\phi(s)+\rho\phi(s)=P(s)/D(s).
+\]
+Take the reduced pair with $D(0)=1$, $r=\deg D\le d$, $\deg P=n+r$. The spectral input is the cycle identity of the main paper, Sections 5 and 8. We spell out below where its Hermitian representation enters.
+
+\head{Observations.} Choose all nodes $s_i\ge0$ before observing any data. The first query at a positive node gives $\phi$ there. Repetitions give successive derivatives. Include $s_0=0$, $\phi(0)=1$ for free, so paid zeros start with the first moment. All values are exact. Write $p_{\rm fix}$ for the least number of paid entries in a deterministic list identifying the affinity uniformly.
+
+\head{Result.} With $k=m+2d$, every such list of $2k-2$ entries identifies the affinity and the law. In particular
+\[
+ \boxed{\quad p_{\rm fix}(3,1)=8,\qquad p_{\rm adaptive}(3,1)=7.\quad}
+\]
+The adaptive value is Theorem 2 of the main paper. Pages 2--3 prove the fixed upper bound. Pages 4--5 verify the seven-query collision using the transverse construction of \emph{What one forward turn can identify}, with explicit derivatives in the four-state case. The first eight moments work, as do the first eight Poisson probabilities at any one positive rate. The lower bound holds even with a specified site for a single leaf.
+
+\head{Why the improvement is possible.} The companion's Theorem B treats a free polynomial multiplying the transform. Here two \emph{physical} models admit an ordering by $\rho$. Retaining one pole in each occupied spectral gap gives the rational residual and the continuous spectral contribution the same sign. Squaring the other denominator removes the remaining poles.
+
+\head{Scope.} Combined with Theorem B the fixed upper bound becomes
+$\min(2m+4d-2,m+6d+1)$. No smaller linear program is inferred. The upper proof also covers stall ($A=0$) when zero occurs only as a free value. On a compact class with bounded positive rates we give a stability statement for that design. General optimal fixed lengths and the performance of noisy eight-entry estimators remain separate questions.
+
+\head{The count in the four-state case.} One pole lies in one of three gaps, leaving two separators. The first multiplier has degree two. The square of the second denominator costs at most two more degrees. Thus the largest polynomial part has degree $3+2+2=7$. One eighth divided difference detects the remaining positive contribution.
+
+\parttitle{signs}{One retained pole per occupied gap}
+\head{Real bands.} Use the first model, suppressing its subscript. For real $|y|<2\sqrt\rho$ put $P_y=P-yD$ and denote its zeros by $-t_i(y)$, with
+\[
+       0<t_1(y)<\cdots<t_{n+r}(y).
+\]
+Indeed before cancellation, $P_y$ is a positive multiple of the characteristic determinant $\det(sI+J_\theta)$, where $y=2\sqrt\rho\cos\theta$. The cycle similarity and the reversible side weights give a positive definite Hermitian $J_\theta$ for $0<\theta<\pi$, also at stall. The full denominator is proportional to the principal side determinant. Cancelling their common factor deletes the same roots, with the same multiplicities, from both lists.
+
+A multiple root of $P_y$ would be a critical point of $R$ away from its poles. For a change of $y$ to one side, a local leading power of order at least two produces nonreal roots, contradicting the representation. More explicitly, rescale $s-s_*$ by $|\Delta y|^{1/l}$ for order $l$ and use continuity of the $l$ roots near the simple roots of $c z^l=\pm1$. Thus all roots are simple. Each ordered root sweeps an open interval, called a band. Two bands have disjoint interiors since a root determines both $y$ and its index.
+
+\head{Locating the poles.} Write $D(s)=c\prod_{\ell=1}^r(s+h_\ell)$ with $c>0$. For any cutoff $t$, the number of full eigenvalues below $t$ minus the number for the side block is between zero and $n$ by interlacing. This remains true after cancellation. No $h_\ell$ lies in a band since $P_y(-h_\ell)\ne0$. The counting inequalities put every $h_\ell$ between two successive bands. A pole cannot be a band endpoint either, by continuity of $P_y$ up to $y=\pm2\sqrt\rho$.
+
+\head{The multiplier.} Number the gaps by $j=1,\ldots,n+r-1$, taking the closed interval between successive open bands, possibly a point. Let $G$ index the gaps containing poles, and put $g=|G|$. For each $j\in G$ select one pole location $a_j$ in that gap. In every other gap choose any separator $a_j$. Define
+\[
+ D_*=\frac{D}{\prod_{j\in G}(s+a_j)},\qquad
+ S=D_*\prod_{j\notin G}(s+a_j),\qquad
+ \deg S=n+2r-1-2g .
+\]
+Divide out only one occurrence per occupied gap. On band $i$, the sign of $S(-t)D(-t)$ is $(-1)^{i-1}$, since $SD=D_*^2\prod_j(s+a_j)$. This is the sign of $P_y'(-t_i)$. Meanwhile $S R=P\prod_{j\notin G}(s+a_j)/\prod_{j\in G}(s+a_j)$ has only simple poles, with \emph{negative} residues. At $-a_j$ for $j\in G$, $P$ has sign $(-1)^j$ by the bands at $y=0$. The other gap factors together have sign $(-1)^{j-1}$. These calculations include multiple poles and several poles in one gap.
+
+\parttitle{upper}{A positive divided difference rules out collisions}
+\noindent Order two distinct costs by $\delta=\rho_1-\rho_2>0$, use $S$ from model 1, and set $Z=S D_2^2$. The function
+\[
+ F=Z(\delta\phi_1-R_1+R_2)
+   = Z\left(1/\phi_2-1/\phi_1+\rho_2(\phi_2-\phi_1)\right)
+\]
+vanishes to all prescribed orders, including the free zero, if the data agree. Write $\Delta=[s_0,\ldots,s_p]$ for the order-$p$ divided difference (confluent at repeats). Take $p>m+\deg Z$. Then $Z R_2$ is a polynomial killed by $\Delta$, and by page 2
+$(-1)^p\Delta(-Z R_1)\ge0$. Indeed the polynomial part has degree at most $m+\deg Z$, the remaining residues are nonnegative, and
+\[
+  (-1)^p\Delta\frac1{s+t}=\prod_{j=0}^{p}(s_j+t)^{-1}\qquad(t>0).
+\]
+For the first transform, the smaller quadratic root is the semicircle average
+\[
+ \phi_1(s)=\int_{-2\sqrt{\rho_1}}^{2\sqrt{\rho_1}}
+   \frac{D(s)}{P_y(s)}\,\frac{\sqrt{4\rho_1-y^2}}{2\pi\rho_1}\,\dd y .
+\]
+This follows by substituting $y=2\sqrt{\rho_1}\cos\theta$ in the integral. For each interior $y$, the polynomial part of $Z D/P_y$ has degree at most $\deg Z$ and the residues are $Z(-t_i)D(-t_i)/P_y'(-t_i)\ge0$. They are strictly positive except at finitely many $y$, since each zero of $D_2$ determines at most one $y$. Integrate the divided difference. Differentiation at the nodes is harmless away from the spectrum. At stall the single zero evaluation is integrable since the endpoint weight is a square root divided by a linear factor. Consequently
+\[
+                 (-1)^p\Delta F\ \ge\ \delta\,(-1)^p\Delta(Z\phi_1)>0.
+\]
+This contradicts matching data. If $r>0$ then $g\ge1$, and if $r=0$ then $\deg S=n-1$. In either case $\deg Z\le m+4d-3$, proving the bound. At equal cost, cross multiplication of $R_1,R_2$ gives a polynomial of degree $\le k$ with $p+1>k$ zeros. The smaller root therefore gives the same law.
+
+\head{Stability.} Fix positive paid nodes and the compact rate class of the companion. The last strict factor $(-1)^p\Delta(Z\phi_1)$ is bounded uniformly away from zero. Otherwise take a convergent subsequence of rates on fixed supports and of the multiplier coefficients at fixed degrees. All pole locations lie in a compact subset of $(0,\infty)$ by compactness of the killed side blocks. Separators are bounded by the full spectra. Hence $Z$ has a nonzero limiting polynomial. For fixed interior normalized $y$ (rescale $y$ by $\sqrt{\rho_1}$), reduced $P_y,D$ converge along a subsequence by fixing the degrees and taking limits of the cancelled side factors. The limits may share factors. Off these finitely many roots, a simple root in a surviving band of the limiting reduced model persists, with positive limiting residue except at finitely many $y$. Fatou's lemma on the nonnegative divided differences gives a contradiction. The first identity for $F$ on this page bounds $|\Delta F|$ by a constant times the jet discrepancy since the transforms stay positive. Thus $|A_1-A_2|$ is Lipschitz in these data.
+
+\parttitle{seed}{Why seven fixed entries can fail}
+\head{The local problem.} Use three sites with a single leaf at site 1. A regular chart has six free coordinates $(a_1,a_2,a_3,c,v,\rho)$, where
+\[
+ R=1+\rho+a_1s+a_2s^2+a_3s^3+c\,s/(1+vs),\qquad D=1+vs,\quad c\ne0 .
+\]
+Page 5 constructs such a chart. Differentiate the cycle identity to obtain
+\[
+ D^2(\rho-\phi^{-2})\,\dot\phi
+        =p_5+D^2(1-\phi)\,\dot\rho,\qquad p_5(0)=0,\quad\deg p_5\le5 .
+\]
+At fixed $\rho$, the five coefficient directions span all such polynomials. The double and simple poles of $p_5/D^2$ first recover the variations in $v,c$, and its polynomial part recovers the remaining directions. The left multiplier is invertible on jets for $\rho<1$. Hermite interpolation including the free zero therefore makes the first five answers $b$ together with $\rho$ local coordinates.
+
+Let $G(b,\rho)$ denote the last two answers at fixed nodes. Put
+$T_i=[s_0,\ldots,s_i](D^2\phi)$ for $i=6,7$. Hold $b$ fixed and differentiate in $\rho$. The first six jets of $\partial_\rho\phi$, including the free zero, vanish. Taking these two divided differences on the right gives $-T_6,-T_7$. On the left the map from the last two jets to these divided differences is triangular with nonzero diagonal by Newton interpolation. Thus at a common zero of $T_6,T_7$ the Jacobian of $\partial_\rho G$ has the same rank as that of the two tests.
+
+\head{A transverse seed.} Initially move all nodes to zero and take a forward chain with
+\[
+  \phi(s)=\frac{1+vs}{(1+xs)(1+s)^3},\qquad x>v>1 .
+\]
+Up to sign the tests become $h_6,h_7$ with $h_j=[t^j](1-vt)^3/((1-xt)(1-t)^3)$. Here
+\[
+ h_7-xh_6=-3(v-2)(v-1)(5v-6).
+\]
+At $v=6/5$ the derivative of this expression in $v$ is $12/5$. At that value put $z=x-6/5$. Direct expansion gives
+\[
+ h_6=z^6+\tfrac{33}5 z^5+\tfrac{438}{25}z^4+
+            \tfrac{2906}{125}z^3+15z^2+3z-\tfrac45 .
+\]
+There is exactly one positive zero and its derivative is positive. Thus the two tests vanish with rank two in $x,v$. The zero lies at $1.34<x<1.35$. We next move it off both the zero-reverse-rate boundary and the collapsed list.
+
+\parttitle{physical}{From the seed to two physical rings}
+\head{Forward realization.} Use bare holding means $t_2,t_3$ at sites 2 and 3. At site 1 take forward rate $w$, leaf launch rate $b_*>0$ and return rate $1/v$. Choose $0<y<v<x$ and put
+\[
+ \frac1w=\frac{xy}{v},\quad \frac{b_*v}{w}=\frac{(v-y)(x-v)}v,\qquad
+ H=1+\frac{s}{w}+\frac{b_*v}{w}\frac{s}{1+vs}
+       =\frac{(1+xs)(1+ys)}{1+vs}.
+\]
+First-step conditioning gives reciprocal transform $H$ there. With no reverse ring rates, $R=1/\phi=H(1+t_2s)(1+t_3s)$. At $y=t_2=t_3=1$ this gives the seed. Separate the three unit times slightly, keeping the two test zeros by adjusting $x,v$ by the implicit function theorem. The numerator now has four distinct scales and none equals $v$.
+
+\head{Full rank.} At fixed $v$, varying $x,y,t_2,t_3$ varies all four nonconstant coefficients of $P$ independently. Evaluate an infinitesimal polynomial variation at each simple root to see this. The change from $P$ to $a_1,a_2,a_3,c$ is invertible at fixed $v,\rho$ by partial fractions. In particular $c\ne0$. Varying $v$ gives five independent coordinates. Turn on all reverse ring rates at a common small $\epsilon>0$. The determinant coefficients and the smaller transform branch near zero are smooth through $\rho=0$ by $1-R\phi+\rho\phi^2=0$. Keep the two zeros by the same implicit function argument, preserving the five-dimensional rank. Vary one reverse rate independently. If $U$ is the forward product, its derivative of $\rho$ is $\epsilon^2/U$ whereas the five earlier derivatives are $O(\epsilon^3)$. The last Schur complement is $\epsilon^2/U+O(\epsilon^3)$, giving the claimed physical chart.
+
+\head{Arbitrary fixed nodes.} Replace the collapsed nodes by $\lambda s_i$ for small $\lambda>0$. The tests extend smoothly to $\lambda=0$ by the Taylor series for divided differences. Their transverse zero persists, including for repeated nodes. In the corresponding coordinates $(b,\rho)$ consider
+\[
+      \mathcal S(b,\rho,h)=\int_0^1\partial_\rho G(b,\rho+uh)\,\dd u .
+\]
+At $h=0$ this vanishes at our point and has rank two in the chart. Solve for two chart variables by the implicit function theorem for small nonzero $h$. Both endpoints are physical by openness, have the same first five answers, and satisfy $G(b,\rho+h)=G(b,\rho)$ by integration. Their affinities are different. Multiplying all rates by $1/\lambda$ changes transforms to $\phi(\lambda s)$ and multiplies corresponding derivatives by the same factors. This gives the collision at the prescribed nodes.
+
+\head{Checks.} The companion's sign-counting proof inspired the spectral construction. The accompanying exact checks exercise gap multiplicities, the seed and a physical four-state example. The Lean checks cover algebraic steps only.
+\review
+\end{document}

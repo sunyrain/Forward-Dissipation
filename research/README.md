@@ -1,4 +1,38 @@
-# What can a single forward turn identify?
+# Research notes
+
+[中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
+
+## Fixed observations in the ring model
+
+[18 December 2026 draft](Fixed-Queries.pdf) · [TeX](Fixed-Queries.tex) · [Exact checks](check_fixed.py) · [Lean](FixedQueries.lean)
+
+For $m\ge3,d\ge1$, order two models by $\rho=e^{-A}$ and retain one pole in each occupied spectral gap of the larger-$\rho$ model. A polynomial makes the continuous spectral contribution positive and all surviving residues of the subtracted rational term nonnegative. Squaring the other denominator leaves a polynomial part of degree at most $2m+4d-3$. This gives the fixed upper bound $2m+4d-2$. The companion's $m+6d+1$ can still be smaller. The new comparison requires two physical models. The companion's free linear relaxation uses a stronger uniqueness statement.
+
+At $(m,d)=(3,1)$ the new bound and the transverse construction below give a sharp count of eight fixed observations. The paper gives seven for adaptive observations. The new draft revisits the lower construction with an explicit shifted polynomial and a two-equation perturbation of positive rates. These are exact population queries.
+
+Run `python -B research/check_fixed.py` from the root. The script checks 17,140 gap patterns, the shifted seed, and an eighth-order sign test from two physical four-state determinants. Seven Lean lemmas check parts of the degree, sign, stability and derivative algebra. They do not derive the spectral representation or the collision.
+
+For the two new notes, use `python verify.py --lean` after preparing the pinned dependencies. If the cache was fetched only for the original library, also run the following in `lean/`.
+
+```sh
+lake exe cache get Mathlib.LinearAlgebra.FiniteDimensional.Lemmas Mathlib.LinearAlgebra.Dimension.Constructions Mathlib.LinearAlgebra.Prod
+```
+
+OpenAI Codex assisted with the proof draft, checks and presentation. Independent review is pending.
+
+## How many consecutive turns determine the affinity?
+
+[18 December 2026 draft](Landing-Phases.pdf) · [TeX](Landing-Phases.tex) · [Exact checks](check_phases.py) · [Lean](LandingPhases.lean)
+
+For individual landing-phase bounds $u,v$ with arbitrary fixed initial distributions, the necessary worst-case length lies between $u+v-\gcd(u,v)$ and $u+v-1$. The sharp length is $2q-1$ at a common bound $q$. The upper bound is also sharp for coprime bounds and when decreasing one of the bounds by one gives a positive coprime pair. The new lower example swaps two intervals and splits a counted crossing. The first visit starts on a particular landing, whereas later visits use the natural entrance distribution. Only the separate cumulative-time laws enter the upper bound.
+
+With a stationary start by turn index, examples on $3L$ and $2L$ phases have identical joint laws through turn $L$ and distinct lag-$L$ covariances. Another construction makes the common window law a product. The proofs require unit-count crossings without overshoot and a single cycle affinity as in (1) of the note. The fixed scalar observations in the original ring model are treated separately above.
+
+The exact checks cover 4,096 residue graphs, split crossings, exact first-step equations, local rate identities, stationary window samples and complete cyclic word counts through order five. The Lean lemmas include an alternative proof of the finite observation step by stabilization of kernels. The first-passage and analytic arguments remain separate.
+
+From the repository root run `python -B research/check_phases.py`. From `lean/` with the pinned Mathlib cache run `lake env lean -DwarningAsError=true ../research/LandingPhases.lean`. These lemmas have their own axiom reports and are counted separately from the archived Lean modules. OpenAI Codex assisted with this draft and its checks. Independent review is pending.
+
+## What can a single forward turn identify?
 
 [Five-page review draft](Forward-Turns.pdf) · [TeX](Forward-Turns.tex) · [Lean](../lean/ForwardDissipation/Networks.lean) · [Symbolic checks](check_networks.py)
 
@@ -55,11 +89,11 @@ $$
 =\frac{3z^2(2z-1)^2(4z+5)}{4(z+2)^2}>0 \qquad(s>0).
 $$
 
-Because $z'(0)=-1/3$, this gives a variance difference of $14/75$ and a lag-one covariance difference of $7/75$. Drawing the start phase independently for each turn destroys this distinction. The result separates this pair and leaves a general reconstruction question open.
+Because $z'(0)=-1/3$, this gives a variance difference of $14/75$ and a lag-one covariance difference of $7/75$. Drawing the start phase independently for each turn destroys this distinction. The result separates this pair. The subsequent note above treats reconstruction under a bound on the number of landing phases.
 
 ## Fixed queries in the original ring model
 
-For $m\ge3,d\ge1$ set $k=m+2d$. The main Theorem 2 gives the adaptive count $k+2$. The companion Theorem B gives the fixed upper bound $\min(2k,m+6d+1)$. Pages 3–5 of the [review draft](Forward-Turns.pdf) propose a fixed lower bound $k+3$. Its key step is a **transverse common zero** of two prefix divided differences of $D^2\phi$ at orders $k+1,k+2$, including the free zero.
+For $m\ge3,d\ge1$ set $k=m+2d$. The main Theorem 2 gives the adaptive count $k+2$. The companion Theorem B gives the fixed upper bound $\min(2k,m+6d+1)$. Pages 3–5 of the [review draft](Forward-Turns.pdf) propose a fixed lower bound $k+3$. The new draft above narrows the upper bound and revisits the four-state case. The key step in the lower bound is a **transverse common zero** of two prefix divided differences of $D^2\phi$ at orders $k+1,k+2$, including the free zero.
 
 The explicit finite example treats $m=3,d=1$ at a forward limiting configuration. Let
 $$
