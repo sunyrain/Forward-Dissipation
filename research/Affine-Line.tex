@@ -1,0 +1,345 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A sharp threshold on an affine line},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape A sharp threshold on an affine line\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.27}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ZZ}{\mathbb Z}
+\pdfbookmark[0]{A sharp threshold on an affine line}{title}
+\noindent{\color{navy}\LARGE\bfseries A sharp threshold on an affine line\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Recovering conditional passage laws at arbitrary prescribed periods\par}
+\medskip
+
+\noindent Take two single-affinity jump processes with respective periods $p,r$ and a single landing in each count residue. With a stationary start at records, let $f_i$ be the transform of one duration given its starting residue. The laws repeat around the circle, with a uniform initial position. Write
+\[
+      \mu_p=\frac1p\sum_{i=0}^{p-1}\delta_{f_i},\qquad
+      \mu_r=\frac1r\sum_{j=0}^{r-1}\delta_{f'_j}.
+\]
+These measures record the frequencies of the conditional laws. They differ from the distributions of individual observed times.
+
+\head{Theorem 1.} Assume in just one model the conditional one-turn laws lie on an affine line, possibly a single point. If the stationary joint laws agree through
+\[
+           \boxed{\displaystyle L=\lfloor\max(p,r)/2\rfloor+1,}
+\]
+then $\mu_p=\mu_r$. In particular the affinities agree. This length is sharp for every pair of prescribed periods. There is no bound on the number of phases outside the landing set.
+
+\head{Theorem 2.} In this comparison the union of the two lists contains at most four distinct transforms. If there are four, two fixed pairs alternate around each circle. In that case, when the common line is assumed from the outset, equality at any $k$ distinct turn indices already determines the frequencies across the two circles provided $2^k>((p+r)/2)^2$.
+
+\head{A general constraint.} Pages 3--5 give a structural result in arbitrary dimension. If the transforms span dimension $d+1$, either they all lie in the union of at most four proper subspaces of that span, or there are at most $2^d$ distinct ones. The second conclusion holds whenever all individual norms under spectral continuation are constant.
+
+
+\parttitle{access}{1. What one can test}
+
+\noindent Take an irreducible finite continuous-time jump process with a reverse for every channel. The counts are $0,\pm1$ and opposite on reversal. Some closed walk has positive count. The sum around each closed walk of the log ratios to the reverse rates is its net count times a single affinity $A>0$. The period is the positive gcd of closed-walk counts. Count from a fixed phase modulo this period to define the phase residues.
+
+A turn ends at the first attainment of the next integer record. The possible landings are targets of positive channels. With one landing in each residue, a turn goes to the uniquely prescribed next landing. By the strong Markov property the conditional durations are independent given the start. Stationarity by record index gives the uniform distribution of the initial residue.
+
+Use a hat for continuation from zero around the first negative spectral edge of the common one-turn law. By pp.\ 4--6 of \emph{The period of a current},
+\[
+          \widehat f_i(0)>1,\qquad
+                       A=\frac1p\sum_i\log\widehat f_i(0) .             \tag{1}
+\]
+Use the analogous notation for the other model.
+
+\head{A common span.} Let $V$ be the real span of all the transforms in the two lists. Linear tests on $V$ may be applied separately at every measured slot. Indeed point evaluations near zero separate this finite-dimensional space and hence span its dual. Taking the evaluation at zero omits a slot.
+
+If a test vanishes on one list, its values $y_i$ on the other have mean zero and zero correlations $\av_i y_i y_{i+j}$ through $1\le j<L$. Reflection covers all nonzero residues of the latter period. Summing over the period gives the square of the mean after normalization, so the lag-zero correlation is zero as well. Thus both lists span $V$.
+
+Because $f_i(0)=1$, the affine-line hypothesis is exactly the bound $\dim V\le2$ after this step. The same statement holds for laws or their Laplace transforms by uniqueness. If $\dim V=1$ all transforms coincide. Otherwise use any real affine coordinate $y$ on the line of normalized elements of $V$. We know the averages of products of $y_i$ at arbitrary distinct positions in the window.
+
+
+\parttitle{orders}{2. Two poles on the negative axis}
+
+\noindent For now allow any finite dimension. Let $E$ be the set of distinct transforms in the two lists. For $f\in V$ put $M_f=f\widehat f$. We recall the arc facts on pages 3--4 of \emph{A uniform bound with two turns omitted} and the resolvent calculation on pages 3--4 of \emph{How far can we shorten a stationary record of forward turns?}
+
+\begin{itemize}
+\item The transforms of each model lie in a quadratic field over $\R(s)$, with hat as involution. The common one-turn law is nonrational by (1), so these are the same field. In particular $M_f$ is rational for every $f\in V$.
+\item For any consecutive arc in a circle the product of the $M_{f_i}$ is rational with finite positive limit at infinity. Its finite zeros and poles are real, of orders at most two. Any double one has negative leading coefficient. The product for a full circle is constant.
+\item In particular $M_{f_i}=c_i G_i/G_{i+1}$ for $c_i>0$, where the $G_i$ are the averaged diagonal resolvents at the landings. These are Stieltjes integrals $\int(s-t)^{-1}\,d\lambda_i(t)$ of compactly supported positive probability measures. They are meromorphic on the same quadratic curve. Indeed the common determinant has only the powers $0,\pm p$ of the tilt variable, and averaging its reciprocal gives the reciprocal of the quadratic radical up to a rational factor. The diagonal cofactors are independent of the tilt. At period two the three powers $0,\pm2$ are still distinct. The diagonal cofactor has only even powers by the residue similarity and at most one surviving positive column and one negative row, hence only power zero. At period one the one-turn transform itself is the full-cycle root of the quadratic and its norm is constant. These arguments cover both small periods directly.
+\end{itemize}
+
+\head{The largest pole.} If any $M_f$ for $f\in E$ is nonconstant there is a finite pole. Let $a$ be the largest such pole across both lists. All the norms are positive immediately to the right of $a$, since they are positive at infinity and a zero anywhere requires a pole in that circle. Thus at $a$ all consecutive arc products have orders in $\{-1,0,1\}$. Indeed the leading coefficient of any double order would have the wrong sign.
+
+Call the labels in $E$ having poles there $P$, and put $Q=E\setminus P$. At least one member of $Q$ has a zero there by the constant full product.
+
+
+\parttitle{monotone}{3. Four subspaces in arbitrary dimension}
+
+\noindent There is a next pole $b<a$ among these norms since each member of $P$ has negative norm just left of $a$ but positive limit at negative infinity. Use the largest pole strictly below $a$. No norm of a label has a pole or zero on the open interval $(b,a)$.
+
+\head{All members of $P$ are regular at $b$ in norm.} For $f_i\in P$ the norm is strictly negative on this interval. Over each interior argument the two points of the quadratic curve must be real and distinct. Indeed at a branch point the local order of the transform equals the order of its norm on the base and must be zero. At a conjugate pair the two orders coincide and their sum is zero. Either the square of the real value or the product of conjugate values would then be positive.
+
+Use throughout the real sheet obtained by limits from the upper half-plane. The corresponding $G_i,G_{i+1}$ are real meromorphic there. They have no zeros or poles on the interval. Indeed the ratio is finite nonzero so the orders would coincide. A pole of a diagonal resolvent is simple with positive residue and at a zero its derivative is negative, by the integral representation. Either case would make the ratio positive. At regular points their derivatives are strictly negative. These statements follow also by taking $-\Im G(s+\mathrm i\epsilon)/\epsilon$ as $\epsilon$ decreases to zero at a real regular point.
+
+Consequently
+\[
+           M_{f_i}'=M_{f_i}\left(G_i'/G_i-G_{i+1}'/G_{i+1}\right)
+\]
+has fixed nonzero sign. The two resolvents have opposite signs. The norm tends to $-\infty$ at $a$ from the left, so it cannot have a pole also at $b$.
+
+\head{The subspaces.} At either pole take the highest pole order of the quadratic form $f\mapsto M_f$ on $V$, using all its coefficients in a real basis. The leading form is nonzero of rank at most two. Indeed at regular arguments the form is the product of the two complex linear evaluations on the sheets. The rank bound persists in the limit by the minors. Thus the leading form factors into two linear forms over $\mathbb C$. Its real zero set lies in the union of at most two proper real subspaces.
+
+The labels in $Q$ are in this zero set at $a$, and those in $P$ are in it at $b$. This proves the assertion of page 1 when a norm is nonconstant.
+
+
+\parttitle{constant}{4. A bound when all norms are constant}
+
+\noindent Suppose instead that all $M_f$ for $f\in E$ are constant. Put $d=\dim V-1$. Use affine coordinates $y\in\R^d$ on the normalized slice of $V$, writing $f_y=f_0+\sum_j y_j g_j$ in a fixed affine frame. On $E$ we have
+\[
+                      f_y(s)\widehat f_y(s)-\widehat f_y(0)=0 .       \tag{2}
+\]
+Choose $d$ arguments $s_i$ near zero so the two lists of linear forms
+\[
+          L_i(y)=\sum_j y_j g_j(s_i),\qquad
+          R_i(y)=\sum_j y_j\widehat g_j(s_i)
+\]
+have the following property. Taking one of $L_i,R_i$ at each index in any way gives a basis. Indeed both families of evaluations span the dual as the argument varies, since the germs are independent and hat is invertible. At each step avoid all spans of preceding choices for both evaluations. Each exclusion is contained in the zero set of a nonzero analytic function.
+
+\head{A homogeneous calculation.} In degree $n$, homogeneous polynomials modulo the ideal of the $L_i R_i$ have dimension at most $\binom dn$, interpreted as zero for $n>d$. Induct on $d$ starting with constants at $d=0$. Restrict to $L_d=0$. The restrictions of the first $d-1$ pairs still have the basis property, hence the image modulo their products has dimension at most $\binom{d-1}n$. In the kernel one may subtract multiples of those products to leave a polynomial divisible by $L_d$. The quotient by $L_d$ needs to be taken only modulo those first products and $R_d$, since $L_d R_d$ vanishes in the original quotient. Restricting to $R_d=0$ gives a kernel bound of $\binom{d-1}{n-1}$ by induction, zero for $n=0$. This proves the bound by addition.
+
+Each product $L_i R_i$ on $E$ is an affine function by (2). Hence in evaluating any polynomial on $E$, multiples of these products in its top degree can be replaced by lower-degree terms. Descending in degree gives dimension at most $\sum_n\binom dn=2^d$ for the space of polynomial evaluations. Every function on the finite set is polynomial there by interpolation. Thus $|E|\le2^d$.
+
+
+\parttitle{line}{5. On a line only four values are possible}
+
+\noindent Return to $\dim V=2$ and use the real coordinate from page 2. Every proper linear subspace meets the normalized line in at most one point. Page 5 gives at most two points when the norms are constant. Otherwise pages 3--4 give
+\[
+                         |P|\le2,\qquad |Q|\le2.                     \tag{3}
+\]
+This conclusion needs only the common one-turn law and the common line in the two models. Also, if $\dim V=3$ and no three normalized points are collinear, the same argument gives $|E|\le8$ by pages 4--5.
+
+\head{Four distinct values.} Suppose both sets in (3) have size two. We show that every label in $Q$ has order $+1$ at $a$. Use the coordinate $y$ also for the labels and write $M_y(s)$ as a polynomial of degree at most two in $y$ with rational coefficients in $s$.
+
+At $a$ the leading polynomial in $y$ vanishes at the two members of $Q$ and has positive values at the two members of $P$. Indeed three distinct values interpolate every coefficient and the maximal pole order among the four values is one. Similarly at $b$ the leading polynomial vanishes at both members of $P$. Both members of $Q$ therefore attain the leading order at $b$. The product of their leading coefficients is positive since
+\[
+                  \prod_{u\in P}\prod_{v\in Q}(u-v)
+                      =\prod_{v\in Q}\prod_{u\in P}(v-u)>0 .
+\]
+Here the sign on the left follows from the two positive leading coefficients at $a$, dividing their product by a positive square.
+
+Thus the two norms in $Q$ have the same sign on $(b,a)$. At least one is negative since its order at $a$ is $+1$. Both must be negative and hence both orders at $a$ are $+1$.
+
+Now all orders on either circle are $\pm1$. Two consecutive orders of the same sign would violate the arc bound at $a$ on page 3. Thus $P,Q$ alternate in each circle, proving the structural part of Theorem 2. In particular both periods are even.
+
+
+\parttitle{three}{6. Three values and a quantized variance}
+
+\noindent For at most two values equality of the means gives equality of frequencies. Suppose there are three. At $a$ the orders include both $+1$ and $-1$ and their sum around either circle is zero. If two values have the same order, each sign has total mass $1/2$ and the mean determines how the remaining mass splits. So suppose the three orders are $-1,0,1$, with corresponding coordinates $y_-,y_0,y_+$.
+
+Each circle gives the two outer orders equal mass $w$. Its mean is
+\[
+                    y_0+w(y_-+y_+-2y_0).
+\]
+This determines $w$ unless $y_-+y_+=2y_0$. In that last case the order itself is an affine coordinate $z$ and can be measured linearly. We have
+\[
+    z_i\in\{-1,0,1\},\quad \av_i z_i=0,\quad
+                  \left|\sum_{j=0}^{l-1}z_{i+j}\right|\le1
+                              \quad\text{for all }l .                 \tag{4}
+\]
+The last assertion follows from the consecutive arc bound on page 3 and the zero sum over a period.
+
+\head{Using the two denominators.} Write $g=\gcd(p,r)$, $v_t=\av_i z_i^2$ in a model of period $t$. For $1\le j<L$ the common correlation $C_j=\av_i z_i z_{i+j}$ belongs to $(1/g)\ZZ$, since multiplication by either period gives an integer. In each model reflection supplies all nonzero lags, so summing over the period gives $v_t\in(1/g)\ZZ$.
+
+If $p=r$ the variances are already equal. Otherwise $g\le\max(p,r)/2<L$. By (4), in both models
+\[
+             0\le L v_t + 2\sum_{j=1}^{L-1}(L-j) C_j\le1 .
+\]
+This is just the mean square of a block sum. Therefore $|v_p-v_r|\le 1/L<1/g$. The two variances have to agree, and $w=v_t/2$ agrees as well.
+
+This case needs only two-position tests. It includes the sharp examples of \emph{Independent durations on selected turns}.
+
+
+\parttitle{equal}{7. Four values, equal periods}
+
+\noindent For the rest of the proof suppose there are four values and number both circles so $P$ occurs at even positions. Here assume $p=r=2m$, so $L=m+1$. Each pair $P=\{a_1,a_2\}$ and $Q=\{b_1,b_2\}$ has total mass $1/2$. The first and second moments of the coordinate $y$ agree. For the second, use all nonzero lags by reflection and the sum of all correlations, determined by the mean.
+
+Suppose the frequencies differ. Write $u,-u$ for the differences on $P$ and $v,-v$ for those on $Q$. Equality of the means yields
+\[
+                     u(a_1-a_2)+v(b_1-b_2)=0 .
+\]
+Both terms are nonzero. Equality of second moments gives the same equation after multiplying the terms by $a_1+a_2$ and $b_1+b_2$ respectively. Thus the two pairs have a common midpoint.
+
+Subtract this midpoint, obtaining a new affine coordinate $z$. Then on both circles
+\[
+                        z_i^2=A+B(-1)^i,\qquad B\ne0,                \tag{5}
+\]
+since the two pairs are disjoint.
+
+\head{The antipodal pair.} Every third position $j\notin\{0,m\}$ lies on one of the two arcs between $0$ and $m$, each containing $m+1$ positions. Therefore
+\[
+                           \av_i z_i z_{i+m} z_{i+j}
+\]
+agrees for all these $j$ by the observed laws. Its sum over \emph{all} $j$ agrees too, being $2m$ times the common mean times the common correlation at lag $m$. The two omitted terms $j=0,m$ are equal by shifting by $m$. Hence $\av_i z_i^2 z_{i+m}$ agrees, even though no slot was actually measured twice.
+
+By (5) this is
+\[
+                   A\av_i z_i+B(-1)^m\av_i(-1)^i z_i .
+\]
+Consequently the mean on each parity agrees separately. Each parity has just two possible values, contradicting the assumed frequency difference.
+
+
+\parttitle{sparse}{8. Four values on an arbitrary set of turns}
+
+\noindent Put $p=2m$ and $r=2n$. Suppose we have the common line, the alternating pairs and agreement of the joint laws at $k$ distinct turn indices. These positions need not be consecutive. We prove the rest of Theorem 2.
+
+Condition each model on the parity of the initial position. Write $U$ for the difference of the distributions of the resulting words at the $k$ selected slots when the initial parity is even. Use indices in $\{0,1\}^k$, choosing a fixed ordering within each pair. Similarly let $V'$ be the difference for odd initial parity. Then
+\[
+                       |\supp U|,\ |\supp V'|\le m+n,                \tag{6}
+\]
+since each initial parity has $m$ possible starts in one model and $n$ in the other.
+
+At each slot the two transforms in its even-start pair give a basis of the common two-dimensional space because they are distinct and normalized. The odd-start pair gives a second basis. Every entry of its change-of-basis matrix $T_j$ is nonzero, since no transform of the second pair is proportional to a transform of the first. Equality of observed tensors now says
+\[
+                       U+(T_1\otimes\cdots\otimes T_k)V'=0.            \tag{7}
+\]
+
+\head{A support bound.} For a nonzero array $w$ and $T$ such a product,
+\[
+                              |\supp w|\cdot|\supp Tw|\ge2^k .       \tag{8}
+\]
+Induct from $k=0$. If one of the two first-index slices vanishes, the other transforms by the remaining matrices and is then copied twice up to nonzero scalars. Otherwise take the smaller slice. Its size is at most half the input size. Its transformed support projects from the output support since the first matrix is invertible. In either case the induction bound doubles.
+
+By (6)--(8), if $2^k>(m+n)^2$ then both differences vanish. Taking a one-position marginal determines the frequencies on each parity and hence on the full circles.
+
+For Theorem 1 with $m>n$, this proves the assertion whenever $m\ge6$. Indeed $2^{m+1}>(2m-1)^2$ at six and the right side increases by a factor smaller than two thereafter.
+
+
+\parttitle{odd}{9. Small unequal periods and the odd lags}
+
+\noindent It remains to treat $m>n$, $m\le5$. If either coordinate word has a period $d\le m$, so does the other by the correlation test on page 3 of \emph{When half the landing bound plus one turn determines the affinity}. Indeed the centered words have identical correlations at $1,\ldots,m$, and each circle has length at most $2m+1$. In that case the observable
+\[
+                         \av_i\prod_{j=0}^{d-1}(x-y_{i+j})
+\]
+is the monic polynomial of one period, with repetitions, and equality of its roots with multiplicities suffices.
+
+Thus assume $2n>m$. The possible pairs $(m,n)$ are
+\[
+                        (3,2),\ (4,3),\ (5,3),\ (5,4) .
+\]
+Write $s$ for the largest odd prime among the two entries and $t$ for the other entry, so $s,t$ are coprime and $t\le s+1$.
+
+\head{Binary sequences.} Normalize the first pair to $\{0,1\}$ and write the second as $\{a,a+k\}$ with $k>0$. On the circle of size $2s$ let
+\[
+                    y_{2i}=u_i,\qquad y_{2i+1}=a+k w_i ,
+\]
+where both $u,w$ are binary. Use primes for the $2t$-circle. Set $U=\sum_i u_i$, $W=\sum_i w_i$. At lag $2h+1$ the correlation is
+\[
+        a\frac{U}{s}+\frac{k}{2s} T_h,\qquad
+                 T_h=\sum_i (u_i w_{i+h}+w_i u_{i+h+1}) .
+\]
+Subtracting the lag-one equality gives
+\[
+             (T_h-T_0)/s=(T'_h-T'_0)/t\in\ZZ
+                           \qquad (1\le 2h+1\le m).                 \tag{9}
+\]
+Each of the two sums in $T_h$ changes by at most $\min(U,s-U)$, using the complementary binary word for the second bound. As $s$ is odd, the left side of (9) has magnitude strictly less than one, hence vanishes. Reflection $T_h=T_{-h-1}$ and its primed version now show that both sequences of odd-lag correlations are constant over their full periods.
+
+\parttitle{even}{10. Even lags constrain the binary counts}
+
+\noindent Sum $T_h$ over a full period. Its common value is $2UW/s$, an integer. Since $s$ is an odd prime, one of $u,w$ is constant. Shift the starts in both circles if necessary and renormalize, so $u$ is identically zero. Constancy of the odd-lag correlations survives this affine change. Each odd-lag correlation on either circle is now the product of the means of its two parities, by averaging over the odd lags.
+
+Write
+\[
+               C=\sum_i w_i,\qquad A=\sum_i u'_i,\qquad B=\sum_i w'_i.
+\]
+Here $0<C<s$ as otherwise the first circle has period two. Suppose the frequencies differ. Then $A>0$, since with the same even frequency equality of means determines the odd frequency as well. The common odd-lag correlation is zero, so
+\[
+               a+k B/t=0,\qquad 0<B<t .
+\]
+Indeed $0$ is absent from the second pair. Thus the parity means are interchanged. Equality of the total means gives
+\[
+                       k(C/s-B/t)=A/t,\qquad
+                       k=\frac{As}{tC-sB}.                            \tag{10}
+\]
+For integer $h$ write
+\[
+  C_h=\sum_i w_i w_{i+h},\qquad
+  B_h=\sum_i w'_i w'_{i+h},\qquad
+  A_h=\sum_i u'_i u'_{i+h} .
+\]
+Since the parity means are interchanged their mean squares cancel in comparing correlations at lag $2h$. In particular
+\[
+   k^2\left(\frac{s C_h-C^2}{s^2}-\frac{t B_h-B^2}{t^2}\right)
+          =\frac{t A_h-A^2}{t^2},\qquad 1\le2h\le m .                \tag{11}
+\]
+If $A=t$, the two fractions on the left agree, so they must be integers by coprimality. The first numerator is nonzero modulo $s$. Thus $A<t$.
+
+\parttitle{prime}{11. Finishing the small cases}
+
+\noindent Substitute (10) into (11) to get
+\[
+ \begin{split}
+   A^2\big[t^2(s C_h-C^2)-s^2(t B_h-B^2)\big]
+       &=(tC-sB)^2(t A_h-A^2) .
+ \end{split}
+\]
+Reduce modulo $s$. The common term $-A^2t^2 C^2$ cancels and gives
+\[
+              t^3 C^2 A_h\equiv 0\pmod{s},\qquad s\mid A_h .         \tag{12}
+\]
+In particular $A_1\le A-1\le t-2<s$ by nonconstancy of $u'$. Thus $A_1=0$ and the ones are nonadjacent, giving $A\le t/2$. Now $A_h\le A<s$ forces $A_h=0$ at every measured nonzero even lag. Reflection gives this for every $h\not\equiv0\bmod t$. Summing yields $A(A-1)=0$, so $A=1$.
+
+The constant $T'_h=2AB/t$ is integral. As $0<B<t$, we have $B=t/2$ and $t=2$ or $4$.
+
+\head{Four.} Subtract (11) at $h=1,2$, both of which are measured. Since $A_1=A_2=0$,
+\[
+                    (C_1-C_2)/s=(B_1-B_2)/4\in\ZZ .
+\]
+The first quantity has magnitude less than one as $C<s$. Hence $B_1=B_2=B_3$, impossible since their sum is $B(B-1)=2$.
+
+\head{Two.} Now $s=3$. The fractions in parentheses in (11) at $h=1$ are $-1/9$ and $-1/4$ respectively, whether $C=1$ or $2$. But the right side is $-1/4$, giving opposite signs.
+
+This contradiction finishes the proof of frequency recovery for Theorem 1. The three-value case uses only one- and two-position tests. For equal periods three positions always suffice within this window.
+
+
+\parttitle{sharp}{12. Sharpness and scope}
+
+\head{Affinity.} Equality of $\mu_p,\mu_r$ determines equality of the two affinities by (1). Equality of the one-turn law ensures that the continuation used there is the same for both lists. The conclusion about $\mu$ controls all averages of functions of the conditional laws. It makes no assertion about their cyclic order or about hidden states away from the landings.
+
+\head{Sharpness.} Relabel so $p\ge r$. For $p\ge2$ use Theorem 2 of \emph{Independent durations on selected turns}. It supplies two networks of the given periods, with exactly one landing per residue, using transforms $B-D,B+D$ once each on the first circle at distance $\lfloor p/2\rfloor$, and $B$ everywhere else on both circles. They therefore satisfy the affine-line hypothesis. Their observed joint laws agree through $\lfloor p/2\rfloor$ turns but their affinities differ by
+\[
+                                \frac1p\log\frac{441}{440}.
+\]
+For $p=r=1$, even uniform biased walks around a triangle counting crossings of one edge admit different affinities with no observation. This completes the proof of sharpness.
+
+\head{Limits of the statement.} One landing per residue makes the actual conditional transforms appear as tensor factors. With several landings in the same residue, conditional independence given just the initial residue is generally unavailable. Also, the subspace bound in higher dimension does not itself determine how to separate labels in a union of several subspaces. This note leaves those extensions open.
+
+\head{Companion checks.} \texttt{check\_affine\_line.py} includes an exact enumeration of binary configurations for the small-period calculation and finite tests of the algebraic bounds. \texttt{AffineLine.lean} checks individual steps including the doubling argument for sparse supports. The analytic reduction, the interpretation of the data and the full theorems here are paper proofs.
+
+\review
+\end{document}

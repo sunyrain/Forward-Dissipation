@@ -1,0 +1,506 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A uniform bound with two turns omitted},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape A uniform bound with two turns omitted\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.31}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Aff}{\operatorname{aff}}
+
+\newcommand{\ov}{\overline}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\ot}{\otimes}
+\pdfbookmark[0]{A uniform bound with two turns omitted}{title}
+\noindent{\color{navy}\LARGE\bfseries A uniform bound with two turns omitted\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Stationary identification with any positive rates at large landing bounds\par}
+\medskip
+
+\noindent Consider an irreducible finite continuous-time jump process with reverse channels and opposite counts in $\{-1,0,1\}$. Some closed walk has positive net count. The sum of log rate ratios around every closed walk equals the count times a single affinity $A>0$. A turn ends at the first advance above the previous record. Start with the stationary law of the phases at records, retaining the actual landing after each turn.
+
+Call the targets of positive channels landings. Write $N_{\rm st}(q)$ for the minimum length of a stationary window of consecutive durations whose joint population law always identifies $A$ among models with at most $q$ landings. There is no bound on the total phase count.
+
+\head{Theorem.} The following bounds hold without any genericity assumption.
+\[
+          \boxed{\displaystyle \lfloor q/2\rfloor+1\ \le\
+                     N_{\rm st}(q)\ \le\ q-2\qquad(q\ge81).}             \tag{1}
+\]
+The lower bound is from \emph{The period of a current}. The cutoff 81 is sufficient. We leave the optimal window open. Generic results can be much shorter. For instance, \emph{Five turns at large period} gives five turns under linear conditions on one model when its period exceeds $q/2$.
+
+\head{Organization.} Page 2 reduces the upper bound to five pairs of periods. The pair $(q,q)$ is settled in \emph{Omitting two turns in a periodic network}. We compare the other pairs here. A mixed residue may contain several landing phases. Its effect matters even when the starting law is stationary. For two periods equal to $q-1$, we study a product of linear forms and one quadratic form. For unequal periods the proof uses shifts of the observed labels. If only a short exceptional part of a cycle remains, a comparison of total times finishes the argument.
+
+\parttitle{reduce}{1. Reduction to five pairs}
+
+\noindent The period $p$ is the gcd of closed-walk counts. Each phase has a well-defined path count modulo $p$ from an origin. Each turn advances this residue by one. Let $K(s)$ be the first-passage transform matrix, from starting phase to landing. Write $P=K(0)$ and let $\pi_i$ be the conditional stationary probability row at records in residue $i$, of stationary mass $1/p$.
+
+\head{Continuation.} We use pp.\ 2--6 of \emph{The period of a current}. Continue from zero around the first negative spectral edge and back, denoting the result by a hat. With cyclic indices,
+\[
+ \pi_i P=\pi_{i+1},\qquad
+ \pi_i \widehat P=d_i\pi_{i+1},\qquad \prod_i d_i=e^{pA},\qquad d_i>0.
+                                                                         \tag{2}
+\]
+Call $d_i$ the labels, and $f_i(s)=\pi_i K(s)\one$ the marginal transforms. In particular $\widehat f_i(0)=d_i$. Joint transforms are averages of $\pi_i K(s_1)\cdots K(s_L)\one$. Separate continuation therefore gives averages of products of labels on arbitrary subsets of a window, including with a constant subtracted. Linear functionals on the finite spans of germs can be tested in separate arguments, by multilinearity and separation by evaluations near zero.
+
+\head{Short periods.} Suppose two models agree for $L=q-2$ turns, with periods $p\ge r$. A period of the label list of either model at most $L-1$ gives equal affinities by the correlation test on pp.\ 3--4 of \emph{When half the landing bound plus one turn determines the affinity}. In that test take $m=L-1$, since $p,r\le q\le2m+1$. In particular $r\ge q-2$ is necessary for a collision. Also $p>q-2$ is necessary, by (2) on a common period when both equal $q-2$.
+
+\head{Cases.} A period equal to $q$ forces one landing in every residue. When $p=r=q$, the separate note cited on page 1 gives equal affinities. The four remaining cases are
+\[
+ (q-1,q-1),\qquad(q-1,q-2),\qquad(q,q-1),\qquad(q,q-2).                  \tag{3}
+\]
+Each list has at most two landings beyond one per residue.
+
+\parttitle{arcs}{2. A transform between two singleton residues}
+
+\noindent A singleton residue has a unique landing. For a consecutive arc of $j$ turns from a singleton landing $a$ to another, $b$, let $F(s)$ be the transform of the total time. Put $\NN(F)=F\widehat F$. The following facts hold also when intermediate residues are mixed.
+\begin{enumerate}
+\item All these transforms in a model of period $p$ lie in one quadratic field over $\R(s)$. A full cycle from a singleton has transform $T$ with $\NN(T)=e^{pA}$.
+\item Each $\NN(F)$ is rational, with finite positive limit at infinity. Its finite zeros and poles are real, of orders at most two. A double one has negative leading coefficient.
+\end{enumerate}
+
+\head{Verification.} Use the notation of pp.\ 2--4 of \emph{How far can we shorten a stationary record of forward turns?}, called the window note. If $k$ is the positive Perron root of $K(s)$ and $v$ its positive right eigenvector, then
+$F=k^j v_a/v_b$, since the ending landing is fixed. Thus $T=k^p$. The peripheral eigenvalues are $k$ times all $p$th roots of unity and no other nonzero eigenvalues occur. Indeed on the landing states $K(s)^p$ has a size-one block for a singleton, while all nonlanding columns of $K(s)$ are zero. Cyclic products on different residues have identical nonzero spectra with multiplicity.
+
+Consequently the tilted determinant has the two factors
+$(1-z^pT)(1-\rho^p z^{-p}T)$ with $\rho=e^{-A}$, as in that note. Also $\widehat k=e^A/k$. At $z=1/k$ the adjugate gives $v_a/v_b$. The ratio divided by $z^j$ is unchanged under $p$th-root rotations of $z$, by the residue similarity, giving $F\in\R(s,T)$.
+
+The diagonal cofactor at any singleton landing is independent of $z$. In a determinant expansion a closed path of nonzero count must use that landing, since a positive winding enters every residue on a positive jump, and we can reverse a negative winding. The adjugate formula in the window note now gives
+\[
+ \NN(F)=e^{jA}\frac{S_{aa}}{S_{bb}}\frac{G_a}{G_b},
+\]
+with $S$ the positive diagonal of the rate similarity and $G$ the averaged diagonal resolvents there. Their spectral integrals give the claimed order and sign bounds by the same proof.
+
+\parttitle{test}{3. Two ways to use the arc bounds}
+
+\head{A repeated arc.} If two successive arcs between singleton residues have the same transform $B$, then $\NN(B)$ is constant. Indeed $\NN(B)^2$ is the norm of the combined arc, and a nonconstant rational square with finite positive limit at infinity would have a double zero or pole with positive leading coefficient, or an order above two.
+
+\head{A hyperplane test.} Split a cycle into $n$ arcs between singleton residues. The product of their norms is constant. Choose a list of $N$ of these arcs, counting occurrences. Suppose their transforms are not all equal, and every proper linear subspace of their span contains at most $u$ of the $N$ transforms. Then
+\[
+                            N-2u\le 2(n-N+2u).                         \tag{4}
+\]
+To see this use the compact curve of the quadratic field on page 3. On each sheet divide the selected transforms by the lowest power of a local parameter occurring among them. At most $u$ have positive order left, since their leading evaluation vanishes on a proper real subspace. For an argument $t$ on the base let $a_t$ be the sum of the removed orders over the one or two points above $t$. For all but at most $2u$ selected arcs the norm has order $a_t$ at $t$, by the local norm calculation on p.\ 4 of \emph{Omitting two turns in a periodic network}.
+
+Some $a_t<0$. Otherwise every ratio to a fixed selected transform would have no poles. More explicitly, each selected transform has total order zero on the curve, so $\sum_t a_t\le0$. Equality would leave all normalized orders zero, implying constant ratios and then equality by the value one at zero. At a negative $a_t$ there are at least $N-2u$ poles. The remaining arcs can offset them by order at most two each, giving (4).
+
+\head{A useful consequence.} Suppose these $N$ transforms are obtained by inserting distinct real arguments into a vector-valued rational function of degree at most $u$, with a common denominator and no poles at those arguments. If the resulting transforms are not all equal, (4) applies. Indeed any functional nonzero on their span gives a nonzero numerator of degree at most $u$. We will use this for lists parametrized by fractional linear functions.
+
+\parttitle{samemixed}{4. Equal periods with a possible mixed residue}
+
+\noindent Suppose $p=r=q-1$, and assume different affinities. Each model has at most one mixed residue. Merge the turn into it with the next turn, or any adjacent pair if there is no mixed residue. We now have $p-2$ ordinary arcs of length one and one arc of length two, all between singletons. Denote the transform of the joint pair by $J(s,t)$. The two one-turn marginals in that pair will be used only when a window cuts it.
+
+\head{A homogeneous polynomial.} Take a linear functional $x$ on the finite span of the one-argument germs in this comparison. Denote evaluation at zero by $e$. Write
+\[
+                  R_f(x)=(x\ot x)(J)\prod_{i\ {\rm ordinary}} x(f_i)
+\]
+and similarly $R_g$. The factor involving $J$ is quadratic and equals one at $e$. The derivative of $R_f(x+z e)$ in $z$ is $p$ times the stationary $(p-1)$-turn test using $x+ze$ at every position. Indeed the derivative omits one factor in each term, leaving an intact pair unless one of its own slots is omitted. The two derivatives inside the quadratic give exactly the two marginals. Independence between arcs follows from the singleton endpoints.
+
+Thus $R=R_f-R_g$ is constant under adding $ze$ to $x$. Take $x$ equal to continued evaluation at zero. By (2), the two polynomials in $z$ are then products of $z+d_i$ over the two label lists. Their difference is a nonzero constant. Their roots are disjoint, and each multiplicity is at most two. A triple root would give a multiple root of the common derivative, inherited by both polynomials by Rolle's theorem.
+
+\head{The ordinary points.} Call the ordinary transforms red and blue in the two models. They are normalized by $e$. The two colors share no point and each point occurs at most twice. We will show that every proper subspace of the red span contains at most eight red points with multiplicity. By (4) with $n=p-1,N=p-2,u=8$ this is impossible for $p\ge53$, proving this case.
+
+\parttitle{lines}{5. Counting points in an arbitrary hyperplane}
+
+\noindent Choose a linear functional $y$ vanishing on the hyperplane under consideration but not on all red points. Choose $x$ separating all distinct ordinary points and satisfying $R(x)\ne0$. Both choices are possible by the preceding page. In plane coordinates $(x,y)$ write the projected ordinary points as $(a,b)$. The horizontal level $b=0$ has at least one red point off it.
+
+\head{Directions.} Put $B(s,t)=R(sx+ty)$, and let $m$ be the multiplicity of its linear factor $s$, possibly zero. For any red point $(a,b)$ replace $sx+ty$ by $sx+ty-(sa+tb)e$. Then $R_f$ vanishes and $B$ is unchanged. Thus among the factors of $B$ are all
+\[
+                     s(a'-a)+t(b'-b)
+\]
+for the blue points $(a',b')$, with their multiplicities. Only two degrees remain, from their quadratic. The same reasoning interchanges colors. On any level with at least one point of each color, each color therefore occurs between $m-2$ and $m$ times.
+
+\head{If $m\ge3$.} Every occupied level must contain both colors. There are at least two levels if the level of interest is occupied. Take the lowest level, with $n_B$ blue points there. From a red point $(a,b)$ there the $p-2-n_B$ upward blue points give roots of $B(1,t)$
+\[
+                           t=(a-a')/(b'-b).
+\]
+Their minimum strictly increases as $a$ increases. Yet among the real roots of $B(1,t)$, with multiplicity, it must be among the first three. The degree is $p-m$ and $p-m-(p-2-n_B)\le2$. There are thus at most three red positions on this level, or six red occurrences. Since $m-2\le6$, every occupied level has at most eight red occurrences.
+
+\head{If $m\le2$.} A level of both colors already has the required bound. We next check a level carrying just one color, where the hidden quadratic could otherwise affect the count.
+
+\parttitle{onecolor}{6. A level of a single color}
+
+\noindent Suppose a level $b$ has $s$ red occurrences but no blue point. The two monic polynomials $R_f(y+ze)$ and $R_g(y+ze)$ have the same derivative. The first has a root of multiplicity at least $s$ at $z=-b$. If the second also vanishes there, the polynomials coincide, so $s\le2$ since only its quadratic can vanish.
+
+Otherwise put $T(z)=R_g(y+ze)$ and $z_0=-b$. If $s\ge5$, the logarithmic derivative $T'/T$ vanishes to order at least four at $z_0$. Thus the reciprocals $w_i$ of the differences $z_0$ minus the roots of $T$ satisfy
+\[
+                      \sum_i w_i^j=0\qquad(1\le j\le4).
+\]
+All are nonzero and all but a possible conjugate pair are real. If they are all real the equation at $j=2$ is impossible. For a nonreal pair $u,\bar u$, the polynomial $Q(w)=w^2-(u+\bar u)w$ is real at every $w_i$, with value $-|u|^2$ at that pair. The equations give $\sum_i Q(w_i)^2=0$, again impossible. This proves the required hyperplane bound, completing the first comparison in (3). \hfill$\square$
+
+\head{Remaining plan.} In the three unequal comparisons we will reduce the longer list of labels to a periodic list with one or two changes. The next two pages give a common argument at that stage. It uses the measured stationary totals at two lengths and the ability to condition a block of turns on a specified position of the cycle. The argument also treats the possibility of dependence among some consecutive durations.
+
+For the unequal cases set $e_0=p-r\in\{1,2\}$. The common baseline period $a$ below is either one or two, divides both periods, and divides $e_0$. We continue to write $L=q-2$, so $p-2\le L\le r$.
+
+\parttitle{marker}{7. Selecting a position in an unequal comparison}
+
+\noindent Each model can have at most two extra landings. Every two consecutive transition steps $P$ send any row of landing probabilities in one residue to the conditional row two places later. Indeed a singleton among the starting, intermediate or ending residues suffices. Thus a gap of two ordinary zero evaluations removes all effects of the preceding landing within a residue.
+
+\head{A marker.} Suppose a product of $b\le3$ consecutive factors of the form $d_i-c$ is nonzero at exactly one starting position in each model. Use the same constants in the two models. Such factors can be tested by $\widehat P-cP$, restoring the conditional row in (2). Call the corresponding starts zero. Dividing a test with this marker by the nonzero mean of the marker gives the conditional joint law of any following block of length $j\le3$ starting at
+\[
+                         b\le i,\qquad i+j\le L .
+\]
+In particular these conditional laws agree in the two models. In the reverse order we can also place a block starting $l$ steps before the marker, for $l\ge j+2$ and $l+b\le L$. The gap of two ensures the same factorization. We then compare starts $p-l$ and $r-l$.
+
+\head{Periodicity away from the marker.} Consequently the conditional laws of $j\le3$ turns at start $i$ in the longer model agree with those at \emph{both} $i$ and $i-e_0$ in the shorter one for
+\[
+                               5\le i\le p-5 .                          \tag{5}
+\]
+Use $l=p-i$ for the backward test. We will need a baseline of period $a=e_0$ if both periods are even, and $a=1$ when $e_0=1$. In the remaining case $e_0=2$ with odd periods, we will have a constant list of longer-model marginal transforms on the central interval in (5).
+
+All joint laws of at most three consecutive positions within $[8,r-9]$ are products of their marginals. Indeed for each starting parity, (5) makes them periodic there. Some occurrence has only singleton residues, since at most two residues are mixed. The marginals in the two models agree there and have period $a$ as specified above.
+
+\parttitle{slope}{8. A difference of two total-time transforms}
+
+\noindent Let $B$ be the product at common argument $s$ of one period of the baseline marginal transforms in (5). There are two consecutive copies with singleton endpoints in the longer model since the interval is long and at most two residues are mixed. By page 4, $\NN(B)$ is constant.
+
+\head{One exceptional interval.} In each model the turns between successive singleton residues form independent groups conditional on the starting residue. Any group has length at most three. A group wholly within $[8,r-9]$ is a product of baseline laws by page 8. Put all other groups in one interval around position zero. Its length $d$ is at most 23, since the complement of $[8,r-9]$ has at most 19 positions on either circle and extension to singleton endpoints adds at most two on each side.
+
+Use $t=p$ or $r$ for the period in question, $T_t$ for its full cycle from a singleton, and $H_n$ for the stationary transform of the total time of $n$ turns. For $d\le n\le t-d$ with $a\mid n$, divide by the baseline product $B^{n/a}$. A window missing the interval contributes one. A window covering it contributes $R_t=T_t/B^{t/a}$. There are $n-d+1$ covering starts. Partial overlaps give each proper nonempty prefix and suffix of the interval once. Their normalized contributions are independent of $n$, since the factors outside the interval cancel. Hence, using $n=30,30+a$,
+\[
+ \frac{H_{30+a}}{B^{(30+a)/a}}-\frac{H_{30}}{B^{30/a}}
+                     =\frac a t (R_t-1).
+\]
+Both windows are observed. Therefore $R_r=1-r/p+(r/p)R_p$.
+
+\head{Conclusion.} The norms of $R_p$ and $R_r$ are constant. Applying the norm to the preceding affine relation shows that $R_p+\widehat R_p$ is constant as well, using $0<r/p<1$. This quadratic equation forces $R_p$ to be constant. Its value at zero is one, so $R_r$ is one too. Thus $\NN(T_t)=\NN(B)^{t/a}$ and the affinities agree. This proves the common argument with a marker. \hfill$\square$
+
+\parttitle{white}{9. A cyclic list with equal correlations}
+
+\noindent Take a nonconstant centered real word $h$ of length $p$, with the same correlation at every nonzero lag. Write $H_j(i)=h_{i+j}$ and use the inner product given by the average over $i$. Summing over shifts gives
+\[
+            \langle H_i,H_j\rangle=v(p\one_{i=j}-1),\qquad v>0.
+\]
+Its shifts span the centered words, with
+\[
+                   X=\frac1{pv}\sum_i\langle H_i,X\rangle H_i          \tag{6}
+\]
+for centered $X$. This follows on the spanning list and hence everywhere. In particular the period of $h$ is $p$.
+
+\head{A product relation.} Suppose for each $6\le j\le p-6$ that
+$\langle H_0 H_j,H_l\rangle$ is independent of $l\ne0,j$. Products of words mean coordinatewise products. Equation (6) and $\sum H_i=0$ give
+\[
+                   H_0 H_j\in\Span\{\one,H_0,H_j\}.                    \tag{7}
+\]
+We claim that either all $p$ entries are distinct and a fractional linear map sends each entry to the next, or $h$ is constant apart from a single position.
+
+\head{Two possibilities for a shift.} Write (7) as
+\[
+                         (h_i-c)(h_{i+j}-d)=w .
+\]
+If $w\ne0$, the shift acts by a fractional linear bijection on the finite set of values. If $w=0$ the two indicated values must together cover all positions by the two coordinate tests. Thus one value occurs at least $p/2$ times. In particular for a list of distinct entries the two shifts $6,7$ act by fractional linear maps. Composing the second with the inverse of the first gives the asserted map for the single step.
+
+If there are just two values, take the indicator of the rarer one, of count $s$. At every nonzero lag the number of double occurrences is $s(s-1)/(p-1)$. If $2\le s\le p/2$ all four pairs of values occur, since each count and each off-diagonal count is positive. This contradicts (7), as the coordinate product is not affine on those four points.
+
+\parttitle{single}{10. Why a repeated value leaves just one change}
+
+\noindent Continue with at least three distinct values, some repeated. There is a $j$ in $[6,p-6]$ coprime to $p$. Use $(p-1)/2$ for odd $p$. For $p=2m$ use $m-1$ if $m$ is even and $m-2$ otherwise. A fractional linear bijection for this shift would make every entry distinct. Indeed, a repetition along the single orbit of positions would repeat with every step along that orbit, contradicting minimal period $p$. Thus this shift has $w=0$ in the last display on page 10.
+
+\head{A unique most frequent value.} Some value $b$ occurs at least $p/2$ times and is the only such value. For any shift $6\le j\le p-6$ with $w=0$, both $c$ and $d$ must equal $b$, since the counts of any two different values sum to less than $p$.
+
+For a shift with $w\ne0$, the fractional linear permutation must fix $b$ by its multiplicity. It has finite order since an iterate fixes at least three different values. Conjugating the fixed point to infinity gives a real affine map of finite order. Its square is the identity. Consequently $p$ divides $2j$.
+
+\head{Positions different from $b$.} Let $E$ be their support. Two positions in $E$ are either within circular distance five or are antipodes. There is some nonzero shift with disjoint support, for instance the coprime one used above. The uncentered correlations of $h-b$ at all nonzero lags are identical by expansion. Hence they all vanish.
+
+If $E$ contains antipodes it consists of that pair alone, since no other slot is close to both. The antipodal correlation would be nonzero. Otherwise $E$ lies in a single arc of length at most five in differences. To see this, fix one point of $E$ and use offsets from $-5$ to $5$ for all others. Their full range cannot exceed five because $p>20$. If there were at least two points, the correlation at the difference of the two extremes would have just one nonzero term. Thus $|E|=1$ as claimed. \hfill$\square$
+
+\parttitle{oneapart}{11. Comparing the two smaller periods}
+
+\noindent Here $r=p-1=L$. Use $h_i=d_i-\ave_j d_j$ in the longer model and the centered labels $h'_j$ in the shorter one. All averages of products of $h$ over a proper subset of slots depend only on the size of that subset. Indeed delete any empty position, compare on the shorter cycle by (2), and reinsert it anywhere. The shorter cyclic product average is unchanged. These moves allow any adjacent interchange of a selected and an empty position. This also gives equality between all subsets of the same size in the shorter cycle.
+
+In particular the list $h$ satisfies the hypotheses of page 10 unless it is constant, which is covered by page 2. For the case of distinct entries we must locate the marginal transforms themselves.
+
+\head{Correlations with one transform.} Write $F$ for the mean marginal transform, and put $B_j=\ave_i h_i(f_{i+j}-F)$, with $B'_j$ the corresponding quantity for the shorter model. Then
+\[
+             B_j=B'_j\quad(1\le j\le p-2),\qquad
+             B_{p-l}=B'_{r-l}\quad(3\le l\le p-2).
+\]
+The first equality uses (2) at the first position. For the second, the transform comes first. At least two ordinary zero evaluations intervene, so the row has returned to its conditional law before the continued evaluation. Therefore $B_1=\cdots=B_{p-3}$. Applying (6) coefficientwise shows that
+\[
+              f_i=F+\sum_{j=0}^2 h_{i+j}U_j                           \tag{8}
+\]
+for fixed germs $U_j$. Indeed the only exceptional lags are $0,p-2,p-1$.
+
+If the $h_i$ are distinct, their next two shifts are fractional linear functions of $h_i$. Thus (8) is rational of degree at most three, by clearing the two denominators. Merge any adjacent pair containing the mixed landing as its intermediate endpoint, or any pair if none is mixed. Among the $p-2$ ordinary singleton arcs all the marginal transforms are distinct by (2). Formula (4) with $n=p-1,N=p-2,u=3$ is impossible.
+
+\head{One change.} If the longer labels differ from a constant at one slot, the shorter labels differ from that same constant at just one slot too. Indeed their elementary symmetric functions after subtracting this constant vanish from order two on by the first paragraph and their sum is nonzero. Pages 8--9 apply with a one-position marker.
+
+\parttitle{vacancies}{12. Removing a vacancy from the longest cycle}
+
+\noindent Now $p=q,r=p-1,L=p-2$. There are only singleton residues in the longer model. The shorter model has at most one mixed residue.
+
+\head{Moving empty positions.} In the longer model select several nonoverlapping blocks of two slots each. Require at least one empty position between successive blocks and at least one additional empty position somewhere. Apply any fixed linear functionals to the two-slot tensors $f_i\ot f_{i+1}$, one choice per block in the prescribed cyclic order.
+
+The average of their product is independent of the gap lengths. Indeed in a gap with at least two empty positions remove one, and rotate another vacancy in that gap out of the window. This gives the average on the shorter circle. There the only possible dependence in any window is between a pair of adjacent positions, by the singletons elsewhere. Thus the average on the shorter circle is the product test on the separate conditional two-slot laws averaged over starts. It is independent of the choice of vacant cut. Reinsert the removed position into any gap, using a vacant neighbor for the cut. This transfers one excess vacancy anywhere. The argument also applies to blocks of one slot.
+
+\head{A space of scalar words.} Put
+\[
+          {\cal V}=\{(\lambda(f_i\ot f_{i+1}))_i:
+                                \lambda\text{ a linear functional}\}.
+\]
+It contains the constants and the scalar observations of either one-turn factor, since the other can be evaluated at zero. By the preceding argument all cross correlations of any two members of $\mathcal V$ are constant at lags $3,\ldots,p-3$. For three blocks the product average is likewise independent of the gap lengths subject to the stated constraints.
+
+Let $D$ be the affine dimension of the marginal list. We can assume $D\ge1$, since otherwise the labels are constant. The next page proves that $\dim\mathcal V\le4$. We first treat equality, then the case of smaller dimension.
+
+\parttitle{polynomial}{13. A rank-one Laurent polynomial}
+
+\noindent At position $i$ put the values of a basis of the centered part of $\mathcal V$ into a real column $w_i$ of length $d$. Let
+\[
+ C_j=\frac1p\sum_i w_i w_{i+j}^{\tr},\qquad
+ W(z)=p^{-1/2}\sum_i w_i z^{-i}.
+\]
+For $3\le j\le p-3$ we have $C_j=B$ with $B=B^\tr$. On the nontrivial $p$th roots of unity,
+\[
+             W(z)W(z^{-1})^\tr=
+             R(z):=\sum_{j=-2}^2(C_j-B)z^j .                         \tag{9}
+\]
+Every two-row minor on two columns of $R$ vanishes identically. After multiplying by $z^4$ its degree is at most eight, and $p-1>8$. Also $R$ is not identically zero, since the basis has nonzero centered words.
+
+\head{Factorization.} Take a polynomial column $a(z)$ spanning the column space over $\R(z)$, with relatively prime entries. By $R(z)=R(z^{-1})^\tr$,
+\[
+                     R(z)=\sigma(z)a(z)a(z^{-1})^\tr
+\]
+for a real rational $\sigma$. By a polynomial Bézout combination of the entries of $a$ and the reflected combination for $a(z^{-1})$, the scalar $\sigma$ is Laurent polynomial and satisfies $\sigma(z)=\sigma(z^{-1})$. If $l$ is the degree of $a$, its leading and constant coefficient vectors are both nonzero. The highest exponent of $R$ is $l$ plus the highest exponent of $\sigma$. Hence $l\le2$. All $W(z)$ lie in the span of the coefficient vectors of $a$ by (9) and $W(1)=0$. Fourier inversion gives $d\le l+1\le3$.
+
+\head{Equality.} For $d=3$ the degree is two, the three coefficient vectors are independent, and $\sigma$ is a positive constant. At each nontrivial root write $W(z)=a(z)H(z)$. These scalars have constant modulus and respect complex conjugation. Set $H(1)=0$. Their inverse Fourier transform is a real centered word $h$ with equal correlations at every nonzero lag. Comparing coefficients by Fourier inversion gives
+\[
+                     \mathcal V=\Span\{\one,H_0,H_1,H_2\},             \tag{10}
+\]
+using $H_j(i)=h_{i+j}$ as on page 10.
+
+\parttitle{d3}{14. Three independent centered observations}
+
+\noindent Suppose (10) holds. For each of the offsets $a=0,1,2$, a functional of the two-slot block starting at $i$ takes the value $h_{i+a}$ for every $i$. We show the third-moment hypothesis on page 10.
+
+\head{Placing the blocks.} Fix any three offsets. On starts separated by at least three steps in cyclic order, the average of the product of the chosen three block tests is independent of the distances by page 13. The value is the same for all choices of offsets. Indeed prescribe three target indices for $h$ at least five slots apart, and move each block start to its target minus its chosen offset. This realizes the identical product with every choice.
+
+Take target indices $0,j,l$ with $6\le j\le p-6$ and $l$ different from $0,j$. They can be read on three starts separated by at least three. If all target gaps are at least three, use the targets as starts. Otherwise there is just one gap below three, since every other pair involving the two endpoints of the short gap has distance at least four from the remaining target. Move the earlier of the close starts back just enough to bring this gap to three. If its initial length is $g$, the preceding gap is at least $6-g$, so at least three steps remain. This proves the required independence of $l$.
+
+\head{Consequences for marginals.} Every scalar observation of $f_i$ belongs to the span in (10) and also to its shift back by one, using the block beginning at $i-1$. Four consecutive shifts of $h$ are independent together with the constant by page 10. Intersecting the two spans gives
+\[
+                              f_i=F+h_i U+h_{i+1}V.                    \tag{11}
+\]
+If the $h_i$ are distinct, pages 10--11 give a fractional linear shift. Substituting into (11) gives rational degree at most two. The list is nonconstant, so (4) with $N=n=p$ and $u=2$ is impossible. In the other case on page 11 the transforms are constant outside two neighboring slots. We return to this conclusion on page 17.
+
+\parttitle{d2}{15. Fewer centered observations}
+
+\noindent Suppose the centered dimension of $\mathcal V$ is at most two. If the centered one-slot observations span two dimensions, their span is invariant under a single shift, since the next slot has the same dimension. This is impossible. Indeed its complexification would involve at most two Fourier frequencies by diagonalizing the cyclic shift, whose eigenvalues are simple. But any nonzero centered observation has nonzero Fourier coefficient at all but at most four nontrivial frequencies by the corresponding diagonal entry of (9). Consequently $f_i=F+x_iU$ on an affine line.
+
+The two centered words $x_i$ and $x_{i+1}$ are independent by the same frequency argument. The block observation $x_i x_{i+1}$ is in their span with the constant. Therefore
+\[
+                       (x_i-c)(x_{i+1}-d)=w .
+\]
+If $w\ne0$, the single shift acts by a fractional linear permutation. A repetition would give a shorter period, which also shortens the labels and is covered on page 2. Otherwise (4) contradicts distinctness on a line.
+
+\head{A separated support.} If $w=0$, necessarily $c=d$. Indeed for $c\ne d$ any $x_i\ne c$ forces all subsequent entries to be $d$. The support of $y_i=x_i-c$ has no two consecutive positions. Let its size be $n$. We show $n=1$.
+
+For any $j$ isolated slots with $p\ge2j+1$, the product average of $y$ is the same for every placement by page 13. If $n\ge2$ and $p\ge2n+2$, take $j=n$. At the support itself the average is nonzero, since every nonzero term is the same product. But another isolated set of size $n$ exists outside that cyclic orbit. Put all the excess above the minimum gaps of two into one gap, or divide it between two gaps. Those two patterns are not rotations. This is a contradiction.
+
+If $p=2n$ or $2n+1$, the support has all circular gaps two except possibly one gap of three. For $3\le j\le n-1$ we can place $j$ isolated slots with at least two odd gaps, using three odd gaps for odd $p$. Such a set cannot fit in the support, so every corresponding average vanishes.
+
+\parttitle{closeone}{16. Completing the one-step difference}
+
+\noindent Finish the last case of page 15. Every product of $y$ on adjacent slots vanishes too. Thus the elementary symmetric functions of the $n$ nonzero entries vanish from order three through $n-1$. The derivative of their monic root polynomial is divisible by $z^{n-3}$. Since $n\ge40$, this gives a multiple derivative root at zero. Rolle's theorem forces zero in the list of nonzero entries, a contradiction. Thus $n=1$.
+
+\head{A common reduction.} In all surviving cases the marginal transforms of the longer model are constant except at one position or two adjacent positions. Thus its continued labels differ from some constant $b$ only there. They cannot be constant by page 2.
+
+Subtract $b$ from the labels of both models. In the longer model every product on three or more distinct positions vanishes. In the shorter cycle of length $r$ every proper subset can be tested, by rotating one omitted position out of the observed $r-1$ slots. Its elementary symmetric functions of orders three through $r-1$ therefore vanish. The preceding derivative argument now shows that zero occurs with multiplicity at least $r-2$ among its centered entries, where here we center by $b$. Indeed a multiple root of the derivative of a real-rooted polynomial has multiplicity one greater in the original polynomial.
+
+\head{Locating the changes.} If either model has two nonzero entries, it has a nonzero product average at the distance between them. With two entries the average at that distance has one nonzero term or two equal nonzero terms. Lag one in the longer list is nonzero exactly when it has two changes. All other lags up to reflection on the shorter circle are observed, so the two lists must either both have one change or both have two adjacent changes. The all-zero alternative is excluded by the nonzero mean or lag one of the longer list after subtracting $b$.
+
+Use respectively one or two adjacent factors $d_i-b$ as the marker on page 8. It has just one nonzero starting position in each cycle. The common argument on pages 8--9 proves equality of affinities for the third comparison in (3). \hfill$\square$
+
+\parttitle{parity}{17. Periods differing by two steps}
+
+\noindent Now $p=q,r=p-2=L$. Set $h_i=d_i-\ave_j d_j$. For a selection of distinct slots in the longer circle, suppose some gap between successive selected slots is at least three in steps. Delete two consecutive vacant slots there. The comparison gives the product average of the labels on the full shorter cycle, which has no preferred cut by (2). Reinsert the two vacancies in any gap.
+
+\head{Gap parities.} This move transfers two units of gap length from one gap to any other without changing the average. Thus, at fixed size, the average depends only on the parities of the gaps in cyclic order. Indeed the minimum gap of either parity is one or two, and all excesses above these minima can be redistributed. We will use this only at sizes at most seven. There are always enough vacancies for the test, since $p>14$.
+
+In particular every nonzero lag of $h$ has correlation determined by its parity. For odd $p$ both parities have the same correlation by reflection. For even $p$, remove the projection of $h$ on $((-1)^i)_i$, calling the residual $z$. Then $z$ has zero sum on each parity. The Gram matrix of all its shifts is a scalar multiple of the orthogonal projection onto the space of words with these two sums zero. Indeed it is a scalar matrix plus a matrix constant on each pair of parity classes, and kills both class indicators. The scalar is positive since otherwise the labels have period at most two, covered by page 2.
+
+\head{Three distinct positions.} For odd $p$ the three gaps are either all odd or exactly one is odd. For even $p$ they are either all even or exactly two are odd. Within each option the patterns are the same up to cyclic rotation. Thus the centered third moments at three distinct positions take at most two values. We next use this to restrict the cyclic list of labels. We also need to relate the marginal transforms to the shifted labels, which will be done on page 21.
+
+\parttitle{oddparity}{18. Equal third moments at an odd period}
+
+\noindent Suppose $p$ is odd. The $H_i$ of page 10 have the Gram matrix there. Denote the third moment when one gap is odd by $T$. Use $T+pv c$ for the third moment when all gaps are odd. For $a<b$ with $b-a$ even write
+\[
+ H_a H_b=-v\one+\sum_j u^{ab}_j H_j,\qquad
+ u^{ab}_j=\frac{\langle H_aH_b,H_j\rangle-T}{pv}.
+\]
+This follows from (6) since the shifts sum to zero. The coefficients sum to $-T/v$. Except for the two endpoints $a,b$, their only possible nonzero values are
+\[
+                       u^{ab}_j=c\quad
+           (a<j<b,\ j-a\text{ odd}).
+\]
+Indeed precisely those choices make all three cyclic gaps odd.
+
+\head{Two pairings of four slots.} Compare the inner products
+\[
+          \langle H_0 H_2,H_4 H_6\rangle,\qquad
+          \langle H_0 H_4,H_2 H_6\rangle.
+\]
+They are equal by pointwise multiplication. For either pairing the expression equals
+\[
+              v^2-T^2/v+pv\,\sum_j u^{ab}_j u^{de}_j,
+\]
+where $(a,b),(d,e)$ are the two chosen pairs. In the first pairing the coefficient supports are disjoint. In the second the only possible common position is $3$, giving $c^2$. Hence $c=0$.
+
+Thus all third moments at distinct positions agree. Pages 10--11 show that either all labels are distinct and shifted by a fractional linear map, or the longer list has a single change from a constant. After deriving the relation for the marginal transforms on page 21, we will eliminate the former and use a one-position marker in the latter case.
+
+\parttitle{evenodd}{19. A product rule at an even period}
+
+\noindent For $p=2m$ consider two different shifted words $H_i,H_j$ from the centered labels. The inner products of $H_iH_j$ with $H_l$ at $l\ne i,j$ depend only on the parity of $l$, by page 18. The Gram calculation there now gives
+\[
+      H_iH_j\in\Span\{\one,((-1)^t)_t,H_i,H_j\}.                       \tag{12}
+\]
+Indeed in the reconstruction formula for the projection onto words with zero sum on each parity, take inner products with the shifts of $z$ on page 18. Compared with the inner products against $H_l$ this only adds a term depending on parity. All constant contributions on each parity of $l$ cancel since the shifts of $z$ sum to zero separately over each parity.
+
+\head{Two shorter lists.} Restrict the starting position $t$ to be even. Put $E_i=h_{2i}$ and $O_i=h_{2i+1}$ for $i$ modulo $m$. Equation (12) says that the pointwise product of any two different columns, drawn from all cyclic shifts of $E$ and $O$ at distinct original offsets, is affine in those columns. At least one of the lists has least period $m$. Otherwise their shifts and constants have zero Fourier coefficient at a primitive $m$th root, whereas they span all real words of length $m$ by restriction of the spanning family on page 18. We can rotate to take $E$ of period $m$.
+
+\head{A consequence for one list.} On its least period $n>1$, either list has the following possibilities.
+\begin{itemize}
+\item Its entries are distinct and the next entry is a fractional linear function of the current entry.
+\item It is constant except at one position or two antipodal positions.
+\end{itemize}
+For the proof, a bijective fractional linear single shift forces distinct entries by minimality. Otherwise the relation for adjacent entries factors as $(x_i-a)(x_{i+1}-b)=0$. As on page 16, $a=b$ and the non-$a$ positions are isolated. With at least three values the argument on page 11 now applies to every nontrivial shift. The most frequent value is fixed by any fractional linear permutation, so only the antipodal shift permits two non-$a$ positions. With just two values, two occurrences of the rarer value at a nonzero distance would give all four pairs at that shift, by minimality and its frequency at most half. This contradicts (12).
+
+\parttitle{locate}{20. Locating the marginal transforms}
+
+\noindent Keep $p=q,r=p-2$. With $B_j,B'_j,F$ as on page 12, we have
+\[
+ B_j=B'_j\quad(1\le j\le p-3),\qquad B_{p-l}=B'_{r-l}\quad(3\le l\le p-3).
+\]
+Hence $B_k=B_{k-2}$ for $3\le k\le p-3$. The values at lags $1,\ldots,p-3$ depend only on parity. For odd $p$ we show these two values coincide.
+
+Take coordinates for the germs $w_i=f_i-F$, and define $C_j,W(z)$ as on page 14 using these columns. Write $C'_j$ for the corresponding correlations in the shorter cycle. Two vacant slots before the second observation suffice for independence conditional on the start. Thus $C_j=C'_j$ for $3\le j\le p-3$. Using reflection and transpose at lag $p-k$, we get
+\[
+                         C_k=C_{k-2}\quad(5\le k\le p-3).
+\]
+So $C_j=U+(-1)^j A_0$ for $3\le j\le p-3$ with $U$ symmetric and $A_0$ skew-symmetric, by reflection in the longer cycle.
+
+At each nontrivial $p$th root $z$, the sum of $C_j z^j$ for $0\le j<p$ is
+\[
+ W(z)W(z^{-1})^\tr=R(z)+2A_0/(1+z)
+\]
+with a real Laurent matrix $R$ supported in exponents $-2$ through $2$, from the five exceptional lags. All two-by-two minors of
+$z^2((1+z)R(z)+2A_0)$ vanish identically since their degrees are at most ten. At $-1$ this says $\rank A_0\le1$. Hence $A_0=0$. Applying continued evaluation at zero in the first coordinate of $C_j$ proves equality of the two interior values of $B_j$.
+
+\head{Reconstruction.} By (6) for odd $p$, or the projection on page 18 for even $p$,
+\[
+              f_i=F+\sum_{j=0}^2 h_{i+j}U_j+(-1)^i V,                \tag{13}
+\]
+with fixed germs $U_j,V$, where $V=0$ for odd $p$. Indeed the coefficients against shifts of the labels are $B_{-j}$, up to terms constant on each parity for the even-period projection. Only $j=0,1,2$ remain after removing the common values. Replacing residual shifts by shifts of $h$ adds only a parity term.
+
+\parttitle{fractional}{21. Excluding distinct fractional linear orbits}
+
+\head{Odd period.} By page 19, if the labels are distinct then (13) gives all marginals as a rational function of $h_i$ of degree at most three as on page 12. This contradicts (4) with $N=n=p,u=3$. Thus there is a single change from a constant in the labels. In particular (13) gives the required constant marginal transforms away from that position and the two directly preceding it.
+
+\head{Even period.} Suppose $E$ from page 20 has $m$ distinct values, with a fractional linear single step. We may also use this argument with $O$ in place of $E$ if $O$ has $m$ distinct values. By (12), either $O_i$ is a fractional linear function of $E_i$ or $O_i$ is constant except possibly at a single index. Indeed in the factored equation with right side zero at most one $E_i$ can equal the specified value.
+
+Group the cycle into two-turn arcs with common argument $s$. There are two ways of doing so, giving two lists
+\[
+                     F_i=f_{2i}f_{2i+1},\qquad G_i=f_{2i+1}f_{2i+2}.
+\]
+When $O$ is fractional linear in $E$, both lists are rational of degree at most six in $E_i$ by (13). Each marginal in either list uses at most three fractional linear expressions, since all fixed shifts of $E$ are fractional linear. In the other case retain only indices with both $O_i,O_{i+1}$ equal to the common value. At least $m-2$ indices remain. Each even marginal uses at most two nonconstant expressions and each odd marginal at most one, so each product has degree at most three.
+
+The two lists cannot both be constant on the retained indices. Otherwise continued evaluation of their ratio at zero gives a fixed positive value of $d_{2i}/d_{2i+2}$. The fractional linear shift on the even labels would agree with a positive scaling on at least three distinct points, hence everywhere. Such a scaling on a finite set of positive numbers is the identity.
+
+Apply (4) to a nonconstant list, with $n=m$ and either $N=m,u=6$ or $N\ge m-2,u=3$. Both inequalities fail for $m\ge41$.
+
+\parttitle{shorterparity}{22. When one parity has a shorter period}
+
+\noindent For $p=2m$ we are left with $E$ of least period $m$ differing from a constant in one position or two antipodes. If $O$ has the same least period, the same conclusion follows by pages 20 and 22. Suppose instead its least period is $l<m$.
+
+By page 18 the sum of correlations
+\[
+      \ave_i E_i E_{i+j} + \ave_i O_i O_{i+j}
+\]
+is constant for $1\le j<m$. The first summand alone is constant there with the possible exception of $j=m/2$. If $l<m/2$, comparing $j=l$ and $j=1$ shows that $\ave_i(O_i-O_{i+1})^2=0$, so $O$ is constant.
+
+\head{The half-period.} For $l=m/2$ all correlations of $O$ at nonzero lags modulo $l$ are equal. The three-position rule on page 18 likewise gives
+\[
+        \ave_i E_i E_{i+l}E_{i+j}+\ave_i O_i^2 O_{i+j}
+                 =\text{constant}\qquad (1\le j<l).
+\]
+Here the three original offsets $0,2l,2j$ are all even. The first average is independent of $j$, by expansion about the constant value of $E$. Indeed the shift $j$ cannot align a change with a change at either of $0,l$. Thus the second average is also independent of $j$.
+
+Apply (6) to $O$ centered on its own period $l$. Taking the centered word from $O^2$ for $X$ shows it is a multiple of centered $O$. Hence $O$ takes at most two values. By page 20 and its two-value argument, it differs from a constant just once per least period. This gives two antipodal changes over $m$ positions.
+
+\head{The support.} We have now shown that
+\[
+            d_i=\beta_i+z_i,\qquad \beta_i=B+(-1)^i T,
+\]
+where the support $S$ of $z$ has at most four members, one or two antipodes on each parity where it is nonempty. It is not empty by page 2. We next show that it has just one member.
+
+
+\parttitle{motion}{23. Moving an exceptional position}
+
+\noindent Suppose $2\le |S|\le4$. Take a largest cyclic gap of length $A\ge21$ between points of $S$, and let $C$ be the preceding gap. Move the point at the start of the largest gap forward by $k=2$ or $4$, to obtain a set $S'$. Choose $k\ne A-C$. The gap multiset changes, since the two lengths $A,C$ become $A-k,C+k$. In particular $S'$ is not a translate of $S$. The cyclic order and all individual parities are preserved.
+
+\head{An extra test position.} Put $D=S-S$ modulo $p$. The subgroup $H=\{0,p/2\}$ covers the antipodal differences. Thus $S$ is in at most two cosets of $H$, $D$ in at most three, and $S+D$ in at most four. For the last count use representatives $a,b$ of the two cosets, giving $a,b,2a-b,2b-a$. Hence $(S\cup S')+D$ has at most fourteen elements. Take a slot $l$ strictly inside the shortened gap and outside this set. There are at least sixteen interior slots. Then $z_{i+l}$ and any $z_{i+j}$ for $j\in S\cup S'$ cannot both be nonzero.
+
+\head{Subtracting the two baselines.} Write $M(J)=\ave_i\prod_{j\in J}d_{i+j}$ for $J\subset S$. By page 18, $M(J)$ is unchanged on moving to the corresponding $J'\subset S'$, and likewise with $l$ adjoined on both sides. But
+\begin{align*}
+ M(J\cup\{l\})={}&B M(J)+(-1)^l T\ave_i(-1)^i\prod_{j\in J}d_{i+j}\\
+                 &+\ave_i z_{i+l}\prod_{j\in J}\beta_{i+j}.
+\end{align*}
+The last term is unchanged too. Thus if $T\ne0$, the averages with parity weights also match.
+
+Expand $\ave_i\prod_{j\in S}(d_{i+j}-\beta_{i+j})$. Each term agrees with its counterpart for $S'$ by the preceding calculation, since any product of baseline factors is affine in $(-1)^i$. When $T=0$ the unweighted averages suffice. But the original average is nonzero, since every fitting translation gives the same product of all changes. The average for $S'$ is zero. This contradiction proves $|S|=1$.
+
+\parttitle{last}{24. A common marker for the last comparison}
+
+\noindent In the final comparison $p=q,r=p-2$ the longer list differs from a baseline of period one or two at a single position. Its baseline is constant when $p$ is odd. Rotate that change to slot zero and call it $\Delta$.
+
+\head{A comparison list.} On a formal cycle of length $r$ use the same baseline with the single change $(r/p)\Delta$ at zero. This list gives exactly the same product averages as the longer list on every subset of the $r$ observed slots. Indeed the mean of the pure baseline product agrees by periodicity. At most one changed factor can occur at each start. Each slot selected to supply that factor contributes the same baseline product times $\Delta/p$ to either average.
+
+Thus the actual shorter labels agree in every such subset average with the formal list. In particular they have the same multiset by elementary symmetric functions, obtained by summing over subsets.
+
+\head{The marker.} If the baseline is constant, subtract its value and take the single changed slot for the marker of page 8. In the odd case page 22 supplies the constant marginals on the required interval. The argument on pages 8--9 applies with $a=1$.
+
+Otherwise let $\beta_0$ be the baseline at zero. The formal shorter list has values different from $\beta_0$ exactly at the odd slots and zero. Select those slots and subtract $\beta_0$ in each factor. The product average is nonzero, because every nonzero term uses the entire support, as on page 24. The actual shorter list has the same support size and the same nonzero average. Consequently its support relative to $\beta_0$ is a translate of this set.
+
+On both circles there is exactly one run of three consecutive values different from $\beta_0$, with all other such values isolated. Three successive factors with $\beta_0$ subtracted now give the marker of page 8. Pages 8--9 apply with $a=2$ and give equal affinities. This proves the last case of (3) and hence (1). \hfill$\square$
+
+\review
+\end{document}

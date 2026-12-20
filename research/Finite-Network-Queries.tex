@@ -1,0 +1,290 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={How many scalar observations suffice in a finite network?},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Scalar observations of forward passages\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.085}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\dd}{\mathcal D}
+\pdfbookmark[0]{How many scalar observations suffice in a finite network?}{title}
+\noindent{\color{navy}\LARGE\bfseries How many scalar observations suffice\\in a finite network?\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries Fixed lists of moments or Laplace data for forward passage times\par}
+\medskip
+\noindent Consider a finite irreducible jump process whose counts change by at most one per jump. The log rate ratio around any closed walk is a positive affinity $A$ times its net count. Some closed walk has nonzero count. At a new record, continue from the actual landing state. The initial distribution on the possible landings is fixed.
+
+\head{Observation model.} Let $T_i$ be the time from record $i-1$ to record $i$. A query concerns the Laplace transform of a sum of consecutive $T_i$. At each new positive node pay for the value. Repetitions for the same sum at the same node give successive derivatives. At zero the value one is free and payment starts at the first moment. These are exact population observations.
+
+\head{Theorem 1. A polynomial bound.} Suppose the two models being compared have at most $n,m$ states and at most $u,v$ landing states respectively, with $1\le u\le n$ and $1\le v\le m$. Set
+\[
+ \boxed{\qquad L=u+v-1,\qquad D=2(um+vn-uv).\qquad} \tag{1}
+\]
+Choose any list of $D$ paid nodes with repetitions allowed. Use this same list on each cumulative time $T_1+\cdots+T_j$ for $1\le j\le L$. Agreement implies equal affinities. In particular the first $D$ moments of each cumulative time suffice.
+
+For common bounds $n,q$ the total number of paid scalar entries is at most
+\[
+                      2q(2q-1)(2n-q).
+\]
+It is linear in $n$ for fixed $q$, and at most $2n^2(2n-1)$ with no separate landing bound. Already one landing requires order $n$ entries, even with adaptive choices and access to all consecutive sums. If all closed counts in both models are multiples of a known $g>1$, fewer nodes and fewer sums suffice.
+
+\head{Theorem 2. Keeping the shortest observation window.} Within a prescribed window the scalar data can also certify equality of \emph{individual} total-time laws. For a sum of length $\ell$, any list of
+\[
+                  2^{u+v-1}\big[n(3u+\ell)+m(3v+\ell)\big] \tag{2}
+\]
+paid entries suffices for this comparison. Pages 6--8 give a period-dependent improvement. This allows using the sharp unequal window or a short stationary window from \emph{The period of a current}. The proof of (1) is independent of the continuation around a spectral edge in that note.
+
+\parttitle{setup}{1. Tilting and first passage}
+
+\noindent A channel $e:i\to j$ has rate $w_e>0$, count $d_e\in\{-1,0,1\}$ and reverse $\bar e$ of opposite count. Parallel channels are allowed, as are counted events preserving the phase. The closed-walk condition says equivalently that
+\[
+ \log(w_e/w_{\bar e})=A d_e+b_i-b_j.
+\]
+To recover $b$ integrate the difference along paths, using the reverses. The landing states are all targets of positive channels. Work first with one model of size $n$ and $u$ landings. The bounds in (1)--(2) are increasing in the allowed sizes.
+
+Let $U,D_-,Z_0$ be the rate matrices for counts $1,-1,0$, and $V$ the diagonal of total rates. Write $\rho=e^{-A}$, $S=\diag(e^{b_i})$, $M^\dagger=SM^\tr S^{-1}$. Thus $D_-=\rho U^\dagger$, $Z_0=Z_0^\dagger$. Set
+\[
+ B=sI+V-Z_0,\qquad \qq(s,z)=B-zU-z^{-1}D_-,
+ \qquad \dd(s,z)=\det\qq(s,z).
+\]
+The principal eigenvalue $\Lambda(\theta)$ of $sI-\qq(s,e^\theta)$ is simple and analytic for real $\theta$. By transpose symmetry $\Lambda(\theta)=\Lambda(-A-\theta)$. By the tilted semigroup it is the limiting log moment generating function per time of the count $J_t$, hence convex. It grows without bound for $\theta\to+\infty$. Indeed after adding a constant diagonal to the tilted generator, the spectral radius of the nonnegative matrix dominates the geometric mean around any positive closed walk. Thus $\Lambda$ is strictly convex by analyticity. It vanishes precisely at $-A,0$ and $\Lambda'(\theta)>0$ for $\theta\ge0$.
+
+For $s\ge0$ define $z(s)=e^\theta\ge1$ by $\Lambda(\theta)=s$. The function $z(s)$ is analytic, and $\dd(s,z)$ has a simple zero there by simplicity and $\Lambda'(\theta)>0$. Equality of two such functions on any interval implies equal affinities by analytic uniqueness for $\Lambda$ and its two zeros.
+
+\head{Passage matrix.} With $\tau_j=T_1+\cdots+T_j$ and phase process $X$, put
+\[
+ K_{ab}(s)=\EE_a[e^{-s\tau_1}\one_{\{X_{\tau_1}=b\}}].
+\]
+All entries are analytic near the nonnegative axis since $\Pr(\tau_1>t)\le\Pr(J_t\le0)\le C e^{t\Lambda(-A/2)}$. The last inequality follows from the tilted semigroup at $-A/2$. The matrix has only $u$ possibly nonzero columns. The first jump gives $BK=U+D_- K^2$, since a negative jump needs two subsequent advances.
+
+For a positive right eigenvector $r$ of the tilt at $\theta=\log z(s)$, we have
+\[
+                         K(s)r=z(s)^{-1}r. \tag{3}
+\]
+Indeed the martingale $z(s)^{J_t}e^{-st}r_{X_t}$ stopped at $\tau_1$ is bounded, since the stopped count is at most one. Apply bounded convergence. A positive diagonal similarity makes $z(s)K(s)$ stochastic, so (3) also gives its spectral radius after rescaling.
+
+\parttitle{generating}{2. From scalar data to a spectral root}
+
+\noindent For a fixed initial probability row $\alpha$ on the landings the cumulative transforms are $h_j(s)=\alpha K(s)^j\one$ by the strong Markov property. Set $h_0=1$. With $K_L$ the landing submatrix and $\alpha_L$ the restriction of $\alpha$,
+\[
+ \sum_{j\ge0}h_j(s)t^j=\alpha_L(I-tK_L)^{-1}\one
+       =\frac{C(s,t)}{P(s,t)},\qquad
+ P(s,t)=\det(I-tK_L)=\det(I-tK).
+\]
+Here $\deg_t C\le u-1$ and $\deg_t P\le u$. Coefficients are analytic near $s\ge0$, with $P(s,0)=1$. The generating variable $t$ counts turns.
+
+\head{A visible pole.} The first-jump identity gives
+\[
+ \qq(s,t)=(B-D_-K-t^{-1}D_-)(I-tK).
+\]
+Since $\dd(s,t)$ has a simple zero at $t=z(s)$, (3) gives a simple zero of $P$ there. It cannot cancel from $C/P$. Indeed $\one$ dominates a positive multiple of $r$ and is dominated by another such multiple, so $h_j$ is between two positive constants times $z(s)^{-j}$ for each fixed $s$. The series diverges as $t\uparrow z(s)$.
+
+\head{Equality through a given derivative order.} At a node $s_0$, suppose the two cumulative transforms match through order $a-1$ for each $j=0,\ldots,L$. Equivalently their differences are divisible by $(s-s_0)^a$ in the local analytic functions. Cross multiplication shows that every coefficient of
+\[
+                         C_1 P_2-C_2 P_1
+\]
+has this divisibility, since its degree in $t$ is at most $L$. Substitute $t=z_1(s)$. Since $C_1(s_0,z_1(s_0))\ne0$, we obtain $P_2(s,z_1(s))=O((s-s_0)^a)$.
+
+In particular at $s_0$ the two rational series are identical. Their radii of convergence are their respective positive poles, hence $z_1(s_0)=z_2(s_0)$. The simple root property now gives
+\[
+                  z_1(s)-z_2(s)=O((s-s_0)^a). \tag{4}
+\]
+Thus we can match the spectral parameters to the full observed order, even for different initial laws, singular passage matrices or periodic landing chains.
+
+\head{Counting multiplicities.} Every paid entry contributes one order in (4) at its node. At zero there is one extra order from $h_j(0)=1$. It remains to show that different affinities permit at most $D$ common orders in total.
+
+The proof needs a polynomial comparison for the principal roots only. The full determinants may well have common factors for unrelated modes.
+
+\parttitle{resultant}{3. A determinant counting the common orders}
+
+\noindent Let $g\ge1$ divide every closed count in both models. For (1) take $g=1$. The powers of $z$ in $\dd(s,z)$ are multiples of $g$ since each determinant term is a collection of cycles, including possible single-vertex events. The coefficient of $z^j$ has $s$-degree at most $n-|j|$ because it uses at least $|j|$ nonconstant count factors. Also $|j|\le u$ since $U$ has at most $u$ nonzero columns and $D_-$ at most $u$ nonzero rows. The symmetry $\dd(s,z)=\dd(s,\rho/z)$ gives opposite extreme exponents $\pm d$, with $d>0$ by the simple positive root.
+
+For the second model denote the extreme exponents by $\pm e$. Put $a=d/g$, $b=e/g$ and $x=z^g$. Form the ordinary polynomials
+\[
+ F(s,x)=x^a\dd_1(s,z),\qquad G(s,x)=x^b\dd_2(s,z)
+\]
+of degrees $2a,2b$ in $x$. Their coefficients at $x^j$ have $s$-degrees bounded by $n-g|j-a|$ and $m-g|j-b|$ respectively.
+
+\head{The comparison.} Introduce a variable $w$ and take the Sylvester determinant $R(s,w)$ of $F$ and $G+w x^b$ in $x$. Its rows are the coefficient lists after shifts by $x^i$, $0\le i<2b$ for $F$, $0\le i<2a$ for the second polynomial. It vanishes at every common root by evaluation. It is a nonzero polynomial, since at generic $s$ the roots of $F$ are finite and nonzero, and only finitely many $w$ give common roots. Coprime polynomials give linearly independent rows by divisibility and the indicated degree limits.
+
+A row centered at $c=i+a$ or $i+b$ loses at least $g|j-c|$ from its degree bound $n$ or $m$ in column $j$. Let $h=a+b-1/2$. Every determinant term thus loses at least
+\[
+ g\left(\sum_{j=0}^{2a+2b-1}|j-h|-\sum_{\rm rows}|c-h|\right)
+ =g\big((a+b)^2-a^2-b^2\big)=2gab .
+\]
+This follows from the triangle inequality and the use of each column once. Therefore
+\[
+            \deg_s R\le 2(bn+am-gab)=2(en+dm-de)/g . \tag{5}
+\]
+
+\head{Removing common factors.} Put $x_1(s)=z_1(s)^g$ and $w(s)=-G(s,x_1(s))/x_1(s)^b$. For different affinities this analytic function cannot vanish identically. Otherwise near zero both principal roots coincide by simplicity at $(s,x)=(0,1)$. We have $R(s,w(s))=0$. Divide $R$ by the highest common power of $w$ in all its terms. The remaining polynomial still vanishes upon substitution by analyticity. Its constant coefficient in $w$ is nonzero as a polynomial in $s$ and vanishes to at least the order of $w(s)$ at each zero. This counts every order in (4) by (5). With $g=1$, $d\le u$ and $e\le v$, the bound is at most $D$. The data supply $D+1$ orders. This proves Theorem 1. \hfill$\square$
+
+\parttitle{limits}{4. Fewer cumulative times and a linear lower bound}
+
+\head{Known common divisor.} With $g$ as on page 4, set
+\[
+ L_g=\max\left\{
+ \left\lfloor\frac{u-1}{g}\right\rfloor+\left\lfloor\frac{v}{g}\right\rfloor,\
+ \left\lfloor\frac{v-1}{g}\right\rfloor+\left\lfloor\frac{u}{g}\right\rfloor
+ \right\},
+ \qquad D_g=\left\lfloor\frac{D}{g}\right\rfloor .
+\]
+It suffices to use $D_g$ common paid nodes on just $\tau_g,\tau_{2g},\ldots,\tau_{gL_g}$. Indeed label each state by the count of a path to it modulo $g$, well defined by the reverse paths. A transition of $K$ advances this label by one, so $P(s,t)$ is a polynomial in $t^g$ by the determinant expansion. Keep only exponents divisible by $g$ in the generating function on page 3. This selects exactly the same exponents of $C$ and keeps the denominator. In the new variable $t^g$, cross multiplication has degree at most $L_g$ and the simple positive pole is $z(s)^g$. The comparison on page 4 applies with bound $D_g$.
+
+For $u=v=g$ one needs only $\tau_g$ at $2(n+m-g)$ paid nodes. For common state and landing bounds $n,q$, the following are sufficient counts.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & $q$ & $g$ & Cumulative times & Nodes per time & Paid entries\\
+\midrule
+4&1&1&1&14&14\\
+8&2&1&3&56&168\\
+8&2&2&1&28&28\\
+10&10&1&19&200&3800\\
+10&10&10&1&20&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Necessity of linear growth.} Consider one phase with events of counts $1,-1$ and rates $a,\rho a$. Add $d=n-1$ leaves with uncounted outward and return rates $\lambda_i,1/v_i$, all positive, with distinct $v_i$. This is a one-landing renewal model. Its first transform $\phi$ satisfies by the first jump
+\[
+ \frac{\phi^{-1}+\rho\phi-1-\rho}{s}
+     = c_0+\sum_i\frac{c_i}{1+v_i s},
+ \qquad c_0=1/a,\quad c_i=\lambda_i v_i/a .
+\]
+Variations of $c_0,c_i,v_i$ span all polynomials through degree $2d$ divided by $\prod_i(1+v_i s)^2$ by partial fractions. Hence any $2d+1$ paid entries have invertible Jacobian at fixed $\rho$. Indeed division by $s$ just removes the free value at zero, and the derivative of $1/\phi+\rho\phi$ in $\phi$ never vanishes on $s\ge0$. A polynomial of degree at most $2d$ with $2d+1$ zeros counted with multiplicity is zero.
+
+The implicit function theorem varies $\rho$ while preserving the list. A deterministic adaptive transcript at the original rates fixes such a list, padding if necessary. Any sum of $\ell$ successive durations has transform $\phi^\ell$, so its queries can be simulated with at most one new $\phi$ entry each. Thus even adaptive protocols require at least $2n$ paid entries here. For $n=1$ the bound in (1) is exact.
+
+\parttitle{short}{5. Testing a single total-time law}
+
+\noindent We now prove Theorem 2. The benefit of bounding a single comparison is that the length of the observed record can be kept small. Both models may use any fixed starting row on their landings. For a sum beginning after turn $i$ the appropriate row is $\alpha K(0)^i$.
+
+\head{A refined bound.} Let $p,r$ be the positive gcds of closed counts in the two models. With $d,e$ from page 4 write $\delta=d/p$, $\eta=e/r$. If the length-$\ell$ transforms differ as functions, their total order of agreement over $s\ge0$ is at most
+\[
+ \boxed{\displaystyle
+ B_\ell=2^{\delta+\eta-1}
+ \left[n\left(3u+\left\lceil\ell/p\right\rceil\right)
+ +m\left(3v+\left\lceil\ell/r\right\rceil\right)\right].} \tag{6}
+\]
+Since the observation at zero is free, $B_\ell$ paid entries suffice. Formula (2) follows immediately. No information about the starting rows is required.
+
+For example, if $p>u/2$ and $r>v/2$, then $\delta=\eta=1$. Each determinant has only one reciprocal pair after collecting equal powers of the period variable. In this case (6) is polynomial even when a single prescribed interval must be used. The coefficients $d,e$ can also be bounded from a known network by examining collections of vertex-disjoint cycles in the determinant expansion.
+
+\head{A positive matrix on a circle.} For $s\ge0$ and $|z|=\sqrt\rho$, the matrix $S^{-1/2}\qq(s,z)S^{1/2}$ is Hermitian positive definite. Indeed bounding each off-diagonal contribution by the corresponding one on absolute values bounds its quadratic form below by the form at $z=\sqrt\rho$ on those absolute values, with the same bound on diagonal events. The least eigenvalue there is $s-\Lambda(-A/2)>0$.
+
+Put $H=B-D_-K$. From $HK=U$ and $D_-=\rho U^\dagger$ we have
+\[
+ H-H^\dagger=\rho K^\dagger(H-H^\dagger)K .
+\]
+Iterate this identity. The powers of $K$ are bounded by substochasticity, so $H=H^\dagger$. Thus
+\[
+ \qq(s,z)=(I-\rho z^{-1}K^\dagger)H(I-zK),\qquad
+ \dd(s,z)=\det H\ P(s,z)P(s,\rho/z). \tag{7}
+\]
+In particular $H$ is invertible, and the degree of $P$ in $z$ is at most $d$, by comparison of extreme powers using $P(s,0)=1$.
+
+\head{A polynomial vector.} Write $P(s,z)=1+\sum_{j=1}^u c_j z^j$ and let
+\[
+                      X(z)=P(s,z)K(I-zK)^{-1}\one .
+\]
+This vector is polynomial of degree at most $u-1$. Indeed if $E$ restricts to the landing coordinates, $K=R E$ for an $n$ by $u$ matrix $R$, and $K(I-zK)^{-1}=R(I-zER)^{-1}E$ with $ER=K_L$. Use the adjugate. The coefficient of $z^{\ell-1}$ in $\alpha X/P$ gives exactly $h_\ell(s)$.
+
+
+\parttitle{linear}{6. Controlling the degree of a single comparison}
+
+\head{The linear system.} With $P$ temporarily known, solve for the $nu$ entries of the coefficients of $X$ by equating powers of $z$ in
+\[
+ \qq(s,z) X(z)+z^{-1}P(s,z) D_- X(0)=P(s,z) U\one . \tag{8}
+\]
+This follows from the factorization on page 3, $HK=U$ and $X(0)=K\one$. Here $X(0)$ means evaluation at $z=0$ for the current $s$.
+
+This linear system has full column rank for every $s\ge0$. For a homogeneous solution $Y$ one has
+\[
+              Y(z)/P(s,z)=-z^{-1}\qq(s,z)^{-1}D_-Y(0).
+\]
+The left side is analytic on the closed disk $|z|\le\sqrt\rho$ since $K$ is substochastic. Integrate around the circle. The angular average of $\qq^{-1}$ is invertible by the positivity and fixed similarity of page 6. Thus $D_-Y(0)=0$, whence $Y=0$.
+
+\head{Cramer's rule.} Choose $nu$ rows independent at $s=0$ and use these same rows throughout. The determinant $J$ is a polynomial in $s$ and $c=(c_1,\ldots,c_u)$ of degrees at most $nu$ and $u$ respectively. Indeed all entries are affine, and the part depending on $c$ acts on the unknown vector only through $D_-X(0)$ of rank at most $u$. In a determinant expansion by multilinearity, more than $u$ columns from that part give zero. Cramer numerators have degrees at most $nu$ and $u+1$, allowing one additional column for the right side.
+
+Since nonzero $c_j$ occur only at multiples of $p$, the coefficient of $z^i$ in $1/P$ has degree at most $\lfloor i/p\rfloor$ in $c$. Consequently
+\[
+              J h_\ell=N_\ell(s,c),\qquad
+       \deg_s N_\ell\le nu,\qquad
+       \deg_c N_\ell\le u+\lceil\ell/p\rceil .
+\]
+These identities extend through all zeros of the chosen determinant by analyticity. The second model gives analogous polynomials in coefficients $c'$.
+
+\head{Cross multiplication.} Put $G=N_{\ell,1}J_2-N_{\ell,2}J_1$. Its degrees in $s,c,c'$ are at most
+\[
+    nu+mv,\qquad D_1=u+\lceil\ell/p\rceil,\qquad
+                      D_2=v+\lceil\ell/r\rceil.
+\]
+On the physical coefficients, $G$ equals $J_1J_2$ times the difference between the transforms. Since both determinants are nonzero at zero, this analytic function is not identically zero when the transforms differ. It vanishes at least to the order of every agreement. We next bound the zeros without dividing by a discriminant or assuming that the spectral roots are distinct.
+
+\parttitle{signs}{7. Eliminating the choices of spectral roots}
+
+\noindent Write $Z=z^p$, $\mu=\rho^p$ and $\dd(s,z)=\dd_*(s,Z)$. The passage determinant is $P(s,z)=P_*(s,Z)=\prod_{i=1}^\delta(1-t_i Z)$. Pad with zero $t_i$ if necessary. All $|t_i|\le1$ by substochasticity. Using (7), put
+\[
+ \Psi_s(y)=(y^2-1)^\delta\dd_*\left(s,\sqrt\mu\,\frac{y+1}{y-1}\right)
+     =a(s)\prod_{i=1}^\delta(y^2-y_i^2),\qquad
+             y_i=\frac{1+\sqrt\mu\, t_i}{1-\sqrt\mu\,t_i}.
+\]
+Indeed interchanging $Z$ and $\mu/Z$ changes the sign of $y$. Each factor of $P_*$ paired with its reciprocal gives the indicated quadratic after clearing $y^2-1$. The coefficients have $s$-degree at most $n$ and $a(s)=\dd(s,\sqrt\rho)\ne0$ for $s\ge0$. In particular this handles roots $t_i=0$ at special parameter values.
+
+Let $W=\prod_i(y_i+1)=2^\delta/P_*(s,\sqrt\mu)$. It is analytic and nonzero. Every coefficient $c_j$ is a polynomial of degree at most one in each $y_i$ divided by $W$, since
+\[
+             W P_*(s,Z)=\prod_i\left(y_i+1-\frac{y_i-1}{\sqrt\mu}Z\right).
+\]
+Primes label the second model. After substitution, $Y=W^{D_1}(W')^{D_2}G$ is polynomial in $s$ and both lists of variables, of individual degrees at most $D_1,D_2$ in the respective lists. On the physical roots $Y$ is analytic, with each agreement still a zero of at least the same order.
+
+\head{All signs together.} Form the product of $w-Y$ over the $M=2^{\delta+\eta}$ independent sign choices for the two lists. This polynomial is symmetric in each list of squares and has individual degrees at most $MD_i/2$ in those squares. Its $s$-degree before substitution is at most $M(nu+mv)$.
+
+A symmetric polynomial of individual degrees at most $k$ is polynomial of total degree at most $k$ in elementary symmetric functions. Indeed for a leading monomial with descending exponents $b_1,\ldots,b_j$, subtract its coefficient times $\prod_i e_i^{b_i-b_{i+1}}$, where $b_{j+1}=0$. This cancels the lexicographic leader without raising the individual bound. Apply this procedure separately to both lists.
+
+By the coefficients of $\Psi_s$, clearing denominators by $a(s)^{MD_1/2}a'(s)^{MD_2/2}$ gives a polynomial in $s,w$ of $s$-degree at most $M(nu+mv+nD_1/2+mD_2/2)=B_\ell$. Its leading coefficient in $w$ is nonzero. On substituting the physical $Y$ it vanishes. As on page 4, take the lowest nonzero coefficient in $w$. It counts all zeros of $Y$ with multiplicity even if some other sign choices give zero identically. This proves (6). \hfill$\square$
+
+\parttitle{examples}{8. Which observation list to use}
+
+\head{A full cumulative record.} For common bounds $n,q$, take the first $2q(2n-q)$ moments of the first $2q-1$ cumulative times. Theorem 1 gives identification. For instance, with at most eight states and two possible landings, 56 moments each of $\tau_1,\tau_2,\tau_3$ suffice. The result also holds if a common list divides the same budget among several positive nodes and zero. Only the cumulative times are used.
+
+\head{A shorter record.} The note \emph{The period of a current} gives a sharp window $N(u,v)$ for arbitrary fixed starts, determined by comparing different periods and accounting for any initial turns with rational transforms. In the notation here, with $a=u-p$ and $b=v-r$, the formula is
+\[
+ N(u,v)=\max_{1\le p\le u,\ 1\le r\le v}
+ \big[p+r-\gcd(p,r)+\min(a,b)+\one_{\{a\ne b\}}\big].
+\]
+Its sufficiency proof uses the laws of sums on consecutive subintervals of this window. To meet the same length restriction using scalar data, apply (2) to each subinterval. No choice of scalar measurements of these sums can improve the worst-case window since the matching examples already agree as joint laws through $N-1$ turns.
+
+\head{Stationary starts.} For a start invariant under $K(0)$, the same note needs only the first $q$ cumulative laws. Thus (2) gives a fixed scalar list within this shorter window. When the gcd of closed counts is known to be one, a single-turn law suffices and (2) can be used with $\ell=1$ alone. When the period is known to equal the landing bound $q$ in both models, page 5 is more economical. It uses just $\tau_q$ at $2(2n-q)$ paid nodes.
+
+\head{Scope of the bounds.} Exact agreement throughout a finite list does not provide a numerical stability estimate. The query counts here are sufficient and generally far from sharp. They concern the full network class. The more restrictive rings in \emph{Forward Dissipation} admit smaller counts. In particular, if counted events preserving the phase are excluded, the main paper's adaptive lower bound applied to three ring sites and $n-3$ side states still gives $2n-1$ paid entries for $n\ge4$. The renewal reduction on page 5 applies there too.
+
+\head{Verification.} The script \texttt{check\_network\_queries.py} checks the polynomial comparisons, passage equations, rank conditions and spectral sign products in finite examples. Nine Lean lemmas in \texttt{NetworkQueries.lean} include the degree loss for every Sylvester permutation. The analytic and probabilistic arguments are on paper. See also \emph{How many turns determine affinity?} for the original cumulative-time recurrence and \emph{The period of a current} for the shorter windows. Both are separate research drafts in this directory.
+\review
+\end{document}

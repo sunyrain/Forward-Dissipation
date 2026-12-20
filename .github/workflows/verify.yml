@@ -52,3 +52,5 @@ jobs:
           echo "$RUNNER_TEMP/toolchain/bin" >> "$GITHUB_PATH"
       - name: Fetch the required Mathlib modules and replay every project module
         run: python3 lean/check.py --fetch
+      - name: Compile the research supplements and check their axiom reports
+        run: python3 research/audit_lean.py --fetch

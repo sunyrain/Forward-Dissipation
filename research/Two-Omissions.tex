@@ -1,0 +1,327 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Omitting two turns in a periodic network},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Omitting two turns in a periodic network\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.055}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Aff}{\operatorname{aff}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ov}{\overline}
+\pdfbookmark[0]{Omitting two turns in a periodic network}{title}
+\noindent{\color{navy}\LARGE\bfseries Omitting two turns in a periodic network\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A uniform comparison at equal periods, including exceptional rates\par}
+\medskip
+
+\noindent Consider a finite irreducible continuous-time jump chain with paired forward and reverse channels. Their counts are opposite and belong to $\{-1,0,1\}$. The sum of log rate ratios around a closed walk equals its net count times an affinity $A>0$, and at least one such count is positive. A turn ends at the first advance above the previous record. Start in the stationary law at records and retain the actual landing after each turn.
+
+The period $p$ is the greatest common divisor of closed-walk counts. A landing is a target of a positive channel. Each phase has a well-defined count residue modulo $p$ measured from any fixed origin.
+
+\head{Theorem.} Suppose two models have the same period $p\ge81$ and each has exactly one landing in each residue. There is no bound on their total phase counts. If the joint population laws of $p-2$ consecutive durations agree, then
+\[
+             \boxed{\text{The affinities are equal.}}
+\]
+In fact the multisets of the $p$ conditional duration laws agree. Their order need not be recovered in the proof. The threshold 81 is sufficient and no claim of optimality is made.
+
+\head{Scope.} No linear independence of conditional laws is assumed. The comparison treats the equal maximal period case of the stationary window question. Other cases can involve two landing phases in a residue or two different periods. This theorem alone does not give a bound of $q-2$ for the entire class with at most $q$ landings.
+
+\head{Method.} Agreement on a window gives many equal moments of two empirical measures on a space of transforms. If the measures differ, a degree argument forces a linear functional taking very few values on their difference. The degree is controlled by ratios of spectral measures. A short calculation with consecutive positions then locates the few places where the functional can take other values. For the remaining alternating configuration we use a Fourier coefficient and an interpolation identity for two real-rooted polynomials.
+
+\parttitle{measures}{1. What two missing positions still allow}
+
+\noindent Write $f_i$ and $g_j$ for the two lists of one-turn Laplace transforms at the successive landings, indexed modulo $p$. The next landing is deterministic. Thus the starting position is uniform and durations are independent conditional on this position. Let $V$ be the real span of all these transforms as germs at zero. Evaluation at zero is denoted by $e$, with $e(f_i)=e(g_j)=1$.
+
+\head{Observable products.} Equality of joint laws gives equality of the two averages
+\[
+ \frac1p\sum_i\prod_{j\in J} b_j(f_{i+j}),\qquad
+ \frac1p\sum_i\prod_{j\in J} b_j(g_{i+j})                               \tag{1}
+\]
+for any linear functionals $b_j$ on $V$ if $J$ misses two neighboring positions on the cycle. Rotate those two positions out of the window. Point evaluations near zero span the dual of $V$, since their common kernel is zero. Multilinearity proves (1).
+
+In particular, (1) holds for every subset of size at most
+\[
+                          k=\lfloor(p-1)/2\rfloor\ge40.
+\]
+Indeed a set of more than $p/2$ missing positions contains a neighboring pair. For any functional $b$ this gives identical elementary symmetric functions of orders $1,\ldots,k$ in the lists $b(f_i), b(g_j)$ by summing subset products. Newton's identities give the same power sums. Varying $b$ gives every polynomial moment through degree $k$ by comparison of coefficients.
+
+\head{The signed measure.} Suppose the two multisets differ and write
+\[
+          \mu=\sum_i\delta_{f_i}-\sum_j\delta_{g_j},\qquad S=\supp\mu .
+\]
+After canceling common points, the positive and negative parts have the same integer mass $M\le p$. Necessarily $M\ge k+1$. Otherwise a linear functional separating all distinct points would give two equal multisets by the first $M$ power sums. The same argument applies to any nonzero difference of equal-size finite multisets with matching moments. The equality of the second moments also shows that each original list spans $V$, by testing squares of linear functionals.
+
+\parttitle{curve}{2. A degree from the passage transforms}
+
+\noindent We use the calculation of \emph{How far can we shorten a stationary record of forward turns?}, pp.\ 2--4, referred to below as the window note. The product $P=\prod_i f_i$ generates a quadratic extension of $\R(s)$ containing all $f_i$. With a hat for its nontrivial involution,
+\[
+                   P\widehat P=e^{pA},\qquad
+              M_i=f_i\widehat f_i\in\R(s).
+\]
+Each $M_i$ is a positive constant times a quotient of two diagonal resolvents averaged over the phase in the tilted generator. The quotient has finite strictly positive limit at infinity. Its finite zeros and poles are real and have order at most two. We need only the order bound here.
+
+These facts hold for the second list too. Since the two lists span the same space, they generate the same field and their hats agree. Use its smooth compact curve over $\mathbb C$, with the two sheets over $s$ interchanged by the involution. The point $o$ over zero on the original sheet gives $e$. There is no branch point there since $P(o)=1$ and $\widehat P(o)=e^{pA}>1$.
+
+\head{Degrees of subspaces.} For a nonzero real subspace $W\subseteq V$ put
+\[
+ a_x(W)=\min_{0\ne v\in W}\ord_x v,\qquad
+ D(W)=-\sum_x a_x(W),\qquad D=D(V).
+\]
+The minimum can be taken on any basis, and the sums involve finitely many nonzero terms. For $0\ne v\in W$ the normalized orders
+$\ord_x v-a_x(W)$ are nonnegative and sum to $D(W)$, since a meromorphic function has as many zeros as poles with multiplicity. Thus $0\le D(W)\le D$. Also $D>0$, since otherwise every ratio of nonzero members of $V$ has neither zeros nor poles and all the normalized transforms coincide.
+
+For any $x$, the vectors in $W$ with strictly positive normalized order, together with zero, form a proper real subspace. In a local coordinate divide the basis by the common power $a_x(W)$ and evaluate. This linear functional may take complex values, which causes no difficulty for its real kernel.
+
+\parttitle{coverage}{3. Finding many points in one smaller subspace}
+
+\noindent For each base argument $t$ including infinity put
+\[
+                        m_t=-\sum_{x\mid t}a_x(V).
+\]
+The order on the base of the norm $v\widehat v$ is the sum of orders of $v$ over that fiber. At a branch point the two factors have the same order in a local parameter, whose square is a base coordinate up to a unit. This gives the same rule with the single point counted once.
+
+For each actual label $v=f_i$ or $g_j$,
+\[
+  \sum_{x\mid t}\big(\ord_x v-a_x(V)\big)
+            =m_t+\ord_t(v\widehat v)\ge0.
+\]
+Averaging over the first list gives $m_t\ge0$ because the product of its norms is constant. If $m_t=0$, all normalized orders of the actual labels on this fiber vanish. If $m_t\ge1$, their sum for each label is bounded by $m_t+2\le3m_t$ by page 3. Finally $\sum_t m_t=D$.
+
+\head{Covering estimate.} Let $E$ be a nonempty finite set of actual labels in $W\subseteq V$, with $D(W)>0$. Some proper subspace of $W$ contains at least
+\[
+                         \frac{D(W)}{6D}\,|E|                           \tag{2}
+\]
+members of $E$. Indeed let $b$ be the maximum such number. Normalized orders in $W$ are at most their counterparts in $V$. At each $t$ at most $2b$ labels of $E$ have any positive normalized order, using the two possible kernels on page 3. Each contributes at most $3m_t$. Summing first over all fibers and then over $E$ gives $|E|D(W)\le 6bD$.
+
+\head{The use of moments.} Delete from $S$ all points in a union of $j\le k$ proper subspaces of $V$. If any points remain there are at least $k-j+2$ of them. Indeed multiply $\mu$ by a product of $j$ linear forms, one vanishing on each subspace, chosen to be nonzero at every remaining point. The resulting measure has zero moments through degree $k-j$. On $k-j+1$ or fewer points, ordinary interpolation in one separating coordinate would force its vanishing.
+
+\parttitle{minors}{4. A functional with few values}
+
+\noindent First suppose $S$ spans $V$. We claim that there is a linear functional taking at least two and at most four distinct values on $S$.
+
+\head{A cover.} Consider a cover $W_1,\ldots,W_t$ of $S$ by subspaces generated by the points of $S$ in them. Suppose $1\le t\le4$ and that no such functional exists. Then
+\[
+                              \sum_{j=1}^t D(W_j)\ge D .                \tag{3}
+\]
+For $t=1$ this is immediate. For $t>1$ consider all linear relations
+$\sum_j v_j=0$ with $v_j\in W_j$. A real vector $\alpha$ perpendicular to all rows $(v_1(o),\ldots,v_t(o))$ gives a well-defined functional
+\[
+                    \sum_j w_j\longmapsto\sum_j\alpha_j w_j(o)
+                              \qquad(w_j\in W_j).
+\]
+Its value on each label in $W_j$ is $\alpha_j$. Since every $W_j$ is used and no such nonconstant functional exists, the orthogonal complement is the line of constants.
+
+\head{Cofactors.} Choose $t-1$ relations with independent evaluation rows at $o$. Regard their entries as meromorphic functions in a $(t-1)$ by $t$ matrix. Each row sums identically to zero. Its signed maximal minors are therefore all the same nonzero meromorphic function $C$, with a common sign choice. Indeed the vector of signed minors spans the right kernel at generic points and is nonzero at $o$.
+
+Deleting each column in turn gives
+\[
+ \ord_x C\ \ge\ \max_j\sum_{\ell\ne j}a_x(W_\ell)
+              =\sum_{\ell=1}^t a_x(W_\ell)-a_x(V).
+\]
+The last equality uses $V=\sum_j W_j$. Summing over the curve proves (3).
+
+\head{Refinement.} Thus at least one member $W$ of the cover has $D(W)\ge D/t$. Starting with the single space $V$, we will replace such a member by proper subspaces and keep only an inclusion-minimal cover. Page 6 shows that this procedure never needs more than four members after that reduction.
+
+\parttitle{bound}{5. Keeping the cover small}
+
+\noindent In an inclusion-minimal cover of $t\le4$ members, each has at least $k-t+3$ exclusive points by the deletion test on page 4. Here exclusive means outside the other members. Thus the number exclusive to the chosen $W$ is at most
+\[
+                     n_0=4k+4-(t-1)(k-t+3)
+\]
+since $|S|\le2p\le4k+4$. Repeatedly choose a proper subspace of $W$ by (2), applied to its still uncovered exclusive points. After $j$ such choices their remaining number is at most $n_j$, where
+\[
+                   n_{j+1}=\left\lfloor\frac{6t-1}{6t}n_j\right\rfloor .
+\]
+When $n_j<k-t+3-j$, there are no such points left. This follows by deleting the $t-1$ other members and the $j$ new subspaces as on page 4.
+
+\head{Four integer comparisons.} The indicated $j$ works for all $k\ge40$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$t$ & $j$ & $n_j$ at $k=40$ & $k-t+3-j$ at $k=40$ & $t-1+j$\\
+\midrule
+1 & 9 & 30 & 33 & 9\\
+2 & 18 & 22 & 23 & 19\\
+3 & 22 & 17 & 18 & 24\\
+4 & 9 & 29 & 30 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $40\le k<54$ iterate the displayed integer recursion. For $k\ge54$ drop the floors. At $54$ the resulting $n_0(1-1/(6t))^j$ is below $k-t+3-j$ in all four rows, with slope strictly smaller than one. The accompanying script checks these arithmetic facts.
+
+Now remove $W$, reduce each new member to the span of its covered labels, and discard redundant members. A minimal cover of size $5\le u\le24$ would require $u(k-u+3)$ exclusive points. This exceeds $4k+4$ at both endpoints and hence throughout by concavity. Thus the new cover again has at most four members. At each replacement the sum of $5^{\dim W_j}$ over the reduced cover strictly decreases. This is impossible indefinitely, proving the claim on page 5.
+
+\parttitle{few}{6. From four values to two}
+
+\noindent Continue under the assumption that $S$ spans $V$. Let the functional on page 5 take $l$ distinct values on $S$, where $2\le l\le4$. By interpolation in that functional a polynomial of degree $l-1$ selects any one of its values on $S$. The part of $\mu$ on the selected slice therefore has zero moments through degree $k-l+1$. It is a nonzero signed measure with integer coefficients. By page 2 its positive mass is at least $k-l+2$. Consequently
+\[
+                           l(k-l+2)\le p\le2k+2 .
+\]
+For $k\ge40$ this forces $l=2$. By using $e$ to translate, arrange the two values to be zero and one. Denote this functional by $b$.
+
+Each value now has the same total number of occurrences in both original lists, including the common points canceled in $\mu$. Write these counts as $n_0,n_1$. Both are at least $k$. All other slots have an identical multiset of labels in the two lists. Call these slots exceptional, and put
+\[
+                            c=p-n_0-n_1\le2.                            \tag{4}
+\]
+Each of the two slices carries a nonzero part of $\mu$ with moments zero through degree $k-1$.
+
+\head{If $S$ does not span $V$.} In this case choose $b$ zero on $\Span S$ and nonzero at every actual label outside $\Span S$. This is possible by avoiding finitely many proper subspaces of the annihilator. There is at least one nonzero position in each list. The labels there have the same multiset. At least $M\ge k+1$ slots of each list have $b=0$. The zero slice now carries all of $\mu$.
+
+\head{Next step.} In either case we have a linear test $b$ and a slice with many equal values of $b$ but unequal label multisets. We will prove that this slice cannot contain two consecutive positions. In the first case the argument also applies to $e-b$, so neither the zeros nor the ones can be neighbors. The term label in what follows refers to the whole function $f_i$ or $g_j$, as distinct from its scalar value under $b$.
+
+\parttitle{support}{7. Locating a slice by the complementary positions}
+
+\noindent Suppose the slots with $b=0$ have equal counts in the two lists but unequal label multisets. Assume the signed difference on this slice has zero moments through degree $k-1$. Let $A$ be the set of positions where $b\ne0$ in the first list. It is nonempty in our applications.
+
+\head{Matching the positions.} Suppose the complement of $A$ contains two neighbors. Then the product test in (1) can put $b$ at every slot of $A$. Its nonzero terms come from precisely the shifts preserving $A$. Each contributes the same nonzero product. Thus the second list has a shift with nonzero values at all positions of $A$. Since the counts agree we may rotate it to have exactly the same set $A$.
+
+Let $h$ be the least positive period of $A$, so $h\mid p$ and $h\ge3$. The shifts preserving $A$ are precisely the multiples of $h$. Put $m=p/h$. The product in each surviving term is the same, even when $b$ takes both signs. Dividing by the measured average removes that common product. We may therefore test additional slots outside $A$ with a uniform shift by multiples of $h$, provided two neighboring slots outside $A$ remain unused.
+
+\head{The two reserved residues.} Choose two consecutive slots outside $A$. Write $X_i,Y_i$ for the pair of labels there and at their translates by $ih$, with $i$ modulo $m$. Denote the corresponding labels in the second list by $X'_i,Y'_i$. For any other residue outside $A$ we can test all its $m$ positions with the same functional, while keeping the chosen pair unused. This determines its multiset by the polynomial product test with factors $z e-u$, where $u$ separates all actual labels.
+
+The signed difference on the original slice is thus supported in the two reserved residues. We can observe their products under a uniform cyclic shift with just the pair $X_i,Y_i$ at one index omitted. In particular the individual $X$ and $Y$ lists have matched moments through order $m-1$. In the uses on page 7, the original slice has matched moments through $k-1\ge m$ since $h\ge3$ and $p\ge81$. Thus if either reserved list agreed as a multiset, both would agree. For $m\le2$ their union is determined already by the first $2m$ moments. For $m\ge3$ the next two pages rule out unequal multisets in both lists.
+
+\parttitle{fourier}{8. Interpolation at a nonzero frequency}
+
+\noindent We give a separate fact used also for alternating positions. Consider real lists $x_i,x'_i$ of length $m\ge3$ with equal first $m-1$ power sums but unequal multisets. The real-rooted polynomials
+\[
+             T(z)=\prod_i(z-x_i),\qquad T_*(z)=\prod_i(z-x'_i)
+\]
+differ by a nonzero constant, so their roots are disjoint. Their common derivative is $D_0$. Consider also two real lists $y_i,y'_i$ with equal means and all equal cyclic correlations, including lag zero. Suppose for every $l$ modulo $m$ we have
+\[
+ H_l(z):=\sum_i y_{i+l}\prod_{j\ne i}(z-x_j)
+         =\sum_i y'_{i+l}\prod_{j\ne i}(z-x'_j).                       \tag{5}
+\]
+Then \textbf{both $y$ lists are constant and equal}.
+
+\head{Proof.} Fix $\omega^m=1$, $\omega\ne1$. Write $c=\sum_i\omega^i y_i$ and $c_*=\sum_i\omega^i y'_i$. Equality of the correlations gives $|c|=|c_*|$. Take the Fourier coefficient
+\[
+ H(z)=\sum_l\omega^l H_l(z)=c\sum_i\omega^{-i}\prod_{j\ne i}(z-x_j)
+\]
+with the same formula for the primed lists. Its degree is at most $m-2$, by cancellation of the highest coefficient. Let $\overline H$ conjugate its coefficients only.
+
+At a simple root $x_i$, $H(x_i)=c\,\omega^{-i}D_0(x_i)$. At a root of multiplicity $a\ge2$, both $H$ and $D_0$ vanish to order at least $a-1$. Consequently
+\[
+                       H\overline H-|c|^2D_0^2
+\]
+is divisible by $T$, since $2(a-1)\ge a$ and the roots are real. It is also divisible by $T_*$ by (5) and $|c_*|=|c|$. These two polynomials are coprime and have total degree $2m$. The displayed polynomial has degree at most $2m-2$ and therefore vanishes. Its highest coefficient forces $c=0$ since $\deg D_0=m-1$. This holds at every nonzero frequency and proves the assertion. \hfill$\square$
+
+\parttitle{consecutive}{9. Applying the interpolation identity}
+
+\head{Finishing page 8.} Choose $x_i=u(X_i)$ and $x'_i=u(X'_i)$ with $u$ separating all labels. Take $y_i=v(Y_i)$ and $y'_i=v(Y'_i)$ for any functional $v$. For $l\ne0$ we can use the factors $ze-u$ at the $m-1$ tested $X$ positions and $v$ at $Y_{i+l}$ when $X_i,Y_i$ are omitted. This gives (5). The remaining $H_0$ agrees because
+\[
+                        \sum_l H_l(z)=\Big(\sum_i y_i\Big)D_0(z).
+\]
+All nonzero lags of the $y$ lists are available since $m\ge3$. Their sums over all lags equal the square of the sum of the entries, using unnormalized correlations. Thus lag zero agrees as well. Page 9 now forces equality of the $Y$ lists, a contradiction. This proves that the zero slice on page 7 cannot contain two neighboring positions, in either model.
+
+\head{An alternating list.} Suppose $p=2m$ and let the zero and nonzero slots of $b$ alternate. Use $X_i,Y_i$ for consecutive zero and nonzero labels, respectively. We first treat either of these two situations.
+\begin{itemize}
+\item The $Y$ labels have the same multiset in both models.
+\item All $Y$ labels have $b=1$ in both models.
+\end{itemize}
+In each case suppose the $X$ multisets differ. They have equal moments through $m-1$. In the first case subtract the common $Y$ multiset from the moments on page 2. In the second, place $b$ at a $Y$ position to select the correct parity, using a window containing $m-1$ consecutive $X$ positions. Use a separating $u$ for the $x$ lists as before.
+
+Set $y_i=b(Y_i)$ and likewise in the second model. The means agree and nonzero cyclic lags agree by using $b$ at two positions separated by an even distance. Lag zero follows by summing. To get (5) at any $l$, omit $X_i$ and one adjacent $Y$ slot different from $Y_{i+l}$. Apply $b$ at $Y_{i+l}$ and $z e-u$ at the remaining $X$ slots. The terms of the other parity vanish. Thus page 9 gives a common nonzero constant for $b$ on the $Y$ slots even in the first case.
+
+\parttitle{alternating}{10. What an alternating list would imply}
+
+\noindent Rescale $b$ to one on all the $Y$ slots in the alternating case on page 10. We can now take $y_i=v(Y_i)$ with any functional $v$. For (5) use $b$ at another retained $Y$ slot in addition to the tests on page 10. This selects the desired parity. Means and nonzero cyclic lags of $y$ are measured the same way, and lag zero follows again. There is room for the extra test since $m\ge4$. By interpolation, both lists of $Y$ labels consist of a single common transform $B$.
+
+\head{If $S$ spans $V$.} In the case $c=0$ of (4), the two slices must alternate since neither can contain neighboring slots. Each has unequal multisets. The conclusion about $B$ is already a contradiction.
+
+\head{If $S$ does not span $V$.} In this case the zero slice has at least $k+1$ positions. The absence of two zero neighbors forces $p=2m$ and alternation. The nonzero labels have a common multiset, so we have reached the same conclusion about $B$. We give the remaining argument here to cover the possibility that the multisets differ even at equal affinity.
+
+The $m$ labels $B X_i$ in one list and $B X'_i$ in the other have matched moments through $m-1$. Multiplication by $B$ is an injective linear map on the space of germs. Thus the two multisets differ, and their scalar characteristic polynomials in any separating coordinate differ by a nonzero constant. In particular the two label sets are disjoint. Every multiplicity is at most two, since a triple root would give a multiple root of the common derivative. A multiple derivative root of a real-rooted polynomial is inherited from the polynomial, by Rolle's theorem.
+
+The planar argument on pp.\ 9--10 of the window note applies. It uses only equality of moments through $m-1$ and a nonzero difference polynomial. Hence the labels either lie on one affine line or are distinct vertices of a convex polygon in an affine plane, with no three collinear. The next page applies the degree estimate to these labels.
+
+\parttitle{last}{11. Completing the case of a proper span}
+
+\noindent For each of the two lists of $m$ labels $B X_i$ and $B X'_i$, the product of norms is constant, since their product over one list before taking the norm is the original cycle product. The norm of each individual label is a product of norms over two consecutive positions. The same quotient of two diagonal resolvents as on page 3 applies, since the ratios telescope. In particular these individual norms have zero and pole orders at most two.
+
+Thus pages 3--4 apply to the new ambient space generated by these $2m$ labels, using the same curve. There are at least $m$ distinct labels since the lists are disjoint with multiplicities at most two. Every proper linear subspace of this ambient space contains at most two distinct labels. Indeed evaluation at zero equals one on the labels. Its affine slice in the ambient space is the affine span of the labels. Intersecting it with a proper linear subspace therefore gives at most one point on the line, or at most one line in the polygon case. But (2) with the whole new ambient space would supply a proper subspace with at least $m/6>2$ distinct labels. This contradiction completes the case $\Span S\ne V$.
+
+\head{The remaining configurations.} Now $S$ spans $V$. The two values $0,1$ of $b$ on $S$ occur $n_0,n_1\ge k$ times each in both original lists, with $c$ exceptional slots as in (4). We have shown that both the zero and the one positions are isolated and $c=0$ is impossible. Thus $c=1$ or $2$. Any exceptional labels have the same multiset in both lists.
+
+For clarity define two observable functions on edges of the cyclic list, writing $b_i=b(f_i)$ or $b(g_i)$ as appropriate,
+\[
+                    U_i=b_i b_{i+1},\qquad
+                    W_i=(1-b_i)(1-b_{i+1}).                            \tag{6}
+\]
+Testing a single edge, or several edges with disjoint positions, uses (1). Since the zeros are isolated, $U$ has exactly $p-2n_0$ nonzero edges. Similarly $W$ has $p-2n_1$. These counts concern only support, so they allow unequal positive and negative weights on those edges.
+
+\parttitle{exception}{12. One exceptional value or two disjoint edges}
+
+\noindent Recall that the signed measure $\mu$ has zero moments through $k\ge40$. If a comparison identifies all but at most $k$ actual labels as multisets, the others are determined too by the test with one separating functional.
+
+\head{One exception at an odd period.} Here $p=2k+1$ and $n_0=n_1=k$. The edge test $U$ is nonzero at just one position. Use that edge and one arbitrary functional at any other slot. Dividing by the nonzero average of $U$ recovers the corresponding label relative to the edge. This identifies all but two positions, which suffices.
+
+\head{One exception at an even period.} Here $p=2k+2$. By exchanging $b$ and $e-b$ if necessary, let $n_1=k+1,n_0=k$. The ones occupy every other position. The two nonzero $U$ edges border the unique exceptional slot and have identical nonzero weights. Put the exceptional label at index zero in both lists. For $2\le j\le p-1$ apply an arbitrary functional at distance $j$ from the start of the tested edge. After division by the average of $U$ the result is the functional on
+\[
+                            (f_{j-1}+f_j)/2
+\]
+and likewise for $g$. The differences $f_i-g_i$, $1\le i\le p-1$, therefore alternate in sign. They sum to zero since the exceptional label agrees and the means are equal. There are an odd number of these differences, so all vanish.
+
+\head{Two exceptions.} Now $p=2k+2,\ n_0=n_1=k$. Each test in (6) is nonzero at exactly two edges. Suppose the two edges of one test, say $U$, are disjoint. Let $d$ be their directed separation. Then $2\le d\le p-2$ and the average of $U_i U_{i+d}$ is nonzero. Hence the same separation occurs in both lists. Unless $2d=p$ this test fixes a single cyclic shift, and identifies all but four labels by one more functional.
+
+If $2d=p$, two shifts contribute with the same nonzero weight. For any other slot, test it and its opposite with the same $ze-u$, for a separating $u$. Dividing by the edge average gives the polynomial for that unordered pair. Thus all but four labels are again determined.
+
+\parttitle{cross}{13. Two pairs of neighboring edges}
+
+\noindent The remaining possibility is that each test has its two nonzero edges consecutive. This must hold in both lists, since a disjoint pair in either would have been detected on page 13. Rotate each list to put the two nonzero $U$ edges at starts $0,1$. Let the nonzero $W$ edges have starts $d,d+1$ modulo $p$.
+
+\head{Relative position.} We have $d\ne0$, since an edge nonzero for both tests can have only exceptional endpoints. Two such consecutive edges would require three exceptional slots. Measure
+\[
+               R_j=\frac1p\sum_i U_i W_{i+j},\qquad 2\le j\le p-2.
+\]
+These are disjoint edge tests. The support among the measured $j$ is contained in $\{d-1,d,d+1\}$ modulo $p$. Each of $d-1,d+1$ that is measured gives a single nonzero contribution. The value at $d$ can cancel.
+
+This determines $d$ even with those possible cancellations. For $3\le d\le p-3$ the smallest and largest observed support indices differ by two and have midpoint $d$. For $d=1$ the support is just $\{2\}$. For $d=2$ it contains $3$ and can also contain $2$. The two reflected cases $d=p-1,p-2$ follow by reversing the indices. Thus the same $d$ occurs in both lists.
+
+Choose a measured endpoint among $d-1,d+1$. Its single nonzero term fixes the shift. Testing any additional slot then identifies its label, leaving at most four unknown positions. They too agree by the first paragraph on page 13. Every product used on pages 13 and 14 has at most six slots and is available by page 2.
+
+This eliminates the last case of a nonzero $\mu$. The two multisets coincide. Taking the product of the labels and its continuation as on page 3 gives equality of affinities. \hfill$\square$
+
+\head{Checks.} Run \texttt{python -B research/check\_two\_omissions.py} for the finite degree comparisons and examples of interpolation, cyclic supports and edge locations. Selected algebraic and counting steps are in \texttt{TwoOmissions.lean}. The geometric and probabilistic arguments are on paper.
+\review
+\end{document}

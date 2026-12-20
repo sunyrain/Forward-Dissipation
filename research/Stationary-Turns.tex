@@ -1,0 +1,329 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The period of a current and the number of turns needed to identify affinity},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Forward passage through several landing phases\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.055}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Forward passage and the period of a current}{title}
+\noindent{\color{navy}\LARGE\bfseries The period of a current\par}
+\vspace{3pt}
+\noindent{\small\color{teal}\bfseries How the starting law changes the number of turns needed to identify affinity\par}
+\medskip
+\noindent Suppose every closed walk has log rate ratio $A$ times its net count, with $A>0$. Jumps change the count by at most one in magnitude. A turn ends the first time the count advances by one from its previous record. The next turn starts from the actual landing state. An observer knows the joint population law of the durations of $L$ consecutive turns.
+
+An integer governs this experiment. Let $p$ be the positive greatest common divisor of the net counts of all closed walks. With at most $q$ possible landing states, $p\le q$. The distinction matters even on large networks.
+
+\head{Theorem 1. Stationary starts.} Start from the invariant distribution of the chain at successive records. If $b$ bounds $p$, the separate laws of the first $b$ cumulative times suffice to identify $A$. In particular, \emph{one turn suffices if $p=1$}, with no bound on the size of the network. A closed walk of net count one is sufficient for this case.
+
+Write $h_n$ for the transform of the cumulative time to turn $n$. Continue it from zero along the real axis to just before the first negative singularity of $h_1$, circle that singularity once locally and return along the same path. Denote the resulting value by $h_n^\sharp(0)$. Then
+\[
+ \boxed{\displaystyle A=\min_{1\le n\le b}\frac{\log h_n^\sharp(0)}{n}.} \tag{1}
+\]
+Each individual log ratio bounds $A$ from above. The formula uses exact analytic functions. With a common landing bound $q\ge3$, Theorem 3 gives stationary examples agreeing through $\lfloor q/2\rfloor$ turns.
+
+\head{Theorem 2. Arbitrary fixed starts.} Fix individual landing bounds $u,v\ge1$ for two models. Put $a=u-p$ and $b=v-r$ for periods $p,r$ in the two models. The least length $N(u,v)$ that always distinguishes different affinities is
+\[
+ \boxed{\displaystyle
+ N(u,v)=\max_{\substack{1\le p\le u\\1\le r\le v}}
+ \Big[p+r-\gcd(p,r)+\min(a,b)+\one_{\{a\ne b\}}\Big].} \tag{2}
+\]
+The upper bound uses only laws of sums over consecutive subintervals of the record. The matching lower examples agree even as joint laws, with independent durations in their common prefix. In particular $N(q,q)=2q-1$, $N(6,10)=14$ and $N(10,15)=23$. The general recurrence bound $u+v-1$ can overestimate the answer by an unbounded amount.
+
+\head{Relation to the earlier draft.} \emph{How many turns determine affinity?} gave bounds $u+v-\gcd(u,v)$ and $u+v-1$, with equality cases. We use its two interval types and split crossing. The new upper proof separates the period from transient states and from mixing within a residue class.
+
+\parttitle{setup}{1. The finite chain and the first spectral edge}
+
+\noindent Consider a finite irreducible continuous-time jump process. A channel $e:i\to j$ has rate $w_e>0$, count $d_e\in\{-1,0,1\}$ and a reverse $\bar e$ of opposite count. Parallel channels and channels preserving the phase are allowed. Let some closed walk have nonzero count. Assume
+\[
+ \log(w_e/w_{\bar e})=A d_e+u_i-u_j . \tag{3}
+\]
+This condition is equivalent to the closed-walk assumption by integration along paths. Start from a fixed probability row $\alpha$ on targets of positive channels, the \emph{landing states}. The count $J_t$ starts at zero. Write $\tau_n=\inf\{t:J_t=n\}$, $\tau_0=0$ and $T_n=\tau_n-\tau_{n-1}$.
+
+\head{Positive drift.} If $\gamma$ is the invariant law in ordinary time and $j$ the mean count rate, $Aj$ is the sum over reverse pairs of
+$(\gamma_i w_e-\gamma_j w_{\bar e})\log(\gamma_i w_e/(\gamma_j w_{\bar e}))$.
+The stationary weights and potentials telescope by balance. A zero sum would imply detailed balance, contradicting (3). Thus $j>0$ and $\tau_n<\infty$ almost surely by the ergodic theorem.
+
+\head{Tilt.} Let $U,D,Z$ be the matrices of rates summed by endpoints for counts $+1,-1,0$ respectively. Denote the diagonal matrix of total rates by $V$. Put $S=\diag(e^{u_i})$, $M^\dagger=S M^\tr S^{-1}$ and $\rho=e^{-A}$. Here $\dagger$ uses the transpose, with no complex conjugation even on analytic continuation. Then $D=\rho U^\dagger$, $Z=Z^\dagger$ and
+\[
+ L_\theta=Z-V+e^\theta U+e^{-\theta}D=L_{-A-\theta}^\dagger .
+\]
+Let $\Lambda(\theta)$ be its principal eigenvalue for real $\theta$ and $r(\theta)$ a positive right eigenvector, normalized by a fixed linear functional. The eigenpair is analytic by simplicity. The growth rate of $\EE_i e^{\theta J_t}$ is $\Lambda(\theta)$ by the tilted semigroup, giving convexity by H\"older. Also $\Lambda'(0)=j$. Symmetry, convexity and analyticity give $\Lambda'(\theta)>0$ for $\theta>\theta_*=-A/2$ and $s_*=\Lambda(\theta_*)<0$.
+
+\head{The first-passage matrix.} Keep \emph{all} states, including zero columns. Set
+\[
+ K_{ij}(s)=\EE_i[e^{-s\tau_1}\one_{\{X_{\tau_1}=j\}}],\qquad
+ h_n(s)=\alpha K(s)^n\one .
+\]
+The second identity follows by the strong Markov property and unit crossings. For $\theta>\theta_*$ let $s=\Lambda(\theta)$, $k=e^{-\theta}$. Then
+\[
+ K(s)r(\theta)=k r(\theta). \tag{4}
+\]
+Indeed the path likelihood $e^{\theta J_t-st}r_j(\theta)/r_i(\theta)$ at $X_t=j$ changes rates to $w_e e^{\theta d_e}r_j/r_i$. The new drift is $\Lambda'(\theta)>0$ by eigenvalue differentiation. Stop the likelihood on $\{\tau_1\le t\}$ and let $t\to\infty$ under the new law to get (4). This avoids an integrability assumption at negative $s$.
+
+The entries are analytic on $\Re s>s_*$. By (4), positivity and monotone convergence they stay finite at $s_*$ and (4) extends there. The spectral radius of $K(s)$ is $k$ by positive diagonal similarity to $k$ times a stochastic matrix.
+
+\parttitle{kernel}{2. The peripheral states and a matrix factorization}
+
+\head{Residues.} Label each state by the count of any path to it from a fixed origin, modulo $p$. Paths give the same label since reverses are available. Each count advances the label by that count. A positive closed walk passes every residue on positive jumps. Thus $p$ is at most the number of landing states. Matrices $K$ have only blocks $K_{i,i+1}$, with residue indices modulo $p$.
+
+\head{Peripheral eigenvalues.} For every real $s\ge s_*$ the only eigenvalues of modulus $k$ are the $p$ numbers $k\omega$ for $\omega^p=1$, each simple. Multiplying the restriction of $r(\theta)$ to block $i$ by $\omega^i$ gives these eigenvectors. To see completeness, put
+\[
+ B=sI+V-Z,\qquad Q(z)=B-zU-z^{-1}D .
+\]
+The first jump gives $BK=U+DK^2$, first for $s>0$ and then throughout by continuity and analyticity. A negative jump requires two successive advances. If $Kx=\beta x$ and $|\beta|=k$, then $Q(1/\beta)x=0$.
+
+Write $1/\beta=e^\theta e^{\mathrm i\varphi}$ and divide the latter equation by the one for $r(\theta)$. At a state maximizing $|x_j/r_j|$, its ratio is a convex combination of neighbouring ratios multiplied by $e^{\mathrm i\varphi d_e}$. The weights are strictly positive for every channel, with denominator $s+V_{jj}>0$ by the positive eigenvector equation. Equality propagates by irreducibility and forces $e^{\mathrm i\varphi c}=1$ on every closed count $c$. It also fixes the eigenvector up to scale. The stochastic similarity rules out Jordan blocks on this circle.
+
+In particular $P=K(0)$ has exactly one closed communicating class $C$, since each such class would supply a left eigenvector at one. At $s=0$ a stationary start is the unique probability row invariant under $P$. It is supported on $C$ and gives each residue mass $1/p$.
+
+\head{Factorization.} Put $H=B-DK$. As $HK=U$,
+\[
+ H-H^\dagger=\rho K^\dagger(H-H^\dagger)K.
+\]
+For $s>s_*$, $\rho k^2<1$. Iterating and using the stochastic similarity shows $H=H^\dagger$, also at the endpoint by continuity. Hence
+\[
+ Q(z)=(I-\rho z^{-1}K^\dagger)\,H\,(I-zK). \tag{5}
+\]
+Choosing $|z|=1/k$ with phase outside the $p$ allowed phases shows $H$ invertible. The convex-combination argument above applies directly to a null vector of $Q(z)$.
+
+At $s=s_*$ the determinant on the right has a zero of order exactly two at $z=e^{\theta_*}$. Each outer factor contributes a simple zero from $k$. Since $\Lambda(\theta_*)$ is a simple eigenvalue, $s_*-\Lambda(\theta)$ vanishes to order exactly two at $\theta_*$. Thus $y=\theta-\theta_*$ is an analytic local coordinate on the double cover of the $s$-plane there. A loop interchanges $y$ and $-y$.
+
+\parttitle{branch}{3. Which part of the matrix changes branch?}
+
+\head{Regularity on the double cover.} Write $K(y)$ temporarily for $K(\Lambda(\theta_*+y))$ on $y\ge0$. It has an analytic extension through $y=0$. To prove this, solve the two equations
+\[
+ BK-U-DK^2=0,\qquad Kr(\theta)=k r(\theta)
+\]
+in the vector space of matrices supported on the cyclic blocks $i,i+1$. At the edge the derivative in the matrix variable has trivial kernel. Indeed a vector $X$ in this kernel satisfies
+\[
+ X=H^{-1}D X K,\qquad X r(\theta_*)=0.
+\]
+Block support implies that $X$ kills every peripheral eigenvector by the phase multipliers of page 3. On the remaining generalized eigenspaces $K^n/k^n\to0$, including for zero eigenvalues. The matrix $H^{-1}D$ is similar to $\rho K^\dagger$ by (5), so $(H^{-1}D)^n k^n$ stays bounded at the edge. Iteration gives $X=0$. Take a square nonsingular subsystem of the equations and apply the analytic implicit function theorem. Continuity places the physical $K(y)$ on this graph for small $y>0$. The other equations then hold on the graph by analyticity.
+
+\head{Continuation.} For $y>0$ put $\widehat k=e^{-\theta_*+y}=1/(\rho k)$ and $w=r(\theta_*-y)$. Let $\ell^\tr$ be a nonnegative left eigenvector of $K$ at $k$, normalized to have sum one. Use subscripts $i$ for restrictions of these vectors to residue blocks. Every $\ell_i$ is nonzero since $\ell_i^\tr K_{i,i+1}=k\ell_{i+1}^\tr$. On the other branch the block formula is
+\[
+ \boxed{\displaystyle
+ \widehat K_{i,i+1}=K_{i,i+1}
+ +(\widehat k w_i-K_{i,i+1}w_{i+1})\,
+           \frac{\ell_{i+1}^\tr}{\ell_{i+1}^\tr w_{i+1}}.} \tag{6}
+\]
+Here $\widehat K$ denotes continuation around $s_*$, with $K$ evaluated on the original branch.
+
+For small $y>0$ write $\widehat K=K(-y)$ and $\Delta=\widehat K-K$. Subtraction gives
+\[
+ \Delta=(B-D\widehat K)^{-1}D\,\Delta K.
+\]
+The left multiplier has spectral radius $\rho\widehat k$ for small $y$, by similarity to $\rho\widehat K^\dagger$ and the strict spectral gap below the $p$ peripheral eigenvalues at the edge. Indeed $\widehat H=B-D\widehat K=\widehat H^\dagger$ and $\widehat H\widehat K=U$ persist analytically. The continued $p$ eigenvalues are $\widehat k\omega$ by cyclic block support. Since $\rho\widehat k k=1$, iteration kills $\Delta$ on the nonperipheral subspace of $K$.
+
+That subspace is $\bigoplus_i\ker\ell_i^\tr$, since the $p$ phase multiples of $\ell^\tr$ span the peripheral left eigenspace sum. Thus each block of $\Delta$ factors through its indicated row. Applying $\widehat K$ to $w$ gives (6). The right side stays analytic all the way back to $s=0$ by simplicity and positivity of its denominators. This proves continuation without assuming that either passage matrix is nonsingular or irreducible.
+
+\parttitle{stationarity}{4. Reading the affinity at zero}
+
+\noindent Return to the $s$ variable. Let $\widehat P=\widehat K(0)$ and let $\pi_i$ be the probability row on residue $i$ obtained by conditioning the invariant law of $P$ on that residue. Thus $\pi_i=p\ell_i^\tr$ at zero, and $\pi_i P_{i,i+1}=\pi_{i+1}$. Set $c_i=\pi_i w_i>0$ at $\theta=0$, where $w=r(-A)$. Formula (6) gives
+\[
+ \begin{aligned}\widehat P_{i,i+1}&=P_{i,i+1}+t_i\pi_{i+1},
+ \qquad t_i=\frac{e^A w_i-P_{i,i+1}w_{i+1}}{c_{i+1}},
+ \\[3pt] \pi_i\widehat P_{i,i+1}&=d_i\pi_{i+1},\qquad
+ d_i=e^A\frac{c_i}{c_{i+1}} .\end{aligned} \tag{7}
+\]
+
+\head{Proof of Theorem 1.} For a stationary start, iterate the last identity to get
+\[
+ h_n^\sharp(0)=\alpha\widehat P^n\one
+ =\frac1p\sum_{i=0}^{p-1}\prod_{j=0}^{n-1} d_{i+j}
+ = e^{nA}\frac1p\sum_{i=0}^{p-1}\frac{c_i}{c_{i+n}} . \tag{8}
+\]
+Only these left rows are propagated. All other eigenvalues, including zero, need no assumptions. The product of the ratios is one. Their arithmetic mean is at least one, with equality whenever $p$ divides $n$. This proves (1). In particular $h_1^\sharp(0)\ge e^A>h_1(0)$. Since $h_1$ is regular for $s>s_*$, this strict change identifies $s_*$ as its first real singularity on continuation to the left. Indeed regularity there would leave the germ unchanged after the loop. The data specify the continuation by uniqueness. Continuation may be ill-conditioned under measurement error. \hfill$\square$
+
+\head{Checks on the interpretation.} In the single-landing case $h_1^\sharp(0)=e^A$ agrees with the other root of the familiar scalar quadratic. The earlier stationary example counts entry into the final terminal of each comma-separated segment of intervals on page 8. Its two lists $(S,S,PS)$ and $(P,PP)$ have periods three and two. The one-turn transforms are equal even though the affinities differ. At the second value of the variable $x$ on page 8, namely $x=2$ at $s=0$, the common transform $(x+x^2)/2$ equals three. For either model $\log 3$ is an upper bound on the affinity. The hypothesis $p=1$ would force equality.
+
+\head{Known period.} In fact a single cumulative law at a known positive multiple $n$ of $p$ suffices. Its change of branch at zero is $e^{nA}$ and is strict, so this law alone locates the edge. More generally, for stationary models of different periods, equality of the laws at multiples of both periods forces equality of the two affinities. Knowing a common upper bound avoids choosing a large common multiple.
+
+\head{Joint information.} Continuing any subset $J$ of the variables of the joint Laplace transform separately and evaluating all variables at zero gives $p^{-1}\sum_i\prod_{j\in J}d_{i+j-1}$ by the same argument. Thus the record determines these correlations of a positive periodic sequence even when the landing chain mixes within each residue.
+
+\parttitle{transient}{5. A rational initial observation can hide the edge}
+
+\noindent The rows of $\widehat P-P$ in (7) have nonnegative entries. We prove this and characterize the exceptional starts for which the change is invisible.
+
+\head{Paths at level zero.} At $s=0$ the matrix $H=V-Z-DP$ has inverse
+\[
+ H^{-1}=\sum_{m\ge0}\big[V^{-1}(Z+DP)\big]^m V^{-1}.
+\]
+From level zero a zero jump stays there, and a negative jump returns to level zero with kernel $P$. A positive jump stops the construction. The series converges since a first passage is almost surely finite and the state space is finite. Its $(a,b)$ entry is positive precisely when a path from $(a,0)$ reaches $(b,0)$ without visiting level one. Its diagonal is positive.
+
+Use $Q(\rho)w=0$ at $s=0$ in (5). The kernel of $I-P^\dagger$ is spanned by $S\ell$, so
+\[
+ e^A w-Pw=\gamma_0 H^{-1}S\ell .
+\]
+Multiplying by $\ell^\tr$ shows $\gamma_0>0$ since $(e^A-1)\ell^\tr w>0$. The support of $\ell$ is the unique closed class $C$. Hence $t_i$ is nonnegative and a row has a strictly positive change in its sum precisely when its state can reach $C$ at level zero before first advancing.
+
+\head{Dichotomy.} If $\alpha(\widehat P-P)\one>0$, the observed first transform locates $s_*$ as on page 5 and is nonrational. Otherwise no state in the support of $\alpha$ can reach $C$ at level zero before advancing. In this case the first transform is rational.
+
+To see the latter claim, from each phase fix a finite path to $C$ using irreducibility. Take a bound $M$ larger than every such path length. A visit to level $-M$ before level one would allow a chosen path to $C$ staying strictly negative. From there the successive first advances end in the closed class by closure. They reach level zero before level one by unit crossings. This contradicts the path criterion. Thus only finitely many state-level pairs are accessible before the first advance. The finite killed resolvent gives a rational transform, by first-step linear equations for $s>0$.
+
+\head{Removing one turn.} For a rational first transform all starting states are transient for $P$. No transient state lies on a directed cycle of $P$. Indeed, such a cycle through a state $i$ would give a path from $i$ to $i$ of positive net count $m$ attaining level $m$ for the first time at its endpoint. From a state of $C$ first take any path to $i$, then repeat this cycle enough times to finish at a new positive record. This puts $i$ in $C$ by closure.
+
+Count just the landing states reachable under $P$ from the starting support, including that support. This number is at least $p$, since $C$ is reachable. With a rational first transform, passing from $\alpha$ to $\alpha P$ decreases this number by at least one. Indeed the reachable transient subgraph has a source, and no edge to it comes from the closed class. Thus a common rational first observation permits both bounds to decrease by one after discarding that turn.
+
+\parttitle{length}{6. Proof of the upper bound for arbitrary starts}
+
+\head{Two observed totals.} Suppose the initial transform is nonrational. For $n\ge1$ take the transforms of $T_1+\cdots+T_n$ and $T_2+\cdots+T_n$, the empty sum being zero. Continue each around the first edge of $h_1$ and subtract their values at zero. This gives
+\[
+ G_n=\alpha(\widehat P-P)\widehat P^{\,n-1}\one
+    =\sum_{i=0}^{p-1}(\alpha_i t_i)\prod_{j=1}^{n-1}d_{i+j},
+ \qquad G_{n+p}=e^{pA}G_n>0 . \tag{9}
+\]
+Here $\alpha_i$ is the unnormalized restriction to residue $i$. The first equality uses the second total's starting row $\alpha P$ before continuation. The second uses (7), with at least one positive coefficient by page 6. Consequently $\log(G_{n+1}/G_n)$ has period $p$ and period average $A$.
+
+If the number of reachable landing states is $p$, each residue has exactly one reachable landing. The row $\alpha_i$ is then proportional to $\pi_i$. Thus $h_n^\sharp(0)>0$ itself satisfies $h_{n+p}^\sharp(0)=e^{pA}h_n^\sharp(0)$. We can use the ratios starting with $h_0^\sharp(0)=1$.
+
+\head{Comparing two periods.} By the Fine--Wilf periodicity theorem, two sequences of periods $p,r$ agreeing through $F=p+r-\gcd(p,r)$ entries agree forever. Here is a direct proof. For coprime $p,r$, join left residue $j\bmod p$ to right residue $j\bmod r$ for $0\le j<p+r-1$. Edges $j$ and $j+r$ connect the left residues $j$ and $j+r$ for $0\le j\le p-2$. Addition by $r$ runs through one cycle and just one source is omitted. Every right residue occurs, giving a tree. For $g=\gcd(p,r)$ separate the $g$ residue classes of indices and apply the tree argument at $p/g,r/g$.
+
+\head{Counting the turns.} Given a common record, first discard the common rational first transforms one by one, using page 6 with each new starting row. This classification is determined by the marginal laws. If $\ell$ turns were discarded, the remaining bounds are $u-\ell,v-\ell$. The periods $p,r$ satisfy $\ell\le\min(a,b)$ in (2). The next marginal is nonrational. Indeed no rational start is possible once one bound equals its period, and (2) includes at least $\min(a,b)+1$ turns for these periods.
+
+Use (9) after these discards. Equality of $F+1$ remaining turns gives $F$ equal log ratios, hence equal affinities. When $a=b=\ell$ use $h_n^\sharp(0)$ instead, so $F$ remaining turns suffice. In all cases the number used is at most the expression in (2) for these periods. This proves sufficiency. \hfill$\square$
+
+\head{Which data are used?} Only the marginal laws of sums over consecutive subintervals enter the proof. With a nonrational first transform, totals starting at indices 1 and 2 suffice for (9). The second of these removes the contributions from the nonperipheral modes, even when the start gives weight to transient states. If the period is known, (9) recovers $A$ from $G_1$ and $G_{p+1}$. In that case an additional turn beyond one period suffices after any silent prefix.
+
+\parttitle{intervals}{7. Physical intervals for the lower bound}
+
+\noindent We recall the construction in \emph{How many turns determine affinity?} to give the lower bound with explicit rates. Concatenate intervals in a periodic line, identifying each right terminal $R$ with the next left terminal $L$. A special interval has a private vertex $I$.
+\begin{center}
+\begin{tabular}{@{}llrrc@{}}
+\toprule
+Type & Channel & Forward & Reverse & Product of ratios across the interval\\
+\midrule
+Plain $P$ & $L\to R$ & $2$ & $1$ & $2$\\
+Special $S$ & $L\to R$ & $3/2$ & $2/3$ & $9/4$\\
+ & $L\to I$ & $1/2$ & $2$ & \\
+ & $I\to R$ & $3$ & $1/3$ & $(1/4)\cdot9=9/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Quotient by a whole period. The two routes through $S$ have the same rate ratio. For $s>0$ let $0<x<1$ solve $s+3=x+2/x$ and put
+\[
+ y=\frac{3x(x+1)}{2(x+2)} .
+\]
+These are the transforms across $P,S$ from terminal to terminal, including all earlier excursions to the left. Indeed assign successive terminal values in increasing ratios $1/x$ or $1/y$ normalized to one at the target. With neighbouring values $l,r$, give the interior vertex value $i(l,r)=(2l+3r)/(s+5)$. At terminal value one the contributions from left and right satisfy
+\[
+ x=\tfrac23 y+\tfrac13 i(y,1),\qquad
+ \frac2x=\frac{3}{2y}+\tfrac12 i(1,1/y).
+\]
+Thus the discounted backward equation holds in all four cases. The solution stays bounded to the left. Stopping at the target or time $t$ and letting $t\to\infty$ proves the formulas.
+
+\head{Letters.} Encode letters $P,S$ by interval pairs $PP,PS$. A lead is the first interval of a pair. Count $+1$ on departure into each lead and $-1$ on reversal. The ordinary landing is the right terminal of the lead. From it the next duration has transform $F=x^2$ or $G=xy$ according to the letter. In fact from the left terminal of any lead the transform $u$ to forward departure satisfies $(s+3)u=2+xu$ by the left identity above, so $u=x$.
+
+\head{One split.} At one letter $S$ we may use $SP$ instead. Count both forward departures into its leading $S$. The landing is $R$ or $I$ with probabilities $3/4,1/4$, independently of the time to departure and the preceding record. The residual transform to $R$ under this mixture is $3/4+i(y,1)/4=y/x$. The next record still requires reaching $R$ and gives transform $(y/x)x^2=G$. An initial start at $R$ instead gives $F$ on the first visit only. This adds one landing. Subsequent durations are independent by the fresh choice and the strong Markov property.
+
+In a period of $p$ letters with fraction $f$ special, (3) holds with $A=\log 4+f\log(9/8)$ since every other cycle is a combination of route differences and full windings. The count gcd is $p$.
+
+\parttitle{lower}{8. All pairs of bounds, including unequal periods}
+
+\head{Words meeting both ends of the periodicity bound.} Fix $p,r$ in (2) and put $g=\gcd(p,r)$ and $F_*=p+r-g$. At lengths $p/g,r/g$ remove the last edge of the tree on page 7 and assign $P$ to one component and $S$ to the other. The two words in residue order agree through the remaining prefix and differ at the next letter. They differ at index $-1$ as well, since restoring that edge instead gives a tree by translation. Their fractions of special letters differ by coprimality. Equal fractions would both be zero or both one, contradicting the two nonempty components.
+
+Insert $g-1$ plain letters just before each old letter, including the first. This gives words of lengths $p,r$ with distinct fractions. Indexed from zero they agree on $0,\ldots,F_*-2$ and differ at $-1$ and $F_*-1$, including when the agreement interval is empty. The first distinction is on turn $F_*$ with ordinary starts at index zero.
+
+If $a\ne b$, the model with more spare landings can use one split. Choose the component names so that this model has $S$ at $-1$. Start both at $-1$, splitting this occurrence and prescribing the landing $R$ there. This visit now yields $F$ in both models. The next $F_*-1$ letters still agree and the following one differs. The split keeps the period affinity. The extra common observation uses only one additional landing in one model.
+
+\head{A common finite prefix.} Write $l=\min(a,b)$. For $l>0$ attach the same pendant chain of $l+1$ new vertices to \emph{every} old vertex in both networks, with rates one in both directions. At the designated old starting landing only, put count $+1$ toward the old vertex on all pendant bonds, and $-1$ on reversal. Leave every other pendant uncounted. The new positive landing states are the first $l$ pendant vertices, indexed by distance to the old starting state. Start at distance $l$. The first $l$ advances are identical in law in both models, ending at the designated old state. The last, outermost vertex ensures the new start is a landing state.
+
+On later excursions from any old state the pendant never reaches a count above that of its root. Its net contribution on return is zero. Each original holding time of rate $\nu$ is modified by these excursions. If $b_l(s)$ is the transform from distance one back to the root, the transform to the next old jump becomes
+\[
+ \frac{\nu}{\nu+s+1-b_l(s)} .
+\]
+The old jump choice is unchanged and independent. Thus every remaining variable $s$ in a joint transform is replaced by the same $s+1-b_l(s)>0$ for $s>0$. This keeps both the common prefix and the strict distinction since $G-F=x^2(x-1)/(2(x+2))<0$. Every added bond is a bridge, so (3) and the period are preserved.
+
+The first difference is precisely at $l+F_*+\one_{\{a\ne b\}}$ with the required landing budgets. Maximizing proves necessity in (2). \hfill$\square$
+
+\parttitle{windows}{9. Stationary windows with a common joint law}
+
+\noindent Let $N_{\rm st}(q)$ denote the least guaranteed length for stationary starts and at most $q$ landing states. For every $q\ge3$ put $L=\lfloor q/2\rfloor$.
+
+\head{Theorem 3.} Two stationary models with $q$ and $q-1$ landing states can have different affinities, agree through $L$ turns as joint laws and differ already in the total time at $L+1$. Thus
+\[
+           \boxed{\lfloor q/2\rfloor+1\le N_{\rm st}(q)\le q.}
+\]
+The upper bound is Theorem 1. To prove the lower bound we change the rates and, for even $q$, interchange a frequent segment with a rare one.
+
+\head{Rates.} Write $p=2m+1$ for the odd member of $\{q,q-1\}$, $n=2L$ for the even one and $\epsilon=L-m\in\{0,1\}$. Let $b=(m+1)/m$, $c=(b+1)/2=p/(2m)$. On page 8 replace the forward and reverse pairs by
+\[
+ P:\ (b,1),\qquad S:\ (c,1/c),\quad(c-1,2),\quad(2c,(c-1)/c)
+\]
+in the same order. Both routes through $S$ have ratio $c^2$. For $s>0$ take $0<x<1$ and $y$ given by
+\[
+ x+b/x=s+b+1,\qquad y=\frac{c x(x+1)}{x+b}.
+\]
+These are again the interval transforms. Indeed $i(l,r)=(2l+2cr)/(s+b+3)$ gives $i(y,1)=2cx/(x+b)$, hence $y/c+(c-1)i(y,1)/c=x$ and $c/y+(c-1)i(1,1/y)=b/x$. The same bounded stopping argument applies.
+
+\head{Segments.} Count arrival into the right terminal of each segment and negate on reversal. Both routes count when the last interval is special. Conditional on the initial segment the durations are independent. The stationary start is uniform over the cyclic shifts. Use a common segment $P^\epsilon S$ with transform $f=x^\epsilon y$.
+\begin{itemize}
+\item In period $p$, replace one segment by $P^{1-\epsilon} S$ with transform $g=x^{1-\epsilon}y$.
+\item In period $n$, replace two segments spaced $L$ apart by $P$ and $PP$.
+\end{itemize}
+On a window of length $L$ at most one replacement occurs. For each position, the correction to the baseline product of transforms is the product of all other baseline factors times
+\[
+  \frac{g-f}{p}=\frac{x+x^2-2f}{n},
+\]
+where the identity follows by substituting $y$ for each parity. Equality at separate arguments gives the common joint law. At length $L+1$ the even model has an extra term in the total transform, $f^{L-1}(x-f)(x^2-f)/L$, from double replacements. It is nonzero since $x^2<y<x$.
+
+The even affinity minus the odd affinity is $[(4m+3)\log b-4p\log c]/(np)$ by multiplying the segment ratios. It cannot vanish since each prime dividing $p$ divides neither $2m$ nor $m+1$. This proves Theorem 3. \hfill$\square$
+
+\parttitle{examples}{10. Consequences and scope}
+
+\head{Examples.} A common bound $q\ge2$ permits $p=q$, $r=q-1$ and one split. This gives $2q-1$ as before. In general the deficit from $u+v$ is
+\[
+ u+v-N(u,v)
+ = \min_{\substack{0\le a<u\\0\le b<v}}
+  \left[\gcd(u-a,v-b)+\max(a,b)-\one_{\{a\ne b\}}\right]. \tag{10}
+\]
+Thus the earlier upper bound $u+v-1$ is attained precisely when one of $(u,v)$, $(u-1,v)$, $(u,v-1)$ is a positive coprime pair. Only the three indicated tests can have deficit one.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$(u,v)$ & Earlier interval & $N$ & $(p,r)$ & Construction\\
+\midrule
+$(4,3)$ & $6$ & $6$ & $(4,3)$ & ordinary\\
+$(6,10)$ & $14$--$15$ & $14$ & $(6,10)$ & ordinary\\
+$(6,15)$ & $18$--$20$ & $19$ & $(6,14)$ & one split\\
+$(10,15)$ & $20$--$24$ & $23$ & $(10,14)$ & one split\\
+$(12,88)$ & $96$--$99$ & $98$ & $(11,87)$ & one pendant turn\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{An unbounded deficit.} Given an integer $M>0$, take distinct primes $q_{ab}>M+1$ for $0\le a,b\le M$. Choose positive $u,v>M$ satisfying $u\equiv a$ and $v\equiv b$ modulo $q_{ab}$ for every pair, by the Chinese remainder theorem. In this square every gcd in (10) exceeds $M+1$. Outside it the remaining terms already give a deficit greater than $M$ together with $\gcd\ge1$. Thus the excess of $u+v-1$ over the sharp answer can grow without bound.
+
+\head{What remains open.} Theorem 3 raises the stationary lower bound from $\lfloor q/3\rfloor+1$ for every $q\ge3$ where the floors differ. The precise stationary threshold for general $q$ remains open. With one landing state the answer is one. With two landing states the answer is two by the separate example in \emph{Two landings can hide the affinity of a stationary turn}. The split and the pendant prefix in Theorem 2 both rely on the freedom to prescribe an initial state.
+
+\head{Checks and scope.} The file \texttt{check\_stationary.py} tests exact first-step equations, both matrix roots, the stationary examples and finite threshold comparisons. As a separate numerical test, \texttt{continue\_stationary.py} solves the matrix polynomial along a contour by Newton iteration at 65 digits. In examples with two states per residue and $p=1,2,3$ one loop matches (6) and a second returns to $P$, to tolerance $10^{-44}$. These are checks on examples. The Lean file checks selected algebraic arguments. The path and analytic continuation proofs are on paper. No finite-sample guarantee is claimed.
+
+\head{Background.} See \href{https://doi.org/10.1103/PhysRevE.97.012127}{Ptaszy\'nski (2018)} for renewal and nonrenewal passages, \href{https://doi.org/10.1088/1751-8121/adbfe2}{Neri (2025)} for Perron martingales, and \href{https://cs.uwaterloo.ca/~shallit/Talks/wilf3.pdf}{Shallit's account} of Fine--Wilf periodicity.
+\review
+\end{document}

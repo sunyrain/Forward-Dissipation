@@ -1,0 +1,397 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Four conditional laws on a plane},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Four conditional laws on a plane\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.2}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\test}{\mathcal T}
+\newcommand{\Per}{\operatorname{per}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\pdfbookmark[0]{Four conditional laws on a plane}{title}
+\noindent{\color{navy}\LARGE\bfseries Four conditional laws on a plane\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Identification from half of the larger period plus one turn\par}
+\medskip
+
+\noindent Consider two cyclic lists of vectors, of lengths $p,r$. All vectors are normalized to have a fixed linear coordinate equal to one. We observe the mean tensor product of $n$ consecutive vectors, starting at a uniformly random position. Put
+\[
+         N=\max(p,r),\quad M=\lfloor N/2\rfloor,\quad n=M+1 .
+\]
+The comparison concerns exact mean tensors. It does not assume that the individual vectors can be observed.
+
+\head{Theorem 1.} Suppose the two mean tensors agree. Write $E$ for the set of distinct vectors in the two lists and $d$ for the dimension of their real linear span. Assume
+\[
+ \boxed{\ |E|\le d+1,\qquad\text{no three distinct vectors in $E$ are collinear.}\ }
+\]
+Then the lists have the same frequency of every vector. The same conclusion holds under $|E|\le d+1$ alone if $p,r$ are coprime and $d\ge3$.
+
+In particular this covers four distinct points on an affine plane with no three on a line, at \emph{arbitrary} prescribed periods. The argument uses finite-dimensional algebra, including a step over a prime field.
+
+\head{Theorem 2.} Without any restriction on $E$, the difference of the two second-moment matrices has at most one positive and at most one negative eigenvalue. If it is nonzero, every linear coordinate in its kernel has period dividing $\gcd(p,r)$ on both lists. In particular for coprime lengths either the matrices agree or $d\le3$.
+
+\head{Theorem 3.} In the single-affinity jump networks on page 15 with one landing per count residue, take the conditional one-turn transforms as vectors. Then $|E|\le d+1$ alone suffices for equality of frequencies and hence of affinities. Neither a collinearity restriction nor coprimality is required.
+
+\parttitle{setup}{1. The comparison and short periods}
+
+\noindent Denote the lists by $f_i$ and $f'_i$, with indices taken cyclically in each. Let $V=\Span E$, and let $e$ be the normalization functional. The hypothesis is
+\[
+  \frac1p\sum_i f_i\otimes\cdots\otimes f_{i+n-1}
+      =\frac1r\sum_i f'_i\otimes\cdots\otimes f'_{i+n-1}.             \tag{1}
+\]
+Taking $e$ in a slot omits that slot. Thus we can compare any product of linear tests in distinct positions inside a window. These tests include affine functions of the normalized vectors.
+
+\head{A short scalar period.} We use the elementary correlation test on page 3 of \emph{When half the landing bound plus one turn determines the affinity}. If a scalar test has period $s\le M$ in one word, it has period $s$ in the other as well. Indeed, after centering by the common mean, we know equal correlations at every lag from 1 to $M$, and the lengths are at most $2M+1$.
+
+Here and below a period need not be the least one. For such a scalar test with values $x_i$, the observed polynomial
+\[
+                       \frac1p\sum_i\prod_{j=0}^{s-1}(z-x_{i+j})
+\]
+is the monic polynomial of a full scalar period. Its roots with multiplicities give the frequencies of all scalar values. Taking a test separating $E$, we are done if either vector list has a period at most $M$. In particular we may take $p,r>M$ and each list primitive, meaning its least period is its stated length.
+
+\head{Common span.} Each list spans $V$. A test zero on one side must have mean zero on the other. All its nonzero cyclic lags have zero correlation by (1) and reflection. The sum over all lags is zero since the mean is zero. Thus the lag-zero mean square is zero too.
+
+\head{Convention for the proof.} If Theorem 1 fails, take a counterexample minimizing $p+r$. Whenever a shorter pair satisfying the same conditions is produced, we can therefore use the theorem for that pair.
+
+\parttitle{signature}{2. The missing second moment}
+
+\noindent For real tests $a,b$ on $V$ let
+\[
+ \D(a,b)=\frac1p\sum_i a(f_i)b(f_i)
+                    -\frac1r\sum_i a(f'_i)b(f'_i) .
+\]
+This form concerns using the same slot twice. It is unchanged by centering each test at its common mean. If $p=r$, then $\D=0$. Indeed all nonzero lag products agree by (1), reflection with the two tests exchanged and the bound on $M$. Their sum, including lag zero, is determined by the means.
+
+\head{An indefinite form.} Work on pairs of scalar words with mean zero in each list. Give this space the inner product of the first words divided by $p$, minus that of the second words divided by $r$. This symmetric form has positive and negative dimensions $p-1,r-1$. Write $S$ for simultaneous cyclic shift by one. Associate to each centered test $a$ its pair of values $x(a)$.
+
+On the image of the tests this form pulls back to $\D$. The $n$ images under $1,S,\ldots,S^{n-1}$ are pairwise orthogonal by (1). Hence if $\D$ has positive and negative indices $u,v$,
+\[
+                            nu\le p-1,\qquad nv\le r-1 .               \tag{2}
+\]
+This gives $u,v\le1$.
+
+\head{The kernel.} Take $a$ in the kernel of a nonzero $\D$. The first $n$ shifts of $x(a)$ span a totally isotropic space orthogonal to a nondegenerate subspace of signature $(nu,nv)$. Their rank is at most
+\[
+               \min(p-1-nu,r-1-nv)\le N-1-n<n .
+\]
+Indeed either coordinate projection from an isotropic space in a diagonalization is injective. By the first linear dependence among successive shifts, all further shifts belong to the same isotropic space. In particular $S^p x(a)-x(a)$ is isotropic and zero in its first coordinate, so vanishes. Interchanging $p,r$ gives period $\gcd(p,r)$ as claimed.
+
+If $p,r$ are coprime, the kernel consists only of constant tests on $E$. Its dimension is one. Together with (2) this proves Theorem 2.
+
+
+\parttitle{dependence}{3. Only four varying frequencies remain}
+
+\noindent Assume $|E|\le d+1$ and unequal frequencies. Write the counts of each letter $v_j\in E$ as $c_j,c'_j$ in the two lists. Put $g=\gcd(p,r)$, $P=p/g$, $R=r/g$. The mean identity gives
+\[
+        \sum_j \delta_j v_j=0,\qquad
+                  \delta_j=R c_j-P c'_j,\qquad\sum_j\delta_j=0.       \tag{3}
+\]
+As some coefficient is nonzero, $|E|=d+1$ and this is the only relation up to scaling. Consequently the values of linear tests on $E$ form exactly the hyperplane perpendicular to $\delta$ in the coordinate space indexed by the letters.
+
+\head{Signs.} On that hyperplane the form $gPR\D$ is the restriction of the diagonal matrix with entries $\delta_j$. If there are $a$ positive and $b$ negative coefficients, restricting to their respective supports gives at least $a-1$ positive and $b-1$ negative dimensions. By (2), $a,b\le2$. A nonzero relation on normalized distinct letters needs at least three letters. Thus the support has size three or four and $\D\ne0$. In particular $p\ne r$.
+
+In the coprime assertion of Theorem 1 we need no further reduction. Pages 6--7 treat it directly. In the first assertion the support cannot have size three, by noncollinearity. So $a=b=2$, and the four letters of the support are the vertices of a convex quadrilateral. In fact the unique dependence gives intersecting open diagonals, using the two signs as the two opposite pairs.
+
+\head{Discarding any other letters.} Map all letters of zero coefficient to a fixed one of these four, retaining the four. This is a linear map on $V$ since the only relation is preserved. It preserves (1) and the frequency differences on the four. Hence for the first assertion we may work with just the quadrilateral. Both projected lists span its full linear span by page 2. In particular each uses at least three letters. Apply the short-period observation again after the projection.
+
+\parttitle{transfer}{4. Binary tests and tests whose squares are linear}
+
+\head{A periodic partition into two pairs finishes the proof.} Suppose a nonconstant test has a period at most $M$ on either list. The scalar frequencies agree by page 2. For the quadrilateral with all four $\delta_j\ne0$, each level set must contain at least two letters by (3). Therefore there are two levels with two letters each.
+
+The resulting binary words agree up to rotation. Indeed their common period $s\le M$ is known to exist. An indicator of either level is affine in the test and their products recover the distribution of length-$s$ binary words. These words are the rotations of one period. To recover the conditional mean of the vector given a specific rotation, use binary indicators in the other $s-1$ positions and test the vector at the remaining position. The missing binary value follows from the fixed number of ones per period. Each such mean determines the two frequencies on that level since its two vectors are distinct. Averaging recovers all frequencies, a contradiction.
+
+\head{A useful scalar coordinate.} On the quadrilateral the form $\D$ has both signs and the constants are its kernel. Choose a nonconstant real linear test $x$ for which $\D(x,x)=0$, by combining a positive and a negative direction. The function $x^2$ on the four letters is a linear test too, by (3) and uniqueness of the relation.
+
+The coordinate $x$ is injective on the four letters. Otherwise it takes at most three values. Agreement of the first two moments, including the common mean, gives agreement of the frequencies on these values by quadratic interpolation. Since all $\delta_j$ are nonzero this again leaves two levels with two letters each. The binary words have the same distribution of $n$-letter windows. Each such window must occur at least $P$ times on the first side and $R$ on the second by coprimality. Thus there are at most $g$ windows, with $g\le M$ since $p\ne r$. They have a short period by the counting observation on page 6, already excluded.
+
+\head{Transfer of zeros.} If a polynomial in the successive $x$ coordinates is of degree at most one in each slot and vanishes at every start of one word, it does so in the other. Its square is observed by (1). We will use this with products of differences.
+
+\parttitle{modular}{5. Reduction modulo a prime}
+
+\head{Counting windows.} A cyclic word of least period $t$ has at least $\min(t,k+1)$ distinct windows of length $k$. Their number starts at one for the empty window. If the number fails to increase, each current window has only one possible next letter. Thus equal windows have identical infinite continuations and the number has reached $t$. In particular, if each length-$n$ window in a word of length $p$ occurs at least twice, that word has a period at most $\lfloor p/2\rfloor$, since $n>p/2$.
+
+\head{Integral coordinates.} Return for the moment to the full list of $d+1$ letters in (3). Take a prime $\ell\mid P$, which exists as $p,r>M$ and $p\ne r$ exclude divisibility of either length by the other. Divide $\delta$ by the positive gcd $G$ of its entries, and put $b_j=\delta_j/G$. Choose $b_i$ not divisible by $\ell$. With the other $d$ letters as basis, the omitted letter has coordinates $-b_j/b_i$. Thus all denominators are prime to $\ell$. This observation avoids any reduction of arbitrary real numbers modulo a prime.
+
+The first word, reduced in this basis over $\FF_\ell$, has sum of its length-$n$ tensors zero by (1) and $\ell\nmid R$. Every reduced letter still has coordinate sum one. If exactly two $b_j$ are nonzero modulo $\ell$, we have merged just those two letters. All resulting distinct letters are independent. The count of every length-$n$ window is divisible by $\ell$ since its tensor is a coordinate vector. The merged word therefore has a short period.
+
+A real test constant on the merged pair, nonconstant on $E$, now has this short period on the first word. Such a test exists whenever $d\ge3$. For the quadrilateral this contradicts page 5. For coprime $p,r$ it contradicts page 2 since the test must then have period one on both words and both span $V$.
+
+\head{Next step.} We show on page 7 that this merger must occur if $P$ fails to divide one of the counts $c_j$. This will already prove the entire coprime assertion.
+
+\parttitle{counts}{6. The two denominators}
+
+\noindent Suppose some $c_j$ is not divisible by $P$. Choose $\ell$ as on page 6 with
+\[
+                 u=\operatorname{ord}_{\ell}G <
+                      v=\operatorname{ord}_{\ell}P .
+\]
+This is possible by (3) and $\gcd(P,R)=1$. Work in the same basis with denominators prime to $\ell$. The unaveraged sum of first-word tensors vanishes even modulo $\ell^v$ by (1). In particular the first-word sum of each test and the sums of all pair products at lags $1,\ldots,M$ vanish modulo $\ell^v$.
+
+By reflection with exchange of tests all nonzero lags modulo $p$ are covered. Summing them and using that the sum over \emph{all} lags is the product of the two sums shows that the lag-zero matrix vanishes too. It follows that
+\[
+                  \sum_j \delta_j v_j v_j^\tr\equiv0\pmod{\ell^v} .
+\]
+Indeed the second word in this difference has multiplier $P$. In an off-diagonal entry indexed by two different letters $j,k\ne i$ of the basis, only the omitted letter contributes. This gives
+\[
+                 G\, b_j b_k / b_i\equiv0\pmod{\ell^v}.
+\]
+At most one coefficient other than $b_i$ can be a unit modulo $\ell$. Since their sum is zero there must be one. Thus we have exactly the merger of page 6.
+
+\head{Consequences.} For coprime $p,r$ one has $P=p$ and some count between zero and $p$ strictly, since the first list spans $V$. This proves the second assertion of Theorem 1, including a possible collinear triple.
+
+For the quadrilateral we can also interchange the words. Hence we are left with
+\[
+                            P\mid c_j,\qquad R\mid c'_j
+                                  \qquad\text{for all }j .            \tag{4}
+\]
+These are conditions on the frequencies themselves. The argument did not assume any arithmetic restrictions beyond the two length bounds used on page 2.
+
+
+\parttitle{thinning}{7. If both lists omit a letter}
+
+\noindent Each list uses at least three letters. Suppose each uses exactly three, so they have two in common. Choose a nonzero test vanishing on the two common letters. Its values on the two others are nonzero by noncollinearity and have the same sign by equality of means. Scale the test and relabel the lists to obtain
+\[
+               \{0,1\}\text{ in the first},\qquad
+               \{0,\gamma\}\text{ in the second},\qquad
+                               0<\gamma\le1.
+\]
+All notation including $p,r,P,R$ now refers to this order. Let $k,l$ be the counts of nonzero letters in these binary descriptions. We have $k/p=\gamma l/r$. If $\gamma=1$, the two exclusive letters have equal frequency in their respective words. The two-level argument of page 5 applies, since the common binary window law implies a short period as shown there.
+
+\head{Independent deletions.} Let $\gamma<1$. Mark the nonzero letters in the second word by ones. In its random length-$n$ window independently retain each one with probability $\gamma$ and set every other entry to zero. The resulting binary law is that of the first word's window. Indeed all products of coordinates on subsets agree by (1), and determine a binary law by expansion of the zero indicators.
+
+In particular the first word has a window of $n$ zeros, and its set of windows is closed under deletion of any ones. Its $k$ ones are confined to a complementary interval of at most $p-n$ positions, strictly shorter than half the circle. If $k\ge3$, take a window showing all of them and delete an interior one. The ordered pair at the two extremes is unique at its separation, so this new window is impossible. Thus $k\le2$.
+
+The second word cannot have three ones in a window since they could all be retained. Therefore $nl/r\le2$ and $l\le3$. By (4), $P\mid k$ and $R\mid l$, with $P,R\ge2$. This gives $P=k=2$ and, by coprimality, $R=l=3$. But then $\gamma=1$.
+
+Consequently we may choose for the first word one using all four letters.
+
+\parttitle{finite}{8. A vanishing sum of product tensors}
+
+\noindent Reduce the first word over $\FF_\ell$ as on page 6, at any prime $\ell\mid P$. A merger has been ruled out, so all four letters are distinct and still span dimension three. Their only relation is the reduction of $b$. The word is primitive. Its tensors of length $n$ sum to zero, as do the shorter ones.
+
+\head{Ranks and parts.} At length $k$ let $r_k$ be the rank of the list of tensors, one for each of the $p$ starts. Split the list into connected parts with spans in direct sum and let $b_k$ be their number. A connected list admits no direct splitting into two nonempty sublists. These parts are unique, since any connected sublist lies in a single part of any direct splitting. The full sum vanishes separately on each part. As each part thus has a dependence, for $k\le n$ we have
+\[
+                               r_k+b_k\le p .                         \tag{5}
+\]
+The partition at the next length refines both the current partition and its translate, since a direct splitting persists on appending or prepending a factor.
+
+\head{Rank increases strictly.} Starting with $r_0=1$, the spaces of scalar functions of the start obtained by tensor tests increase with $k$, using the constant coordinate. The next space is spanned by products of a first-slot test and a shift of a test from the current space. If the rank ever stops increasing it stays fixed thereafter. At length $p$ the words are distinct by primitivity, and at length $p(p-1)$ we can isolate any one start by using a different full period for every rival. In that period use a linear test in one differing slot killing the rival but not the target. Thus the rank eventually equals $p$, and is strictly increasing through $n$ by (5).
+
+\head{Connected tensors.} A connected list of product tensors has rank at least one plus the sum over the slots of their factor dimensions minus one per slot. This is the connected tensor bound of Lovitz and Petrov. The elementary proof on page 4 of \emph{Stationary identification by residue blocks} uses only linear algebra over a field, so applies here over $\FF_\ell$.
+
+\parttitle{active}{9. A single variable class of positions}
+
+\noindent If $b_k$ always increases through $n$, then $b_n,r_n\ge n+1$, contrary to (5). Let $k<n$ be the last level with $b_k=b_{k+1}$, starting at $b_0=1$. By refinement this partition is invariant under the shift. Its parts are the residue classes modulo $h=b_k$, with $h\mid p$. Indeed the cyclic shift acts transitively on the parts.
+
+Let $d_j$ be the dimension of the span of letters in class $j$ minus one. For the class of starts $j$, the connected tensor bound at length $k$ gives a rank at least $1+\sum_{i<k}d_{j+i}$. Adding over the parts yields
+\[
+                r_k\ge h+k\sum_{j\bmod h}d_j .
+\]
+Since $r_n\ge r_k+n-k$ and $b_n\ge h+n-k-1$, (5) gives
+\[
+                 p\ge 2h+2n-1+k\left(\sum_j d_j-2\right).
+\]
+Thus $\sum_j d_j\le1$. It cannot be zero, since the word is primitive and each part has size at least two by the vanishing sum.
+
+\head{What the variable class contains.} There is just one nonconstant class, with letters spanning dimension two over the prime field. The other classes are constant even over the reals since no labels merged. The variable class must have at least three different letters. Otherwise the two possibilities are independent. Take turns in that class at spacing $h$, beginning with starts in the class itself. The sum vanishes on this class of starts even at length $n$, by refinement. Thus each binary window of length $\lfloor M/h\rfloor+1$ on the class would occur a multiple of $\ell$ times. Here $\lfloor M/h\rfloor+1>p/(2h)$, so the class word has a proper period by page 6. This would shorten the original word too.
+
+The variable class therefore has exactly three letters since all four span dimension three over the prime field. At least one other class is needed, as the full word uses all four. After rotation we have
+\[
+  p=hm,\qquad h\ge2,\quad m\ge3,\qquad
+                     f_i=a_{i\bmod h}\quad(h\nmid i),                \tag{6}
+\]
+with fixed letters $a_1,\ldots,a_{h-1}$ and three letters in class zero.
+
+
+\parttitle{gaps}{10. Reading the fixed classes in the other word}
+
+\noindent Return to the actual real letters and the injective coordinate $x$ of page 5. We have $M\ge h$ by (6). Whenever $h\nmid v$ and $h-M\le v\le M$, all three positions $0,h,v$ fit in the window after translation. By (6) the product
+\[
+              (x(f_i)-x(f_{i+h}))\,(x(f_{i+v})-x(a_{v\bmod h}))
+\]
+is identically zero. Its square is observable by page 5. Thus at every position $i$ in the second word with $f'_i\ne f'_{i+h}$,
+\[
+             f'_{i+v}=a_{v\bmod h}\qquad
+                            (h-M\le v\le M,\quad h\nmid v).           \tag{7}
+\]
+Call such an $i$ a change. There is a change, since otherwise this word has the short period $h$.
+
+\head{Consecutive changes.} Let $i$ and $i+u$ be consecutive changes along the second circle, including the wrap at its end. For a single change take $u=r$. For any $1\le v\le u$ not divisible by $h$ we have
+\[
+                               f'_{i+v}=a_{v\bmod h} .                 \tag{8}
+\]
+Indeed (7) gives the first $h-1$ offsets and all intermediate positions before the next change allow propagation by steps of $h$.
+
+We claim that the fixed letters in (6) satisfy
+\[
+                     a_j=a_{j+u}\qquad (j,j+u\ne0\bmod h) .          \tag{9}
+\]
+If $u\ge h$, (8) extends to offsets up to $u+h-1$, since each last step uses an offset strictly below $u$. Compare offsets $u+j$ for $1\le j<h$ with (7) at the next change. If $u<h$, the intervals of (7) for these two changes overlap on $2M-h-u+1$ integers. This is at least $h$ because $2M\ge p-1\ge3h-1$. Comparing in the overlap proves (9).
+
+\parttitle{period}{11. Passing to shorter words}
+
+\noindent First suppose the fixed letters $a_1,\ldots,a_{h-1}$ are not all the same. Let $t$ be the gcd of $h$ and all the positive gaps $u$ between consecutive changes. In particular $t\mid r$.
+
+\head{Filling one missing entry.} If $t<h$, we can fill in the missing letter $a_0$ to give the fixed word period $t$. For any nonzero gap residue $d=u\bmod h$, (9) makes all the nonzero elements of the subgroup generated by $d$ have the same letter. Indeed deleting zero from its cycle leaves a connected path. Give zero this same letter. This makes the word invariant under $d$.
+
+All the nonzero gap residues prescribe the same filling. If $d,d'$ have sum zero this follows within their subgroup. Otherwise (9) relates each of $a_d,a_{d'}$ to $a_{d+d'}$. Therefore the filled word has the required period. In particular $t\ge2$, since the fixed letters were not constant.
+
+\head{Common classes.} Rotate the second list to place one change at zero, so all changes are in class zero modulo $t$. By (6), (8) and the filling above, both words have matching fixed letters in each class $1,\ldots,t-1$ modulo $t$. This also holds if $t=h$, without any filling.
+
+In (1) select the positions at spacing $t$, starting at zero. Each list puts probability $1/t$ on every initial class. Cancel the identical contributions of the fixed classes. What remains is tensor equality for the two class-zero lists of lengths $p/t,r/t$ at
+\[
+         \left\lfloor M/t\right\rfloor+1
+                       =\left\lfloor\max(p/t,r/t)/2\right\rfloor+1 .
+\]
+Any subset of the quadrilateral still has no three collinear and at most one relation. By minimality on page 2 these two words have the same frequencies. Reinstating the common fixed classes gives the desired contradiction.
+
+\parttitle{constant}{12. When the background is a single letter}
+
+\noindent It remains that $a_1=\cdots=a_{h-1}=a$. The three letters in class zero are then precisely the three other letters, by the choice of a word using all four. Thus every $h$th position differs from $a$, and all others equal $a$.
+
+Call positions different from $a$ marked, in either word. Center the linear coordinates at $a$ by the linear map $v\mapsto v-e(v)a$. On the affine plane the two neighbors of $a$ in the quadrilateral now give a basis of directions. The opposite vertex has both coordinates strictly positive, by convexity. Hence centered vectors are nonnegative, nonzero on marked positions and zero elsewhere. A positive sum of the two coordinates detects exactly the marks.
+
+\head{The distances.} For $1\le j\le M$ there are two marked positions at forward distance $j$ in the second word exactly when $h\mid j$. This follows by applying the positive sum to the two slots in (1). If $h\mid r$, all marks in the second word therefore lie in one class modulo $h$, using the shorter distance between any two. Align this class with zero. Cancel all other classes and apply the argument of page 12 with $t=h$.
+
+Suppose $h\nmid r$. Fix a marked position as origin. Every other mark has a representative in $[-r/2,r/2]$ that is a multiple of $h$, since the shorter distance is observed. A tie would imply $h\mid r$. Moreover any two such representatives differ by less than $r/2$ in absolute value. Otherwise the complementary distance is observed and also a multiple of $h$, again impossible.
+
+Thus all marks lie in a single arithmetic progression of step $h$ and span at most $Kh$, where $K=\lfloor M/h\rfloor$. There is at most one start in this word with all $K+1$ positions $0,h,\ldots,Kh$ marked. Indeed between representatives a forward step by $h$ must be exactly $h$ without a wrap, since $h-r$ is not divisible by $h$.
+
+\parttitle{support}{13. A single progression is impossible}
+
+\noindent Apply the centering map of page 13 to every slot in the tensor on $0,h,\ldots,Kh$. In the first word the $m=p/h$ possible marked starts contribute a sum of nonzero tensors with nonnegative coordinates. The other starts give zero.
+
+Write $v_0,\ldots,v_{m-1}$ for the centered vectors at those marked positions, cyclically. The second word must have a contributing start and it is unique by page 13. With vectors $w_j$ at that start, we have
+\[
+     \frac1p\sum_{i=0}^{m-1}
+          v_i\otimes v_{i+1}\otimes\cdots\otimes v_{i+K}
+                 =\frac1r w_0\otimes w_1\otimes\cdots\otimes w_K .    \tag{10}
+\]
+Every $w_j$ has both coordinates strictly positive. Otherwise take its missing coordinate in slot $j$ and the positive sum of the coordinates elsewhere. The right side vanishes, whereas on the left every marked letter occurs in that slot and at least one contributes positively.
+
+Consequently all these positions in the second word carry the vertex opposite $a$. They exhaust all marks by the progression bound. The second list uses at most two letters, contradicting page 3. This completes the proof of Theorem 1. \hfill$\square$
+
+\head{Why the last step is needed.} With a constant background, comparisons of the fixed letters cannot detect a discrepancy in the alignment of the two periods. The argument above uses an observed tensor of length $\lfloor M/h\rfloor+1$ on a sparse set of slots. Nonnegativity here follows from the signs forced by the missing second moment. It would not follow for an arbitrary prescribed dependence of four vectors in a plane.
+
+\head{Size of the induction.} Each use of page 12 divides both lengths by an integer at least two. The induction uses no bound on the alphabet of a reduced comparison beyond its being a subset of the original quadrilateral.
+
+\parttitle{application}{14. Application to stationary turns}
+
+\noindent In a finite irreducible jump process let counts be $0,\pm1$, with opposite counts on reverse channels. Require a reverse for each channel, a closed walk of positive count, and the log rate ratio around every closed walk to be its count times a common affinity $A>0$. The period is the gcd of closed counts. A turn is a first advance to the next integer record.
+
+Assume one landing per count residue, a landing being a target of a positive channel. In stationarity by turn index the first landing is uniform on the period. Conditional on this landing, the subsequent landings are determined in cyclic order. The durations are then independent by the strong Markov property. Use the conditional one-turn Laplace transforms as the vectors $f_i$, normalized by evaluation at zero. Equality of the stationary joint laws gives (1), since evaluations span the dual on the finite span of transforms.
+
+By \emph{The period of a current}, pp.\ 4--6, continuing around the first negative spectral edge of the common marginal and returning to zero gives
+\[
+                        A=\frac1p\sum_i \log \widehat f_i(0).
+\]
+Thus Theorem 1 already gives equal affinities in its stated cases. To remove the collinearity restriction for these networks we use the following input from pages 3--4 of \emph{A uniform bound with two turns omitted}, with the small periods also treated on page 3 of \emph{A sharp threshold on an affine line}.
+
+\head{Arc norms.} All transforms in each network lie in a real quadratic field over $\R(s)$, with the hat as involution. The two fields agree since the common marginal has distinct values on the two sheets at zero and is therefore nonrational. Write
+\[
+                              M_f=f\widehat f .
+\]
+For each letter this is rational, with only real finite zeros and poles and positive finite limit at infinity. For a whole period their product is constant. For any consecutive arc their product is a positive number times a ratio of diagonal resolvents at its endpoints. Each of the latter is of the form $\int(s-b)^{-1}\,d\lambda(b)$ for a positive compactly supported probability measure. We need only its strict negative imaginary part in the open upper half-plane.
+
+\parttitle{cut}{15. A signed count of zeros and poles}
+
+\noindent At a real number $t$ avoiding the zeros and poles of all the $M_f$, define an integer on each letter by
+\[
+                y_f(t)=\sum_{b>t}\operatorname{ord}_b M_f .            \tag{11}
+\]
+A zero contributes its multiplicity and a pole the negative of its multiplicity. For either word,
+\[
+       \boxed{\ \sum_{i=0}^{p-1} y_{f_i}(t)=0,\qquad
+                   \left|\sum_{j=0}^{l-1} y_{f_{i+j}}(t)\right|\le1
+                       \quad\text{for every }i,l.\ }                 \tag{12}
+\]
+The first assertion is immediate from the constant product over a period. It remains to prove the bound for an arc within one period.
+
+\head{Why the bound is one.} Write $H$ for the product of the norms over that arc. By the real factorization and the positive limit $H_\infty$,
+\[
+                  H(s)=H_\infty\prod_b (s-b)^{\operatorname{ord}_b H}.
+\]
+For $\Im s>0$, take the arguments of the factors $s-b$ between zero and $\pi$. The sum
+\[
+                  \sum_b(\operatorname{ord}_b H)\arg(s-b)
+\]
+is a continuous argument of $H$. The difference of the arguments of the two diagonal resolvents is also a continuous argument and lies strictly between $-\pi$ and $\pi$. They agree because both tend to zero as $\Re s\to+\infty$ at fixed positive imaginary part. Now let $s$ tend to $t$ from above. The first sum tends to $\pi$ times the sum in (12) for the arc. This gives the claimed bound, including at cuts below several singularities.
+
+In particular $y_f(t)\in\{-1,0,1\}$ individually. The conclusion at each cut follows from continuity of the argument. It does not require simple zeros or poles, nor an assumption about which real intervals lie in the spectrum.
+
+
+\parttitle{variance}{16. When the signed count can be observed}
+
+\head{A general test.} Suppose that for one cut $t$ the values $y_f(t)$ on $E$ are restrictions of a real linear test on $V$. The two words then have the same frequencies of all three possible values of $y$. This statement is valid without a bound on $|E|$. Here is the argument, using the quantization on page 7 of \emph{A sharp threshold on an affine line}.
+
+Write $v_p$ and $v_r$ for the two means of $y^2$, and $C_j$ for the common lag averages of $y_i y_{i+j}$ through $1\le j\le M$. All these $C_j$ belong to $(1/g)\ZZ$ since the two periods clear the denominators. In each circle reflection supplies all nonzero lags. The sum of the correlations is zero by (12), so its lag-zero value is also a multiple of $1/g$. If the periods agree the lag-zero values are already equal.
+
+Otherwise $g<n$. For each $v=v_p,v_r$, by the mean square of a block sum in (12),
+\[
+                      0\le n v+2\sum_{j=1}^{n-1}(n-j)C_j\le1 .
+\]
+It follows that $|v_p-v_r|\le1/n<1/g$, forcing equality. The two outer values $1,-1$ each have frequency $v/2$ because the mean vanishes.
+
+\head{Why the test is linear here.} Assume now $|E|\le d+1$ and unequal frequencies. Equation (3) gives the unique relation up to scaling. By (12),
+\[
+                          \sum_j\delta_j y_{v_j}(t)=0 .
+\]
+Hence these signed counts are values of a linear test, for \emph{every} cut. In particular on each of their level sets the sum of the $\delta_j$ is zero.
+
+The argument uses the integer count as a linear test only after checking the relation. For a larger alphabet the full-period products alone need not verify all relations.
+
+\parttitle{finish}{17. The collinear case}
+
+\noindent It remains to prove Theorem 3 when the alphabet contains three distinct collinear letters. They give a nontrivial relation on those three letters alone. Since $|E|\le d+1$, any nonzero relation is a multiple of that one. If frequencies differ, the coefficients in (3) are therefore nonzero exactly on this triple.
+
+By page 17, each level set of $y(t)$ has zero sum of the coefficients. No such level can contain just one of these three letters. Thus their signed counts are identical at every cut. Taking the jumps in (11) shows that the three norms have the same orders at all finite arguments. Since they are rational, their ratios are constant.
+
+\head{A contradiction on the line.} Write these three letters as $B+xG$ at three distinct real values of $x$. We may take $B$ as one of them and $G$ as the difference of two of them, so $B(0)=1$, $G(0)=0$ and $G\ne0$. In the quadratic field of page 15 the expression
+\[
+                  \frac{(B+xG)(\widehat B+x\widehat G)}{M_B}
+\]
+is a polynomial of degree at most two in $x$, with rational functions as coefficients. Its three evaluations are constant in the transform argument. By interpolation its leading coefficient $G\widehat G/M_B$ is constant too. This coefficient is zero at zero, where $M_B(0)>0$. Hence $G\widehat G=0$ identically, impossible in a field. This proves Theorem 3. \hfill$\square$
+
+\head{Scope.} The bound covers every combined alphabet of at most four transforms, using \emph{A sharp threshold on an affine line} for four on one line. Larger sets with several independent relations and several landings in one residue are not covered in general.
+
+\head{Companion checks.} \texttt{FourLaws.lean} verifies parts of the finite-dimensional argument. \texttt{check\_four\_laws.py} tests the arithmetic, transfer of windows and signed counts on finite instances. Neither replaces the full proof.
+
+\review
+\end{document}

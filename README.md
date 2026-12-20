@@ -84,7 +84,9 @@ Suppose the ring has at most $m\ge 3$ sites and at most $d$ reversible side stat
 
 Theorem 2 gives this threshold. With just one allowed side state, [two four-state networks](calculations/budget.py) have **the same first six moments** but affinities of approximately 13.80546 and 16.59623. Their seventh moments differ. Appendix A works out this pair. Sections 9–10 prove the lower bound for arbitrary deterministic adaptive protocols.
 
-If all queries must be fixed before any answer, the [new proof draft](research/Fixed-Queries.pdf) gives **eight** for $m=3,d=1$, compared with seven adaptive queries. It uses the signs of the surviving spectral residues and revisits the seven-entry collision. The general upper bound for $d\ge1$ becomes $\min(2m+4d-2,m+6d+1)$. Independent review is pending.
+If all queries must be fixed before any answer, the [new proof draft](research/Fixed-Queries.pdf) gives **eight** for $m=3,d=1$, compared with seven adaptive queries. It uses the signs of the surviving spectral residues and revisits the seven-entry collision. The [placement argument](research/Multiple-Collisions.pdf) lowers the general upper bound to $\min(2m+4d-2\lceil d/m\rceil,m+6d+1)$. For $m\ge 2d+1$ the new lower bound is $m+4d+1$.
+
+If one site carries all but at most $j$ side states and $3\le m\le 2(d-2j)+1$, the proposed sharp answer is **$2m+2d+2j$**. For example, with five sites and ten side states at one of them, the answer is 30 fixed versus 27 adaptive queries. The proof drafts await independent review.
 
 ## What can a finite experiment establish?
 
@@ -96,7 +98,53 @@ In [Figure 2](source/figures/sampling.pdf), we simulated the three-site motor. T
 
 The [network examples](research/Forward-Turns.pdf) include a pair with equal stationary single-turn laws but different affinities. Their two-turn total variances differ by $14/75$. The note also gives a proposed fixed-list lower bound for the original ring model. The [companion](supplement/README.md) now distinguishes finite and infinite support in the proof of Proposition E. The main paper is unchanged. The [detector study](experiments/README.md) separates data analysis from simulations.
 
-With at most $q$ landing phases and a freely chosen fixed start, the [consecutive-turn result](research/Landing-Phases.pdf) gives a sharp length of $2q-1$. Separate stationary examples agree on an arbitrarily long prescribed window. These results concern exact laws in the single-affinity class.
+With at most $q$ landing phases and a freely chosen fixed start, the [consecutive-turn result](research/Landing-Phases.pdf) gives a sharp length of $2q-1$. The [period calculation](research/Stationary-Turns.pdf) gives the sharp count also for unequal bounds, for example 14 turns for 6 and 10 landings.
+
+For stationary starts by turn index, let $p$ be the greatest common divisor of all closed-walk counts. If $p=1$ is known, the exact law of a single turn determines the affinity. A known upper bound $q$ on the number of landing states gives $\lfloor q/2\rfloor+1\le N_{\rm st}(q)\le q$ for $q\ge2$. [Two landings already require two turns](research/Two-Landings.pdf). A four-phase and a thirteen-phase model have exactly the same one-turn law while their affinities differ by $\frac12\log(441/440)$.
+
+The [half-window lower bound](research/Independent-Half.pdf) holds even with prescribed periods $p\ge r$, where $p\ge2$, and a single landing per residue. One network has independent, identically distributed durations through the first $\lfloor p/2\rfloor$ turns. The other has this same law of independent draws indefinitely. Their affinities differ by $\log(441/440)/p$. This also works at equal periods.
+
+For the specific test of the affinity inferred from a renewal model, **pairwise independence through $\lfloor q/2\rfloor+1$ turns suffices** and the length is sharp. For nonconsecutive observations the note gives the exact condition on the sampled lags. With $q=200$, just 20 selected positions among the first 101 suffice for this test.
+
+There is also an [exact half-window theorem on an affine line](research/Affine-Line.pdf). Assume one landing per residue in both models. If the conditional one-turn laws in **one** model span an affine line or a point, the exact threshold is $\lfloor\max(p,r)/2\rfloor+1$ for each prescribed pair $p,r$. This many turns determine the frequencies of the conditional laws as well as the affinity, with no genericity condition.
+
+With one landing per residue, the [same sufficient length](research/Four-Laws.pdf) covers any combined alphabet of **at most four conditional laws**. More generally, the frequency of each law and hence the affinity are determined whenever the number of distinct laws is at most one above their linear rank. There is no restriction on how the two periods are related.
+
+[Periodic markers](research/Periodic-Markers.pdf) extend frequency recovery to any number of conditional laws if there is one landing per residue and the **smaller period is at most the observation length** $\lfloor\max(p,r)/2\rfloor+1$. At this length any remaining frequency discrepancy must involve at least four distinct laws. If the second moments differ, the lists agree outside one variable plane or two variable lines after grouping positions modulo a common divisor.
+
+In the [two-line reduction](research/Two-Class-Reduction.pdf) the two remaining coordinates satisfy two common bilinear relations after further grouping. At least one relation has zero product, which restricts the arrangement of the variable positions even when the lines differ.
+
+When the second moments differ, the two lines **cannot coincide**. The [five-law exclusion](research/Five-Active-Laws.pdf) reduces this case to four possible pairs. Their frequencies are then [determined even with one missing combination of endpoint tests](research/Paired-Axes.pdf). More generally the laws with unequal frequencies cannot all lie on a single affine line in this case.
+
+For $q\ge5$ a [shorter stationary window](research/Shorter-Windows.pdf) gives $\lfloor q/2\rfloor+1\le N_{\rm st}(q)\le q-1$. With at most four landings, three turns leave at most two possible affinities. Any ambiguity requires two period-four models, each with equal sums of the even and odd conditional means and at least two distinct atoms in the landing spectral measures.
+
+For $q\ge81$, [a uniform bound with two turns omitted](research/Uniform-Omissions.pdf) gives **$\lfloor q/2\rfloor+1\le N_{\rm st}(q)\le q-2$** for all positive rates in this class, with no bound on the total phase count. The proof includes unequal periods and mixed residues. If both periods equal $q$, [the same window](research/Two-Omissions.pdf) also determines the multiset of the conditional one-turn laws.
+
+For **all rates and periods**, the joint law of $q-D$ stationary turns suffices when $D\ge1$ and $q\ge44D$. The proof combines [two rotated grids](research/Two-Grids.pdf) for equal periods with [one interval of changes](research/Localized-Periods.pdf) for unequal periods. Together with the preceding result this gives
+
+$$
+\lfloor q/2\rfloor+1\le N_{\rm st}(q)\le q-\max\{2,\lfloor q/44\rfloor\}\qquad(q\ge81).
+$$
+
+The improvement over the two-turn saving starts at $q=132$. With 2,048 landings the bounds are 1,025 and 2,002 turns. The optimal length remains open. These research drafts await independent review.
+
+For **unequal periods** the condition can be weakened to $q\ge38D$. The two period lengths differ by $e$. If each full period is needed to describe its continued labels, agreement forces each list to repeat at step $e$ outside a single interval of at most $D+1$ positions. One test supported near this interval recovers the mean of any short total-time transform on the repeating part. This sharpens the [earlier comparison](research/Unequal-Periods.pdf) and the [first uniform fraction](research/Uniform-Fraction.pdf).
+
+For **a common period** the proof uses a [Fourier comparison for mixed landings](research/Mixed-Frequencies.pdf). With a single harmonic on the full label circle, $\lfloor q/2\rfloor+3$ turns distinguish different phases up to rotation. At most $q-p+4$ lengths of total-time probes are required after the label readings. An [earlier argument for one landing per residue](research/Equal-Periods.pdf) uses tensor decompositions.
+
+For a third moment involving a repeated position, the [active class argument](research/Active-Class.pdf) localizes the discrepancy. On the resulting [graph of discrepancies](research/Third-Graphs.pdf), agreement of products on at most five distinct positions extends to every subset. This also determines the multiset of labels in that case.
+
+For [four landings](research/Four-Landings.pdf), **three stationary turns suffice when the model has at most 133 phases**, even against a larger competitor with at most four landings. An ambiguity would require both models to have at least 134 phases and at least 14 distinct energies carrying landing atoms in both. The proof includes an [exhaustive integer calculation](research/check_four_landings.py).
+
+For every fixed jump chain and $q\ge4$, [half the bound plus one](research/Generic-Windows.pdf) gives a generic result. Outside a proper algebraic set in the holding means of the recurrent landings, $\lfloor q/2\rfloor+1$ turns suffice against every competitor with at most $q$ landings. At periods $q$ and $q-1$, the generic bound drops to three. The length $\lfloor q/2\rfloor+1$ suffices without exceptions if either model has period at most $\lfloor q/2\rfloor$. The worst case for general rates remains open.
+
+With two independent families of conditional transforms in the first model, [six stationary turns suffice whenever $p>q/2$](research/Residue-Blocks.pdf), regardless of the competing period. Independence holds generically on each fixed jump chain. When $p\ge13$ and $q\ge2p$ the worst-case window under this independence condition is exactly $p\lfloor q/(2p)\rfloor+1$. [Finite networks with differing affinities](research/Sparse-Splits.pdf) attain the lower bound.
+
+The [five-turn refinement](research/Five-Turns.pdf) lowers six to five whenever $p>3q/5$ under the same independence condition. Under the stronger phase separation on page 2, also generic, five suffice throughout $p>q/2$. For example, five suffice at $q=100,p=51$ outside the exceptional set.
+
+For [at most three landings](research/Three-Landings.pdf), the joint law of two successive turns identifies the affinity if their order can be exchanged without changing that law. In the asymmetric case there are at most two possible values. For every fixed jump chain with the other holding means fixed, the two-turn law identifies the affinity outside the zero set of a nonzero polynomial of degree at most four in the landing holding means. This allows competitors with different graphs. The worst-case choice between two and three turns remains open. These claims concern unit crossings and exact population laws in the single-affinity class. The new proof draft awaits independent review.
+
+With at most $n$ states in total, [a finite observation list](research/Finite-Network-Queries.pdf) suffices even with an arbitrary fixed start. Measure the first $2q(2n-q)$ moments of each of the first $2q-1$ cumulative times. For $n=8,q=2$ this needs 56 moments each of the times to records one, two and three. The number of scalar entries grows linearly with $n$ for fixed $q$.
 
 The [research notes](research/README.md) are separate drafts for review. Run `python verify.py --full` for the finite checks and `python verify.py --lean` for the Lean checks, including the supplementary lemmas.
 

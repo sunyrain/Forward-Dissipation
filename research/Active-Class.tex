@@ -1,0 +1,329 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={The active class of a repeated-slot discrepancy},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape The active class of a repeated-slot discrepancy\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.4}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Aff}{\operatorname{aff}}
+
+\newcommand{\ov}{\overline}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\ot}{\otimes}
+
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Sp}{\operatorname{sp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ddf}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ph}{\varphi}
+\newcommand{\la}{\lambda}
+\newcommand{\z}{\zeta}
+\newcommand{\mm}{\mathcal M}
+\newcommand{\ww}{\omega}
+
+\newcommand{\dif}{\mathcal D}
+\newcommand{\tf}{\mathfrak F}
+\newcommand{\diffop}{\nabla}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\pdfbookmark[0]{The active class of a repeated-slot discrepancy}{title}
+\noindent{\color{navy}\LARGE\bfseries The active class of a\\[1pt]repeated-slot discrepancy\par}
+\vspace{7pt}
+\noindent{\small\color{teal}\bfseries A reduction using products on at most four distinct positions\par}
+\medskip
+
+\noindent Let $x,x'$ be real lists on $G=\ZZ/p\ZZ$. Write $X_j(i)=x_{i+j}$, with $i$ a uniform cyclic start, and use a prime for the second list. Write $\dif$ for the first average minus the second, making the same choices of offsets and coefficients in each model. Assume
+\[
+   \dif\left(\prod_{j\in I}X_j\right)=0
+                   \quad\text{for every set }I,\quad |I|\le4 .       \tag{1}
+\]
+The positions in $I$ are distinct. Define
+\[
+        b_j=\dif(X_0^2 X_j),\qquad
+        H=\langle j:b_j\ne0\rangle,\quad m=|H|,\quad h=p/m .
+\]
+Assume $b$ is nonzero.
+
+\head{Proposed theorem.}
+If $b$ is supported on one opposite pair, the two multisets of labels agree. Otherwise, after separate cyclic shifts, there are constants $\beta_s$ and centered lists $u,u'$ on $\ZZ/m\ZZ$ such that
+\[
+ \boxed{\begin{aligned}
+       x_{ht}=\beta_0+u_t,\quad & x'_{ht}=\beta_0+u'_t,\\
+              x_{s+ht}=x'_{s+ht}&=\beta_s\qquad(1\le s<h).
+ \end{aligned}}                                                      \tag{2}
+\]
+Every nonconstant frequency of each centered list occurs. Thus even when many Fourier coefficients of the original lists might be missing, the only class where labels can change in steps of $h$ has full nonconstant spectrum.
+
+For the continued labels in \emph{A third-order obstruction for mixed landings} the cycle product equals the exponential of period times affinity. The first conclusion already gives equal affinities. The second localizes the remaining comparison. The last sections give the precise observation identities that survive on passing to this class.
+
+\review
+
+\parttitle{defect}{1. The Fourier form of the discrepancy}
+\noindent In the uniform cyclic average the power sums through degree four agree by the elementary symmetric polynomials and (1). Indeed sum over all sets of each size, then use Newton's identities. Thus $b_0=0$. Summing $\dif(X_0X_jX_k)$ over $k$ gives zero by the equality of the means and pair averages. At $j\ne0$ only the terms $k=0,j$ can remain, giving $b_{-j}=-b_j$. Hence $m\ge3$.
+
+Write $\omega=\exp(2\pi\ii/p)$,
+\[
+        c_a=\ave_i x_i\omega^{-ai},\qquad
+        w_a=p^{-2}\sum_j b_j\omega^{-aj}.
+\]
+All pair averages agree including at lag zero, so $|c'_a|=|c_a|$. Denote the Fourier support by $E$ and write $\eta_a=c'_a/c_a$ on $E$. For three frequencies with $a+b+c=0$,
+\[
+              c_a c_b c_c - c'_a c'_b c'_c = w_a+w_b+w_c .          \tag{3}
+\]
+Indeed only two coincident positions can contribute to the Fourier transform of the third moment difference. Each choice of the single position supplies one summand. The functions $w_a$ are imaginary and odd. In particular the two products on the left have the same real part and the same modulus. Whenever they differ they are conjugate.
+
+\head{The missing frequencies.}
+Let $J=H^\perp$ be the multiples of $m$ in the frequency group. Every frequency outside $J$ belongs to $E$. In fact if $a$ is absent, the Fourier coefficient in $k$ of $\dif(X_0X_j X_k)$ vanishes, so
+\[
+                         b_j(1-\omega^{-aj})=0
+                             \qquad\text{for all }j .
+\]
+This places $a$ in $J$. Also $w$ is constant on each coset modulo $J$, with value zero on $J$. A list supported in frequency on $J$ is constant along each coset of $H$. We often call these position cosets the classes.
+
+\parttitle{reflection}{2. A single pair of lags}
+\noindent Suppose $b$ is supported on $\tau,-\tau$. Then $w_a$ is a nonzero constant times $\sin(2\pi a\tau/p)$. The sum in (3) is nonzero whenever $a,b,a+b$ are outside $J$. Indeed
+\[
+ \sin v+\sin w-\sin(v+w)
+        =4\sin(v/2)\sin(w/2)\sin((v+w)/2).
+\]
+Thus $s_a=c'_a/\ov{c_a}$ is a unit scalar on the complement of $J$, and $s_{a+b}=s_a s_b$ whenever all three indices are in this complement.
+
+\head{Extension.}
+Choose $a$ generating the quotient of order $m$. Since $m\ge3$,
+\[
+          s_{a+u}s_{a+v}=s_{2a+u+v}=s_a s_{a+u+v}
+                       \qquad (u,v\in J).
+\]
+It follows that $\chi(u)=s_{a+u}/s_a$ is a character of $J$. Successive additions give $s_{ka+u}=s_a^k\chi(u)$ for $1\le k<m$. Comparing $k=m-1$ with the inverse of the first coset gives $s_a^m=\chi(ma)$. This defines a character on the whole group. A cyclic shift of the second list removes it, giving $c'_a=\ov{c_a}$ outside $J$.
+
+\head{Constant frequency ratios.}
+Fix $k\in E\cap J$ and put $R(a)=c_{a+k}/c_a$ for $a\notin J$. Applying (3) to $k,a,-a-k$ gives $\eta_{a+k}=\eta_k\eta_a$. Now replace $a,b$ in (3) by $a+k,b-k$ with $a,b,a+b$ outside $J$. Each product is multiplied by $R(a)/R(b-k)$, while the right side is unchanged and nonzero. Therefore
+\[
+                       R(a)=R(b-k)
+                      \quad (a,b,a+b\notin J).                     \tag{4}
+\]
+In particular it is constant within any one nonzero coset since there is some other argument with admissible sum. Its modulus is one by iteration of $k$.
+
+\parttitle{reflection2}{2.1. Reassembling the lists}
+\noindent By (4) nonzero cosets which are not opposites have the same value. Opposite cosets also have the same value, since reality gives
+$R(-a-k)=1/\ov{R(a)}$. Thus $R(a)=r_k$ throughout the complement of $J$, including when $m=3$.
+
+Write $x=B+V$, where $B$ uses the frequencies in $J$ and $V$ the others. Comparing the coefficients of $\omega^{-ki}V_i$ and $V_i$ gives
+\[
+                       V_i\ne0\ \Longrightarrow\ \omega^{-ki}=r_k .
+\]
+Choose $i_0$ with $V_{i_0}\ne0$. Then $\eta_k=\ov{r_k}/r_k=\omega^{2ki_0}$ for every $k\in E\cap J$, by the three-term rule above. In particular
+\[
+                        B'_i=B_{i+2i_0},\qquad V'_i=V_{-i}.
+\]
+After translating the primed list by $-2i_0$ its entries are $B_i+V_{2i_0-i}$. On the support of $V$ all the exponentials occurring in $B$ agree with their values at $i_0$. The same holds on the reflection of that support about $i_0$. Hence the reflection on this union, with identity elsewhere, permutes the first list into the translated second one. This proves equality of the multisets.
+
+\head{What remains.}
+For the rest of the proof assume that the support of $b$ contains at least two different opposite pairs. For $h=1$ the representation (2) follows immediately by centering, since every nonconstant frequency then occurs. We work with $h>1$. The following argument needs only (1). In particular it cannot take two readings at a single position.
+
+\parttitle{mixed}{3. Products from different classes}
+\noindent Call $A=X_i X_j$ a mixed product if $i-j\notin H$. For every such product and every $k$,
+\[
+                          \dif(A X_k)=0 .
+\]
+At distinct positions this is (1). At an overlap the difference is a value of $b$ outside its support. Taking Fourier coefficients in $k$ shows that
+\[
+            \widehat{A'}(a)=\eta_a\widehat A(a)\quad(a\in E),       \tag{5}
+\]
+where the Fourier transform uses the starting index of the word. Indeed the mixed cross-correlation has Fourier coefficients given by the product of one coefficient of $A$ and the oppositely indexed coefficient of $x$. Linearity gives (5) for arbitrary complex linear combinations with identical coefficients in both lists.
+
+\head{An additional equality.}
+For two mixed products $A=X_iX_j$ and $B=X_kX_l$ one has
+\[
+                     \dif(A B)=0                                    \tag{6}
+\]
+even with overlaps. To see this, shift both indices of $B$ by $s$. By (5) the difference as a function of $s$ has Fourier support outside $E$, hence in $J$. It is constant on each coset of $H$. By (1) it is zero unless $s$ is one of
+\[
+                         i-k,\ i-l,\ j-k,\ j-l .
+\]
+At most two of these positions lie in any single coset, since each pair with the same first index belongs to two different cosets. As $m\ge3$, the entire difference vanishes.
+
+\head{Representing a mixed test.}
+For a linear combination $A$ as in (5) we can write
+\[
+      A=\sum_{u\in G} r_u X_u+L,\qquad
+      A'=\sum_{u\in G} r_u X'_u+L'                                 \tag{7}
+\]
+where $L,L'$ are constant along the position classes. Choose the Fourier multiplier $\sum_u r_u\omega^{au}$ equal to $\widehat A(a)/c_a$ off $J$ and zero on $J$. Equations (5) and (7) do not require the missing multipliers on $J$ to be identifiable.
+
+\parttitle{wave}{4. Testing one class with a wave on another}
+\noindent Fix a nontrivial character $\chi$ of $H$ and any $j\notin H$. For a word $W$ define
+\[
+ P_\chi W(i)=\frac1m\sum_{v\in H}\ov{\chi(v)}W(i+v),\qquad
+                       V=P_\chi X_j,\qquad A=X_0 V .
+\]
+Use the same choices for the other list. In particular shifting $V$ by $t\in H$ multiplies it by $\chi(t)$. Use (7) for the displayed $A$, which is a sum of mixed products.
+
+For each $\tau$ with $b_\tau\ne0$, let
+\[
+         B_\tau(l)=\dif(A X_l X_{l+\tau}),\qquad
+         e_\tau=\dif(X_0^2 X_\tau V).
+\]
+We first evaluate $B_\tau(l)$ for $l\in H$. At $l\ne0,-\tau$ all the positions are distinct, so it is zero. At $l=0$ its value is $e_\tau$, and at $l=-\tau$ it is $e_{-\tau}$. The two exceptional values obey
+\[
+                         e_{-\tau}=-\chi(\tau)e_\tau .               \tag{8}
+\]
+Indeed sum $\dif(X_t X_0 X_\tau V)$ over all $t\in G$. The result is zero since $\sum_t X_t$ is constant, the same in both lists, and the remaining three slots have distinct positions. In each term of the expansion of $V$, the overlap with its own position costs zero by (6), pairing that slot with $0$ and with $\tau$. The remaining two overlaps give
+$e_\tau+\chi(-\tau)e_{-\tau}=0$ by translating by $-\tau$.
+
+On the other hand, (7) gives
+\[
+         B_\tau(l)=b_\tau(r_l-r_{l+\tau})+L_\tau(l),               \tag{9}
+\]
+where $L_\tau(l)=\dif(L X_l X_{l+\tau})$ is constant on every class. This follows by shifting the summation variable and using the invariance of both remainders in (7). For the linear terms only the indices $l,l+\tau$ contribute.
+
+\parttitle{commuting}{4.1. Two commuting differences}
+\noindent Set $\diffop_\tau r(l)=r_l-r_{l+\tau}$, and let $\delta_s$ be the single-position indicator at $s$. On $H$, subtract the average of (9) over $H$ and use (8). With $a_\tau=e_\tau/b_\tau$ the result is
+\[
+ \diffop_\tau r(l)=a_\tau
+       \left(\delta_0(l)-\chi(\tau)\delta_{-\tau}(l)
+                         -\frac{1-\chi(\tau)}m\right).              \tag{10}
+\]
+The direction $\tau$ is never zero or of order two because $b$ is odd.
+
+Take two supported steps $\tau,\sigma$ with $\sigma\ne\pm\tau$. Compute
+$\diffop_\sigma\diffop_\tau r=\diffop_\tau\diffop_\sigma r$ using (10). The four positions $0,-\tau,-\sigma,-\sigma-\tau$ are distinct. Reading the coefficients at $0,-\tau$ gives
+\[
+                a_\tau=a_\sigma,\qquad
+                \chi(\tau)a_\tau=a_\sigma .
+\]
+Since there are at least two opposite pairs, all $a_\tau$ agree, including the values at opposite steps by using a different pair. The steps generate $H$ and $\chi$ is nontrivial, so all $a_\tau$ vanish. Thus $r$ is constant on $H$.
+
+For any class other than $H$ and $j+H$, every term of $B_\tau(l)$ has four distinct slots there. Equation (9) on that class gives a constant difference $\diffop_\tau r$, which must be zero by summation over the class. Thus $r$ is constant there too. Only on $j+H$ is there any freedom to vary inside a class.
+
+Return to (7). A constant coefficient along a class gives an $H$-invariant contribution. Therefore for every nontrivial character $\rho$,
+\[
+                  P_\rho(X_0 P_\chi X_j)
+                        \in\Span\{P_\rho X_j\}.                     \tag{11}
+\]
+Indeed all the shifts of $X_j$ by members of $H$ project to scalar multiples of the same word. The same conclusion holds for the primed list. Translation gives (11) with any two positions in different classes.
+
+\parttitle{oneclass}{5. Exactly one active class}
+\noindent For any nontrivial character $\rho$ of $H$, the words $P_\rho X_i$ for $0\le i<h$ form a basis of the space of that character. To see this, the extensions of $\rho$ to $G$ form a coset of $J$ outside $J$, of size $h$. Each corresponding Fourier coefficient of $x$ is nonzero. Translating through $0,\ldots,h-1$ gives an invertible Vandermonde matrix on those frequencies. This also proves independence for arbitrary representatives from different classes.
+
+For nontrivial $\psi,\chi$ with $\rho=\psi\chi\ne1$, (11) and its counterpart interchanging the two positions now imply
+\[
+                 (P_\psi X_i)(P_\chi X_j)=0
+                         \qquad (i-j\notin H).                     \tag{12}
+\]
+Indeed the product is $P_\rho(X_i P_\chi X_j)$ by the character projection formula. It belongs to both of two independent lines.
+
+Evaluate at starting position zero. Choose a character $\psi$ of order at least three and a position $i$ with $(P_\psi X_i)(0)\ne0$. Such a choice is possible since all nontrivial frequencies along $H$ occur. If another class varies, some nontrivial $\chi$ has a nonzero reading there. The inverse character gives a nonzero reading as well, by reality. One of the choices has $\psi\chi\ne1$, contrary to (12). So exactly one class varies. Repeat this for the other list and rotate both active classes to $H$.
+
+For $a\notin J$ the Fourier coefficient of either list is now unchanged on adding any $k\in J$, since only the centered word supported on $H$ contributes. For $k\in J$ compare (3) at $k,a,-a-k$. Its right side is zero. The two products are $c_k |c_a|^2$ and $c'_k |c'_a|^2$, hence $c_k=c'_k$. This proves (2), including the common class means, and proves the assertion about the active spectra. \hfill$\square$
+
+\parttitle{reduced}{6. Products on the active class}
+\noindent We now specialize to the record problem of \emph{A third-order obstruction for mixed landings}, abbreviated [M]. Suppose the affinities differ despite agreement through $q-D$ turns with $q\ge10^{13}D$, $D\ge1$. By [M] there is a common period $p>q-D$ and the continued labels $x,x'$ satisfy (1) with $b\ne0$. The equality for products holds whenever the chosen positions leave a gap of at least $d=p-(q-D)$ empty slots in the circle, with $1\le d\le D$. The label products of the two cycles differ by the affinity formula in [M], (2).
+
+Apply the present theorem. We are in (2). Write $y_t=\beta_0+u_t$, $y'_t=\beta_0+u'_t$. For any nonempty set $I\subseteq\ZZ/m\ZZ$ with the indicated gap for its lift $hI$,
+\[
+ \begin{aligned}
+    \ave_{i\bmod p}\prod_{t\in I}x_{i+ht}
+       &=\frac1h\left(\ave_{r\bmod m}\prod_{t\in I}y_{r+t}
+                           +\sum_{s=1}^{h-1}\beta_s^{|I|}\right),\\
+        \ave_r\prod_{t\in I}y_{r+t}&=\ave_r\prod_{t\in I}y'_{r+t}.
+ \end{aligned}                                                       \tag{13}
+\]
+If $h>d$, use all $m$ positions to conclude equality of the cycle products. Thus $h\le d$ and $m=p/h> 2\cdot10^{12}$. For $|I|\le10^{12}$ a gap is automatic. Otherwise the occupied positions and the gaps following them would have total size at most $10^{12}d<p$.
+
+The two lists $y,y'$ have positive means, full Fourier support and a repeated-position discrepancy at lag $v$ equal to $h b_{hv}$, so its support generates $\ZZ/m\ZZ$. Their power sums agree through order $10^{12}$ by (13). Each list must have more than $5\cdot10^{11}$ distinct values. Otherwise use the square of the polynomial vanishing simply on the distinct values of the smaller list. Its common average is zero. Thus both are supported on these values. Interpolation gives equality of multiplicities, contrary to the different products.
+
+\parttitle{probe}{7. Probes on a group of consecutive turns}
+\noindent Keep the notation $P,\widehat P,K(s),\pi_i$ of [M]. In particular
+$\pi_i\widehat P=x_i\pi_{i+1}$ and
+$\Delta=\widehat P-P$ takes any landing row in residue $i$ to a multiple of $\pi_{i+1}$. Zero arguments with no continuation use $P$. Denote the common product of the inactive labels by $B=\prod_{v=1}^{h-1}\beta_v$, with $B=1$ when $h=1$.
+
+Choose a class of starting residues $s$ modulo $h$. For $h>1$ use a nonzero class with at most $2D/(h-1)$ mixed residues counting both models, by averaging over the nonzero classes. For $h=1$ use the only class with at most $2D$ mixed residues. In either case at most $4D/h<m/1000$ positions need to be excluded to obtain singleton starts in both models. For $k=1,2$ take
+\[
+          A_i(z)=\pi_i K(z)^{kh}\Delta\one,\qquad z\ge0.             \tag{14}
+\]
+The test uses the positions $0,\ldots,kh$ relative to its start and restores the conditional row. When $i\equiv s$ put $r=(i+v)/h$ modulo $m$, where $0\le v<h$ is congruent to $-s$ modulo $h$. The active slots inside the test correspond to $I=\{0,\ldots,k-1\}$ for $s\ne0$ and $I=\{0,\ldots,k\}$ for $s=0$. Write $A^s_r=A_i$ for this parametrization.
+
+With a singleton end the transform of the arc of length $kh$ from $i$ equals
+\[
+                    \frac{A_i(z)}{x_{i+kh}-1}.                      \tag{15}
+\]
+The denominator is $\beta_s-1$ for $s\ne0$, or $y_{r+k}-1$ for $h=1$. Both are strictly positive. Continuing the arc transform in the common argument around the spectral edge and evaluating at zero gives $B^k\prod_{t=0}^{k-1}y_{r+t}$, by the ordered row relations. The construction uses the genuine transforms of the original model. An independent Markov model on the shorter cycle need not be postulated.
+
+\parttitle{probe2}{7.1. What the extra positions determine}
+\noindent Let $T$ be any set of at most three distinct positions modulo $m$ disjoint from $I$. We claim that
+\[
+ \boxed{\quad
+ \ave_r\left(A^s_r(z)\prod_{t\in T}y_{r+t}
+        -{A'}^s_r(z)\prod_{t\in T}y'_{r+t}\right)
+                      = C_s(|T|;z) .\quad}                          \tag{16}
+\]
+The right side depends on the number of extra positions but is independent of their locations. It need not be zero.
+
+Place the single-slot tests for $x$ at offsets $v+ht$ modulo $p$ for $t\in T$. They do not overlap (14), including its final continued slot. Together they occupy at most $2h+4$ slots in at most four intervals. There must be a gap of $d$ vacant slots, since otherwise $p\le2h+4+4(d-1)\le6D$. Rotate a gap out and use the conditional row restoration in [M]. The cyclic average of the test therefore agrees in the two models.
+
+The starts in class $s$ supply $1/h$ times the left side of (16). For starts in any class $j\ne s$, all the extra labels are $\beta_{j-s}$ with subscript modulo $h$. Thus
+\[
+ C_s(l;z)=-\sum_{j\ne s}\beta_{j-s}^{\,l}\,
+          \ave_{i\equiv j\bmod h}\big(A_i(z)-A'_i(z)\big).
+\]
+This proves (16). In particular multiplying the probe by $y_{r+a}-y_{r+b}$ for any two different slots outside $I$ gives equality without a constant when also using up to two further distinct slots outside $I\cup\{a,b\}$. Subtract (16) on the two sets of the same size.
+
+\head{Scope.}
+These are the inputs for a separate comparison on the generating graph of the active class. The reduction alone does not exclude a collision when the discrepancy has two or more opposite pairs in that class. The companion checks concern finite identities and the reduction constants. The script \texttt{check\_active.py} tests short words, (10) and (16). The file \texttt{ActiveClass.lean} checks the commuting differences over an arbitrary field and selected algebraic steps. These checks do not prove the analytic continuation facts used from [M].
+\review
+\end{document}

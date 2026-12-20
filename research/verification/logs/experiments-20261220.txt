@@ -1,0 +1,24 @@
+Running measurements.py
+Trace 1 257 0.2416 0.169 -0.0058 527.7303
+Trace 2 23 0.4889 0.4699 0.0717 578.2442
+Trace 3 123 0.3389 0.3103 -0.0247 547.9359
+Running double_dot.py
+Matplotlib is building the font cache; this may take a moment.
+{'affinity': 3.0528906873939397, 'mean_ms': 2.4781341107871717, 'variance_ms2': 4.747948636495697, 'moment_floor': 2.5868639874670185, 'three_site_floor': 2.7678062153005594}
+{'cycles': 1000, 'method': 'time_joint', 'streams': 128, 'mean_ms': 2.4811179684664317, 'variance_ms2': 4.734144733535675, 'p05': 0.0, 'median': 0.0, 'p95': 0.0, 'overshoots': 0, 'rejected': 0}
+{'cycles': 10000, 'method': 'time_joint', 'streams': 128, 'mean_ms': 2.477540760502567, 'variance_ms2': 4.744931724761917, 'p05': 0.86943, 'median': 0.9010499999999999, 'p95': 0.92953, 'overshoots': 0, 'rejected': 0}
+{'cycles': 100000, 'method': 'time_joint', 'streams': 128, 'mean_ms': 2.4773984110735974, 'variance_ms2': 4.744944123612821, 'p05': 1.536537, 'median': 1.552575, 'p95': 1.5653855, 'overshoots': 0, 'rejected': 0}
+Running check_bounds.py
+{'cycles': 1000, 'stream': 0, 'seed': 911300, 'floating': 0.0, 'rounded': '0', 'value': 0.0, 'rejected': 0, 'method': 'box'}
+{'cycles': 10000, 'stream': 0, 'seed': 911300, 'floating': 0.9099, 'rounded': '9099/10000', 'value': 0.9099, 'rejected': 0, 'method': 'box'}
+{'cycles': 100000, 'stream': 0, 'seed': 911300, 'floating': 1.55916, 'rounded': '38979/25000', 'value': 1.55916, 'rejected': 0, 'method': 'box'}
+PASS  bounds.csv  15 rows
+PASS  controls.csv  6 rows
+PASS  reference.csv  1 rows
+PASS  rounding.csv  3 rows
+PASS  streams.csv  384 rows
+PASS  traces.csv  12 rows
+PASS  turns.csv  1604 rows
+All experiment tables agree within relative 1e-9 and absolute 1e-11 tolerances.
+
+Exit 0

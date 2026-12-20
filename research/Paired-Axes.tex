@@ -1,0 +1,457 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Four laws on two axes},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Four laws on two axes\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{4pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.22}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\test}{\mathcal T}
+\newcommand{\Per}{\operatorname{per}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ot}{\otimes}
+\newcommand{\col}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+
+
+\pdfbookmark[0]{Four laws on two axes}{title}
+\noindent{\color{navy}\LARGE\bfseries Four laws on two axes\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Identification with one missing pair of endpoint tests\par}
+\medskip
+
+\noindent The two-position comparison for stationary durations leads to an incomplete tensor. The first and last slots of a window may each be tested in full, but one particular combination of the two endpoint tests is unavailable. We show that the frequencies of four possible pairs are still identified. This excludes the last configuration of \emph{Five laws in two varying positions}.
+
+\head{Theorem 1.} Let $P>R>\lfloor P/2\rfloor+1$ be the lengths of two cyclic lists of pairs $W_i=(X_i,Y_i)$. Their entries belong to
+\[
+                (x_1,0),\quad(x_2,0),\quad(0,y_1),\quad(0,y_2),
+\]
+with $x_1,x_2$ distinct and nonzero and likewise $y_1,y_2$. Put $m=\lfloor P/2\rfloor$. Assume equality of uniform averages over the start for all products
+\[
+                    \prod_{j=0}^m L_j(W_{i+j})                       \tag{1}
+\]
+of real affine tests, subject to \emph{either} $L_0\in\Span(1,Y)$ \emph{or} $L_m\in\Span(1,X)$. Then all letter frequencies agree.
+
+\head{Theorem 2.} Consider single-affinity jump networks with one landing per count residue. If their stationary laws agree through half the larger period rounded down plus one turn, a nonzero difference of the unobserved second moments cannot have all its frequency discrepancies on a single affine line. In particular two varying positions on the same line in the reduction on page 2 are excluded.
+
+\head{Method.} One step lifts a congruence on a sum of product tensors from a prime to a power of that prime. In a different step, two successive connected lists of product tensors on a plane force a rank increase of at least two.
+
+\parttitle{application}{1. Application to stationary durations}
+
+\noindent Use finite irreducible continuous-time jump processes with opposite counts in $\{-1,0,1\}$ on reverse channels, with reverses present. Require a closed walk of positive count. The sum of the log ratios to reverse rates on every closed walk equals its count times a positive affinity. The period is the positive gcd of all closed counts. The residue of a phase is its count from a fixed reference modulo the period. A landing is the target of a positive channel.
+
+Assume one landing per residue. A turn is the time to the next integer record. Given the initial landing, the consecutive durations are independent and their laws cycle through the residues. In stationarity by record index the initial residue is uniform. Use the conditional one-turn Laplace transforms $f_i,f'_i$ as letters in the two lists of lengths $p,r$. For real linear tests $a,b$ put
+\[
+        \D(a,b)=\frac1p\sum_{i\bmod p} a(f_i)b(f_i)
+                 -\frac1r\sum_{i\bmod r}a(f'_i)b(f'_i).
+\]
+
+Suppose the first $\lfloor\max(p,r)/2\rfloor+1$ durations have the same joint law, $\D\ne0$, and the frequency differences are supported on one affine line. Then $\D$ has rank one by equality of means. By \emph{Five laws in two varying positions}, pages 1--3 and 13--14, the refinement of \emph{Two varying positions in a period} leaves two active positions with entries $(U_i,V_i)$ among
+\[
+                          (A,C),\ (A,D),\ (C,B),\ (D,B)
+\]
+for four distinct letters in a real affine coordinate on the line. Both second-moment differences are nonzero. The same conclusion holds if the reduction of \emph{Periodic markers in a stationary comparison} gives two varying positions on the same line and $\D\ne0$.
+
+Write $X=U-A,\ Y=V-B$. These give precisely the axes of Theorem 1. The refined lengths satisfy its inequalities. Each monomial in (1) uses at most $m+1$ of $2m+1$ consecutive alternating positions, starting at either type. Since $m\ge2$, we have $m+1\le2m-1$, so the window hypothesis of \emph{Two varying positions in a period}, Section 1 and Theorem 1, supplies (1). Theorem 1 here contradicts the unequal second moments, proving Theorem 2.
+
+\parttitle{means}{2. Frequencies and periods}
+
+\noindent Assume a counterexample to Theorem 1 minimizing $P+R$. Put
+\[
+ H=\gcd(P,R),\quad M=P/H,\quad Q=R/H .
+\]
+Here $M>Q>M/2$, so $M\ge3$, $Q\ge2$, $H\le m$, and $m\ge2$. Use $\Delta$ for the first average minus the second. Write $D_X=\Delta X^2$, $D_Y=\Delta Y^2$. The off-diagonal second-moment difference is zero since $XY=0$ identically.
+
+\head{All four discrepancies are nonzero.} We have agreement of means and any three letters are affinely independent. Hence all four letters occur in the union and all four frequency differences are nonzero. On the first axis the two frequency differences have weighted sum zero with weights $x_1,x_2$. Using weights $x_1^2,x_2^2$ therefore gives a nonzero result. Thus $D_X\ne0$, and likewise $D_Y\ne0$.
+
+\head{The signs are opposite.} Center $X,Y$ by their respective common means. On pairs of lists centered separately use the first mean inner product minus the second. This form has signature $(P-1,R-1)$. By (1) the shifts
+\[
+                  X_0,Y_0,\ldots,X_{m-1},Y_{m-1},X_m
+\]
+are mutually orthogonal for this form, where subscripts denote shifts of centered lists. Their squared values are $D_X,D_Y$. Neither sign has $2m+1$ available dimensions. Consequently
+\[
+                                    D_XD_Y<0 .                       \tag{2}
+\]
+We can also take $Y$ as the type occurring $m+1$ times.
+
+\head{Scalar periods.} Each of $X,Y$ has its full stated period on each circle. A proper period would be at most $m$. The scalar argument in Section 6 of \emph{Two varying positions in a period} then forces equal second moments, since all correlations of that type are observed at lags $1,\ldots,m$. We recall the argument on page 5 for a related use.
+
+\parttitle{common}{3. A period dividing both lengths}
+
+\noindent No test $L=aX+bY$ with $(a,b)\ne(0,0)$ can have period dividing $H$ on either word. To prove this center all three tests by their common means. Call the word with this period the source and the other the target. On the source the two correlations
+\[
+          C_X(j)=\av_i L_i X_{i+j},\qquad C_Y(j)=\av_i L_i Y_{i+j}
+\]
+are periodic in $j$ with period dividing $H$, by shifting the first factor. They sum to zero over any interval of length equal to the target length, by centering. They also sum to zero there on the target.
+
+For $1\le |j|\le m-1$ the correlations agree between the two words. At the endpoints $C_X(m)$ and $C_Y(-m)$ still agree. The differences at zero are $aD_X,bD_Y$ in the original order of the words. If the target length is at most $2m$, sum the $X$ correlations over consecutive representatives including zero in $[-m+1,m]$, and the $Y$ correlations in $[-m,m-1]$. Both differences at zero vanish, a contradiction.
+
+If the target length is $2m+1$, sum both over $[-m,m]$. For $C_X(-m)$ and $C_Y(m)$ the only missing product is the same one after shifting. Write $E=\Delta(X_i Y_{i+m})$. We obtain
+\[
+                aD_X+bE=0,\qquad bD_Y+aE=0,\qquad
+                               a^2D_X=b^2D_Y .
+\]
+This contradicts (2) as well.
+
+\head{At least three letters per word.} A set of at most two points would admit a nonconstant linear coordinate constant on that set. This is the excluded case of period one.
+
+\head{Counting windows.} A cyclic word of least period $t$ has at least $\min(t,j+1)$ distinct windows of length $j$. Their number starts at one and any plateau means each current window has unique continuation, so equal windows are from the same phase modulo $t$. In particular, if there are at most $j$ windows at length $j$, their number is the least period.
+
+\parttitle{short}{4. A shorter projection on the larger circle}
+
+\noindent We claim that no nonzero linear coordinate $L=aX+bY$ can have period $t\le m-1$ on the circle of length $P$. We know equal autocorrelations through lag $s=m-1$ by (1).
+
+\head{The scalar argument.} Center $L$. First suppose that the target length $N=R$ satisfies $N\le2s+1$. If $N-t\le s$, its correlation at $N-t$ equals that at $t$ by reflection. On the source the correlation at $t$ is the variance. Thus on the source $N-t$ is a period too, by the vanishing mean square of that difference. Its period divides $H$, contradicting page 4.
+
+Suppose $N>s+t$. On the target form
+\[
+          B_i=\sum_{j=0}^{t-1}L_{i+j},\qquad b_j=\av_i B_i L_{i+j}.
+\]
+The source sum of $t$ terms vanishes. Thus $b_0,\ldots,b_{t-1}$ equal the target variance minus the source variance, and $b_t,\ldots,b_s$ vanish. We have $b_j=b_{t-1-j}$ by reflection of autocorrelations. Since $N\le2s+1$, possible nonzero terms modulo $N$ lie in $[0,t-1]$ and $[s,s+t-1]$. Their total is zero, so
+\[
+                         \av_i B_i(B_i+B_{i+s})=0 .
+\]
+Equal squared norms give $B_{i+s}=-B_i$. Hence $b_0=-b_s=0$. With equal variances the target also has period $t$ by its correlation there. The same proof applied to a least source period gives a period dividing $H$.
+
+\head{The last even length.} For $N=2m$ possible nonzero terms are in $[0,t-1]$ and $[m,m+t-1]$ by the same reflection. This gives $B_{i+m}=-B_i$. If $a=0$, the full scalar argument applies to $Y$ with $s=m$. Otherwise (1) compares $\av B_i X_{i+m}$, which vanishes on the source. On the target it equals $-\av B_i X_i$. But the latter average without the minus sign differs from its source value zero by $-aD_X\ne0$. This proves the claim.
+
+\parttitle{geometry}{5. The quadrilateral and a transfer rule}
+
+\noindent Normalize a letter $W$ by adjoining a constant first coordinate and write $\bar W=(1,X,Y)$. Let $c_j,c'_j$ count letter $j$ on the two circles. Their only linear dependence up to scaling is
+\[
+                \sum_j\delta_j\bar W_j=0,\qquad
+                            \delta_j=Q c_j-M c'_j .                  \tag{3}
+\]
+The values of affine tests on the four letters form the hyperplane perpendicular to $\delta$. On that hyperplane the diagonal form with entries $\delta_j$ is, up to a positive factor, the difference of second moments. It has one positive and one negative dimension by (2). Thus there must be two positive and two negative $\delta_j$. Indeed three positive entries would still give at least two positive dimensions after restriction, and similarly for negative entries.
+
+Consequently the four points form a convex quadrilateral. The two open segments joining the pairs of equal sign intersect by (3). In particular each vertex has a nonnegative affine test vanishing only there.
+
+\head{A scalar test with a linear square.} By (2) choose a nonconstant linear coordinate $z$ with $\Delta z^2=0$. Then $z^2$ is an affine test on these four letters by (3). Both properties are preserved by subtracting a constant from $z$.
+
+The coordinate $z$ separates the four letters. Otherwise it takes at most three values, so the common first two moments give agreement of the scalar frequencies by interpolation. Since each $\delta_j$ is nonzero there must be just two levels of two letters each. The binary words of levels have the same length-$m$ window law by (1). Each window count is a multiple of $M$ on the first circle and of $Q$ on the second. There are at most $H\le m$ such windows, so the counting observation on page 4 gives the same least period on the two circles. It divides $H$, impossible by that page.
+
+\head{Transfer of identities.} If a polynomial in the $z$ values in $m$ consecutive slots is of degree at most one in each slot and vanishes for every start on one side, it does so on the other. Indeed its square is observable by (1), and the square has average zero.
+
+\parttitle{reduction}{6. A prime attached to either circle}
+
+\noindent For this and the next two pages choose either circle as source, of length $N$. Put $A=N/H$. Let $\ell$ be any prime dividing $A$ and $v=\ord_\ell A$. Divide the coefficients $\delta_j$ in (3) by their positive gcd $G$ to give integers $b_j$. As basis choose the three normalized letters remaining after omitting a letter $f$ with $b_f$ prime to $\ell$. Its coordinates are $-b_j/b_f$, so all coordinates are rationals with denominators prime to $\ell$.
+
+In this basis the unaveraged source sum of the length-$m$ product tensors vanishes modulo $\ell^v$ by (1), since the other length divided by $H$ is prime to $\ell$. This holds for shorter lengths as well. It also holds with one extra slot tested by an affine function of $X$ on the right or of $Y$ on the left, provided the test takes values with denominators prime to $\ell$ on all four letters. Only rational coordinates are reduced.
+
+\head{When two letters merge.} Reduce modulo $\ell$. All letters still have coordinate sum one. Two merge exactly when just two coefficients $b_j$ are units modulo $\ell$. Then only that pair merges and the three resulting letters are independent. Call the resulting word the projected word. Every length-$m$ window count in it is divisible by $\ell$ by the vanishing sum in this basis. Thus its least period $t$ satisfies
+\[
+                     t\le N/\ell\le m,\qquad \ell\mid d=N/t           \tag{4}
+\]
+by the counting observation. Indeed the $t$ windows recur exactly $d$ times each.
+
+The merged pair cannot lie on one axis, since the other axis coordinate would then have period $t$ on the source. So the two are on different axes. For the next two pages denote the merged pair by $f,g$ before reduction, taking $f$ as the omitted basis letter. Denote the other two by $u,w$. In basis coordinates,
+\[
+                \bar f=\alpha\bar u+\beta\bar w+\lambda\bar g,
+               \qquad \alpha,\beta\equiv0,\quad\lambda\equiv1
+                                              \pmod{\ell}.            \tag{5}
+\]
+Here and below a bar on a letter denotes its normalized vector.
+
+\parttitle{lifting}{7. Lifting the multiplicity of the projected word}
+
+\noindent We prove the stronger statement
+\[
+                            \boxed{\ \ell^v\mid d .\ }                 \tag{6}
+\]
+Assume $l=\ord_\ell d<v$. Set $k=\lfloor d/2\rfloor$. Then
+\[
+                1\le l\le k,\qquad kt\le m .
+\]
+Indeed $d\ge2^l\ge2l$ and $kt\le N/2$. Work modulo $\ell^{l+1}$, and take $kt$ consecutive slots.
+
+\head{Expanding in the basis.} Reduce each occurrence of $f$ provisionally to $g$, keeping $u,w,g$ as distinct symbols. The starts of the source give $t$ different words $B_j$, one for each initial index $j$ modulo $t$. Each consists of $k$ copies of a length-$t$ rotation and occurs at $d$ starts. Those starts can differ in which $g$ slots actually contain $f$.
+
+For a prescribed word $C$ on $u,w,g$ of length $kt$, let $s_j(C)$ be its coefficient from these $d$ starts when (5) is expanded. In order to contribute, a start must have $C$ obtained from $B_j$ by changing some $g$ slots occupied by $f$ into $u$ or $w$. Each change supplies a factor $\alpha$ or $\beta$. Unchanged occurrences of $f$ supply $\lambda$. Thus more than $l$ changes give zero modulo $\ell^{l+1}$.
+
+\head{Distance between different rotations.} The number of differing slots between $B_j$ and $B_{j'}$ for $j\ne j'$ is at least $2k$. Distinct rotations have the same counts and therefore differ in at least two slots per period. Consequently, except in the equality case below, at most one $j$ can contribute to $C$ with at most $l$ changes. For this $j$ the congruence
+\[
+                       \sum_j s_j(C)\equiv0\pmod{\ell^{l+1}}           \tag{7}
+\]
+forces $s_j(C)\equiv0$ as well.
+
+If two rotations can contribute, $l=k$, each changes exactly $k$ slots and the two sets of changes are disjoint. The two rotations exchange a merged symbol and an unmerged symbol in one pair of residues modulo $t$, repeated $k$ times.
+
+\parttitle{endpoint}{8. Separating the equality case with one endpoint}
+
+\noindent Fix one of the contributing rotations $j$. Its $k$ changes from $B_j$ to $C$ must be the $k$ copies of a single residue $a$ modulo $t$, each from $g$ to the same symbol, say $u$. Indeed in each period the two differing slots swap $g$ with $u$, and only $g$ can be changed. The same reasoning applies to $w$.
+
+\head{An extra endpoint test.} If $u$ is on the $X$ axis, use $X/X(u)$ at the right endpoint. If on the $Y$ axis use $Y/Y(u)$ at the left. On $u$ the test is one, and it vanishes modulo $\ell$ on the other letters. To see this, the opposite axis gives zero. On the other letter of the same axis the value is $-b_u/b_e$ by (3), where $e$ is this other letter, one of $f,g$. This is divisible by $\ell$ by the merger. The required integrality holds.
+
+Translate the $kt$ slots of the comparison so the extra endpoint is in residue $a$, \emph{keeping the same $k$ changed sites}. More explicitly, if the first changed site is $s$, use the $kt$ slots from $s$ to $s+kt-1$ for the extra test on the right. For the extra test on the left use $s-t+1$ to $s+(k-1)t$. On this new interval prescribe the rotation of $B_j$ with these same $k$ changes.
+
+Every possible contributor requires at least $k$ changes. Any other rotation that can contribute with $k$ changes must have the symbol $u$ at residue $a$ already, by equality in the distance bound of page 8. Our chosen rotation has $g$ there. The extra endpoint therefore picks out all other possible contributors modulo $\ell^{k+1}$, since each coefficient already contains $k$ factors divisible by $\ell$. Subtract from the sum without that test. By the two congruences the contribution of the chosen rotation vanishes.
+
+This contribution agrees with the original $s_j(C)$ modulo $\ell^{k+1}$. Translation bijects the starts, the $k$ conditions on actual occurrences of $f$ are unchanged, and all other factors are $1$ modulo $\ell$. Thus in all cases every $s_j(C)$ vanishes modulo $\ell^{l+1}$. Summing over $C$ for one $j$ gives $d$, since every vector has coordinate sum one. This contradiction proves (6).
+
+\parttitle{use}{9. Choosing a prime without a merger}
+
+\head{A merger can involve only one particular pair.} For either of the two unmerged letters $e$ use a nonnegative affine test $\phi$ vanishing only at $e$, available by page 6. At every source start the number of $e$ letters in $t$ positions is the same, say $b$. Thus the polynomial
+\[
+                  \av_i\prod_{j=0}^{t-1}(z+\phi(W_{i+j}))
+\]
+has lowest nonzero degree $b$. This degree is the minimum number of $e$ letters in any such window, by nonnegativity. Since $t\le m$, the target polynomial agrees. The target frequency is therefore at least $b/t$, hence strictly greater than the source frequency by (3).
+
+Both unmerged letters have smaller frequency on the source. Thus the merged pair is exactly the pair of vertices with larger frequency there, independent of the prime. If every prime dividing $A=N/H$ led to a merger, all projected words would have the same least period $t$. By (6) we would have $A\mid N/t$, giving $t\mid H$. A nonconstant affine test constant on the merged pair would then contradict page 4.
+
+\head{Consequences.} On either source we can choose a prime dividing $A$ with no merger. Moreover if $A$ is a prime, a merger at that prime is impossible. When the source is the larger circle we can say more. A merger with $t<m$ is excluded by page 5. At $t=m$ we must have $P=2m$, since $m\ge2$ divides $P$. Then $d=2$ and (6) allows only $\ell=2$ with $\ord_2 M=1$.
+
+\head{The plan.} We first show on pages 11--13 that some circle uses all four letters. This deals with a possible loss of dimension upon reduction on a three-letter circle. We then take a circle using all four as source, choosing the larger one if possible. Its reduction at a prime without a merger still has affine dimension two, even when a triple has become collinear.
+
+\parttitle{counts}{10. Divisibility on a three-letter circle}
+
+\noindent Suppose the chosen source omits a letter $f$ and take a prime $\ell\mid A$ with no merger. Recall $G,b_j,v$ from page 7. We claim that all its letter counts are divisible by $\ell^v$.
+
+If $b_f$ is a unit modulo $\ell$, the source letters are independent modulo $\ell$ in the basis omitting $f$. By the vanishing sum on page 7, every length-$m$ window occurs a multiple of $\ell$ times. Thus the source word has a proper period by page 4, contradicting page 3.
+
+It follows that exactly the three coefficients of letters present are units modulo $\ell$, since two unit coefficients would give a merger. Label the pair on one axis $u,w$ and the sole letter on the other axis $g$. Divide the coordinate of the first of these axes by its nonzero value at $u$, giving a linear test $Z$. By (3) it has values
+\[
+           Z(u)=1,\quad Z(w)=-b_u/b_w,\quad Z(f)=Z(g)=0 .
+\]
+In particular its denominators are prime to $\ell$.
+
+All nonzero-lag autocorrelations on the source use lags $1,\ldots,m$ after reflection. Hence their unaveraged sums vanish modulo $\ell^v$ by (1), as does the sum of $Z$. The sum over all lags is the square of this last sum. Thus the lag-zero sum vanishes too. Applying this to (3), where the target counts are multiplied up to sign by $A$, yields
+\[
+            0\equiv\sum_j\delta_j Z(j)^2
+               =G\,b_u(b_u+b_w)/b_w \pmod{\ell^v}.
+\]
+Since $b_u+b_w\equiv-b_g\not\equiv0\bmod\ell$, we get $\ell^v\mid G$. Equation (3) gives the claim.
+
+\head{In particular.} If the larger circle omits a letter, each of its counts is divisible by $M$, except that we may have to use $M/2$ when $M\equiv2\bmod4$, by page 10. As $M\ge3$, the resulting divisor is always at least three. If the smaller circle omits a letter and $Q$ is prime, each of its counts is divisible by $Q$.
+
+\parttitle{thinning}{11. Two lists each omitting a letter}
+
+\noindent Suppose both lists have three letters. Take a nonzero affine test vanishing on the common two. It is nonzero on each exclusive letter, and these two values have the same sign by equality of means. Scale and order the lists so that the values on the exclusive letters are $1$ in the first, $\gamma$ in the second, with $0<\gamma\le1$. Use $N,T$ for the two lengths in this order, $a,b$ for the counts of their exclusive letters. Then
+\[
+                                a/N=\gamma b/T .                    \tag{8}
+\]
+If $\gamma=1$ the common binary window law gives a period dividing $H$ as on page 6, impossible. Thus $\gamma<1$.
+
+The binary length-$m$ window law of the first list is obtained by independently retaining each exclusive symbol in a window of the second with probability $\gamma$ and reading all other positions as zero. Indeed (1) gives the same expectation of the product on every subset of the slots, and these products determine the binary law.
+
+There is a zero window on the first list, and the set of its windows is closed under deleting any ones. The second list has at most $a$ ones in every such window, since they can all be retained. Consequently
+\[
+                               b\le aT/m .                           \tag{9}
+\]
+On the first circle all $a$ ones are confined to an arc of span at most $N-m-1\le m$, measuring the number of steps from the first one to the last.
+
+\head{A bound on $a$.} If the span is at most $m-1$, the ordered pair at the two extremes, when present, is the only pair at that forward distance since the arc is shorter than half the circle. A window showing both could not allow deletion of an interior one. Thus $a\le2$.
+
+If the span is $m$, we have $N=2m+1$. Here $a\le3$. Indeed, with at least four ones take the largest forward distance less than $m$ between two ones. Every such pair goes from the first to the next-to-last or from the second to the last. All these pairs have exactly $a-3>0$ interior ones. Deleting one in a window showing such a pair is impossible.
+
+\parttitle{arithmetic}{12. Finishing the two omissions}
+
+\head{If $N=P$.} By page 11 we have $a\ge3$. Hence $a=3$, $P=2m+1$, and $M=3$ since $P$ is odd and $M\mid a$. This gives $Q=2$. In particular $H\ge3$ as it is odd and $P\ge5$, so $m\ge4$. By (8), (9) and page 11,
+\[
+                       2<b\le4+2/m,\qquad 2\mid b .
+\]
+Thus $b=4$. There is a positive ordered pair count $u$ of ones in the first word at some lag $1\le j<m$, using an interior one on the arc of span $m$. Let $w$ be the corresponding count in the second word. The pair comparison and (8) give
+\[
+                    u=\frac{a^2T}{b^2N}\,w=\frac38 w .
+\]
+This is impossible for integers $u>0,\ 0\le w\le4$.
+
+\head{If $N=R$.} Then $a\le2$ while $b\ge3$ by page 11. As $P/m\le2+1/m$, (9) implies $a=2$ and $b\le4$. For $m=2$ use also that the larger list of length at most five has at least two other letters.
+
+The divisibility on the larger circle leaves just the following possibilities.
+\[
+ \begin{array}{c|c|c|c}
+  M & b & Q & \text{divisor of }a\\ \hline
+  3 & 3 & 2 & 2\\
+  4 & 4 & 3 & 3\\
+  6 & 3 & 5 & 5
+ \end{array}
+\]
+Indeed $Q$ lies strictly between $M/2$ and $M$ and is coprime to $M$. In each case it is prime, so page 11 gives the last column. Only the first row can have $a=2$. But then (8) gives $\gamma=1$.
+
+We can therefore choose a source using all four letters. As on page 10 take the larger one when possible. In particular, if the target is the larger circle, it omits a letter and every one of its positive counts is at least three.
+
+\parttitle{ranks}{13. Ranks over the prime field}
+
+\noindent Choose a prime without a merger on our full source, as on page 10. Use $N$ for its length and $T$ for the other length. Over $\FF_\ell$ we have a primitive word of four distinct normalized letters of rank three. The unaveraged tensor sum vanishes through length $m$.
+
+At length $j$ let $r_j$ be the rank of the $N$ start tensors. Write $b_j^*$ for the number of connected parts, splitting the list into sublists whose spans are in direct sum until no part splits further. Such parts are unique since a connected sublist must lie in a single part in every direct splitting. The vanishing sum holds separately on each part, so
+\[
+                          r_j+b_j^*\le N\qquad(0\le j\le m).          \tag{10}
+\]
+At each step the partition refines both the preceding partition and its shift since appending or prepending letters preserves a direct splitting.
+
+\head{Strict increase.} The space of functions of the start obtained by linear tensor tests has dimension $r_j$. These spaces increase by normalization. A plateau would persist since the next space is spanned by products of first-slot tests with shifts of the current space. Eventually every start can be isolated. For each rival use a fresh full period and in one differing slot apply a test killing the rival and retaining the desired letter. Thus ranks increase strictly through length $m$ by (10).
+
+\head{Connected tensor bound.} We use the Lovitz--Petrov bound as proved over a field on page 4 of \emph{Stationary identification by residue blocks}. A connected list of product tensors has rank at least one plus the sum of the individual factor ranks minus one per slot.
+
+\head{Why another step is needed.} In the argument of \emph{Four conditional laws on a plane}, pages 9--10, the full tensors have length $m+1$. Here we have only $m$ complete slots. In the extreme case $N=2m+1$ we will need the next observation about a single rank increment.
+
+\parttitle{increment}{14. A connected rank increment}
+
+\noindent Suppose two consecutive tensor lists at lengths $j,j+1$ are both connected. Then
+\[
+                                   r_{j+1}\ge r_j+2 .                 \tag{11}
+\]
+To see this use the spaces $A,B$ of functions of the start at these lengths. Let $x,y$ be two tests on the appended slot independent together with the constant test, possible by full rank over the field. Pointwise multiplication gives
+\[
+                                  B=A+xA+yA .
+\]
+
+No nonconstant scalar function $w$ can preserve $A$ or $B$ under multiplication. Otherwise the indicators of the distinct level sets of $w$, obtained by polynomial interpolation, would also preserve that space. It would split into the subspaces supported on the individual levels. Since the space is the row space of the tensor columns, this gives additivity of the ranks of the corresponding sublists and a direct splitting. Each level has positive rank by normalization.
+
+Suppose instead that $\dim B=\dim A+1$. Choose $z$ in $B$ outside $A$. For $f\in A$ write
+\[
+                   xf\equiv\phi(f)z,\qquad yf\equiv\psi(f)z
+                                                      \pmod A .
+\]
+The two linear forms on $A$ must be independent, for a dependence gives a nonconstant combination of $x,y$ preserving $A$.
+
+Take $f$ with $\phi(f)=1$ and $\psi(f)=0$. Then $yf\in A$, so $yxf=xyf\in B$. As $xf-z\in A$, it follows that $yz\in B$. Exchanging $x,y$ gives $xz\in B$. Thus $B$ is preserved by $x$ and $y$, again impossible. This proves (11).
+
+\head{The last unchanged partition.} Since $r_0=b_0^*=1$ and $r_1=3$, (10) excludes strict increase of $b_j^*$ at every step through $m$. Let $k<m$ be last with $b_k^*=b_{k+1}^*$. By refinement the partition at $k$ is invariant under shift, so the parts are residue classes modulo $h=b_k^*$ with $h\mid N$. Indeed the shift acts transitively on the parts.
+
+\parttitle{class}{15. Only one class can vary}
+
+\noindent For each class $j$ modulo $h$ let $e_j$ be the affine dimension of its letters over the prime field. Set $D=\sum e_j$. By the connected tensor bound on each class of starts at length $k$, and then strict rank increase,
+\[
+                 r_m\ge r_k+m-k\ge h+kD+m-k .
+\]
+Since $b_m^*\ge h+m-k-1$, equation (10) gives
+\[
+                            N\ge2h+2m-1+k(D-2).                      \tag{12}
+\]
+If $D\ge2$, then $h=1$ and $N=2m+1$ with equality throughout. But both lists at $k,k+1$ are then connected, and (11) contradicts $r_{k+1}=r_k+1$.
+
+We have $D=1$, since $D=0$ contradicts primitivity and the parts have at least two starts each by their vanishing sums. As the whole alphabet has affine dimension two, $h\ge2$. Thus exactly one class varies, and it has at most three letters. All fixed classes are fixed over the reals as well, since there was no merger.
+
+\head{Size of the varying class.} Write $n=N/h$. The length-$m$ tensor sum vanishes separately on the varying class of starts by refinement. Select the slots spaced by $h$ starting at the first. This gives the vanishing sum over the class for windows of length
+\[
+                     K=\lfloor(m-1)/h\rfloor+1
+                            \ \ge\ \lfloor n/2\rfloor .              \tag{13}
+\]
+If the class used only two letters, their independence would give counts of all such windows divisible by $\ell$. The class would have a proper period by page 4, shortening the original word. Hence the class uses three distinct letters.
+
+Also $n\ge4$. If $n=3$, then $m\ge\lfloor3h/2\rfloor\ge h+1$, so $K\ge2$. For three distinct normalized vectors the cyclic sum of their three consecutive two-slot tensors cannot vanish. Kill one first factor by a test retaining both others, possible since the class has rank two. The two remaining second factors are independent. This proves the assertion.
+
+\parttitle{transfer}{16. From one list to the other}
+
+\noindent Return to the original real letters. Rotate the source to put the varying class at zero. In all other classes write
+\[
+                           W_i=a_{i\bmod h}\quad(h\nmid i).
+\]
+Set $s=m-1$. Since $N\ge4h$ we have $2s\ge4h-2\ge3h-1$. In particular $s\ge h$. Use the separating scalar coordinate $z$ on page 6. For $h-s\le v\le s$ with $h\nmid v$, the polynomial
+\[
+                 \big(z(W_i)-z(W_{i+h})\big)
+                     \big(z(W_{i+v})-z(a_{v\bmod h})\big)
+\]
+vanishes identically. The slots fit in a length-$m$ window. By the transfer rule it vanishes on the target as well. Call a target start $i$ a change if $W'_i\ne W'_{i+h}$. A change exists by primitivity. At every change we have
+\[
+                  W'_{i+v}=a_{v\bmod h}\qquad
+                         (h-s\le v\le s,\quad h\nmid v).              \tag{14}
+\]
+
+\head{Gaps.} Let $u$ be the gap from $i$ to the next change, taken as $T$ for a single change. From the first $h-1$ offsets in (14), stepping forward by $h$ at unchanged positions gives
+\[
+                     W'_{i+v}=a_{v\bmod h}
+                            \quad (1\le v\le u,\ h\nmid v).           \tag{15}
+\]
+For every such gap,
+\[
+                      a_j=a_{j+u}\quad (j,j+u\ne0\bmod h).           \tag{16}
+\]
+Indeed if $u\ge h$, propagation extends through offset $u+h-1$ since each last step starts strictly below $u$. Compare at offsets $u+j$ for $1\le j<h$ using (14) at the next change. If $u<h$, the intervals in (14) at the two changes overlap on $2s-h-u+1$ integers. This is at least $h$ by $2s\ge3h-1$. Comparison in the overlap proves (16).
+
+\parttitle{shorten}{17. A common divisor shortens both lists}
+
+\noindent Suppose some $t\ge2$ dividing both lengths gives, after alignment, identical fixed letters in all classes other than zero modulo $t$. Then (1) holds on the two shorter lists in class zero with lengths $P/t,R/t$ and
+\[
+                               m'=\lfloor P/(2t)\rfloor .
+\]
+Indeed read at spacing $t$ through lag $m't\le m$. The same endpoint restrictions are available. Each starting class has weight $1/t$, and the contributions of the fixed classes cancel. The two second-moment differences on the shorter lists are $tD_X,tD_Y$.
+
+Since $R/t>P/(2t)$ we have $R/t\ge m'+1$. Equality is impossible. Take the coordinate of negative signed square and its first $m'+1$ shifts on the shorter centered lists, as on page 3. They are orthogonal with negative square while the negative index is only $R/t-1$. Thus the shorter comparison satisfies all hypotheses of Theorem 1, contradicting minimality.
+
+\head{When the fixed letters are not all equal.} Put $t$ equal to the gcd of $h$ and all the gaps on page 17. In particular $t\mid T$. If $t<h$, we may fill $a_0$ to make the whole fixed pattern $t$-periodic. In fact, for each nonzero gap residue $d$, (16) makes the elements of the subgroup it generates other than zero have the same letter. Removing zero from the cycle of steps by $d$ leaves a connected path. Fill zero with that letter. This makes the pattern invariant by $d$.
+
+All such residues require the same filling. For $d,d'$ with zero sum this follows in their common subgroup. Otherwise (16) relates both $a_d$ and $a_{d'}$ to $a_{d+d'}$. This proves the claim about $t$ and gives $t\ge2$, since the fixed pattern is nonconstant.
+
+Rotate the target to place a change at zero. Every change is now at a multiple of $t$. Equation (15) supplies identical fixed letters off class zero modulo $t$ in both words. This holds also if $t=h$ without filling anything. We have the prohibited shortening.
+
+\parttitle{background}{18. A constant background}
+
+\noindent Suppose $a_1=\cdots=a_{h-1}=a$. Mark positions different from $a$ in each list. On the source these are exactly the multiples of $h$, since all four letters occur and only three occur in the varying class.
+
+Center the plane at $a$. Using the two neighbors of $a$ in the quadrilateral as directions of a basis, the three marked letters have vectors $(1,0),(0,1)$ and $(b,c)$ with $b,c>0$ by convexity. Their coordinate sum is a positive test on marks and zero on $a$. Thus on the target
+\[
+ \text{two marks at forward distance }j\text{ exist}
+             \quad\Longleftrightarrow\quad h\mid j,\qquad 1\le j<m . \tag{17}
+\]
+Moreover there is a start with marks at all $K$ positions of (13), spaced by $h$, by applying the same test throughout. Take two of these marks as positions $0,h$.
+
+\head{If $h\mid T$.} All marks are in the same class modulo $h$. For each mark its shorter distance to at least one of $0,h$ is at most $m-1$. Indeed the only larger possible shorter distance is $m$, which has a single antipode at even length $2m$ and two adjacent ones at length $2m+1$. Our two reference points are not adjacent. Thus (17) gives the assertion, and page 18 shortens the comparison.
+
+\head{If $h\nmid T$ and $T\le2m$.} At $T=2m$ no mark can be at $m$, since its distance $m-h$ to $h$ would then give $h\mid m$. For a tie in shorter distance at any smaller even $T$, (17) would directly imply $h\mid T$.
+
+Take representatives of the marks in $(-T/2,T/2)$. They are multiples of $h$ by (17). Any difference of size at least $T/2$ would give a complementary distance also divisible by $h$, impossible. Thus all marks are in an interval of span at most $m-1$. They form exactly the one progression of $K$ terms already found. Indeed they can have no more terms, and a forward step of $h$ between representatives must be an actual step by $h$ since $h\nmid T$.
+
+\parttitle{last}{19. One or two possible starts}
+
+\head{One progression.} In the case just obtained use (1) on the $K$ marked slots at spacing $h$, taking centered vectors as on page 19. The target has a single contributing start. On the source all $n=N/h$ marked starts contribute. All coordinates are nonnegative. At any prescribed slot take either coordinate, and at all other slots take the sum of the two coordinates. Each average is positive on the source as every marked letter occurs at the prescribed slot. Thus on the target each of the $K$ marks must have both coordinates positive. Only one marked letter is possible, contradicting the presence of at least three letters there.
+
+\head{The odd endpoint.} It remains to consider $h\nmid T$ and $T=2m+1$. The target is now the larger list and must omit a letter by the choice of source. By page 13 it has at least six marks, since at least two distinct marked letters occur with counts at least three each.
+
+Use representatives in $[-m+1,m+1]$. All marks are multiples of $h$. For the last two possible positions $m,m+1$, use their distances to $h$ in (17). The span of the marks is at most $m+1$, since any larger difference would have a complementary distance at most $m-1$ and give $h\mid T$. As $h\ge2$, the marks have at most $K+1$ possible positions. Hence $K\ge5$. In particular there are at most two starts having marks at both offsets $0,(K-1)h$, again since the difference between representatives cannot wrap by $T$.
+
+\head{Two interior slots.} Use $z$ from page 6 centered at $a$. Multiply any polynomial of degree at most one in each of $z_{i+h},z_{i+2h}$ by $z_i z_{i+(K-1)h}$. If the polynomial is zero at the at most two target starts just found, this product vanishes on the target and hence on the source by the transfer rule. Each marked source start has both end factors nonzero.
+
+It follows that the space of two-slot tests on those interior scalar values at marked source starts has rank at most two. But the class uses three distinct scalar values. Its rank is two at one slot and increases at the next by the strict increase argument of page 14, since eventual rank is at least three. This contradiction completes the proof. \hfill$\square$
+
+\parttitle{scope}{20. Scope and checks}
+
+\head{What is identified.} Theorem 1 identifies the four frequencies at arbitrary real positions on the two axes, with the origin excluded. It uses the incomplete endpoint comparison (1). In particular it does not require the predecessor condition obtained for the network problem in \emph{Five laws in two varying positions}.
+
+For the stationary durations on page 2, equality of all conditional law frequencies implies equality of affinities by \emph{The period of a current}, pages 4--6. In the present comparison Theorem 2 instead excludes an entire case with unequal frequencies. In particular, if the discrepancies are confined to one affine line, their first \emph{and second} moments must agree. It remains possible in the proof that higher moments differ when the second moments already agree. Other unresolved cases include a single varying plane, more general configurations of two distinct lines and multiple landings in one residue.
+
+\head{Relation to the four-letter argument.} If the full product in (1) were known without the endpoint restriction, the noncollinear case of \emph{Four conditional laws on a plane} would apply immediately. Here the missing endpoint combination prevents a direct comparison at one lag and shortens the full tensor used for the rank bounds. Pages 4--5 address the former problem. The prime-power argument on pages 7--10, the connected increment on page 15 and the extra interior test on page 20 handle consequences of the shorter tensor.
+
+\head{Companion checks.} The script \texttt{check\_paired\_axes.py} exercises the prime-power separation of rotations, including the endpoint translations, and finite cases of the counting and rank arguments. The supplement \texttt{PairedAxes.lean} verifies selected algebraic, metric and integer implications. Both files state their scope. The general proof, including the network interpretation, is in this note.
+
+\review
+\end{document}

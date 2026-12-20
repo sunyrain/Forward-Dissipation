@@ -1,0 +1,376 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Independent durations on selected turns},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Independent durations on selected turns\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.27}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\la}{\lambda}
+\pdfbookmark[0]{Independent durations on selected turns}{title}
+\noindent{\color{navy}\LARGE\bfseries Independent durations on selected turns\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries How long can a stationary record conceal an error in the renewal affinity?\par}
+\medskip
+
+\noindent In the single-affinity model of page 2, let $H(s)$ be the transform of one duration in stationarity by record index. Write $A_{\rm ren}=\log\widehat H(0)$ for the affinity inferred under the assumption of a single renewal phase. The hat denotes continuation around the first negative spectral edge. The true affinity $A$ always satisfies $A\le A_{\rm ren}$.
+
+\head{Theorem 1.} Fix a period $p$ and a nonempty finite set $S$ of turn indices. Pairwise independence there implies $A=A_{\rm ren}$ for every model of period $p$ exactly when
+\[
+\boxed{\begin{gathered}
+    \text{two distinct members of }S\text{ coincide modulo }p,\\
+    \text{or}\qquad S-S=\mathbb Z/p\mathbb Z\quad\text{after reduction}.
+\end{gathered}}                                                       \tag{1}
+\]
+If the condition fails, even \emph{joint} independence on $S$ is insufficient.
+
+\head{Theorem 2.} With at most $q\ge2$ landings the shortest sufficient consecutive window for this implication has length $\lfloor q/2\rfloor+1$. This is sharp with a single landing per residue and even with a known period $q$.
+
+More precisely, for every $p\ge2$, $r\ge1$ there are finite networks of the prescribed periods $p,r$ with exactly $p,r$ landings. In the first, the first $\lfloor p/2\rfloor$ durations are independent and identically distributed. In the second, the entire stationary sequence has this same law of independent draws. Yet
+\[
+                   A^{(2)}-A^{(1)}=\frac1p\log\frac{441}{440}>0.
+\]
+The next turn already distinguishes the models by the variance of the total time. Each conditional one-turn law in both networks lies on one affine line of measures. At most $15p$ and $6r$ phases are needed, respectively.
+
+
+\parttitle{upper}{1. Why coverage of the lags suffices}
+
+\noindent Consider a finite irreducible continuous-time jump process. Every channel has a reverse of opposite count, with counts in $\{-1,0,1\}$. Some closed walk has positive count. The log ratio of forward to reverse rates summed along any closed walk is its count times the same affinity $A>0$. The period $p$ is the positive gcd of closed-walk counts.
+
+A turn is the time to reach the next integer record of the count. Keep the actual landing, starting initially in stationarity by record index. The landing states are targets of positive channels. Each phase has a count residue modulo $p$, and a record advances it by one. In particular $p\le q$ if there are at most $q$ landings.
+
+\head{Two selected arguments.} By \emph{The period of a current}, pp.\ 4--6, a continued evaluation at zero of a one-turn transform matrix sends the conditional stationary row in residue $i$ to $x_i$ times the next conditional row. The ordinary evaluation at zero does this with multiplier one. The labels satisfy
+\[
+       x_i>1,\quad \bar x=\frac1p\sum_i x_i=\widehat H(0),\quad
+                              A=\frac1p\sum_i\log x_i .               \tag{2}
+\]
+The continuation travels from zero along the real axis, circles the first negative spectral edge locally once, and returns. Jensen's inequality gives $A\le A_{\rm ren}$ with equality exactly for constant labels.
+
+For turns at two distinct indices with difference $h$, continue both arguments to this second value at zero. Using the ordinary multiplier one at all intervening positions gives $p^{-1}\sum_i x_i x_{i+h}$. Independence gives $\bar x^2$ instead, so
+\[
+             C_h=\frac1p\sum_i (x_i-\bar x)(x_{i+h}-\bar x)=0 .        \tag{3}
+\]
+These correlations have period $p$, satisfy $C_h=C_{-h}$ and sum to zero over a period. If (1) holds, either $C_0=0$ directly or every nonzero residue has zero correlation, again giving $C_0=0$. Thus the labels are constant. For $p=1$ even a single observed turn satisfies (1). This proves sufficiency, including mixed landings. It suffices even to assume (3) at the indicated lags.
+
+
+\parttitle{words}{2. A pair of separated alterations}
+
+\noindent Put $b=11/10$, $c=b+1$. For $s\ge0$ define
+\[
+ T=s+c+1+\frac{(b-1)s}{s+1},\qquad
+                      x+c/x=T,\qquad 0<x\le1 .
+\]
+The notation $x=x(s)$ here is separate from the labels in (2). Write
+\[
+ \begin{aligned}
+           B&=x^3,\qquad D=\frac{(b-1)x^2(1-x)}{s+b},\\
+           F&=B-D=\frac{x^2((s+2b-1)x-b+1)}{s+b},\\
+           G&=B+D=\frac{x^2((s+1)x+b-1)}{s+b}.
+ \end{aligned}                                                        \tag{4}
+\]
+These are one at zero. For $s>0$ we have $0<F<B<G<1$. Indeed $1/x<T/c<(s+2c)/c$ gives $D/B<1$, and the last expression for $G$ is less than $x^2$.
+
+\head{Network claim.} In a period of $p\ge2$ turns put $F$ at position zero and $G$ at any other position $h$, using $B$ at every remaining position. These transforms, in the displayed cyclic order, are realized by a finite network with one landing per residue and at most $15p$ phases. Its affinity is
+\[
+             A^{(1)}=\frac1p\log\left((2c^2)(2bc^2)(c^3)^{p-2}\right).
+                                                                         \tag{5}
+\]
+The construction on pages 5--11 will prove the claim. Durations are independent conditional on the initial landing since each successive landing is determined.
+
+\head{The comparison model.} Use a periodic line of $3r$ terminals with rates $c,1$ across each forward and reverse bond. Attach one leaf per terminal with outgoing and return rates $b-1,1$. Count arrival across every third forward bond and negate on its reverse. Eliminating a leaf and conditioning on the first jump gives $T x=c+x^2$ for the transform of a one-terminal advance. The smaller root is selected by boundedness. Each turn has transform $B$ independently of all previous ones. The period is $r$, the landing count is $r$, and $A^{(2)}=3\log c$. Thus $A^{(2)}-A^{(1)}=p^{-1}\log(c^2/(4b))$ as stated.
+
+
+\parttitle{collision}{3. The exact laws of the selected durations}
+
+\noindent Suppose (1) fails and choose a nonzero residue $h$ missing from $S-S$. Use the network claim for this $h$. For any initial position, the slots in $S$ visit distinct residues and cannot visit both $F$ and $G$. At separate arguments $s_j$, expand the conditional joint transform about the product of the $B(s_j)$. There is at most one nonzero correction. For any fixed $j$ the two possible corrections
+\[
+               \pm D(s_j)\prod_{k\in S\setminus\{j\}} B(s_k)
+\]
+occur with the same probability $1/p$ each under the uniform initial residue. Hence the unconditional joint transform is $\prod_{j\in S}B(s_j)$. In particular the one-turn law is the same as that of the comparison model, so $A_{\rm ren}=A^{(2)}>A^{(1)}$. This proves necessity in Theorem 1 subject to the claim.
+
+\head{Consecutive positions.} For $m=\lfloor p/2\rfloor$ choose $h=m$. The first $m$ turns have the product law. Through $m+1$ turns the two alterations occur together at the endpoints in exactly $\nu$ starts, where $\nu=2$ for even $p$ and $\nu=1$ for odd $p$. At a common argument the transform of the total time is
+\[
+                      B^{m+1}-\frac{\nu}{p} D^2 B^{m-1}.              \tag{6}
+\]
+Differentiating (4) gives $x'(0)=-1$ and $D'(0)=1/11$. Thus the variance of this total in the first model is \emph{smaller} by $2\nu/(121p)$. Equivalently the covariance at lag $m$ is $-\nu/(121p)$.
+
+With a landing bound $q$, using $p=q$ proves the lower bound. Consecutive positions of length $\lfloor q/2\rfloor+1$ include all lags up to $\lfloor p/2\rfloor$ for every $p\le q$. Equation (3) and reflection give the upper bound in Theorem 2.
+
+\head{Scope.} The construction also gives a lower bound for comparing two arbitrary stationary laws, even for prescribed periods $p\ge r$ and with one landing per residue. The upper bound here tests the renewal affinity when independence is observed. The shortest general window for arbitrary dependent laws remains open.
+
+
+\parttitle{responses}{4. Four types of link suffice}
+
+\noindent To realize (4), use two types of terminals, labelled 0 and 1. A link is a finite network between neighboring terminals, meeting other links only at terminals. The four permitted links are as follows.
+\begin{center}
+\begin{tabular}{@{}cclc@{}}
+Link $a$ & Start $\to$ end & Passage transform $\phi_a$ & Route ratio $\rho_a$\\
+\midrule
+$F$   & $0\to1$ & $F$ & $2c^2$\\
+$G$   & $1\to0$ & $G$ & $2bc^2$\\
+$B_0$ & $0\to0$ & $B$ & $c^3$\\
+$B_1$ & $1\to1$ & $B$ & $c^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the required word take
+\[
+                   F\, B_1^{h-1}\,G\,B_0^{p-h-1}
+\]
+around a cycle. Count $+1$ upon entering the right terminal from the connecting path of any link and $-1$ on the reverse. The degrees of the vertices are unrestricted. The route ratio is the product of forward to reverse rate ratios along any path across that link without backtracking.
+
+\head{A compatibility issue.} We adapt the two-turn example of \emph{Two landings can hide the affinity of a stationary turn} by multiplying its three transforms by $x$. A passage across one link includes excursions into earlier links. Merely inserting an isolated network for $B$ between copies of $F,G$ would not justify (4). We realize each link with a prescribed response at both of its terminals. This will work at all eight admissible junctions.
+
+\head{Notation.} Put
+\[
+      H_0=s+1,\quad W=s+b,\quad J=s+123/125,\qquad
+                w_0=\frac{H_0^2}{WJ},\quad w_1=\frac{H_0}{J}.
+\]
+We have $T=N/H_0$ with $N=s^2+2cs+c+1$. In the equation $x^2-Tx+c=0$ a prime on $x$ in the next two sections denotes the other root $x'=T-x$. A prime on a link expression likewise replaces $x$ by $x'$.
+
+
+\parttitle{compatibility}{5. The boundary equations}
+
+\noindent Write $\phi_a=u_a+d_a x$ by reducing (4) modulo $x^2-Tx+c$. For $B_0,B_1$ use the same coefficients, indexed by $B$. They are
+\[
+\begin{array}{c|cc}
+a&u_a&d_a\\
+\midrule
+F&-c((s+2b-1)T-b+1)/W&P_F/(500H_0^2W)\\
+G&-c(N+b-1)/W&P_G/(50W)\\
+B&-cT&P_B/(100H_0^2).
+\end{array}                                                         \tag{7}
+\]
+Here
+\begin{align*}
+ P_F&=500s^5+4800s^4+15860s^3+23704s^2+16494s+4351,\\
+ P_G&=50s^3+370s^2+722s+391,\\
+ P_B&=100s^4+840s^3+2174s^2+2184s+751 .
+\end{align*}
+Indeed $x^3=(T^2-c)x-cT$. For a link $a:i\to j$, substitution gives
+\[
+ \phi_a\phi_a'=u_a^2+T u_a d_a+c d_a^2
+                       =\rho_a\, w_j/w_i .                            \tag{8}
+\]
+Define the rational functions
+\[
+ M_a=\frac{u_a}{d_a}+\frac T2,\qquad
+ U_a=\frac{\rho_a w_j}{d_a},\qquad
+                   R_a=\frac{U_a}{\sqrt{\rho_a}}.
+\]
+Our target forward and reverse transfer coefficients are $U_a,U_a/\rho_a$. The contributions to the two diagonal coefficients, splitting the linear term $s$ in half, are $w_iM_a,w_jM_a$.
+
+For adjacent links $a:i\to j$ and $k:j\to l$ put $A=w_j(M_a+M_k)$. With value one at the middle terminal the required discounted equation is
+\[
+              A=(U_a/\rho_a)\phi_a+U_k/\phi_k .                        \tag{9}
+\]
+This holds since the two terms are $w_j\phi_a/d_a$ and $w_j\phi_k'/d_k$ by (8). The terms in $x-T/2$ cancel. Thus all neighboring pairs are compatible if we can realize the four prescribed responses.
+
+
+\parttitle{criterion}{6. A realization rule for real poles}
+
+\noindent We give a sufficient rule and then verify it for (7). Each $R_a$ vanishes as $O(s^{-2})$ at infinity, and the two diagonal contributions are $s/2+O(1)$. At a simple pole $-\la$ of the combined list, with $\la>0$, use
+\[
+        v_\la=\res_{-\la} R_a,\quad
+        l_\la=-\res_{-\la} w_i M_a,\quad
+        r_\la=-\res_{-\la} w_j M_a .
+\]
+Use zero for removable poles. The rule requires all finite poles real, simple and negative, and
+\[
+      l_\la,r_\la\ge0,\qquad l_\la r_\la\ge v_\la^2,\qquad
+                         \sum_{\mu\le\la}v_\mu\ge0 .                 \tag{10}
+\]
+The final sum of all $v_\la$ is zero by decay at infinity.
+
+\head{Allocate the residues.} Match each negative weight to still available positive weights at smaller $\la$, splitting either side as needed. The last inequality guarantees enough weight. This uses at most $n-1$ matches when $n\ge2$ weights are nonzero, since each match exhausts at least one of the remaining weights and the last match exhausts two.
+
+For $v_\la\ne0$ take $t_\la=\sqrt{l_\la/r_\la}$. A matched amount $v>0$ at $\la$ uses diagonal residues $v t_\la,v/t_\la$. The middle inequality pays for their sums $|v_\la|t_\la,|v_\la|/t_\la$ at the two ends.
+
+\head{One path for each match.} Match $v$ at $\la$ to $-v$ at $\mu>\la$. Set $t=t_\la$, $r=t_\mu$ and
+\[
+ O=\frac1{\sqrt{t+r}}
+ \begin{pmatrix}\sqrt t&-\sqrt r\\ \sqrt r&\sqrt t\end{pmatrix},
+ \qquad M=O\diag(\la,\mu)O^\tr ,
+\]
+\[
+            P=\binom{\sqrt{v(t+r)}}0,\qquad
+            Q=\binom0{\sqrt{v(1/t+1/r)}} .
+\]
+The two interior vertices on this path will have exit rates $M_{11},M_{22}$. The off-diagonal entry $M_{12}=(\la-\mu)\sqrt{tr}/(t+r)$ is negative.
+
+
+\parttitle{rates}{7. From each match to positive rates}
+
+\noindent Use local weights $1,\sqrt{\rho_a}$ at the left and right terminals and the weights
+\[
+                     y=M^{-1}(P+\sqrt{\rho_a}Q)
+\]
+at the two interior vertices. Both are strictly positive since $M$ is positive definite with negative off-diagonal entries. Put symmetric couplings $P_1,-M_{12},Q_2$ on the three successive bonds. The rate from a vertex to its neighbor is the coupling times the neighbor's weight divided by its own. Only these local weights are used in making this path.
+
+The two interior exit rates are as claimed by the equation for $y$. The ratios along the path telescope to $\rho_a$. Eliminate the two interior vertices in the discounted backward equations. In variables multiplied by their weights the interior equations have matrix $sI+M$ and right side $P L+\sqrt{\rho_a}Q R$ for terminal values $L,R$. Consequently the matrix
+\[
+   \begin{pmatrix}P^\tr\\Q^\tr\end{pmatrix}
+                     (sI+M)^{-1}\begin{pmatrix}P&Q\end{pmatrix}
+\]
+gives the two terms to be subtracted from the terminal diagonals. Its off-diagonal entry contributes to the forward and reverse coefficients after multiplication by $\sqrt{\rho_a}$ and $1/\sqrt{\rho_a}$ respectively.
+
+The diagonal entries have residues $vt,v/t$ at $-\la$ and $vr,v/r$ at $-\mu$. The off-diagonal entry is
+\[
+                           \frac{v}{s+\la}-\frac{v}{s+\mu}
+\]
+by the formula for $O$. Each unused diagonal residue $z>0$ at $-\la$ is supplied by one leaf, with rates $z/\la,\la$ out and back. Leaf jumps carry zero count.
+
+Thus (10) realizes all rational transfer coefficients since their residues and limits agree. The terminal diagonals agree up to constants, by their leading terms and residues. At $s=0$ the constant value one solves the actual equations by conservation of probability. It solves (9) too, since all three laws are one there. This fixes the constants of the combined diagonals, completing the realization rule.
+
+
+\parttitle{certificate}{8. A finite certificate for the four links}
+
+\noindent Every denominator in the rule divides $P_F P_G P_B J W$ after cancellation and rescaling by constants. This follows from (7), using $M_a=T/2+u_a/d_a$ and $H_0\mid WJw_i$ for both terminal types. The table shows $\la>0$ with pole $-\la$. An entry with a star is the lower endpoint of an interval of width $10^{-12}$. Unstarred values are exact. The four right columns enclose $10^5v_\la$ to within one unit for the respective links. Zeros are exact.
+
+\begin{center}\small
+\begin{tabular}{@{}clrrrr@{}}
+Factor & $\la$ & $F$ & $G$ & $B_0$ & $B_1$\\
+\midrule
+$P_F$&$0.863291866054^*$&11871&0&0&0\\
+$P_B$&$0.884566050954^*$&0&0&7680&14333\\
+$P_G$&$0.925957562435^*$&0&8894&0&0\\
+$P_F$&$0.971229133034^*$&$-1048$&0&0&0\\
+$P_B$&$0.972799023838^*$&0&0&$-400$&$-1873$\\
+$J$&$0.984$&159&$-451$&47&344\\
+$W$&$1.1$&0&0&$-3493$&0\\
+$P_F$&$1.148777407467^*$&$-2075$&0&0&0\\
+$P_G$&$1.811189908479^*$&0&98156&0&0\\
+$P_B$&$1.866296274426^*$&0&0&102846&90974\\
+$P_F$&$1.926073399651^*$&94845&0&0&0\\
+$P_G$&$4.662852529084^*$&0&$-106598$&0&0\\
+$P_B$&$4.676338650780^*$&0&0&$-106679$&$-103777$\\
+$P_F$&$4.690628193791^*$&$-103753$&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The signs of each polynomial evaluated at the negatives of the two indicated endpoints are opposite. The 12 intervals are disjoint and account for every root by degree. For each link use $R_a=\sqrt{\rho_a}\,w_j/d_a$. At a pole divide its rational numerator by the derivative of its reduced denominator, evaluated at $-\la$, and multiply by $\sqrt{\rho_a}$. Bounds for each monomial use the endpoints. Consecutive integers enclose $10^{20}\sqrt{\rho_a}$ by squaring.
+
+Every proper prefix after ignoring zero entries has strictly positive sum even at the lower ends of the enclosures. For the final sum use the exact zero from page 7. This proves the last inequality in (10).
+
+
+\parttitle{budgets}{9. The diagonal residues}
+
+\noindent Equation (8) gives the identity
+\[
+        (w_i M_a)(w_j M_a)-R_a^2
+                         =\frac14 w_i w_j (T^2-4c).                 \tag{11}
+\]
+We check the two remaining conditions in (10).
+
+\head{Roots of the three polynomials.} At each starred entry the right side in (11) is regular. Thus $l_\la r_\la=v_\la^2$ by taking the double-pole coefficient. Only the indicated polynomial's link or links contribute. At such a root of $d_a$, the residue of $w_j M_a$ is
+\[
+                       \frac{u_a(-\la)}{\sqrt{\rho_a}}\,v_\la .
+\]
+This is negative. To check the sign, the lists of signs of $u_a(-\la)$ at the respective polynomial roots, ordered as on page 9 within each polynomial, are
+\[
+ \begin{array}{c|c}
+ F& -,\ +,\ +,\ -,\ +\\
+ G& -,\ -,\ +\\
+ B& -,\ +,\ -,\ +
+ \end{array}
+\]
+by (7) on the isolating intervals. This proves positivity of both available residues at each contributing link.
+
+\head{The other two poles.} At $s=-123/125$ the residues of $w_0,w_1$ are positive. Here $T=-2017/500$ and direct substitution gives $-2<M_a<-1$ in every case. At $s=-b$ only $w_0$ has a pole, with negative residue. Here $T=31/10$ and
+\[
+                 M_F=M_G=11/20,\qquad M_B=10261/15020 .
+\]
+Thus the available diagonal residues are nonnegative. In each case $T^2-4c>0$, and the double-pole coefficient on the right of (11) is nonnegative. This proves (10) for all links.
+
+The table has at most six nonzero transfer weights per link, hence at most five two-vertex paths. Only the two rational poles may require leaves, at most one per end and pole. The number of internal vertices per link is therefore at most $10+4=14$.
+
+
+\parttitle{passage}{10. Why these are first-passage laws}
+
+\noindent Glue the links of page 5 using the positive rates of pages 7--8. Terminal exit rates are the sums of the outgoing rates from the incident paths and leaves. There are $p$ terminals, at most $15p$ phases in total and exactly $p$ targets of positive channels. The finite graph is connected and every bond is reversible.
+
+\head{Counts and affinity.} Lift the network to a line of terminals. Every return to the same terminal on that line has zero net count and unit product of rate ratios. Indeed all paths across the same link have the same ratio, leaf excursions cancel and a return crosses each link equally often in the two directions. A closed walk in the finite graph has a displacement that is a multiple of $p$ on the line. The count equals that displacement for walks starting at a terminal. Other closed walks either rotate to such walks or stay inside a path or leaf. A single winding has count $p$ and product of ratios as in (5). This proves the period and the affinity.
+
+\head{Discounted hitting.} From a terminal the next record is the first visit to the terminal immediately to its right. This follows from the count assignment, since only a completed crossing into a right terminal adds one, and an excursion to the left first subtracts one. Backtracking along a path does not change the count of a completed crossing.
+
+For $s>0$ give the target terminal value one. Give each terminal to its left the product of the proposed transforms (4) from it to the target. All these values are in $[0,1]$. On the intervening paths and leaves solve the discounted equations with these terminal values. The interior solutions are likewise bounded by one, by conditioning on the first visit to an endpoint. The terminal equations hold by (9) and the realization rule.
+
+Stop the discounted solution at the first target visit or time $t$, whichever comes first. The contribution without a visit is bounded by $e^{-st}$. Letting $t$ tend to infinity proves the claimed transforms. Letting $s$ decrease to zero shows that the visit occurs almost surely. Each new landing is determined by the previous one, so the strong Markov property verifies the conditional products on page 4. This proves the network claim and both theorems. \hfill$\square$
+
+
+\parttitle{design}{11. Which turns to record}
+
+\head{An unknown period.} With a landing bound $q$, (1) must hold for each integer $p$ from 1 through $q$. This is sufficient by page 2. For necessity, any failed test gives a pair from pages 3--4 with $r=1$. For instance, measuring just two turns separated by $\operatorname{lcm}(1,\ldots,q)$ suffices for the implication of Theorem 1. This can require a very long wait.
+
+\head{Within the shortest consecutive window.} Put $m=\lfloor q/2\rfloor$ and number turns from zero. For $S\subseteq\{0,\ldots,m\}$ with $q\ge2$, the exact condition for testing this implication is
+\[
+              \{j-i:i,j\in S,\ j>i\}\supseteq\{1,\ldots,m\}.           \tag{12}
+\]
+Indeed apply (1) at $p=q$ for necessity, since no two positions coincide modulo $q$ and the representative of each nonzero difference up to sign is unique in $\{1,\ldots,m\}$. Sufficiency follows for each $p\le q$ by reflection.
+
+Consequently $|S|(|S|-1)/2\ge m$. A simple construction uses at most $2\lceil\sqrt m\rceil+1$ positions. For $k=\lceil\sqrt m\rceil$ take
+\[
+       S=\{0,\ldots,k-1\}
+             \ \cup\ \{jk:1\le j\le \lfloor m/k\rfloor\}
+             \ \cup\ \{m\}.
+\]
+Every full group of $k$ successive positive distances ends at a multiple of $k$ and is supplied by differencing with the first set. Any remaining distances are covered by subtracting from $m$. For $q=200$, this construction uses 20 positions among the first 101.
+
+\head{An uncovered lag.} If a distance is missing, the network on page 5 with that separation makes all selected durations exactly independent. Thus even complete knowledge of the joint law restricted to the chosen positions cannot fix the defect in this test. The sharpness concerns the information content of exact laws. Inference of independence from finite samples is a different question.
+
+
+\parttitle{bounds}{12. A bound when the correlations are small}
+
+\noindent The same reasoning gives a one-sided population bound without assuming independence. Suppose the continued correlations on page 2 satisfy $C_j\ge-\epsilon$ for $1\le j\le\lfloor q/2\rfloor$, where $\epsilon\ge0$. With $\mu=\bar x>1$ put
+\[
+            V=(q-1)\epsilon,\qquad a=\mu+\frac{V}{\mu-1}.
+\]
+Then
+\[
+             \boxed{\displaystyle
+                \frac{\mu-1}{a-1}\log a\ \le\ A\ \le\ \log\mu .}      \tag{13}
+\]
+Indeed reflection and the zero sum of the correlations give $C_0\le(p-1)\epsilon\le V$. A sharper usable choice of $V$ from exact readings is
+\[
+          \max_{1\le t\le q}
+                     \left(-\sum_{j=1}^{t-1}C_{\min(j,t-j)}\right).
+\]
+This includes the true variance at $t=p$. The maximum is nonnegative since $t=1$ is allowed.
+
+\head{Proof of the lower bound.} Let $P$ be the quadratic interpolant to $\log x$ with value zero at one and matching value and derivative at $a$. Its quadratic coefficient is negative by strict concavity. For $x\ge1$, $P(x)\le\log x$ since the third derivative of $\log x$ is positive. Explicitly, for $x$ distinct from the nodes subtract a multiple of $(z-1)(z-a)^2$ from $\log z-P(z)$ to give a further zero at $x$. Three applications of Rolle's theorem show the multiple is positive.
+
+Compare the label distribution with the law on $1,a$ of mean $\mu$. The latter has variance $V$ and mass $(\mu-1)/(a-1)$ at $a$. Its expectation of $P$ is no larger than that of the labels by the variance comparison. This proves (13), without assuming that the comparison law itself is attainable as continued labels.
+
+\head{Checks.} The script \texttt{check\_independent\_half.py} uses exact arithmetic for the certificates and separately tests raw jump rates at high precision. \texttt{IndependentHalf.lean} checks selected algebraic and counting arguments. The spectral and probabilistic proof is on paper. Analytic continuation may be unstable under measurement error.
+\review
+\end{document}

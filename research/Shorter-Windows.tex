@@ -1,0 +1,373 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Shorter stationary windows for identifying the affinity},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape One fewer turn with a bound on the landing phases\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.055}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\pdfbookmark[0]{Shorter stationary windows}{title}
+\noindent{\color{navy}\LARGE\bfseries How far can we shorten a stationary\\record of forward turns?\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A bound from cyclic moments and the geometry of conditional laws\par}
+\medskip
+
+\noindent In a finite irreducible jump process, each channel has a positive rate, a count in $\{-1,0,1\}$ and a reverse channel of opposite count. Assume the log rate ratio around any closed walk equals the net count times a common affinity $A>0$, and that some closed walk has nonzero count. A turn is the time to advance one above the current record. Start from the invariant distribution of phases at records and keep going from the actual landing after every turn.
+
+Let $q$ bound the number of landing phases, the targets of positive channels. Write $N_{\rm st}(q)$ for the least window length whose exact joint law of consecutive durations identifies $A$. The period is the positive gcd of all closed-walk counts. Both models in a comparison have the same landing bound. Their graphs, rates, periods and total numbers of phases can differ.
+
+\head{Theorem.} For all $q\ge5$,
+\[
+ \boxed{\displaystyle \lfloor q/2\rfloor+1\ \le\ N_{\rm st}(q)\ \le\ q-1.}
+\]
+For $q\ge4$, a window of $q-1$ turns always suffices between models of different periods. For $q=4$ the three-turn law allows at most two affinities. Any ambiguity requires two period-four models satisfying all of the following conditions.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item In each model the four conditional transforms $f_i$ in cyclic order obey $f_0+f_2=f_1+f_3$. Their affine span has dimension two.
+\item Each model has at least two distinct real energies carrying atoms of diagonal spectral measures at landings. In particular each has at least two distinct eigenvalues independent of the phase in the Hermitian matrices on page 3.
+\end{enumerate}
+
+Thus three turns suffice for $q=4$ if, for example, the even and odd conditional means have different sums in the period-four model. This restricted bound is sharp. We leave the unrestricted choice between three and four open.
+
+\head{Plan.} The lower bound comes from \emph{The period of a current}. For the new upper bound one model must have period $q$. If the other has period $q-1$, at most one residue can contain a pair of landing phases. We isolate its interaction in a single ordered tensor. With two periods equal to $q$, the missing product of the $q$ laws leads to a geometric constraint and a count at one real pole.
+
+\parttitle{setup}{1. Three consequences of continuation}
+
+\noindent We use \emph{The period of a current}, pp.\ 2--5. Write $K(s)$ for the matrix of transforms of the first passage to count one, with the initial phase in the row and the final phase in the column. Include phases which cannot be landings, with zero columns there. The matrix $K(0)$ has a unique stationary probability row $\pi$. The observed joint transform on $L$ arguments is
+\[
+                     \pi K(s_1)\cdots K(s_L)\one .
+\]
+The count of a path to each phase gives its residue modulo the period $p$ up to an overall shift. By reversibility of the paths the label is well defined. A record advances this residue by one. Thus $\pi$ gives every residue weight $1/p$ and $p\le q$. Denote by $\pi_i$ the conditional probability row in residue $i$.
+
+\head{1. A periodic sequence of positive numbers.} Starting at zero, continue along the real axis to just before the first negative singularity of the one-turn transform, circle it once locally and return. Denote this continuation by a hat. With residue indices read cyclically, the cited calculation gives
+\[
+ \pi_i K_{i,i+1}(0)=\pi_{i+1},\qquad
+ \pi_i\widehat K_{i,i+1}(0)=d_i\pi_{i+1},\qquad
+ d_i>0,\qquad\prod_i d_i=e^{pA}.
+\]
+In particular the observed law gives, for every subset $S$ of $0,\ldots,L-1$,
+\[
+                 \frac1p\sum_{i=0}^{p-1}\prod_{j\in S}d_{i+j}. \tag{1}
+\]
+Continue the arguments indexed by $S$ separately and evaluate all at zero. One can also replace every $d_i$ by $d_i-c$ for any constant $c$ by expansion.
+
+\head{2. The bound by the period.} The value for $n$ consecutive positions in (1) is at least $e^{nA}$ by the arithmetic-geometric mean inequality. Equality holds at $n=p$. The first $b$ positions therefore identify $A$ if $p\le b$ is known. In a collision with $L=q-1$ at least one model must have $p=q$.
+
+\head{3. A product for a cycle.} Let $k(s)$ be the positive Perron root of $K(s)$ for $s\ge0$. If any residue has just one landing, the transform $P(s)$ of the total time for $p$ turns starting at that landing is $k(s)^p$. Indeed $K(s)^p$ returns to that residue, and applying the row to a strictly positive right eigenvector cancels its single landing coordinate. As $\widehat k=e^A/k$,
+\[
+                 \N(P):=P\widehat P=e^{pA}. \tag{2}
+\]
+These facts concern analytic population laws. The continuation need not be stable under errors in an observed transform.
+
+\parttitle{ratios}{2. Products for individual turns}
+
+\noindent Suppose every residue has just one landing $a_i$. Given the initial residue the durations are independent with cyclically repeated transforms $f_i(s)$ starting at $a_i$. Write $M_i=\N(f_i)$. For $p\ge3$ we use the following properties.
+\begin{itemize}
+\item The $f_i$ lie in one quadratic extension of $\R(s)$, with hat as involution.
+\item Every product of $M_i$ over a consecutive arc is a positive constant times a ratio of diagonal resolvents. It is rational with finite strictly positive limit at infinity. Its finite zeros and poles are real, of orders at most two. Any double one has strictly negative leading coefficient.
+\end{itemize}
+
+\head{Justification.} Here is the argument of \emph{Do two turns identify the affinity with three landing phases?}, pp.\ 3--4, for general $p$. Put $\rho=e^{-A}$ and let $U,Z,D_-$ be the matrices of positive, zero and negative jump rates, $W$ the diagonal of total rates. A positive diagonal matrix $S$ from the phase potentials gives
+\[
+ Q(z)=sI+W-Z-zU-z^{-1}D_-=S Q(\rho/z)^\tr S^{-1}.
+\]
+The factorization in \emph{The period of a current} gives
+\[
+ \det Q(z)=b(s)(1-z^pP)(1-\rho^p z^{-p}P),\qquad P=\prod_i f_i=k^p.
+\]
+Indeed the landing block is a weighted cyclic shift and all other columns of $K$ vanish. Comparing Laurent coefficients gives rational $P+\widehat P$ by (2), and the two branches differ at zero. At $z=1/k$ the simple positive null vector $v$ gives $f_i=k v_{a_i}/v_{a_{i+1}}$. Express the ratio by the adjugate in column $a_{i+1}$. After division by $z$ this rational expression is unchanged by multiplying $z$ by a $p$th root of unity, by diagonal similarity using the residues. Thus $f_i\in\R(s,P)$.
+
+Write $C_i$ for the $a_i$ diagonal cofactor. Only powers of $z$ divisible by $p$ can occur by the same similarity. After deletion at most $p-1$ columns of $U$ and $p-1$ rows of $D_-$ remain, so $C_i$ is independent of $z$. The adjugate at $1/k$ is proportional to $v\widehat v^\tr S^{-1}$, giving
+\[
+ M_i=e^A\frac{S_{a_i a_i}}{S_{a_{i+1}a_{i+1}}}\frac{C_i}{C_{i+1}}
+     =e^A\frac{S_{a_i a_i}}{S_{a_{i+1}a_{i+1}}}\frac{G_i}{G_{i+1}} . \tag{3}
+\]
+Here $G_i$ averages the diagonal inverse entry of $Q(\sqrt\rho e^{\ii t})$ over uniform angle. The common integral of the inverse determinant cancels. The matrix $sI-S^{-1/2}Q(\sqrt\rho e^{\ii t})S^{1/2}$ is Hermitian.
+
+\parttitle{shorter}{3. Which shorter periods could compete?}
+
+\head{The signs in (3).} Each $G_i$ is the transform $\int(s-x)^{-1}\,d\mu_i(x)$ of a compactly supported probability measure by spectral decomposition. Ratios telescope along any consecutive arc. For $s=t+\ii\epsilon$ with fixed real $t$ and $0<\epsilon<1$,
+\[
+             c\epsilon\le-\Im G_i(s)\le|G_i(s)|\le1/\epsilon .
+\]
+This proves the reality and order bounds, using the strict imaginary sign throughout the upper half-plane, reflection and the asymptotic $G_i\sim 1/s$.
+
+At a double zero of $G_i/G_j$, $G_i=O(\epsilon)$ and $|G_j|\ge c'/\epsilon$. Dominated convergence gives $\ii\epsilon G_j\to\mu_j(\{t\})>0$. Also $-\Im G_i/\epsilon$ increases to $\int(t-x)^{-2}d\mu_i(x)<\infty$. Thus $G_i(t)=0$ by domination and $G_i(t+\ii\epsilon)/(\ii\epsilon)$ tends to the negative of this last integral by subtracting $G_i(t)$. This proves the sign. In particular, a positive constant times a square of a real rational function cannot be a nonconstant arc product.
+
+\head{Period $r\le q-2$ against $q$.} Put $L=q-1$, and suppose the two laws agree. The shorter model's labels in (1) are $d'_j$. Let $D$ be the common mean and write $h_i=d_i-D$, $k_j=d'_j-D$. Denote by $c_m,c'_m$ the cyclic averages of $h_i h_{i+m}$ and $k_j k_{j+m}$, respectively. These agree at $1\le m\le q-2$.
+
+If $r=1$, all observed correlations vanish. By cyclic symmetry $c_{q-1}=c_1=0$ and $\sum_{m=0}^{q-1}c_m=0$ forces $c_0=0$. Both label sequences are constant. Otherwise $2\le r\le q-2$ and
+\[
+                    c'_{q-r}=c_{q-r}=c_r=c'_r=c'_0 .
+\]
+Hence $k$ is unchanged by the shift $q-r$, by averaging the squared differences. It is $q$-periodic, so its correlations can be computed over $q$ positions as well. This gives $c'_{q-1}=c'_1=c_{q-1}$. Summing correlations now yields $c_0=c'_0$. In particular $c_r=c_0$, so $h$ also has period $r$. For each model (1) on $r$ consecutive positions is the exponential of $r$ times its affinity. The affinities are equal.
+
+\head{What is left.} Only periods $q,q-1$ and $q,q$ remain. The next four pages handle the former including one possible mixed residue. There we need the observed order of the arguments. Equality of consecutive totals alone is not assumed to give (1).
+\parttitle{vacancy}{4. Periods differing by one}
+
+\noindent Put $q\ge4$, $r=q-1$. Retain the centered continued labels $h_i,k_j$ and the common window length $r$. We first compare arbitrary subsets in (1).
+
+\head{An empty position can be moved.} For a proper subset of the $q$ positions, the cyclic average of the product of the selected $h_i$ depends only on the size of the subset. Indeed delete any empty position, leaving a window of $r$ consecutive slots in cyclic order. Its average is the same as for the $k_j$ on this smaller circle by (1). Reinsert an empty position in any gap. The $k$ average is unchanged since its order has only been rotated. On the $q$-circle such moves include interchanging a selected slot and an adjacent empty one. They connect all subsets of a given size. The proof works with any constant subtracted from the labels.
+
+Two consequences are useful. First, with $T(x)=\prod_i(x-h_i)$, the test on $r$ positions gives
+\[
+                         \prod_j(x-k_j)=T'(x)/q . \tag{4}
+\]
+Indeed averaging the product after one omission differentiates $T$ and divides by $q$. Second, if some value occurs $m$ times in $h$ with $2\le m\le q-2$, subtract that value. The support of the remaining word has size $q-m$. Its product averaged over shifts is nonzero on the subset equal to this support, because every nonzero contribution is the same. Any subset of this size outside the cyclic orbit has zero average. Such a subset exists since $\binom q{q-m}>q$. Thus $h$ is constant, has a single exceptional position or has all entries distinct.
+
+\head{The form of the shorter model.} Write $g_j$ for the marginal transform conditional on the residue of the initial record of a turn. At most one residue can have two landings. If it does, let $u(s)$ be the two-entry row from the preceding singleton into this pair, and $v(s)$ the column from the pair to the next singleton. Denote the transforms at these two successive steps by $g_0=u\one$ and $g_1=u(0)v$ after a cyclic relabelling. Then
+\[
+ u(s)v(t)=g_0(s)g_1(t)+\eta(s)n(t),\qquad
+ u=g_0u(0)+\eta(1,-1),\qquad n=v_1-v_2 .
+\]
+We have $\eta(0)=n(0)=\widehat\eta(0)=0$ by page 2. If no such pair is present take $\eta=n=0$. Conditional on the starting residue, all steps factor except for this one adjacent pair, by the strong Markov property at singletons. In a window of length at most $r$ at most one such pair is fully present. A cut between its two steps leaves only marginal factors at the two ends.
+
+\parttitle{fourier}{5. How much can the mixed residue change?}
+
+\noindent We work in the finite-dimensional real space spanned by the transforms being compared, as functions near zero. Equality of joint transforms gives equality of their tensors in this space, since point evaluations span its dual. Applying the continued evaluation at zero is also a linear functional. Write $F$ for the common mean of either list of transforms, and set
+\[
+ C_m^f=\frac1q\sum_i (f_i-F)\otimes(f_{i+m}-F),
+ \qquad C_m^g=\frac1r\sum_j(g_j-F)\otimes(g_{j+m}-F).
+\]
+At lags $2\le m\le r-1$ the observed relation is $C_m^f=C_m^g$. At lag one it is
+\[
+                         C_1^f=C_1^g+\eta\otimes n/r . \tag{5}
+\]
+Use transposition at lags $m,q-m$ of $f$ for $2\le m\le r-1$. This gives $C_m^g=(C_{q-m}^g)^\tr=C_{m-1}^g$. Hence all nonzero lags modulo $r$ have the same symmetric tensor, namely $-C_0^g/(r-1)$ by summing.
+
+\head{A line of marginal laws.} For a primitive $r$th root of unity $\zeta$ put $V=\sum_j\zeta^j(g_j-F)$. By the preceding equality,
+\[
+                   V\otimes\overline V=r^2 C_0^g/(r-1).
+\]
+Thus $C_0^g$ has rank at most one. Its range is the span of the centered $g_j$, by its expression as a sum of squares. If the $k_j$ are all zero, (5) and $\widehat\eta(0)=0$ give zero for every nonzero lag of $h$, by continuing both arguments. Hence $h=0$ and equality of affinities follows. Otherwise
+\[
+                 g_j=F+k_jG,\quad \widehat G(0)=1,\quad G(0)=0 .
+\]
+The scalar correlations $c_m$ of $h$ equal $-v_0<0$ at all nonzero lags modulo $q$, again by $\widehat\eta(0)=0$, and $c_0=(q-1)v_0$.
+
+\head{Reconstructing the longer list.} Let $\nu=\widehat n(0)$ and $Z=\nu\eta/(qr v_0)$. Then
+\[
+                     f_i=F+h_iG+(h_{i+1}-h_i)Z . \tag{6}
+\]
+To see this, take the averages against $h_{i+m}$ on both sides after subtracting $F$. By continuing the second slot of (5), and using the known lags and their transposes, these averages are $c_mG+(\nu\eta/r)(\one_{m=1}-\one_{m=0})$ modulo $q$. The lag zero follows by summing. Formula (6) reproduces them. The shifts of $h$ span the zero-sum subspace since their normalized Gram matrix is $v_0(qI-\one\one^\tr)$.
+
+\parttitle{difference}{6. The only possible change is next to one position}
+
+\head{Suppose $Z\ne0$.} Then $F,G,Z$ are independent, using ordinary and continued evaluation at zero. Apply a linear functional killing $F,G$ and taking $Z$ to one. Each product on $j$ distinct positions of the window, $3\le j\le q-1$, vanishes in the shorter model after this test. At most two factors can be involved in a correction, and some $g_i$ is killed. Average over omissions and the tested subsets in the longer model. Equivalently average over cyclic shifts of all subsets of $j$ positions omitting one prescribed slot. Each subset occurs equally often since $q-j$ choices of the omitted slot are available. Thus
+\[
+ e_j(w)=0\quad (3\le j\le q-1),\qquad w_i=h_{i+1}-h_i,
+ \qquad\sum_i w_i=0
+\]
+for the elementary symmetric functions $e_j$.
+
+For $q\ge5$, the derivative of $\prod_i(x-w_i)$ is
+\[
+                   x^{q-3}\big(qx^2+(q-2)e_2(w)\big).
+\]
+Here $e_2(w)=-\sum_iw_i^2/2<0$. A multiple root of the derivative of a real-rooted polynomial must be a root of the polynomial with multiplicity one higher. Indeed between consecutive distinct roots Rolle's theorem gives one derivative root and the roots inherited from the original polynomial already account for the rest. Thus $w$ has precisely two nonzero entries.
+
+For $q=4$, $e_1=e_3=0$ makes the polynomial even, so the entries come in opposite pairs. The lag-two correlation is zero by the correlations of $h$. Placing the pairs at opposite sites would make it strictly negative. Up to rotation the entries are therefore $(a,-a,b,-b)$, whose lag-two correlation is $ab$, forcing $ab=0$. In every case there are two nonzero entries, and they are adjacent because their lag-one correlation is $2c_1-c_0-c_2=-qv_0<0$. Hence $h$ is constant apart from a single exceptional position.
+
+\head{Suppose $Z=0$.} The list in (6) lies on a line. Comparison in (5) gives $\eta\otimes n=0$. By page 5 only a single exceptional position or distinct labels remain. In the latter case (4) gives disjoint sets of $h$ and $k$ labels. Write
+\[
+                M(x)=(F+xG)(\hatF+x\widehat G). \tag{7}
+\]
+Its coefficients are rational and finite at infinity by interpolation at three $h$ labels and page 3. The coefficient $G\widehat G$ is nonconstant by its zero at zero. At the largest pole among $M(h_i)$, all of them are positive immediately to the right, by their constant product. Hence all poles and zeros there are simple by page 4.
+
+\parttitle{eliminate}{7. The product identity removes the last exception}
+
+\noindent Finish the distinct case. The residue in (7) is a nonzero quadratic or lower polynomial in $x$. At least one $k$ label must kill that residue since $\prod_j M(k_j)$ is constant by (2) and the absence of a correction. At most one $h$ label can then kill it. But the product at all $q$ distinct $h$ labels is constant, impossible with at least $q-1$ simple poles and at most one simple zero.
+
+\head{One exceptional label.} Suppose now that exactly one $h_i$ differs from a common value $t$. Write $B=F+tG$. By (6) the longer list has $q-2$ consecutive entries equal to $B$, followed in cyclic order by $C,E$. This allows $C=B$ or $E=B$ when $Z=0$. In particular $\N(B)^2$ is an arc product, so $\N(B)$ is constant by the square obstruction on page 4.
+
+By (4), the $k$ list has $q-2$ entries equal to $t$. Hence the shorter list consists of $q-2$ copies of $B$ and one entry
+\[
+                       U=B+\frac rq(C+E-2B)
+\]
+by equality of the means. Denote the product of the shorter marginal transforms by $W=B^{q-2}U$. At a common argument, let $Y$ be the change in this product from replacing the two adjacent factors by their joint transform. It is zero if there is no such pair. For a full cycle begun at a singleton in each model the two transforms are
+\[
+                      P_q=B^{q-2}CE,\qquad P_r=W+Y .
+\]
+In a stationary window of $r$ turns, one of the $r$ cuts of the shorter cycle breaks the pair, while $r-1$ cuts keep it. Averaging the single omission in the longer model therefore gives
+\[
+ \frac{B^{q-3}}q\big((q-2)CE+B(C+E)\big)
+       = W+\frac{r-1}r Y .
+\]
+Eliminating $Y$ yields
+\[
+                        P_r=\frac{B^{q-3}}q\big(rCE+B^2\big).
+\]
+
+\head{Contradiction.} Let $R=CE/B^2$. By (2) and the constancy of $\N(B)$, both $\N(R)$ and $\N(1+rR)$ are constant. Thus $R+\widehat R$ is constant as well, forcing $R$ to be constant by its quadratic equation. At zero it equals one. On continuation to zero the two factors $C,E$ have one ordinary label $D+t$ and one different positive label, since $\widehat Z(0)=0$. This contradicts $\widehat R(0)=1$. All comparisons of different periods are proved. \hfill$\square$
+\parttitle{same}{8. Two models of the same maximal period}
+
+\noindent Assume for a contradiction, or to classify an exception when $q=4$, that both periods are $q$ and the affinities differ. Write $f_i,g_j$ for the two cyclic lists. They are now lists of individual transforms as on page 3. Each list gives the same common law through $q-1$ turns. View the transforms as points in a real affine space, with common center $F$. Use $u_i=f_i-F$, $v_j=g_j-F$ as coordinates.
+
+\head{A missing constant.} For any linear functional $x$ on the centered space,
+\[
+ \prod_{i=0}^{q-1}(z+x(u_i))-\prod_{j=0}^{q-1}(z+x(v_j))=R(x). \tag{8}
+\]
+Indeed the laws give identical averages of products on each proper subset of the $q$ positions. Rotate a missing position out of the window and use the product formula from conditional independence. Summing over subsets gives the identical lower elementary symmetric functions. This works after subtracting $F$ by multilinearity. Thus (8) is independent of $z$. Also $R$ is not the zero polynomial. Take continued evaluation at zero and $z=\hatF(0)$, recovering $e^{qA}$ for each product.
+
+No $u_i$ can equal a $v_j$, by setting $z=-x(u_i)$ in (8). The spans agree since the centered second moment matrices agree by the equality of the elementary symmetric functions of orders one and two. In particular a single point is impossible.
+
+\head{A common line.} In dimension one write $f_i=F+a_iG$, $g_j=F+b_jG$ for a fixed nonzero centered function $G$. Then $G(0)=0$ and $\widehat G(0)\ne0$ by (8). Every multiplicity in either label list is at most two. Indeed the two real-rooted monic polynomials on this line differ by a nonzero constant. A triple root would give a multiple root of the common derivative, hence a common root by page 7. In particular there are at least four distinct labels between the two lists.
+
+Use (7), interpolating at any three distinct labels. Some branch product varies as $G\widehat G$ is nonconstant. At the largest pole in the union of their pole sets, all eight or more entries are positive immediately to the right. All zeros and poles there are simple. The residue must vanish at some label in each list. Thus it vanishes at exactly one distinct label per list. In a list of length $q$ at least $q-2$ entries have poles, and at most two have zeros. This is impossible for $q\ge5$.
+
+When $q=4$ each list has a double label at the vanishing residue. Its two occurrences must be opposite in cyclic order, since adjacent poles would give a double pole of positive leading coefficient in an arc product. Page 12 will exclude this remaining case.
+
+\parttitle{directions}{9. The two lists of points lie in a plane}
+
+\noindent Suppose now the common span has dimension at least two. We prove that all $2q$ points are distinct vertices of a convex polygon in one plane. It suffices first to prove this in dimension two. In higher dimension apply a linear projection to the plane, keeping distinct points distinct and the span two-dimensional. Such maps form a dense open set. Formula (8) persists and the two sides share no point, so the new difference is still nonzero by substitution of any root on one side.
+
+\head{Directions between the two lists.} Call the $u$ points red and the $v$ points blue. Put $z=-x(u_i)$ and then $z=-x(v_j)$ in (8). Unique factorization of polynomials in the two components of $x$ gives the same multiset of $q$ unoriented directions from each red point to all blue points, and from each blue point to all red points. Indeed each factor $x(v_j-u_i)$ has its direction determined up to a nonzero scalar.
+
+Fix such a direction of multiplicity $m$. Every occupied line in that direction contains exactly $m$ points of each color, counting multiplicities. There are at least two occupied lines since the span has dimension two and the center is zero. Use coordinates in which an outer supporting line in this direction is $y=0$ and all other points have $y>0$.
+
+\head{No repeated direction.} At any red point $(a,0)$ on that line, the sum
+\[
+                \sum_{(b,c)\ {\rm blue},\ c>0}\frac{b-a}{c}
+\]
+is determined by the common directions, excluding the horizontal one. It decreases strictly with $a$. Thus all $m$ red points on the line coincide. The blue points there likewise have just one position, distinct from the red one. Yet the sums of horizontal coordinates on this line agree between colors if $m\ge2$. To see this, the two point multisets have equal sums of every polynomial of degree at most $q-1$, by (8), Newton's identities and expansion of powers of linear forms. Test with
+\[
+                  x_1\prod_{c\ne0}(y-c),
+\]
+where $x_1$ is the horizontal coordinate and $c$ ranges over the other occupied heights. This has degree $q/m\le q-1$ for $m\ge2$ and isolates the line. This contradiction proves $m=1$.
+
+\head{Counting sides.} Each of the $q$ distinct directions gives two parallel supporting sides of the convex hull, each containing both colors. Hence the hull has at least $2q$ sides. Every point is therefore a distinct vertex, and no three are collinear. Finally a higher-dimensional configuration would contain four affinely independent points. An affine map to the plane can send three to a triangle and the fourth strictly inside it. Perturbing slightly keeps the strict inclusion and avoids collisions. Translation does not affect the conclusion. This contradicts the planar result.
+
+\parttitle{outer}{10. Counting at the outermost pole}
+
+\noindent Use coordinates $(a,b)$ for the planar points on page 10. Each of the $2q$ transforms has the form $L_{a,b}=F+aX+bY$ with fixed independent centered functions $X,Y$. By page 3, $F,X,Y$ lie in a single quadratic field since the first list spans the plane. Set
+\[
+              M(a,b)=(F+aX+bY)(\hatF+a\hatX+b\hatY).
+\]
+Each list of these rational values has a positive constant product.
+
+\head{Some value varies.} Suppose all $2q$ values constant. Then the quadratic
+\[
+             M(a,b)-\hatF(0)-a\hatX(0)-b\hatY(0)
+\]
+vanishes at every vertex, for every small positive $s$. The space of quadratics of degree at most two vanishing at those vertices has dimension at most one. Five vertices impose independent conditions, since to isolate any one of them one can multiply equations of two lines pairing the other four. There are no three collinear vertices.
+
+The highest homogeneous part is $(aX+bY)(a\hatX+b\hatY)$. For sufficiently small $s>0$ both factors are nonzero linear forms. The second is nonzero at zero by (8) and the first by analyticity and independence. Their product must therefore be proportional to one fixed quadratic. The direction of the first factor would be one of two fixed directions and constant by continuity, contradicting independence.
+
+\head{Local factorization.} There is a real pole, since all values are finite at infinity. At any such pole write locally
+\[
+              (F,X,Y)=\alpha x,\qquad
+              (\hatF,\hatX,\hatY)=\beta y
+\]
+with $x,y$ holomorphic vectors nonzero at the pole, using the local coordinate of the quadratic cover if needed. At most two vertices kill the linear form $(1,a,b)x$ there, and likewise for $y$. Thus at least $2q-4$ of the branch products have the full pole order of $\alpha\beta$. This reasoning also applies when one factor has a common zero.
+
+Choose the largest real pole. On its right all products are positive, since any zero needs a pole in the same list. Hence all poles and zeros there are simple. Each list has at most $q/2$ poles counted with labels, by its constant product. Therefore $2q-4\le q$. This is impossible when $q\ge5$. Together with pages 4--9, this proves the advertised bound. \hfill$\square$
+
+\head{Why the count uses two lists.} A single plane of conditional laws can have singular behavior at many angles. The proper-subset identities force both lists into the same plane and prevent multiple points or three points on a line. These facts are what limit the number of missing residues to four.
+
+\parttitle{four}{11. Four positions force a square}
+
+\noindent We now restrict to $q=4$. Use the centered lists on page 9. Write
+\[
+         (u_0,u_1,u_2,u_3)=(a+b,-a+c,a-b,-a-c).
+\]
+Use $a',b',c'$ similarly for the second list. The sum of the centered covariance tensors at lags zero and two equals $2a\otimes a$. Lag zero agrees by (8), lag two by the window. Thus $a'=\pm a$, and we may take $a'=a$ by cyclic relabelling. The same lag-zero identity gives
+\[
+                b\otimes b+c\otimes c=b'\otimes b'+c'\otimes c'.
+\]
+
+\head{The third moment.} For a test $x$, the sum of the four cubes is
+$6x(a)(x(b)^2-x(c)^2)$. If $a\ne0$, equality of the third moments by (8) gives $x(b)^2-x(c)^2=x(b')^2-x(c')^2$ identically, by polynomial cancellation. The sum identity above would then force $b'=\pm b$, giving common points. Hence $a=0$ and both lists consist of two opposite pairs. In particular
+\[
+                         f_0+f_2=f_1+f_3 . \tag{9}
+\]
+
+This excludes the line case left on page 9. Each list there had a repeated label in opposite slots. Opposite points coincide only at the center, so both lists would contain the center.
+
+\head{The angle.} In dimension two, take $X=b,Y=c$ as basis functions and write the four laws as
+\[
+            L_\theta=F+X\cos\theta+Y\sin\theta,
+           \qquad \theta=0,\ \pi/2,\ \pi,\ 3\pi/2 .
+\]
+The sum of tensor squares shows that the coordinate columns of $(b',c')$ form an orthogonal matrix. Thus the other four angles form a rotated square, disjoint from the first. Ordering is immaterial here apart from the opposite pairs.
+
+\head{At most two affinities.} If there were three, any list would have to be such a square with the same $F$ and the same sum of tensor squares. The three angle sets would be disjoint. The sum of the four $M_\theta=L_\theta\widehat L_\theta$ is independent of rotation. At the largest pole among all three lists it diverges from the right, so each square has a pole. In each list at least two angles must kill the residue. But that residue is a nonzero trigonometric polynomial of degree at most two with at most four distinct roots on the circle. This excludes a third value.
+\parttitle{orders}{12. The pole orders for two squares}
+
+\noindent Assume two squares survive. At any pole let $m=1$ or $2$ be the largest pole order. The local factorization on page 11 gives at least four entries with pole order $m$. Each square contains at most two such entries, since three would require a zero of order at least three. Thus each contains exactly two and the two local vectors $x,y$ each kill exactly two distinct labels with no overlap. In particular the quadratic cover is unramified here. At a branch point the two projective limits would coincide.
+
+Since the four orders in each square sum to zero, the possibilities, disregarding permutations, are
+\[
+ \begin{array}{c|l}
+ m&\text{orders, negative for poles}\\
+ \hline
+ 1 &(-1,-1,1,1)\quad\text{or}\quad (-1,-1,0,2)\\
+ 2 &(-2,-2,2,2).
+ \end{array} \tag{10}
+\]
+Call the two poles in a square opposite or adjacent according to their temporal positions, equivalently their angular positions by page 12. Adjacent double poles are impossible because the product along that arc would have pole order four. Adjacent simple poles have opposite residue signs, since their product has a double pole with negative leading coefficient.
+
+\head{There must be adjacent poles somewhere.} Suppose all pole pairs in both squares are opposite. At any pole the leading Laurent coefficient of $M_\theta$ is an even function under $\theta\mapsto\theta+\pi$. Indeed it vanishes at two opposite pairs from different squares. Its odd part is a linear combination of $\cos\theta,\sin\theta$ and must vanish at two linearly independent directions.
+
+Consider the rational vector
+\[
+                       T=(F\hatX+\hatF X,\ F\hatY+\hatF Y),
+ \qquad
+ M_\theta-M_{\theta+\pi}=2T\cdot(\cos\theta,\sin\theta).
+\]
+It is finite at infinity. It has no pole where $m=1$ by the leading coefficient just proved. For $m=2$, each vanishing label in the factorization on page 11 has order four on the side that kills it, by (10). Normalize each vector by any linear form nonzero there. The two vanishing linear forms are independent and, with this normalizer, give invertible coordinates in three dimensions. Thus both normalized vectors agree with their limits through order three. The product of their scalar factors has pole order two, and the odd part of the limiting product vanishes. This removes any pole of $T$ there too.
+
+Consequently $T$ is constant. At the largest real pole both squares have only orders $-1,1$ since all entries are positive to the right. Each vanishing label now has order two on its vanishing side. The same normalization argument gives $T=0$ there. But $T(0)=(\hatX(0),\hatY(0))\ne0$ by (8), a contradiction.
+
+\parttitle{atoms}{13. Two distinct atoms in each model}
+
+\noindent Choose a pole at which one square has adjacent poles. It has $m=1$. We show that in \emph{each} square the two residues have opposite signs. This holds for any adjacent pair by page 13. If the other pair is opposite, use the residue as a real trigonometric polynomial in the angle. Its four distinct zero angles are simple since its degree is at most two. Its sign changes at every one.
+
+Between the adjacent pole angles on their short arc lies just one vertex of the other square. It must be a zero for the signs to differ. Thus the two adjacent poles are in the same open semicircle between the other square's opposite poles. This semicircle has exactly one zero, so the opposite poles also have different signs.
+
+\head{Changes of sign along the real axis.} Close to this pole, on either side of it, each square has entries of different signs. At both ends of the real axis all signs are positive. A sign cannot change away from the listed poles of the family, by the constant product within each square. The first and third patterns of (10) preserve uniformity of signs on passing through a pole. In the first every sign flips and in the third none flips. Thus each square must have a point of the second type both strictly to the right and strictly to the left of our chosen pole.
+
+At each of these two distinct points a double zero of $M_i$ requires an atom of $\mu_{i+1}$ by pages 3--4. At such an energy the Hermitian matrix on page 3 has that eigenvalue on a set of angles of positive measure. Its characteristic determinant there is a trigonometric polynomial, hence vanishes at all angles. This proves the stated requirements on each model. \hfill$\square$
+
+\head{A sharp case at four.} Suppose that every period-four model has conditional means $b_i$ with $b_0+b_2\ne b_1+b_3$. Differentiating (9) shows that three turns suffice, even against unrestricted competitors. The four- and three-landing examples on page 10 of \emph{The period of a current} have identical two-turn laws and different affinities. For the four-landing example the cyclic list is $(x,xy,x^2,xy)$ with
+\[
+                 x+2/x=s+3,\qquad y=3x(x+1)/(2(x+2)),\qquad x(0)=1.
+\]
+The derivative of $x+x^2-2xy$ at zero is $4/3$. Thus the example obeys the restriction. The same restriction holds for generic landing holding means on every fixed period-four jump chain, since the invertible affine mean map on page 19 of \emph{Do two turns identify the affinity with three landing phases?} applies without a dimension bound.
+
+\head{Checks.} The files \texttt{check\_shorter\_windows.py} and \texttt{ShorterWindows.lean} cover selected finite and algebraic steps. The analytic and probabilistic arguments are on paper.
+\review
+\end{document}

@@ -1,8 +1,36 @@
 # Forward cycle times and dissipation verification record
 
-18 December 2026 · [Manuscript baseline](https://github.com/sunyrain/Forward-Dissipation/tree/aa0edc5dcf8e3e3ef210fa7aba838d650df2e642) · [中文审读](../Review.zh-CN.md) · [Research notes](../README.md)
+20 December 2026 · [Manuscript baseline](https://github.com/sunyrain/Forward-Dissipation/tree/aa0edc5dcf8e3e3ef210fa7aba838d650df2e642) · [中文审读](../Review.zh-CN.md) · [Research notes](../README.md)
 
 The ring calculation concerns exact scalar observations. The landing-phase calculation concerns laws of successive passage times. The tests for one do not establish the assumptions of the other.
+
+## Replay through the uniform two-omission argument
+
+An [isolated replay of 155 files](logs/windows-20261220.txt) used `python -B verify.py --full --lean` with manifest hash `b50fc79fb8ae9d832870363a453cfacda4466bae221ac5fc279dcec1176654f8` before adding this log and its index entry. It includes the eight original modules, 76 public theorems, 11 private lemmas, kernel replay and 253 axiom reports across 15 standalone supplements.
+
+| Draft | Selected checks in that run |
+|---|---|
+| [Uniform omissions](../Uniform-Omissions.tex) | 3,413 isolated sets with odd gaps, 27,054 triple placements, 8,978 vacancy configurations, 56 rank tests, 1,625 sparse supports and 3,612 marker products |
+| [Residue blocks](../Residue-Blocks.tex) and [five turns](../Five-Turns.tex) | Projected matrix identities, tensor products, connected decompositions, central lags, rank and shift constraints |
+| [Sparse splits](../Sparse-Splits.tex) | Assembled terminal equations at 85 digits, 114 schedules and 3,990 comparisons of opposite windows |
+
+The uniform bound assumes a stationary law indexed by successive records. The five-turn result imposes additional independence assumptions. Those assumptions and physical realizability of examples require separate review in the mathematical arguments.
+
+## Earlier replay on 20 December
+
+The [full calculation and Lean log](logs/full-20261220.txt) records `python -B verify.py --full --lean` on an isolated copy of 117 files before this record was added. The SHA-256 of the manifest at that point was `e894e1e5e1a38628a8073705945306a2940c0a5308f28723062856ccaa7f74c0`. This run covers the six proof supplements through *Two Landings* and *Multiple Collisions*.
+
+| Check | Scope |
+|---|---|
+| Stationary passage and finite observations | 46,971 and 33,594 first-step entries in the two families, six numerical continuation checks, 2,304 lists of centers and 15 matrix systems. |
+| Two landings | Symbolic passage equations, exact signs at six poles and a separate numerical solve of the 13-state network at four arguments. |
+| Fixed queries | 4,096 size pairs, 17,920 placement budgets, 102 simple-root brackets, 24 partial fractions, 28 derivative identities and 35 nonzero minors. |
+| Formal checks | Kernel replay for the original eight modules, then 57 axiom reports across the six supplemental Lean files. These reports cover selected implications of the proofs. |
+| [Experiment replay](logs/experiments-20261220.txt) | All seven tables match at relative tolerance `1e-9` and absolute tolerance `1e-11`. This replay reuses the archived inputs. |
+
+For an updated check, run the commands under **Reproduction scope** below. Research claims on the physical parameter chart, global identification and analytic continuation still require mathematical review.
+
+## Earlier record from 18 December
 
 | Evidence | What was checked |
 |---|---|
@@ -11,7 +39,7 @@ The ring calculation concerns exact scalar observations. The landing-phase calcu
 
 The spectral representation, perturbation argument and probabilistic identification still require a mathematical review. The empirical replay uses existing observations. No new trajectories were collected.
 
-## Check the two drafts
+### Check the two earlier drafts
 
 ~~~sh
 python -B research/check_fixed.py

@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Two varying positions in a period},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Two varying positions in a period\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{4pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.13}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\test}{\mathcal T}
+\newcommand{\Per}{\operatorname{per}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ot}{\otimes}
+\newcommand{\col}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+
+\pdfbookmark[0]{Two varying positions in a period}{title}
+\noindent{\color{navy}\LARGE\bfseries Two varying positions in a period\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Common bilinear relations in both directions at the half-period threshold\par}
+\medskip
+
+\noindent This note continues the two-line case of \emph{Periodic markers in a stationary comparison} [M]. The reduction uses only real cyclic lists, including at the small divisors. It retains two variable positions while making both adjacent products affine. In particular a product varying periodically can be used to select a finer period even when the window does not contain two spare copies of every residue.
+
+\section{The comparison}
+
+Consider two cyclic lists of pairs $(X_i,Y_i)$, of lengths $P>R$. We suppress the prime on the shorter list. Write $\Delta$ for the uniform mean over the longer list minus the uniform mean over the shorter. Put
+\[
+ m=\lfloor P/2\rfloor,\qquad H=\gcd(P,R),\qquad
+ k(P)=
+ \begin{cases}
+ 2m,&P\text{ odd},\\
+ 2m-1,&P\text{ even}.
+ \end{cases}
+\]
+Throughout we assume $R>m+1$. In particular $m\ge2$, $P\ge3H$, and $m\ge H+\lfloor H/2\rfloor$. At $H\ge2$ one has $m\ge4$ since $P=6$, $R=4$ is excluded.
+
+\head{Window hypothesis.}
+In the alternating list $\ldots,X_i,Y_i,X_{i+1},Y_{i+1},\ldots$ take any $2m+1$ consecutive positions starting with either type. Products of at most $k(P)$ distinct positions have $\Delta=0$. Positions are specified relative to the start of a pair and the mean runs over the pair index. Factors may be replaced with arbitrary affine functions. Suppose
+\begin{equation}\label{eq:diff}
+ \Delta X^2\cdot\Delta Y^2<0 .
+\end{equation}
+
+\head{Passage from [M].}
+In the setting of [M], Theorem B, suppose there are two active classes modulo $h$. Use real affine coordinates on their respective lines. Within each period of $h$ positions call their entries $X_i$ and $Y_i$ in order, and let $P=p/h$, $R=r/h$. The intervening letters are fixed, identical in both lists. By [M] the second-moment differences have opposite signs. Also $R>P/2$, and $R=m+1$ is excluded by the signed index bound on just the negative class at spacing $h$.
+
+Any $2m+1$ alternating entries span $mh$ original steps, at most $\lfloor p/2\rfloor$. Within this interval there is one representative of every fixed class. Since at least one active slot remains unused, representatives of $h-1$ distinct residues remain for the selector of [M]. This gives precisely the required conditional comparison. All statements also hold after starting the pairs with the other type.
+
+\begin{theorem}[Two common relations]\label{th:two}
+After a rotation of the pair indices on one side there is an integer $D\mid H$ with the following properties.
+\begin{enumerate}
+\item In blocks of $D$ pairs, all entries are fixed and identical on both sides except one position of type $X$ and one of type $Y$. Write $U_i,V_i$ for the two remaining entries in alternating order.
+\item Their comparison satisfies the same window hypothesis with $P'=P/D$, $R'=R/D$, $m'=\lfloor P'/2\rfloor$, $R'>m'+1$. The two signed differences in \eqref{eq:diff} are multiplied by $D$.
+\item There are real constants $a,b,c,d,K,L$, common to both lists, for which
+\begin{equation}\label{eq:relations}
+ (U_i-a)(V_i-b)=K,\qquad
+ (V_i-c)(U_{i+1}-d)=L
+\end{equation}
+at every index.
+\end{enumerate}
+\end{theorem}
+
+Here a position may be reindexed across the block boundary when changing the starting type. The same original letters and the same two affine lines are retained. If the coordinates of the two types use a common line, they can continue to use the common coordinate. One may apply the result directly to two distinct lines as well.
+
+\section{Why the residual is periodic}
+
+For a test on the pair index with the same mean on both sides, take its centered lists as a vector in a real space of signature $(P-1,R-1)$ with form
+\[
+ [x,y]=P^{-1}\sum_{i\bmod P}x_i y_i
+       -R^{-1}\sum_{i\bmod R}x'_i y'_i.
+\]
+Centering does not change a difference of second moments. Translating the pair index by one acts as an invertible isometry $S$. Use the window
+\begin{equation}\label{eq:window}
+ X_0,Y_0,\ldots,X_{m-1},Y_{m-1},X_m .
+\end{equation}
+These $2m+1$ tests, viewed as translates of centered vectors, are pairwise orthogonal with nonzero squares. One type is positive, the other negative.
+
+\begin{lemma}\label{lem:period}
+For the two directions there are constants $a,b,c,d$ such that
+\[
+ Z_i=(X_i-a)(Y_i-b),\qquad
+ Z'_i=(Y_i-c)(X_{i+1}-d)
+\]
+are each $H$-periodic on each side, and each has the same mean on the two sides. Here the prime on $Z'$ denotes the other direction.
+\end{lemma}
+\begin{proof}
+Subtract the signed orthogonal projection of the centered $XY$ onto the centered $X,Y$. Up to its constant term the result is $(X-a)(Y-b)$ for some $a,b$. Its first $m$ translates are orthogonal to all the single tests in \eqref{eq:window}. At the two overlapping positions this holds by construction, and at the remaining positions by the window hypothesis. The translates are pairwise orthogonal by the four-position comparisons. If their common square were nonzero, at least $m+m+1=2m+1$ dimensions of that sign would be needed if it agrees with the $X$ sign. If it agrees with $Y$, the count is $2m$.
+
+In this last case a positive $Y$ and $P=2m+1$ might allow equality. Use also the window ending and starting with $Y$, placing the same $m$ complete pairs between successive $Y$ positions, with an extra $Y$ at the left. The same tests are orthogonal there, and the count becomes $2m+1$. This exceeds both $P-1$ and $R-1$. Thus their square is zero.
+
+Their span is totally isotropic and orthogonal to the nondegenerate single tests. Its dimension is at most $R-1-m<m$. The first dependence of successive translates gives an $S$-invariant span, so all translates are in that isotropic space. In particular $S^P z-z$ for the centered residual $z$ vanishes on the first side and has square zero. It therefore vanishes on the second side too. Similarly $S^R z=z$. This proves $H$-periodicity. The mean comparison comes from the two-position law. Reindexing by the other starting type gives the second assertion.
+\end{proof}
+
+We will show that a nonconstant residual allows passage to a strictly larger block size. We only use one direction at a time.
+
+\section{Placing a periodic marker twice}\label{sec:place}
+
+Suppose $H\ge2$. Let $z_i$ be a common prescription for an $H$-periodic scalar test on either list. We first use $z_i=Z_i$ of Lemma~\ref{lem:period}. Later $z_i$ may be a test of one entry of a pair, depending on a previously identified index class. We specify the needed comparisons as follows.
+
+\begin{itemize}
+\item In a window of $2m+1$ alternating positions, we can compare products of at most two single entries and up to two tests $z_t$, whenever the full pairs for $z_t$ are disjoint from one another and from the single positions. This includes products with no single entry.
+\item The two totals $\sum_{i\bmod H}z_i$ and $\sum_{i\bmod H}z_i^2$ are consequently common. Indeed $z_i z_{i+H}$ uses two full pairs since $m\ge H+1$.
+\end{itemize}
+For $Z$ this follows by expansion into products of at most six distinct positions, since $k(P)\ge7$. Write $z[i]=(z_i,\ldots,z_{i+H-1})$. We will use the enlarged tests
+\begin{equation}\label{eq:tag}
+ X_i\big(c_*+\textstyle\sum_{t\bmod H}c_t z_{i+t}\big)
+\end{equation}
+together with the original $Y$ tests. For now all enlargements are on the $X$ side. We require mean agreement and product agreement for every two different positions in \eqref{eq:window}.
+
+\begin{lemma}[Two marker entries]\label{lem:tag}
+These comparisons hold for all coefficients in \eqref{eq:tag}. The analogous assertion holds on enlarging $Y$ alone in a window with both endpoints $Y$.
+\end{lemma}
+
+\begin{proof}
+For the mean only one extra marker is needed. For a mixed product $X_iY_j$ only one is needed as well. Translate so the earlier of the two occupied pair indices is zero. Use complete pairs $0,\ldots,m-1$ followed by $X_m$, allowing the later target to be this endpoint. Every residue except possibly one has a free representative. Indeed residue zero has a second copy at $H$, and if both are occupied then no other residue loses a copy. Eliminate the missing residue by the common sum.
+
+For $X_0 X_j$ with $1\le j\le m$ we have windows with full pairs
+\begin{equation}\label{eq:full}
+ -s,\ldots,m-1-s,\qquad 0\le s\le m-j ,
+\end{equation}
+followed by the single position $X_{m-s}$. Remove the occupied pair indices $0,j$ when present. Any two different residues with remaining representatives in the same window are available for a product. We may also use two remaining copies of a single residue. In the next argument all polynomial identities are multiplied by the two target tests and averaged. Constants formed from the two marker totals are the same on both sides.
+
+If $m\ge2H$, every residue has at least two representatives before deletion. If one residue disappears after deletion, eliminate it by the sum, leaving two copies of every other residue. Otherwise use different free representatives, replacing a square by
+\begin{equation}\label{eq:square}
+ z_t^2=z_t\left(\sum_{v\bmod H} z_v-\sum_{v\ne t} z_v\right).
+\end{equation}
+Here and below marker subscripts are relative to the initial index.
+
+It remains to treat $P=3H$, $m=H+e$, $e=\lfloor H/2\rfloor$. In \eqref{eq:full} the residues with two copies before deletion form the cyclic interval $-s,\ldots,e-1-s$.
+\begin{enumerate}
+\item If $j>H$, take $s=0$. Both residues $0,j$ have a free copy, using $H$ and $j-H$. All other residues do too.
+\item For $j<H$, a window with all residues free is available if $j<e$ (take $s=0$) or $j>H-e$ (take $s=H-j$). In these cases and the preceding one use \eqref{eq:square}.
+\item Suppose $e\le j\le H-e$. Both residues may fail to be free simultaneously. Each can be free separately, using $s=0$ or $s=H-j$. All mixed products except possibly $z_0 z_j$ are available. Every square $z_t^2$ with $t\ne0,j$ is available since $m-j\ge H-1$, so the repeated interval can be moved over every residue. Now $z_0+z_j$ is the common sum minus the other entries. Its square is available by expansion. Also $z_0^2+z_j^2$ is available by the common sum of squares. This gives $z_0z_j$ and then both squares by \eqref{eq:square}.
+\item Let $j=H$. Use the common sum to impose $c_0=0$. All mixed products of distinct nonzero residues are available. Squares of nonzero residues are available in $1,\ldots,e-1$ and $H-e,\ldots,H-1$, using $s=0$ or $s=e$. The sum of all nonzero-residue squares follows by writing $z_0$ as the common sum minus the others and expanding the common sum of squares. The coefficient of the desired sum is two. For even $H$ the two ranges already cover all nonzero residues. For odd $H$ only $e$ is missing, so the sum determines the last square. At $s=e$ the second target is the extra endpoint $X_H$, leaving the entire repeated interval $H-e,\ldots,H-1$ available.
+\end{enumerate}
+Reversing the order of the alternating positions and interchanging the types gives the same placement argument for $Y$, with the order of the full pairs reversed.
+\end{proof}
+
+\section{Locating both variable positions}
+
+Call a pair index variable for $X$ if $X_{i+H}\ne X_i$, and likewise for $Y$. Both lists have a variable index of each type. In fact if one side were $H$-periodic, the nonzero correlations at lags $1,\ldots,m$ of this single type would agree with those of its repeated $H$-word on the other circle at all nonzero lags there, by reflection. Summing correlations with the common mean then forces equal second moments. This contradicts \eqref{eq:diff}.
+
+\begin{lemma}\label{lem:unique}
+For each type separately, all its variable indices, on both sides together, have exactly the same marker rotation $z[i]$. This holds simultaneously for any finite vector of markers satisfying the placement assumptions coordinate by coordinate.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:tag} to enlarge only $X$. The difference of lag-zero forms on the enlarged space has rank one. Indeed it has the $X$ sign on the original test. A second dimension of that sign would require $2(m+1)$ dimensions. A dimension of the other sign would require $m+1+m$ dimensions by the $Y$ tests. Both exceed either available index.
+
+For any test in its kernel the first $m+1$ translates are totally isotropic, orthogonal to the single tests. As in Lemma~\ref{lem:period}, the dimension bound makes the test $H$-periodic on both lists. In particular for each $c$, subtracting a suitable multiple $\gamma X$ from \eqref{eq:tag} gives an $H$-periodic test. Taking a difference at lag $H$ yields
+\[
+ \left(c_*+\sum_t c_t z_{i+t}-\gamma\right)(X_{i+H}-X_i)=0 .
+\]
+The same $\gamma$ applies on both sides. Varying the coefficients proves the assertion for $X$. Apply the other half of Lemma~\ref{lem:tag} to $Y$. The argument uses only one marker coordinate at a time.
+\end{proof}
+
+Apply the lemma to a nonconstant residual $Z$. The existence of a variable $X$ position on each side identifies the entire marker word up to rotation. Align it. Its common least period $d$ divides $H$, with $d>1$. On both sides all variable $X$ indices are in one common class modulo $d$ and all variable $Y$ indices are in one common class, which may be the same.
+
+\section{Refining without losing the comparison}\label{sec:recurse}
+
+\head{Selectors.}
+At this stage the indicator of any prescribed starting class modulo $d$ is a linear combination of products of original entry tests in any $d-1$ full pairs with distinct indices modulo $d$. The same selector works on either side. To see this use the normalized letters $(1,Z_i)$, read in cyclic order after the missing residue. A primitive normalized word of length $d$ distinguishes all its rotations by tests on $d-1$ consecutive positions. Here is the elementary dimension argument of [M]. The spans of functions of the initial index obtained from lengths $k$ increase, starting in dimension one. The next space is the span of first-slot tests times shifts of the previous space. A plateau would persist forever. At some finite length one can distinguish any chosen rotation by assigning, to each rival, a fresh position where the letters differ and a linear test killing that rival alone or with others while preserving the chosen rotation. Normalization makes such tests possible. Thus dimension reaches $d$ by length $d-1$. Each marker test expands using the two entries of its own pair.
+
+\head{Further refinement.}
+We describe one step, retaining the symbol $d$ for the current divisor with this selector. Denote the two current variable classes by $a_X,a_Y$ modulo $d$. If $d<H$, then $H\ge2d$ and $m\ge3d$. In a full alternating window there are at least three complete pairs of each index class modulo $d$. Four tested entries can exhaust all the complete pairs of at most one class. Hence their product can be tested conditionally on the starting class using $d-1$ disjoint pairs. The expanded tests use at most $4+2(d-1)\le k(P)$ entries. This also allows any one, two or three targets.
+
+Use the following vector of $H$-periodic markers, with $j=i\bmod d$ and $e_j$ the corresponding coordinate vector,
+\[
+ b_i=\big(e_j,\ \one_{j\ne a_X}X_i,\ \one_{j\ne a_Y}Y_i\big).
+\]
+Indeed outside the indicated classes there is no change at lag $H$. Given the starting class, each coordinate uses at most one slot. The four-entry comparison just proved supplies the placement hypotheses for each coordinate. By Lemma~\ref{lem:unique} the vector markers agree after rotation. The tags ensure that this rotation respects the current alignment modulo $d$. The least period $d'$ satisfies $d\mid d'\mid H$, and both types now have their variable indices confined to individual classes modulo $d'$.
+
+When $d'>d$ we also obtain selectors at $d'$. Read any $d'-1$ distinct pair residues in cyclic order, starting after the missing one. Use the first $d-1$ to select the old starting class. With this class known, concatenate the next $d$ consecutive marker vectors into a normalized vector, and do the same for each successive block of $d$ residues. Normalization follows by summing the tag coordinates of the first member. On the selected old class the block word has least period $d'/d$ by the minimality of $d'$. The remaining $d'-d$ residues thus give enough blocks to distinguish its rotations as above. Each block test is a sum of individual marker tests, using only the indicated pairs, disjoint from the old selector. Actual representatives may be from different cycles since marker values depend only on the corresponding residues.
+
+Iterate whenever $d'>d$. At equality the markers are common constants on each class modulo $d$, making every $X$ outside $a_X$ and every $Y$ outside $a_Y$ fixed and identical. If instead we reach $d=H$, these positions are constant on each side by $H$-periodicity within their classes. Their equality follows by comparing a single entry using the selector on $d-1$ other pairs. We have obtained a divisor $d>1$ with the required fixed positions and the selector.
+
+\head{Retaining the two variable entries.}
+Collapse each block of $d$ pairs to its two retained entries. Put $p=P/d$, $r=R/d$, $l=\lfloor p/2\rfloor$. In particular $m\ge dl$, $p\ge3$ and $r>p/2$. The $(2l+1)$-position alternating window at the new scale spans exactly $2dl$ old alternating steps. It fits inside an old window and $l\ge1$.
+
+First compare any one or two entries of just one type in this new window. They occupy only a single pair residue modulo $d$. Use the selector in $d-1$ other full pairs, possible because every old window has at least $m\ge d$ full pairs. This uses at most $2d$ entries, which is at most $k(P)$ since $P\ge3d$, $d\ge2$. The original averages with the selector are the new averages divided by $d$. All fixed positions cancel in the original second moments, so $\Delta X^2$ and $\Delta Y^2$ are multiplied by $d$ upon restriction. If $r=l+1$, the $l+1$ shifts of the negative type would be mutually orthogonal negative vectors in a space of negative index $r-1=l$. This is impossible. Thus $r>l+1$ and $l\ge2$.
+
+Next compare arbitrary products of at most $k(p)$ positions in a new window. If $p$ is even, the $m=dl$ full pairs of an old window provide at least $l$ copies of each pair residue. At most $2l-1$ targets can exhaust at most one residue. If $p$ is odd then $m=dl+\lfloor d/2\rfloor\ge dl+1$. Take an old window with complete pairs from the pair containing the first new slot through the pair containing the last. This is possible since their indices differ by $dl$. The pair residue at the two endpoints has at least $l+1$ copies, and the other retained residue, if distinct, at least $l$. Again at most $2l$ targets exhaust at most one residue. Thus in either case the selector is available. The number of old tests needed is at most
+\[
+                 k(p)+2(d-1)\le 2l+2(d-1)\le2dl-1\le k(P).
+\]
+This proves the full window comparison at the new scale.
+
+\head{Completion of Theorem~\ref{th:two}.}
+As long as one residual of Lemma~\ref{lem:period} is nonconstant, use that direction for a strict reduction. The lengths decrease by the same divisor. Intermediate rotations lift to rotations preserving every earlier fixed pattern, and earlier fixed classes remain fixed. The product $D$ of all the divisors used divides the original gcd. At termination both residuals are constant, common by mean agreement, proving \eqref{eq:relations}.\hfill$\square$
+
+\section{The possible constant relations}\label{sec:constant}
+
+There are few ways for both relations in \eqref{eq:relations} to hold on lists with the required second moments. In this section relabel the final lengths as $P,R$ and the coordinates as $X,Y$.
+
+\begin{cor}\label{cor:stars}
+Up to choosing the starting type, one of the following holds.
+\begin{enumerate}
+\item $K\ne0$, $L=0$, $(d-a)(c-b)=K$. The lists consist of a common base pair $(d,c)$ and isolated deviations from it. At every deviation both coordinates change and they stay on $(X-a)(Y-b)=K$.
+\item $K=L=0$ and $a=d$. Each $X_i\ne a$ forces $Y_{i-1}=c$ and $Y_i=b$. If $b\ne c$ these deviations of $X$ are isolated. If $b=c$, the nonzero entries of the alternating list $X_i-a,Y_i-b$ never occupy adjacent positions.
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+On each side the least period of each scalar list is its full length. A proper period would be at most $m$. Here is the scalar short-period argument of \emph{When half the landing bound plus one turn determines the affinity}, Section 2. Center both lists. Suppose a comparison word has period $s\le m$ and write $N>m$ for the other length. If $N-s\le m$, the lag $N-s$ of the comparison word has correlation equal to its lag-zero value, by reflection on the other word and comparison at lag $s$. Thus the comparison word also has period $N$. All its nonzero correlations modulo $N$ agree with the other list by reflection, and summing them forces equal second moments.
+
+If $N>m+s$, put $B_i=\sum_{j=0}^{s-1}x_{i+j}$ on the other word and $b_t=\av_i B_i x_{i+t}$. Let $\delta$ be the other second moment minus the comparison one. The corresponding $s$-slot sum on the comparison word is zero. Hence $b_0,\ldots,b_{s-1}$ equal $\delta$, and $b_s,\ldots,b_m$ vanish. By $b_t=b_{s-1-t}$ and $N\le2m+1$, all possible nonzero terms modulo $N$ lie in $[0,s-1]$ and $[m,m+s-1]$. Since their total is zero, $\av_i B_i(B_i+B_{i+m})=0$ and thus $B_{i+m}=-B_i$. Therefore $0=b_m=-b_0$, again forcing equal second moments. Both cases contradict \eqref{eq:diff}.
+
+If $K,L$ are both nonzero, passing from $X_i$ to $X_{i+1}$ is a common invertible fractional linear map, by successive application of $x\mapsto b+K/(x-a)$ and $y\mapsto d+L/(y-c)$. The two orbits have lengths $P,R$, both at least three. Its $P$th and $R$th powers therefore each fix at least three points and are the identity. The map has order dividing $H$, contrary to the full periods.
+
+Suppose $K\ne0$ and $L=0$. An entry $X_i\ne d$ exists, and its predecessor has $Y_{i-1}=c$. Thus $c\ne b$. Write $e=a+K/(c-b)$. Every $X_i\ne e$ forces $X_{i+1}=d$. If $e\ne d$, one such entry forces all later entries to be $d$ on the circle, a contradiction. So $e=d$, which gives the first alternative and isolation. The case with only $L\ne0$ follows by reindexing.
+
+Finally let $K=L=0$. If $a\ne d$ and $b\ne c$, then $X_i\ne a$ forces $Y_i=b$, which forces $X_{i+1}=d\ne a$, and the whole circle is fixed. Consequently $a=d$ or $b=c$. Choose the first by changing the starting type. Both neighbor constraints follow directly.
+\end{proof}
+
+\section{One extra separation}
+
+The same dimension count provides a test beyond immediate neighbors. For any cyclic lists satisfying the hypothesis in Section~1, subtract the signed projection on the two overlapping single tests from $X_iY_{i+1}$ and center the result. Write $w_i$ for this centered test. Equivalently it is $(X_i-u)(Y_{i+1}-v)$ minus its common mean for suitable $u,v$.
+
+\begin{cor}\label{cor:extra}
+The signed square $[w,w]$ is nonnegative. For even $P$ it is zero. If it vanishes, $w_i$ is $H$-periodic on both sides. The same statements hold with $Y_iX_{i+2}$ in the other orientation.
+\end{cor}
+\begin{proof}
+Use the $m-1$ translates fitting into \eqref{eq:window} together with the extra endpoint of either type, choosing the type of the sign in question. They are mutually orthogonal and orthogonal to all single tests by the same argument as before. For a nonzero common square the required index of its sign is at least $m-1+m+1=2m$. This exceeds $R-1$ and, for even $P$, also $P-1$. If the square is zero, choose the extra endpoint of negative type. The remaining negative index is $R-1-(m+1)<m-1$. Hence the isotropic span is deficient and the periodicity argument applies.
+\end{proof}
+
+\head{Scope.}
+The reduction concerns comparisons with two varying affine classes and opposite signed differences of second moments. The exceptional isolated and alternating configurations in Corollary~\ref{cor:stars} require further restrictions to conclude equality of frequencies. A single varying plane and comparisons with identical second moments are outside this argument.
+
+\head{Checks.}
+\texttt{check\_two\_class.py} checks marker placement independently on finite circles and tests the selection counts. \texttt{TwoClassReduction.lean} checks the index bounds, exceptional placements and selected algebraic implications. The general reduction and its application to [M] are mathematical arguments in this note.
+
+\review
+\end{document}

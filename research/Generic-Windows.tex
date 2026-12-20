@@ -1,0 +1,490 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={When half the landing bound plus one turn determines the affinity},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Identifying the affinity from a shorter stationary record\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.055}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\pdfbookmark[0]{Half the bound plus one turn}{title}
+\noindent{\color{navy}\LARGE\bfseries When half the landing bound plus one\\turn determines the affinity\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A generic identification theorem for each fixed jump chain\par}
+\medskip
+
+\noindent A finite irreducible jump process has positive channel rates, counts in $\{-1,0,1\}$ and reverse channels with opposite counts. The log rate ratio around each closed walk equals the net count times an affinity $A>0$. Some closed walk has nonzero count. A turn ends when the count first exceeds the previous record. Start with the invariant law of the phases at records, retaining the actual landing after each turn.
+
+Let $q\ge4$ bound the number of possible landing phases, the targets of positive channels. Put $m=\lfloor q/2\rfloor$. Two models are compared through the joint population law of $m+1$ consecutive durations. Their graphs, jump probabilities, periods and total numbers of phases may differ.
+
+\head{Theorem 1.} Fix any embedded jump chain, including its counts, and the mean holding times off the recurrent landing class. Vary only the positive mean holding times of the recurrent landings. For some nonzero polynomial in these means,
+\[
+ \boxed{\text{Outside its zero set, } \lfloor q/2\rfloor+1
+              \text{ consecutive turns identify } A.}
+\]
+The competing model need not meet a genericity condition. For $n$ phases in the model being varied one can take total degree at most $2nq(3q+1)$.
+
+\head{Theorem 2.} Without varying any parameters, the same window suffices if the continued labels on page 2 have a period at most $m$ in either model. This includes any model whose closed-walk counts have gcd at most $m$. Page 4 gives a test from the observed correlations alone. Page 5 gives a separate sufficient condition in terms of two families of conditional transforms when the period is large.
+
+\head{Fewer turns for large periods.} Theorem 3 on page 13 further shortens the generic window for a model with period $p>m$. In particular, three turns suffice at $p=q$ or $p=q-1$.
+
+\head{Scope.} The examples in \emph{The period of a current} agree through $m$ turns and have different affinities. Theorem 1 reaches the first length at which a uniform result could hold. It does not prove that every choice of rates works, or that $m$ turns fail generically. An unresolved collision would require two periods larger than $m$ with no shortening in their label sequences.
+
+\head{Proof outline.} A block sum of centered labels handles the short periods. With long periods we use a linear map on transforms to separate the residues in just one model. A rank bound distinguishes unequal periods. When $q$ is odd the largest competing period needs a separate Fourier calculation.
+
+\parttitle{continuation}{1. A periodic sequence visible by continuation}
+
+\noindent We record the input from \emph{The period of a current}, pp.\ 2--6. Let $K(s)$ be the matrix of Laplace transforms of the first passage to count one, with starting phase in the row and final phase in the column. The matrix $P=K(0)$ has a single closed class $C$ and a unique invariant probability row $\pi$. We use $K$ also for the restriction to this class, since a passage from $C$ ends in $C$ almost surely. Denote by $p$ the positive gcd of all closed-walk counts.
+
+\head{Residues.} Label each phase by the count modulo $p$ of a path to it from a fixed origin. A record advances that label by one. Each residue is represented among landings and has stationary weight $1/p$. Use cyclic indices and write $\pi_i$ for the conditional probability row in residue $i$. Then $\pi_i P=\pi_{i+1}$ and $p\le|C|\le q$.
+
+\head{A second branch.} From zero, continue along the real axis to just before the first negative singularity of the one-turn transform. Circle it once locally and return. Write $\widehat P=\widehat K(0)$ for the continued value and $\Delta=\widehat P-P$. The cited proof gives, on block $i,i+1$ of $C$,
+\[
+ \Delta_{i,i+1}=t_i\pi_{i+1},\qquad
+ \pi_i\widehat P=d_i\pi_{i+1},\qquad
+ d_i=1+\pi_i t_i,\qquad \prod_i d_i=e^{pA}. \tag{1}
+\]
+The columns $t_i$ have strictly positive entries here. Indeed the change in a row sum is positive for any phase that can reach $C$ at level zero before first advancing, including the phase itself for a start in $C$. All other blocks of $\Delta$ are zero. The $d_i$ will be called the continued labels.
+
+The observed joint transform is $\pi K(s_1)\cdots K(s_{m+1})\one$. Continue any subset of its arguments separately and then take them all to zero. This gives
+\[
+           \frac1p\sum_i\prod_{j\in S}d_{i+j},\qquad S\subseteq\{0,\ldots,m\}.
+                                                               \tag{2}
+\]
+Every $d_i$ can be replaced by $d_i-D$ here by expansion, with $D$ their measured mean. In particular the observations give the lags
+\[
+       c_j=\frac1p\sum_i h_i h_{i+j},\qquad h_i=d_i-D,\qquad 1\le j\le m .
+\]
+They do not directly give $c_0$. If the label sequence has period $r$, the product over any $r$ consecutive positions equals $e^{rA}$ by (1), using the mean of the periodic logarithms. Recovering such a period at most $m+1$ is sufficient.
+
+\parttitle{test}{2. A block of labels and the block opposite it}
+
+\head{A correlation test.} Suppose a centered periodic sequence of period $r\le m$ has the measured correlations $c_1,\ldots,c_m$. Denote its full correlations by $c'_j$, so $c'_r=c'_0$. We show that \emph{any} underlying sequence $h$ on a cycle of length $p\le2m+1$ with these observed correlations has period $r$.
+
+\head{An overlap of periods.} If $p\le m$, then $c'_p=c_p=c_0\ge c_r=c'_0\ge c'_p$, hence $c_r=c_0$. Equality of a correlation with lag zero implies invariance under the shift by averaging the squared differences, proving the claim.
+
+If $p>m$ and $p-r\le m$, then $c'_{p-r}=c_{p-r}=c_r=c'_0$ by reflection. The comparison sequence is invariant under $p-r$ and $r$, hence also under $p$. Both sequences are now centered $p$-periodic words. Since $p\le2m+1$, reflection gives equality at all nonzero lags modulo $p$. Summing correlations over this period gives zero for both, so $c_0=c'_0=c_r$.
+
+\head{When $p>m+r$.} Set $\delta=c_0-c'_0$ and form the cyclic block sums
+\[
+       B_i=\sum_{j=0}^{r-1}h_{i+j},\qquad b_k=\frac1p\sum_i B_i h_{i+k}
+                                =\sum_{j=0}^{r-1}c_{k-j}.
+\]
+In the comparison sequence these sums of $r$ correlations are all zero. From the measured lags, and $c_{-k}=c_k$, it follows that
+\[
+ b_0=\cdots=b_{r-1}=\delta,\qquad b_r=\cdots=b_m=0 .
+\]
+Also $b_k=b_{r-1-k}$, so $b_k=0$ for $p-m+r-1\le k\le p-1$. The two disjoint blocks of indices $0,\ldots,r-1$ and $m,\ldots,m+r-1$ thus contain all possibly nonzero $b_k$ since $p\le2m+1$. Summing over them gives
+\[
+             \frac1p\sum_i B_i(B_i+B_{i+m})=\sum_{k=0}^{p-1} b_k=0 .
+\]
+The two shifted blocks have equal squared norms. Hence $B_{i+m}=-B_i$ for every $i$. But $b_m=-b_0$ by this shift, so $\delta=0$. Now $\av_i B_i^2=r\delta=0$ and $h_{i+r}-h_i=B_{i+1}-B_i=0$. This proves the claim. \hfill$\square$
+
+\parttitle{read}{3. Testing for a short period from the data}
+
+\head{A finite test.} For each $1\le r\le m$ try extending $c_1,\ldots,c_m$ periodically with period $r$ and lag zero equal to $c_r$. Retain this extension if it is consistent, symmetric under negating the lag, and its $r$ by $r$ circulant matrix
+\[
+                     G=(c'_{j-i})_{0\le i,j<r}
+\]
+is positive semidefinite with zero row sums. These are exactly the correlations of centered real $r$-periodic words.
+
+Indeed necessity follows from the Gram matrix of cyclic shifts. Conversely take the positive semidefinite square root of $G$. Uniqueness makes it commute with simultaneous cyclic permutation and it kills the constant vector. Hence its rows are the shifts of one centered word. Multiplying that word by $\sqrt r$ compensates for averaging the products.
+
+If any period passes, page 3 proves that every compatible label sequence has that period. Thus (2) gives the answer, with $H_r$ the transform of the time for $r$ turns and all arguments continued together,
+\[
+                         A=\frac1r\log\widehat H_r(0). \tag{3}
+\]
+If none passes, each possible model has $p>m$ and the least period of its labels is exactly $p$. Any smaller least period would be a proper divisor of $p$, hence at most $m$. This proves Theorem 2.
+
+\head{Example at an odd bound.} For $q=11$ use $m=5$. The hypothetical centered label sequence $(1,-1,0)$ gives observed lags
+\[
+            (-1/3,-1/3,2/3,-1/3,-1/3).
+\]
+The test passes at $r=3$. Even for a comparison with a possible cycle of length $p=11$, no free choice of the unobserved variance remains. The block calculation forces the three-periodicity, which would imply constant labels at $p=11$ and contradict the displayed correlations.
+
+\head{Different uses of the word period.} The labels can have shorter period than the closed-walk counts suggest. For instance equal labels have period one for any value of $p$. Conversely, knowing that a model has a short label period does not mean that the full duration process repeats deterministically. The proof uses only the positive numbers obtained by continuation and the count bound. We now consider the case where this test fails.
+\parttitle{separate}{4. How to separate residues in one model}
+
+\noindent Suppose the period test fails, so all remaining models have $p>m$. We give a sufficient condition on just one model for the window of length $m+1$ to identify its affinity. The condition is independent of how many additional phases are present off $C$.
+
+\head{Two families of transforms.} From a particular phase $a\in C$ let
+\[
+ b_a(s)=(K(s)\one)_a,\qquad
+ a_i(s)=\pi_i K_{i,i+1}(s)t_{i+1}.
+\]
+Thus the first law concerns a prescribed start and the second transform weights the destination by the positive change of row sum in (1). Write $f_i=\pi_i K(s)\one$ for the conditional marginal given the initial residue. The sufficient condition is
+\[
+ \begin{array}{ll}
+ {\rm (i)} & \text{There is a real linear map }\Phi
+       \text{ with }\Phi(b_a)=e_i\text{ for every }a\in C\text{ in residue }i.\\
+ {\rm (ii)}& a_0,\ldots,a_{p-1}\text{ are linearly independent over }\R .
+ \end{array} \tag{4}
+\]
+Here $e_i$ are the usual coordinate columns of $\R^p$. For example, independence of the $b_a$ suffices for (i).
+
+We use the finite-dimensional space spanned by the one-argument functions occurring in a comparison. A map defined on the first model's functions extends to this space. Point evaluations span its dual, so identities of joint transforms are identities of tensors and we may apply $\Phi$ to their separate arguments. Such a map is used to prove uniqueness. The observer need not know it.
+
+\head{What the map does.} Let $S_p$ be the cyclic permutation matrix with a one at each $(i,i+1)$ modulo $p$. The lag-$k$ kernel, after applying $\Phi$ in both slots, is
+\[
+   H_k=(\Phi\otimes\Phi)\left(\pi K(s)P^{k-1}K(t)\one\right)
+       =\frac{S_p^k}{p},\qquad 1\le k\le m. \tag{5}
+\]
+Indeed from any phase in residue $j$ the last factor becomes $e_j$. The residue advances deterministically, and $\Phi(f_i)=e_i$. No independence of the original durations is needed.
+
+\head{A lower bound on a competing period.} Insert $\Delta$ from (1) between two variable arguments before applying any map. This gives
+\[
+             \pi K(s)\Delta K(t)\one=\frac1p\sum_i a_i(s)f_{i+2}(t).
+                                                               \tag{6}
+\]
+The tensor has rank $p$ by (4). It is measured by subtracting two continuations of the three-turn law, with the middle argument on the two branches at zero. In a competing model of period $r$ the same rank is at most $r$. Thus $r\ge p$.
+
+\parttitle{different}{5. Unequal large periods}
+
+\noindent Here take $r>p$. Let $C'$ denote the competing recurrent landing class and $\pi'_j$ its conditional rows. Write $g_j$ for the conditional marginal transforms in this model. Retain the very same $\Phi$, whose action on the $g_j$ is unconstrained. Let $G$ be the matrix with row $j$ equal to $\Phi(g_j)^\tr$.
+
+\head{A lag bound.} Set $u=|C'|-r\le q-r$. The expression for the measured matrix $H_k$ in the competing model is
+\[
+          H_k=\frac1r G^\tr S_r^k G+E_k,\qquad
+                \rank E_k\le\max(0,u-k+1). \tag{7}
+\]
+Indeed on the row space of $C'$ the transition $P'$ preserves the span of the $r$ conditional rows as well as the complementary space $W$ of rows of mass zero separately in each residue. The first action is a cyclic shift. The second is nilpotent, since $r>q/2$ guarantees at least one singleton residue. Each component of a row in $W$ becomes zero on reaching a singleton and remains zero.
+
+The unconditional row after the first variable argument projects onto the conditional-row span as $\sum_j g_j(s)\pi'_{j+1}/r$. Its contribution after $k-1$ further steps gives the first term in (7). The remaining term factors through the $(k-1)$st power of a nilpotent operator in dimension $u$. The ranks of successive powers drop strictly until zero, which proves (7) even after applying the maps in both arguments.
+
+\head{Reflecting around $r/2$.} First suppose $r\le2m$. Take $k=\lfloor r/2\rfloor$, $l=\lceil r/2\rceil$. Both lags are available. In (7) the first terms cancel on taking the difference with the transpose at the other lag. From (5) we obtain
+\[
+\begin{aligned}
+ p-\gcd(p,r)
+   &=\rank(H_k-H_l^\tr)\\
+   &\le\max(0,u-k+1)+\max(0,u-l+1)\\
+   &=\max(0,2u+2-r)\le\max(0,2q+2-3r).
+\end{aligned}
+\]
+For the equality multiply by $S_p^l$ and use that the fixed space of $S_p^r$ consists of vectors constant on each of its $\gcd(p,r)$ cycles. The positive parts combine as written since $k,l$ are consecutive or equal integers.
+
+Yet $p-\gcd(p,r)\ge2p-r>0$ since $r\le q<2p$. Also $p+r>q+1$, so $2p-r>2q+2-3r$. This contradiction eliminates every larger period except $r=q=2m+1$.
+
+\parttitle{odd}{6. The extra position at an odd bound}
+
+\noindent Suppose $r=q=2m+1>p$. In the second model there is only one landing per residue. Thus all corrections in (7) vanish. Put $v=\one/p$ in $\R^p$, the common projected mean, and set
+\[
+     B_k=H_k-vv^\tr,\qquad B_{r-k}=B_k^\tr \qquad (1\le k\le m).
+\]
+For the second model these give all nonzero lags of the centered periodic sequence $w_j=\Phi(g_j)-v$. Let $z$ be a primitive $r$th root of unity. Then the complex matrix
+\[
+                        B=\sum_{k=1}^{r-1}(z^k-1)B_k \tag{8}
+\]
+has rank at most one. Indeed extend the sum to $k=0$ using the actual covariance of $w_j$ at zero. All centered correlations sum to zero, while the root-weighted sum factors as
+\[
+                   \frac1r\left(\sum_j z^{-j}w_j\right)
+                            \left(\sum_j z^j w_j\right)^\tr .
+\]
+
+\head{Computing (8) from the first model.} With $D(x)=\sum_{k=-m}^m x^k$, take any eigenvector of $S_p$ with eigenvalue $\lambda$ for which $\lambda^r\ne1$. It is orthogonal to the constant vector. By (5) the eigenvalue of $pB$ there is
+\[
+                           D(z\lambda)-D(\lambda).
+\]
+It is nonzero. Otherwise using $D(x)=x^{-m}(x^r-1)/(x-1)$ and cancelling $\lambda^r-1$ gives
+\[
+              z^{-m}(\lambda-1)=z\lambda-1.
+\]
+Writing $w=z^{-m}$, we have $w^2=z$ and $w\ne1$, so this requires $\lambda=-1/w$. Then $\lambda^2=z^{-1}$ has order $r$, impossible for a $p$th root with $p<r$.
+
+There are $p-\gcd(p,r)$ such eigenvalues, all simple for the cyclic permutation. Since $p\ge3$ and $p<r<2p$, this number is at least two. This contradicts the rank bound on (8).
+
+\head{Why centering matters.} Formula (8) removes the unknown lag-zero covariance. The transpose at the unmeasured lags belongs to the longer model. On an eigenspace of the shorter shift these entries supply the negative exponents of $D$. The argument does not extrapolate the duration law to a longer observation window.
+
+\parttitle{equal}{7. Once the two periods agree}
+
+\noindent The preceding pages show that a competing period must equal $p$. If $p\le m+1$, use (3) with $r=p$ in both models. Otherwise we use a four-turn calculation, with a separate argument on page 9 when the record has only three turns.
+
+\head{Two determinants.} Suppose $m+1\ge4$. Besides (6) the data give the two kernels
+\[
+          U(s,t)=\pi K(s)\Delta P K(t)\one,\qquad
+          V(s,t)=\pi K(s)\Delta\widehat P K(t)\one .
+\]
+In the first model their formulas are
+\[
+        U=\frac1p\sum_i a_i\otimes f_{i+3},\qquad
+        V=\frac1p\sum_i d_{i+2}a_i\otimes f_{i+3}.
+\]
+By (4) one can evaluate both at the same $p$ by $p$ grid of arguments so that $U$ is nonsingular. Write $U_*,V_*$ for the resulting matrices. Factoring out the two evaluation matrices gives
+\[
+                      \frac{\det V_*}{\det U_*}=\prod_i d_i=e^{pA}. \tag{9}
+\]
+In any competing model the expansions at this same grid use exactly $p$ summands. The nonsingularity of $U_*$ makes both evaluation matrices invertible there as well. Thus (9) forces equal affinities.
+
+\head{Three turns and $p\ge4$.} It remains to handle $q=4,5$ with $m=2$ and $p>3$. For $q=5$ the case $p=5$ may also occur. In that case both models have only singleton residues. The next argument works for every $p$ with $q-p\le1$, including $p=5$.
+
+Set $S=S_p$ and use $G$ from page 6 with $r=p$. With at most one extra landing, (7) at lag two gives
+\[
+                       G^\tr S^2 G=S^2. \tag{10}
+\]
+So $G$ is invertible. At lag one the matrix $S-G^\tr S G$ has rank at most one. In either model there is at most one adjacent pair of steps whose dependence can contribute to the correction. It occurs when a turn ends in the unique residue with two landing phases. In particular if $p=5$ here, $q=p$ and the correction is zero.
+
+For $p=4$ the next page shows that the correction vanishes after projection even if the competing model uses five landings. This lets us weight the first turn by a continued label and read the required product from the last two turns.
+
+\parttitle{reflection}{8. A rank-one change of an isometry}
+
+\head{Eliminating the extra landing.} For $p=4$, put $J=S^2$. It is symmetric and $J^2=I$. By (10) we have $G^\tr JG=J$, so $GJG^\tr=J$ as well and $(\det G)^2=1$. The two matrices $S$ and $G^\tr S G$ preserve $J$ and have the same determinant. Thus $L=S^{-1}G^\tr SG$ preserves $J$, has determinant one and differs from the identity by rank at most one.
+
+Such a change must be trivial. If $L=I+ab^\tr$ with nonzero real columns $a,b$, then $b^\tr a=0$ by the determinant. The identity $L^\tr J L=J$ gives
+\[
+                Ja b^\tr + b a^\tr J+(a^\tr Ja)bb^\tr=0 .
+\]
+Applying it to every column perpendicular to $b$ shows $Ja$ is a multiple of $b$. Thus $a^\tr Ja=0$ and the equation forces $Ja=0$, impossible. Consequently $S=G^\tr S G$ and the correction in (7) is zero at lag one.
+
+\head{A weighted pair.} Use the measured three-turn tensor in which the first argument is continued to zero, and project the two remaining arguments by $\Phi$. In the first model this gives, writing $D_{jj}=d_{j-1}$ for a diagonal matrix,
+\[
+              Y=\frac1p D S,\qquad H_1=\frac1p S.
+\]
+Indeed (1) starts the two remaining steps in residue $j$ with row $d_{j-1}\pi_j/p$. Formula (5) holds conditional on this starting residue.
+
+In the competing model the corresponding formulas are
+\[
+              Y=\frac1p G^\tr D' S G,\qquad H_1=\frac1p G^\tr S G.
+\]
+To justify the first formula, the unweighted correction at lag one is a sum over starting residues. All terms are zero before projection if the intermediate residue is a singleton. Thus at most one term could survive, and this one projects to zero by the unweighted equality just proved. Multiplying each term by its starting weight in $D'$ still gives zero. This reasoning includes $q=p=5$, with no correction needed.
+
+Both formulas for $\det Y/\det H_1$ give the product of the continued labels. This proves equality of affinities and completes the proof that (4) suffices. \hfill$\square$
+\parttitle{holding}{9. Varying only the recurrent holding times}
+
+\noindent We now fix the jump probabilities, counts and all holding means away from $C$. At $a\in C$ the rates are the fixed probabilities divided by the free mean $h_a>0$. The symbol $h_a$ on this and the next page denotes a holding mean, separately from the centered labels of page 2.
+
+\head{Fixed quantities.} Changing the means only adds a potential difference to the log rate ratio along a channel. Thus the affinity is fixed, as are $p,P,C$ and $\pi$. The vectors $t_i$ are fixed too. In the continuation formula of \emph{The period of a current}, p.\ 5, their only other input is a positive null vector of the generator tilted by $-A$. Row scaling does not change this nullspace. We only need to treat $p>m$.
+
+\head{Independence from separated scales.} Order the members of $C$ by increasing minimum jump count to the next record, breaking ties arbitrarily. Each count is finite by positive drift. On a shortest path from $a$, any other visit to a phase in $C$ before the last jump must be to a strictly earlier member of this order. Indeed the path from that visit to its own next advance uses fewer jumps than the original minimum. This also excludes revisiting $a$ on that path.
+
+Use indices $j=1,\ldots,c$ in this order, $c=|C|$. Give phase $j$ total jump rate $\epsilon^j$ and evaluate $b_a$ at $s_j=\epsilon^j$, with $\epsilon\downarrow0$. For any fixed path each step from a phase of rate $w$ contributes the holding factor $w/(s_j+w)$. The factors for all earlier phases in $C$ and all fixed phases tend to one. The starting factor at phase $j$ is $1/2$. From any later phase the starting factor tends to zero.
+
+Consequently the evaluation matrix with row $j$ and columns $a$ tends to a lower triangular matrix with strictly positive diagonal. Limits follow by dominated convergence on the fixed embedded paths, and the diagonal lower bound uses just one shortest path of positive probability. This gives independence of the $b_a$ for some holding means.
+
+\head{The second family.} Order the residues instead by the shortest jump count attained by \emph{any} member of $C$ in that residue. Give all its members the same rate $\epsilon^j$ at position $j$. A path attaining that minimum again uses only earlier residues of $C$ before the record, apart from its initial visit. The initial state has positive conditional probability and the landing weight in $t_{i+1}$ is strictly positive. The same triangular limit therefore gives independence of the $a_i$ for some holding means. The two constructions may use different choices.
+
+\parttitle{polynomial}{10. One polynomial covers both families}
+
+\head{Derivatives at zero.} The $j$th derivative at zero of any entry of $K$ is polynomial of degree at most $j$ in the free holding means. To see this, condition on the embedded path to first passage. The $j$th moment of the sum of independent exponential holding times on that path is a homogeneous polynomial of degree $j$ in all its means with nonnegative coefficients. Summing over paths gives finite coefficients since taking all means equal to one gives a finite moment by analyticity at zero. Multiplication by the sign $(-1)^j$ gives the derivative.
+
+Independence of a family of analytic germs implies that some square matrix of derivatives at zero has nonzero determinant. Otherwise the derivative rows would have a common kernel, giving a nontrivial combination whose Taylor series vanishes. By page 10 each of the two families therefore supplies a nonzero polynomial determinant, and their product is a nonzero polynomial. Outside its zero set (4) holds. This proves the identification statement, including almost sure identification for any choice of the free means with a joint density.
+
+\head{How many derivatives might be needed?} Suppose the model has $n$ phases in all. We claim that if $p>m$, a nonzero scalar linear combination of entries of $K(s)$ cannot vanish at zero to order exceeding
+\[
+                              N=n(3q+1). \tag{11}
+\]
+We give the argument because a bound on the order of this zero also makes the exceptional degree in Theorem 1 explicit.
+
+Return to the full matrix on $n$ phases. Write $Q(s,z)=sI+W-Z-zU-z^{-1}D_-$ for the tilted pencil, with $W$ the diagonal of total rates and $Z,U,D_-$ the matrices of zero, positive and negative channel rates. Put $\rho=e^{-A}$. Let $P(s,z)=\det(I-zK(s))$. By cyclic support and the landing bound, the only possible nonconstant term has exponent $p$, as $2p>q$. Thus, writing $k(s)$ for the Perron root,
+\[
+                P(s,z)=1-z^p T(s),\qquad T=k(s)^p .
+\]
+The factorization in \emph{The period of a current}, p.\ 3, gives
+\[
+              \det Q(s,z)=b(s)P(s,z)P(s,\rho/z),\qquad b(0)\ne0 .
+\]
+Also $T\widehat T=e^{pA}$. The ratio of the constant Laurent coefficient of $\det Q$ to the negative of the coefficient at $z^p$, divided by $\rho^p$, gives $T+\widehat T$. Both polynomials in this ratio have degree at most $n$, and the denominator is nonzero at zero. The two branches are distinct there, so $\R(s,T)$ is quadratic with hat as involution.
+
+\parttitle{degree}{11. An explicit bound for the degree}
+
+\head{A single denominator.} Apply the linear system of \emph{How many scalar observations suffice in a finite network?}, p.\ 7, replacing the terminal column $\one$ there by any fixed column $v$. In detail let
+\[
+       X(z)=P(s,z)K(s)(I-zK(s))^{-1}v .
+\]
+This is a polynomial in $z$ of degree at most $q-1$ by the adjugate on the landing block. The passage factorization gives
+\[
+ Q(s,z)X(z)+z^{-1}P(s,z)D_-X(0)=P(s,z)Uv .
+\]
+Here $X(0)$ is at $z=0$. Matching coefficients has full column rank at $s=0$. For a homogeneous solution $Y$, $Y/P=-z^{-1}Q^{-1}D_-Y(0)$ is analytic on $|z|\le\sqrt\rho$ on the left. Its contour integral on that circle vanishes. The angular average of $Q^{-1}$ is invertible by the fixed diagonal similarity to positive definite Hermitian matrices there. Hence $D_-Y(0)=0$ and $Y=0$.
+
+Select $nq$ independent rows at zero, keeping them fixed for all $v$. The determinant $J(s,T)$ is nonzero at the physical root at zero. By Cramer's rule, for any scalar combination $f$ of entries of $K$,
+\[
+                J f=N_f(s,T),\qquad
+         \deg_s N_f\le nq,\qquad \deg_T N_f\le q+1.
+\]
+Indeed all entries are affine in the two variables. Dependence on $T$ in the coefficient matrix factors through $D_-X(0)$, of rank at most $q$ since negative jumps start at landings. More than $q$ columns from that part annihilate a determinant. The substituted right side permits one extra column.
+
+For nonzero $f$ the product $N_f(s,T)N_f(s,\widehat T)$ is nonzero. It is symmetric of individual degrees at most $q+1$. With $T\widehat T$ constant it is polynomial in $T+\widehat T$ of degree at most $q+1$, by pairing monomials and using the recurrence for $T^j+\widehat T^j$. Clearing the denominator on page 11 gives a polynomial of degree at most $2nq+n(q+1)$, with vanishing order at least that of $f$. This proves (11).
+
+\head{Degree in the means.} We may therefore choose each derivative row on page 11 among orders $0$ through $N$. The product determinant has degree at most $(|C|+p)N\le2nq(3q+1)$, completing Theorem 1. \hfill$\square$
+\parttitle{excess}{12. A further bound when the period is large}
+
+\noindent We retain the sufficient condition (4). Its genericity proof on pages 10--12 has no dependence on the length of the observed window.
+
+\head{Theorem 3.} If the model satisfying (4) has $p>m$, put $D=q-p$. The following length suffices against every competitor with at most $q$ landings,
+\[
+       \boxed{\displaystyle
+           L=\min\{m+1,\ \max(3,D+2),\ \lceil D/2\rceil+4\}.} \tag{12}
+\]
+Here $D$ counts the number of landings allowed in excess of one per residue. The proof does not require a bound on the number of other phases in a competitor.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$q$ & $p$ & $D$ & $m+1$ & $\max(3,D+2)$ & $\lceil D/2\rceil+4$ & $L$\\
+\midrule
+ 20 & 20 & 0 & 11 & 3 & 4 & 3\\
+ 20 & 19 & 1 & 11 & 3 & 5 & 3\\
+ 20 & 18 & 2 & 11 & 4 & 5 & 4\\
+ 20 & 12 & 8 & 11 & 10 & 8 & 8\\
+100 & 51 & 49 & 51 & 51 & 29 & 29\\
+100 & 90 & 10 & 51 & 12 & 9 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Why the excess enters.} The model used for (4) already accounts for $p$ different directions. In a larger competing period $r$, some extra dimensions can be used by the longer cyclic shift. Others can affect the observations only across a run of mixed residues. The two effects compete for the same $D$ dimensions.
+
+We have proved the first bound in (12). Write $t=L-1$ and consider a shorter record, so $2\le t\le m$. The rank in (6) still forces $r\ge p$. If $r=p$ and $L\ge4$, use (9). With $L=3$ and $D\le1$, page 17 gives a three-turn proof for equal periods of any size. We now exclude $r>p$.
+
+\head{Notation.} Put $d=r-p$, $u=q-r$, so $d+u=D$ and $0<d<p$. Use $S=S_p$ and $W=S_r$ for the two orthogonal cyclic shifts. All their shared eigenvalues are simple, and there are $g=\gcd(p,r)$ of them. In particular
+\[
+              p-g\ge d,\qquad p-g\ge2 .
+\]
+Indeed $g$ divides $2p-r=p-d>0$ and is a proper divisor of $p\ge3$.
+
+\parttitle{shift}{13. Two comparisons of shifted matrices}
+
+\head{Ordinary lags.} Put $Y=\sqrt{p/r}\,G$ with $G$ as on page 6. The proof of (7) gives, for a subspace $V\subseteq\R^p$ of codimension $b\le u$,
+\[
+ Y^\tr W^kYx=S^k x\quad(x\in V,\ 1\le k\le t),
+ \qquad
+ Y^\tr W^kY=S^k\quad(u+1\le k\le t).                 \tag{13}
+\]
+In fact the error at lag $k$ factors as $B N^{k-1} R$ through the nilpotent part $N$ of $P'$. Its dimension is at most $u$. The terminal map $R$ is fixed, as it comes from only the last argument. Take $V=\ker R$.
+
+\head{After a change of branch.} Use a second linear map that sends the independent $a_i$ of (4) to the same $e_i$. Apply it in the first argument of
+$\pi K(s)\Delta P^{k-2} K(v)\one$, and apply $\Phi$ in the last argument. The conditional-row update (1) gives
+\[
+                   X W^k Y=S^k,\qquad 2\le k\le t,                 \tag{14}
+\]
+where $X$ has column $j$ equal to $\sqrt{p/r}$ times the image of the competing function $a'_j$ under the second map. Both $X$ and $Y$ have rank $p$.
+
+\head{A dimension bound.} Let $B_0=WY-YS$. It is nonzero. Otherwise the image of $Y$ would realize all $p$ eigenvalues in the larger shift, impossible since $g<p$. In fact
+\[
+                              d\ge t-2.                            \tag{15}
+\]
+To see this, (14) puts $W^j\operatorname{im} B_0$ in $\ker X$ for $j=2,\ldots,t-1$. Starting with the first such subspace, their cumulative span must grow strictly at each addition. Otherwise the span is $W$-invariant, so $XW^jB_0=0$ for every $j\ge2$. Continuing (14) to $k=r+2$ would give $S^r=I$, a contradiction. The kernel has dimension $d$, proving (15). For $t=2$ the inequality is immediate.
+
+The same dimension argument works for a different left matrix of rank $p$ in place of $X$ and any run of consecutive powers for which the comparison holds. If the run contains $d+1$ powers, it gives $d$ consecutive zero products with $B_0$. In that case $\rank B_0=1$ is necessary.
+
+\parttitle{gram}{14. A rank bound from the Gram matrices}
+
+\noindent On $V$ from (13) restrict the symmetric form $Y^\tr Y-I$. Write $K$ here for the kernel of the restricted form and $e$ for its rank, so $\dim K=p-b-e$. Consider two maps on $t$ copies of $V$,
+\[
+    \mathcal Y(x)=\sum_{i=1}^t W^i Yx_i,\qquad
+    \mathcal S(x)=\sum_{i=1}^t S^i x_i.
+\]
+Equation (13) gives $Y^\tr\mathcal Y=\mathcal S$. Also the difference of their Gram forms is block diagonal with $t$ copies of the restricted form. The cross terms cancel by (13) and transposition. Thus the kernel of $\mathcal Y$ consists exactly of tuples with each $x_i\in K$ and $\mathcal S(x)=0$. Necessity follows by the two identities, and sufficiency by taking the squared norm. With $l=\dim\sum_{j=0}^{t-1} S^j K$ we conclude
+\[
+                  p+d\ge\rank\mathcal Y=te+l .                     \tag{16}
+\]
+
+\head{If the span stabilizes.} Suppose $\sum_{j=0}^{t-1}S^jK$ is $S$-invariant. On this subspace the assignments $S^j x\mapsto W^jYx$ for $x\in K$ and $0\le j\le t$ define one isometry by the same Gram identities, now including the initial copy. The assignments intertwine the shifts, since $0\le j<t$ suffices to span the space and the next step is also included. Hence $l\le g$ by the common eigenvalues. In particular
+\[
+ e\ge p-b-g\ge d-b,\qquad
+ d\ge (t-1)e-b\ge(t-1)(d-b)-b .
+\]
+Since $b\le D-d$ and $d\ge t-2$, this implies
+\[
+                tD\ge(2t-2)d\ge2t^2-6t+4 .
+\]
+
+\head{If the span keeps growing.} Otherwise each addition through $S^tK$ raises the dimension by at least one. Thus $l\ge p-b-e+t-1$ and $e\ge t-b$. Now (16) gives
+\[
+           d\ge(t-1)e-b+t-1\ge t^2-tb-1 .
+\]
+Again $b\le D-d$ and $d\ge t-2$ give $tD\ge2t^2-3t+1$.
+
+Both inequalities are impossible for $t\ge\lceil D/2\rceil+3$. This proves the last bound in (12) whenever it shortens the record. The argument counts the same hidden dimensions in (13) and (14) without assuming that the competing conditional transforms are independent.
+
+\parttitle{one}{15. The case of a one-dimensional difference}
+
+\noindent To prove the middle bound in (12) for unequal periods take $t=D+1\le m$, with $D\ge1$. By (15), $u\le1$. The second part of (13), from $k=u+1$ to $k=t$, has $d+1$ powers. Hence the last observation on page 14 gives
+\[
+ B_0=WY-YS=a c^\tr,\qquad a,c\ne0 .
+\]
+At every eigenvector $x$ of $S$ with eigenvalue absent from $W$ we have $c^\tr x\ne0$, since otherwise $Yx$ is an eigenvector of $W$. Thus the first $p-g$ vectors $c,Sc,\ldots$ are independent by a Vandermonde matrix on the corresponding complex coordinates. In particular $c,Sc$ are independent. If $u=1$, then $d=D-1$ and $p\ge D+2$ by $D+1\le m$. Hence $p-g\ge p-d\ge3$ and $c,Sc,S^2c$ are independent.
+
+Put $E_j=Y^\tr W^jY-S^j$ and $z_j=Y^\tr W^j a$ for any integer $j$. Using $B_0$ on the right, then using $W^{-1}Y=YS^{-1}-W^{-1}ac^\tr S^{-1}$ on the left, gives
+\[
+            E_{j+1}=E_j S+z_j c^\tr=S E_j-S c z_{-j-1}^\tr .       \tag{17}
+\]
+In both cases $E_2=0$.
+
+\head{If $E_1=0$.} Equation (17) gives $E_0=-z_0(Sc)^\tr$. Since it is symmetric, $E_0=\lambda(Sc)(Sc)^\tr$. But
+\[
+                  B_0^\tr B_0=E_0+S^\tr E_0 S
+                     =\lambda\big((Sc)(Sc)^\tr+cc^\tr\big)
+\]
+by $E_1=0$ and orthogonality. This has rank zero or two, never one.
+
+\head{If $E_1\ne0$.} Now $u=1$ by (13). Both expressions in (17) at $j=1$ show $E_1=-z_1(Sc)^\tr=c z_{-2}^\tr$, so $E_1=\lambda c(Sc)^\tr$ with $\lambda\ne0$. Consequently
+\[
+                        E_0=\lambda c(S^2c)^\tr-z_0(Sc)^\tr .
+\]
+Its column space contains $c$, since $Sc,S^2c$ are independent, while its row space lies in the span of $Sc,S^2c$. This contradicts symmetry and independence of all three vectors. Thus the longer competing period is impossible.
+
+\parttitle{last}{16. Three turns at the two largest periods}
+
+\noindent It remains to treat $L=3$, $p=r$, $D=q-p\le1$. We give the general form of the argument on page 9. The second-lag matrix is free of corrections since at most one residue has two landings. As on page 8, for $S=S_p$,
+\[
+              G^\tr S^2 G=S^2,\qquad \rank(G^\tr SG-S)\le1 .
+\]
+Put $J=S^2$ and $M=S^{-1}G^\tr SG$. The matrix $J$ is orthogonal but need not be symmetric. Inverting $G^\tr JG=J$ and transposing gives $GJG^\tr=J$. Thus $M^\tr J M=J$.
+
+\head{Why the change vanishes.} If $M\ne I$, write $M=I+ab^\tr$ with $a,b\ne0$. Then
+\[
+       (Ja)b^\tr+b(a^\tr J)+(a^\tr Ja)bb^\tr=0.
+\]
+Multiplying on the left by any row perpendicular to $b$ shows $Ja$ is a multiple of $b$. On the other hand
+\[
+           S^{-1}M=J^{-1}G^\tr SG=G^{-1}S^{-1}G .
+\]
+So $S^{-1}M$ and $S^{-1}$ have equal characteristic polynomials. Taking the determinant of $I-zS^{-1}M$ by the rank-one determinant identity, for small $z$ we obtain
+\[
+                 b^\tr (I-z S^{-1})^{-1} S^{-1}a=0 .
+\]
+Indeed the identity $\det(I+uv^\tr)=1+v^\tr u$ follows by multilinearity in the columns. Expand in $z$. Every $b^\tr S^{-k}a$, $k\ge1$, vanishes. In particular $k=p-2$ gives $b^\tr Ja=0$, impossible since $Ja$ is a nonzero real multiple of $b$.
+
+Thus $G^\tr SG=S$. The weighted pair on page 9 reads the affinity in the same way for all $p\ge3$. This completes the proof of Theorem 3. \hfill$\square$
+
+\head{Scope.} The bounds in (12) are sufficient under (4) for one model only. In particular, a model of period $q-1$ can be distinguished in three turns from any different affinity even if the comparison includes a full period-$q$ cycle.
+
+\head{Checks.} The files \texttt{check\_generic\_windows.py} and \texttt{GenericWindows.lean} check selected finite and algebraic steps. The analytic and probabilistic arguments are on paper.
+\review
+\end{document}

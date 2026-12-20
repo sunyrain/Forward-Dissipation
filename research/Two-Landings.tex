@@ -1,0 +1,265 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Two landings can hide the affinity of a stationary turn},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Stationary forward passage with two landings\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.075}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\res}{\operatorname{Res}}
+\pdfbookmark[0]{Two landings can hide the affinity of a stationary turn}{title}
+\noindent{\color{navy}\LARGE\bfseries Two landings can hide the affinity\\of a stationary turn\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A sharp observation window and a construction with positive jump rates\par}
+\medskip
+\noindent Consider an irreducible continuous-time Markov chain with finitely many phases. Each channel has a reverse of positive rate and carries a count $-1,0$ or $1$, negated on reversal. At least one closed walk has positive count. The log rate ratio along every closed walk equals a common positive affinity $A$ times its net count.
+
+A turn ends when the count first increases by one from its previous record. Continue at the actual landing phase for the next turn. A landing phase is any target of a positive channel. Start from the invariant distribution of the chain of phases at successive records. Write $N_{\rm st}(q)$ for the smallest number of consecutive durations whose joint population law always identifies $A$ among models with at most $q$ landing phases.
+
+\head{Theorem.} The first two thresholds and a general lower bound are
+\[
+ \boxed{\quad N_{\rm st}(1)=1,\quad N_{\rm st}(2)=2,\quad
+             N_{\rm st}(q)\ge\lfloor q/2\rfloor+1\quad(q\ge2).\quad}
+\]
+The new case here is the impossibility of one turn for $q=2$. The companion note \emph{The period of a current} proved $N_{\rm st}(q)\le q$ and gave the lower bound for $q\ge3$. Its proof of sufficiency uses separate cumulative-time laws.
+
+\head{Two indistinguishable single turns.} We construct a renewal chain and a chain with alternating landing phases. The single-turn law is identical, even though the affinity difference is $\frac12\log(441/440)>0$.
+\begin{center}
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+Model & Phases & Landings & $e^A$ & $\operatorname{Cov}(T_1,T_2)$\\
+\midrule
+Renewal & 4 & 1 & $(21/10)^2$ & $0$\\
+Alternating & 13 & 2 & $(21/5)\sqrt{11/10}$ & $-1/121$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both models have mean duration two. The two-turn total variances differ by $2/121$. The construction has no counted self events and permits the use of distinct reversible channels between the same phases.
+
+\head{The issue in constructing a collision.} The two proposed conditional laws must arise from the \emph{same} dynamics, including excursions in the reverse direction. We first find the two rational boundary equations they need. We then realize those equations with positive rates. Here the first transfer function has two negative residues. Each can be realized using a path with two internal vertices.
+
+\parttitle{proposal}{1. A renewal law and its two conditional alternatives}
+
+\noindent Use $b=11/10$ and $L=b+1$. Several identities below hold for any $b>1$. For a Laplace variable $s\ge0$, define $x=x(s)$ as the smaller root of
+\[
+ (s+1)x^2-Nx+L(s+1)=0,\qquad N=s^2+2Ls+L+1. \tag{1}
+\]
+Then $x(0)=1$, $0<x(s)<1$ for $s>0$ and $x'(0)=-1$.
+
+\head{The four-phase chain.} Take a periodic line with forward and reverse rates $L,1$ on every bond. Attach a leaf to each terminal with outward and return rates $b-1,1$. Use a two-terminal period, hence four phases in the quotient. Count $+1$ on crossing the second bond forward in each period and $-1$ on reversal. The log rate ratio per net count is $2\log L$, since leaves are reversible excursions.
+
+The transform to reach the next terminal to the right, starting at any terminal, is $x$. Indeed eliminating the leaf and using the two consecutive advances needed after a backward jump gives
+\[
+ \left(s+L+1+\frac{(b-1)s}{s+1}\right)x=L+x^2 .
+\]
+This is (1). The root at most one is unique. A turn takes two such advances and has transform $x^2$. Each successive turn starts from the unique landing phase.
+
+\head{The alternating proposal.} In the second chain the successive transforms conditional on the starting phase will alternate between
+\[
+ f=\frac{x\big((s+2b-1)x-b+1\big)}{s+b},\qquad
+ g=\frac{x\big((s+1)x+b-1\big)}{s+b}. \tag{2}
+\]
+Their physical realization occupies pages 3--6. Both equal one at zero. The stationary start is uniform. Therefore
+\[
+ \frac{f+g}{2}=x^2,\qquad
+ \frac{f-g}{2}=\frac{(b-1)x(x-1)}{s+b},\qquad
+              x^4-fg=\left(\frac{f-g}{2}\right)^2 . \tag{3}
+\]
+In particular the two-turn total transforms differ strictly at every $s>0$.
+
+The conditional means are $2+(b-1)/b$ and $2-(b-1)/b$ by differentiation. Successive durations are independent given the initial phase because each landing phase is then determined. The covariance under the uniform start is the product of the two means minus four, giving the value on page 1. The one-turn variances agree so the total variances differ by twice this amount in absolute value.
+
+\head{Why this split.} The two transforms differ by a term proportional to $x(x-1)$, vanishing at normalization. Multiplication by $x$ in (2) is important for the signs in the realization. The conditional means straddle the renewal mean while their average transform agrees at every order.
+
+\parttitle{equations}{2. Boundary equations for both directions}
+
+\noindent Use a periodic line of alternating terminals 0 and 1. Between consecutive terminals place a finite network connected to the rest only at those terminals. The two types of links go from 0 to 1 and from 1 to the next 0. Count $+1$ on each entry to the right terminal from its link and $-1$ on reversal. Thus the first positive record from a terminal is the first visit to the next terminal on its right.
+
+\head{Required response.} Set
+\[
+ \alpha=\frac1{2L},\qquad \beta=\frac1{2bL},\qquad \gamma=\frac{123}{125}.
+\]
+After eliminating internal vertices in the discounted backward equations, our forward coefficients are $U,V$ and their reverse coefficients are $\alpha U,\beta V$. For respective terminal diagonal coefficients $A_0,A_1$ the proposed transforms must solve
+\[
+                A_0 f= U+\beta V f g,\qquad
+                A_1 g= V+\alpha U f g. \tag{4}
+\]
+The factor $fg$ is the transform from one terminal to the target two steps to its right. Every route across a link will have forward to reverse ratio $1/\alpha$ or $1/\beta$. Hence the affinity per count will be $\tfrac12\log(1/(\alpha\beta))=\log(2L\sqrt b)$.
+
+\head{Explicit coefficients.} Abbreviate $H=s+1$, $W=s+b$, $R=s+2b+1$, and define
+\[
+\begin{aligned}
+ C&=s^3+(4b+1)s^2+(4b^2+2b+1)s+2b^2+2b-1,\\
+ D&=R C N-LH\big(C+H(s+2b-1)R\big),\\
+ P&=W(s+\gamma)RC,\qquad J=H^2W^2 R,\qquad K=HW C .
+\end{aligned}
+\]
+The choice is
+\[
+ \boxed{\displaystyle
+ A_0=\frac{H D}{P},\quad A_1=\frac{W D}{P},\quad
+ U=\frac{2L J}{P},\quad V=\frac{2bL K}{P}.} \tag{5}
+\]
+The common denominator will allow positive rates without changing (4).
+
+\head{Direct verification.} Write $F=Wf$, $G=Wg$, $E=Hx^2-Nx+LH$ and $Z=x((s+2b)^2-b+(s+2b-1)x)$. Expansion gives
+\[
+\begin{aligned}
+ D F-2LHW^3R-C F G&=-E(2W^3R+CZ),\\
+ D G-2bLHW C-H^2 R F G&=-E(2bW C+H^2 R Z).
+\end{aligned}
+\]
+These left sides vanish by (1). Multiplying the first by $H/W$ and leaving the second unchanged gives (4) after clearing $P$. It remains to justify the coefficients as a network response.
+
+\parttitle{realization}{3. How to realize signed transfer residues}
+
+\noindent A branch connects two terminals with a positive prescribed ratio $1/\alpha$ across it. Replace $\alpha$ by $\beta$ for the second link. Let $M$ be a symmetric positive definite matrix of size one or two with strictly negative off-diagonal entries when present. Use nonnegative column vectors $p,q$ of couplings to the left and right terminals. The symmetric boundary response before restoring the rate ratio is
+\[
+       \begin{pmatrix}p^\tr\\ q^\tr\end{pmatrix}
+       (sI+M)^{-1}\begin{pmatrix}p&q\end{pmatrix}. \tag{6}
+\]
+The diagonal entries will be subtracted from the terminal diagonals, and the off-diagonal entry will contribute to $\sqrt\alpha\, U$. Here are two useful building blocks.
+
+\head{One internal vertex.} At a pole $-\lambda$ take $M=(\lambda)$, $p=\sqrt{w t}$ and $q=\sqrt{w/t}$ for $w,t>0$. The two diagonal residues are $wt,w/t$ and the cross residue is $w$.
+
+\head{Two internal vertices.} Given $0<\lambda<\mu$, use a common magnitude $w>0$ and respective positive ratios $t,r$. Put
+\[
+ O=\frac1{\sqrt{t+r}}
+ \begin{pmatrix}\sqrt t&-\sqrt r\\ \sqrt r&\sqrt t\end{pmatrix},\qquad
+ M=O\diag(\lambda,\mu)O^\tr,
+\]
+\[
+ p=\binom{\sqrt{w(t+r)}}0,\qquad q=\binom0{\sqrt{w(1/t+1/r)}} .
+\]
+The off-diagonal entry of $M$ is $(\lambda-\mu)\sqrt{tr}/(t+r)<0$. Substitution into (6) gives diagonal residues $wt,w/t$ at $-\lambda$ and $wr,w/r$ at $-\mu$. The transfer is
+\[
+                   \frac{w}{s+\lambda}-\frac{w}{s+\mu}.
+\]
+Thus a negative fast residue can be supplied by part of a positive slower one.
+
+\head{Positive rates.} Give the terminals weights $1,a$ with $a=1/\sqrt\alpha$, and give the interiors weights $h=M^{-1}(p+aq)$, positive for the blocks above. Use symmetric couplings $p,q$ to the terminals and $-M_{ij}$ between distinct internal vertices. For each nonzero coupling $c_{ij}$ set the corresponding rate from $i$ to $j$ to $c_{ij}h_j/h_i$, using the given terminal weights. Weights are local to a branch. Contributions to terminal exit rates add across branches. All internal exit rates are exactly $M_{ii}$, and ratios telescope to $a^2$ across every route.
+
+Eliminating the interior gives (6) on the diagonal and its cross entry multiplied by $a$ in the forward direction, by $1/a$ in reverse. Indeed the interior values multiplied by $h$ solve the system with matrix $sI+M$ and right side $p l+aq r$ for boundary values at the two ends, denoted here by $l$ and $r$. An unused diagonal residue $c>0$ at $-\lambda$ is supplied by one leaf with outward and return rates $c/\lambda,\lambda$.
+
+
+\parttitle{poles}{4. A certificate at six real poles}
+
+\noindent Write the zeros of $P$ in (5) as $-\lambda_i$, in order of increasing $\lambda_i$. Define the following four residues there, with $\res_i$ denoting the coefficient of $1/(s+\lambda_i)$,
+\[
+ a_i=-\res_i A_0,\qquad d_i=-\res_i A_1,\qquad
+ u_i=\sqrt\alpha\,\res_i U,\qquad v_i=\sqrt\beta\,\res_i V .
+\]
+The last four columns in the table enclose $10^4$ times these numbers to within one unit. A zero is exact. An entry in the first column of numbers marked by $*$ is the lower endpoint of an interval of width $10^{-12}$. Unmarked poles are exact.
+
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+$i$ & $\lambda_i$ & $10^4 a_i$ & $10^4 d_i$ & $10^4 u_i$ & $10^4 v_i$\\
+\midrule
+1 & $0.946228365104^*$ & 281 & 805 & 476 & 0\\
+2 & $0.984$ & 100 & 722 & $-39$ & 155\\
+3 & $1.1$ & 948 & 0 & 0 & 0\\
+4 & $1.162317596719^*$ & 662 & 254 & $-410$ & 0\\
+5 & $3.2$ & 21841 & 20848 & 0 & 21339\\
+6 & $3.291454038176^*$ & 20929 & 20016 & 20467 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Checking the entries.} At $b=11/10$, $50C=50s^3+270s^2+402s+181$. The endpoint signs of $C(-\lambda)$ are opposite on each marked interval. These isolate three simple zeros. For any numerator in (5) divide its value at $-\lambda_i$ by $P'(-\lambda_i)$. The displayed enclosures follow by bounding each monomial on the indicated interval using its two endpoints. For square roots one can enclose $10^{20}\sqrt{\alpha}$ and $10^{20}\sqrt{\beta}$ between consecutive integers by squaring. The companion script implements this rational arithmetic.
+
+\head{Available diagonal residues.} Each row satisfies
+\[
+               |u_i|+|v_i|\le\sqrt{a_i d_i}.
+\]
+For $i=1,4,5,6$ this is equality. Indeed one cross residue is zero and
+\[
+        HW D^2-2L J^2-2bL K^2\equiv0\pmod{RC}.
+\]
+This polynomial identity follows by expanding the definitions on page 3 and dividing by $RC$. Row 3 has only $a_3>0$. At row 2 use $99\cdot721>(40+156)^2$.
+
+For all rows except 3 set $t_i=\sqrt{a_i/d_i}$. A cross magnitude $w$ consumes $w t_i,w/t_i$ at terminals 0 and 1. For the link going from 1 to 0 use $1/t_i$ as the left-to-right parameter of page 4. The inequality above therefore makes all diagonal remainders nonnegative.
+
+\head{The only negative weights.} Both $u_2,u_4$ are negative. Their total magnitude is less than $u_1$ by $475>40+411$. Thus the two-vertex construction can supply both using only the weight at $-\lambda_1$.
+
+\parttitle{assembly}{5. The thirteen phases and the passage proof}
+
+\noindent Use the branches below, with vertex numbers matching the rate generator. Every bond is reversible. A teal bond counts $+1$ toward the adjacent terminal and $-1$ away from it. Terminals 0 and 1 are the only landings.
+\begin{center}
+\setlength{\unitlength}{1bp}
+\newcommand{\vertex}[4]{\put(#1,#2){\pdfliteral{q #4 rg
+   9 0 m 9 4.97 4.97 9 0 9 c -4.97 9 -9 4.97 -9 0 c
+  -9 -4.97 -4.97 -9 0 -9 c 4.97 -9 9 -4.97 9 0 c f Q}%
+  \makebox(0,0){\sffamily\bfseries\small\color{white}#3}}}
+\begin{picture}(410,168)
+\put(0,0){\pdfliteral{q .49 .56 .63 RG 1.1 w
+  61 60 m 136 151 l 274 151 l S 61 60 m 145 120 l 265 120 l S
+  61 60 m 205 92 l S 61 60 m 205 63 l S
+  349 60 m 205 34 l S 349 60 m 205 11 l S
+  61 60 m 13 88 l S 61 60 m 13 32 l S 349 60 m 397 88 l S
+  .04 .49 .45 RG 2.2 w
+  274 151 m 349 60 l S 265 120 m 349 60 l S
+  205 92 m 349 60 l S 205 63 m 349 60 l S
+  205 34 m 61 60 l S 205 11 m 61 60 l S Q}}
+\vertex{61}{60}{0}{.05 .40 .36}\vertex{349}{60}{1}{.05 .40 .36}
+\vertex{136}{151}{2}{.14 .23 .33}\vertex{274}{151}{3}{.14 .23 .33}
+\vertex{145}{120}{4}{.14 .23 .33}\vertex{265}{120}{5}{.14 .23 .33}
+\vertex{205}{92}{6}{.14 .23 .33}\vertex{205}{63}{7}{.14 .23 .33}
+\vertex{205}{34}{8}{.14 .23 .33}\vertex{205}{11}{9}{.14 .23 .33}
+\vertex{13}{88}{10}{.14 .23 .33}\vertex{397}{88}{11}{.14 .23 .33}
+\vertex{13}{32}{12}{.14 .23 .33}
+\end{picture}
+\end{center}
+
+\noindent For the link from 0 to 1 use two paired branches at poles $(1,2)$ and $(1,4)$ with magnitudes $-u_2,-u_4$. These give vertices 2 through 5. Use single vertices 6 and 7 for $u_1+u_2+u_4$ at pole 1 and $u_6$ at pole 6. The link from 1 to 0 uses single vertices 8 and 9 for $v_2,v_5$. Fill the remaining diagonal residues at pole 2 by leaves 10 and 11, and $a_3$ by leaf 12.
+
+The resulting transfers agree with $U,V$ since the residues agree and both functions vanish at infinity. The diagonal coefficients match $A_0,A_1$ up to constants since each has leading term $s$. At zero the constant boundary value one solves the backward equations by conservation of probability. It also satisfies (4) by (1)--(2), fixing both constants.
+
+\head{First-passage interpretation.} For sufficiently large $s$ both $f,g$ are positive and less than one, since $x\sim L/s$, $f\sim2L/s^2$ and $g\sim2bL/s^2$. Give a target terminal value one and every preceding terminal the product of the intervening $f,g$ factors. Use the interior solutions on page 4. The function is bounded to the left and satisfies the discounted backward equations by (4). Stop at the first target visit or time $t$ and let $t\to\infty$. Boundedness gives the claimed transforms. Analyticity extends the equalities to all $s>0$.
+
+Each complete winding of the quotient has two counts and log rate ratio $-\log(\alpha\beta)$. The telescoping branch ratios give zero around all route differences and leaf excursions. This verifies the closed-walk condition and both affinities. Equation (3) now proves the asserted collision. \hfill$\square$
+
+\parttitle{scope}{6. The threshold and the scope of the example}
+
+\head{Two turns suffice.} We recall the upper bound from \emph{The period of a current} to explain the role of the starting law. Let $p$ be the positive gcd of closed counts. Every phase has a residue given by the count of a path from a fixed origin modulo $p$. Each positive jump advances it by one and a positive winding meets every residue at a landing. Thus with at most two landings $p$ is one or two.
+
+For the stationary law at record times write $h_j$ for the transform of $T_1+\cdots+T_j$. Continue $h_j$ around the first negative real singularity of $h_1$ and back to zero. Pages 2--5 of the cited note give the branch identity
+\[
+ h_j^\sharp(0)=e^{jA}\frac1p\sum_{i=0}^{p-1}\frac{c_i}{c_{i+j}}
+\]
+for positive $p$-periodic $c_i$. Here $p\mid2$ in either case, so $h_2^\sharp(0)=e^{2A}$. In particular the total time of two turns alone determines $A$, since its strict change also locates that same first singularity. When $p=1$ a single turn suffices. These are statements about exact population laws. The proof of the upper bound uses analytic continuation and is separate from the direct lower construction here.
+
+\head{The ambiguity in the first turn.} For the four-phase model $p=1$. For the thirteen-phase model $p=2$. The common single-turn transform has second value $L^2$ at zero since (1) exchanges $1$ and $L$. This equals $e^A$ for the first model and strictly exceeds $e^A$ for the other. In particular admitting even one additional landing can make a renewal interpretation overestimate the affinity.
+
+\head{Robustness of the construction.} Keep $\gamma$ fixed. All pole separations, the strict budget inequality at pole 2 and the strict weight inequalities persist for $b$ in an open interval about $11/10$. The zero entries at the other poles are fixed by the factors $R,C,W$. The polynomial identities giving saturation there hold with $b$ free. Thus these examples give a family with positive rates. This observation concerns existence under parameter changes, without a claim about estimation from noisy observations.
+
+\head{Reproduction.} Run \texttt{python -B research/check\_two\_landings.py} from the repository root. The script verifies the identities and residue bounds exactly. It separately builds the rates and iterates the raw first-jump equation from zero at four values of $s$ using 90 decimal digits. Add \texttt{--rates} to print the 17 bidirectional pairs. The printed rates are rounded for inspection. The formulas on pages 3--6 specify the exact rates.
+
+Nine lemmas in \texttt{TwoLandings.lean} verify algebraic steps including the two identities on page 3. The path arguments and the construction of the Markov network are on paper.
+\review
+\end{document}

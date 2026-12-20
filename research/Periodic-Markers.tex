@@ -1,0 +1,430 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Periodic markers in a stationary comparison},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Periodic markers in a stationary comparison\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{4pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.37}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\test}{\mathcal T}
+\newcommand{\Per}{\operatorname{per}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ot}{\otimes}
+\newcommand{\col}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+
+\pdfbookmark[0]{Periodic markers in a stationary comparison}{title}
+\noindent{\color{navy}\LARGE\bfseries Periodic markers in a stationary comparison\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries A reduction to one variable plane or two variable lines\par}
+\medskip
+
+\noindent Consider two finite single-affinity jump processes of periods $p,r$, as on page 9. Compare their stationary joint laws through
+\[
+           M=\lfloor\max(p,r)/2\rfloor,\qquad n=M+1
+\]
+consecutive turns. Suppose the landing is unique at each count residue. Write $f_i$ for the one-turn transform conditional on that residue. The comparison uses the joint law of the observed durations. The starting residue and the list of conditional transforms are hidden.
+
+\head{Theorem A.} Equality of these joint laws implies equality of the frequencies of all conditional transforms in either of the following cases.
+\begin{enumerate}
+\item The smaller period is at most $n$.
+\item At most three transforms have different frequencies.
+\end{enumerate}
+The second statement rules out a discrepancy supported on just three letters, even when there are arbitrarily many other letters and linear dependences. Equal frequencies imply equal affinities.
+
+\head{Reduction.} Without either restriction, suppose the unobserved second moments of the conditional transforms differ. This means that a real linear test has different mean squares on the two lists. Then, up to rotation, there is a divisor $h$ of both periods such that all classes modulo $h$ are fixed and identical in the two lists with one of the following exceptions.
+\begin{itemize}
+\item One class can vary on an affine plane.
+\item Two classes can each vary on an affine line.
+\end{itemize}
+In the two-class case the changes of variance on the two lines have opposite signs. If the lines coincide, at most five distinct transforms occur in those classes.
+
+The reduction first treats arbitrary normalized vectors. Pages 9--18 use the additional structure of passage laws. All joint laws and transforms in this note are exact.
+
+\parttitle{words}{1. A statement for cyclic lists}
+
+\noindent Let $f_i,f'_i$ be cyclic lists of lengths $p,r$ of vectors spanning a finite-dimensional real vector space $V$ together. A common linear functional $e$ takes the value one at every vector. We assume the observed identity
+\[
+       \frac1p\sum_i f_i\ot\cdots\ot f_{i+M}
+          =\frac1r\sum_i f'_i\ot\cdots\ot f'_{i+M}.                  \tag{1}
+\]
+Equivalently the two averages agree on products of arbitrary linear tests, one per selected slot within the $n$ consecutive positions. A slot can be omitted by using $e$. Write $\Delta$ for the first average minus the second and define
+\[
+       \D(a,b)=\Delta\big(a(f_i)b(f_i)\big),\qquad a,b\in V^* .
+\]
+The notation inside $\Delta$ uses the letters of the appropriate list. This symmetric form refers to using a single slot twice.
+
+\head{Theorem B.} Suppose $\D\ne0$, $p>r>M$, and put $g=\gcd(p,r)$. There is an $h\mid g$ such that, after rotation, for each $j\bmod h$ both lists have their letters in that class in the same affine space $a_j+U_j$, where
+\[
+          U_j=\Span\{f_{i+g}-f_i,\ f'_{i+g}-f'_i : i\equiv j\bmod h\},
+          \qquad 1\le\sum_j\dim U_j\le2.                            \tag{2}
+\]
+Call a class active if $U_j\ne0$. The two conditional means in each class agree. The conditional second-moment difference $\D_j$, using just that class, has rank $\dim U_j$. Across \emph{all} these forms there are at most one positive and at most one negative dimension.
+
+Moreover, one can select the initial class in (1) using tests on any $h-1$ slots with distinct residues modulo $h$. Thus other slots remain available for comparison conditional on that class. Page 7 gives the exact meaning and construction of the selection.
+
+\head{Range of periods.} Since $r>M$ and $p>r$, neither length divides the other. In particular $p\ge3g$ and
+\[
+                            M\ge g+\lfloor g/2\rfloor.               \tag{3}
+\]
+
+\parttitle{signed}{2. Tests of one or two positions}
+
+\noindent We recall the signed dimension argument of \emph{Four conditional laws on a plane}, page 3. It works on any finite-dimensional space of tests giving pairs of real scalar lists of lengths $p,r$. Assume common means and common lag products between every two tests through lags $1,\ldots,M$. Write $D$ for the difference of the two lag-zero forms. For the moment suppose $D\ne0$.
+
+\head{Signed dimensions.} Center the two evaluations of each test by their common mean, and write $x$ for the resulting pair. The space of pairs of centered lists with bilinear form
+\[
+      \langle x,y\rangle=
+             p^{-1}\sum_i x_i y_i-r^{-1}\sum_i x'_i y'_i
+\]
+has signature $(p-1,r-1)$. The initial space of tests and its first $n-1$ simultaneous translates are pairwise orthogonal for this form. For the positive and negative indices $u,v$ of $D$ it follows that
+\[
+                    nu\le p-1,\qquad nv\le r-1,\qquad u,v\le1 .       \tag{4}
+\]
+If $x$ comes from the kernel of $D$, its first $n$ translates span a totally isotropic space of dimension at most
+\[
+                        \min(p-1-nu,r-1-nv)<n .
+\]
+Indeed they are orthogonal to $n$ nondegenerate copies of signature $(u,v)$. The first linear dependence gives a shift recurrence, so \emph{all} translates lie in this isotropic space. Their differences at lag $p$ vanish on the first circle, hence also on the second by isotropy. The same applies at lag $r$. Thus the test has period $g$ in both lists.
+
+\head{Both directions.} A test having period $g$ on one list has that period on the other too. Reflection and $g\mid p,r$ supply agreement at every nonzero lag of the second circle with the first list repeated from its $g$-period. Summing the correlations gives equal mean squares as well. Equality of the correlation at lag $g$ to the mean square proves the period. A $g$-periodic test on both sides belongs to the kernel of $D$, by using lag $g$ with any other test.
+
+In particular the kernel consists of precisely the tests that are $g$-periodic on either list. This uses $g\le M$.
+
+\parttitle{copies}{3. Using two additional marker tests}
+
+\noindent Suppose we have a family of linear tests, possibly depending on the residue of the start modulo a previously aligned period. Assume that for at most four distinct slots in any window of length $n$, products of these tests have the same average in both lists. Suppose some tests in this family give a vector $b_i$ of markers having period $g$ on each list. So far, no agreement of the two marker lists up to rotation is assumed.
+
+Write
+\[
+                m_i=(1,b_i,b_{i+1},\ldots,b_{i+g-1}).
+\]
+For any original scalar test $x_i$ in the family and any linear functional $L$ we will use the enlarged family
+\[
+                               x_i L(m_i).                           \tag{5}
+\]
+The means and all lag products at $1\le j\le M$ are comparable. For the means, if a marker would be needed at the slot $i$ itself, use $i+g$. For the products, translate the two required original slots to $0,j$. We need at most two further marker entries at prescribed residues modulo $g$.
+
+\head{Two different target residues.} First take $g\nmid j$. There is a window in which each residue has at least one unoccupied representative.
+\begin{itemize}
+\item For $j>g$, both $g$ and $j-g$ are available as copies of the target residues in $[0,j]$.
+\item If $j<g$ and $j+g\le M$, use $[0,j+g]$.
+\item If $j<g$ and $j+g>M$, then $2g-j\le M$ by (3). Use $[j-g,g]$.
+\end{itemize}
+
+We may need two entries at the same residue $t$. For linear marker coordinates $L_1,L_2$ write
+\[
+  L_1(b_t)L_2(b_t)
+     =L_1(b_t)\left(B_2-\sum_{s\ne t\bmod g} L_2(b_s)\right),\qquad
+           B_2=\sum_{s\bmod g}L_2(b_s).                             \tag{6}
+\]
+Here each sum uses one copy of each indicated residue. The total $B_2$ is a constant common to the two lists by equality of the means. Thus distinct free representatives suffice.
+
+\parttitle{rotations}{4. An active marker rotation}
+
+\head{Two equal target residues.} When $g\mid j$ and $j\ge2g$ there is a free copy of every residue between the targets. Use (6). The only remaining lag is $j=g$. Replace any marker at residue zero by its known sum over a period minus the sum over nonzero residues. Terms with two different nonzero residues are available in $[0,g]$. For a square or mixed product at a single nonzero residue $t$, use
+\[
+ \begin{cases}
+           [0,g+t],&1\le t\le\lfloor g/2\rfloor,\\
+           [t-g,g],&\lfloor g/2\rfloor<t<g .
+ \end{cases}
+\]
+In either case two copies of $t$ are free and the span is at most $M$. For $g=1$ replacement by the total alone suffices. This proves the assertion about (5).
+
+\head{A sphere.} In any fixed Euclidean coordinates all the vectors $m_i$ in both lists lie on one sphere. By the period $g$, the two sums $\sum_{t\bmod g}\|b_t\|^2$ agree by testing at lag $g$. The first coordinate of every $m_i$ is one. Hence any three distinct vectors $m_i$ are linearly independent. Otherwise their points would lie on an affine line in that hyperplane, impossible for three distinct points on a sphere.
+
+\head{Active rotations.} Take $x_i$ in (5) to be any linear test on $f_i$ and allow linear combinations of (5). The lag-zero difference on this family is nonzero since $L=1$ recovers the original tests. The family consists of the linear tests of $m_i\ot f_i$. Its rank is the dimension of the span of
+\[
+           m_i\ot(f_{i+g}-f_i),\qquad
+                        m'_i\ot(f'_{i+g}-f'_i).                       \tag{7}
+\]
+Indeed the annihilator of this span is precisely the kernel in the last paragraph of page 3. Either list alone gives the same span, by that paragraph.
+
+By (4) this dimension is at most two. Call a marker rotation active if some vector in (7) at that rotation is nonzero. There are at most two active rotations in total, since three with independent first factors would already give three independent tensors.
+
+\parttitle{align}{5. Aligning and refining the periods}
+
+\noindent There is at least one active rotation. The sets of active rotations are the same on both sides. Otherwise a linear functional on the first tensor factor in (7) could kill all active rotations on one side and be nonzero on an active rotation of the other, contradicting equality of the spans. In particular the two marker words coincide after a rotation, by the definition of $m_i$ on page 4.
+
+Let $H$ be the common least period of $b$. Then $H\mid g$. Its distinct marker rotations correspond exactly to classes modulo $H$. Since the active first factors in (7) are independent, we have
+\[
+             \sum_{j\bmod H}
+              \dim\Span\{f_{i+g}-f_i,\ f'_{i+g}-f'_i:i\equiv j\bmod H\}
+                       \le2 .                                         \tag{8}
+\]
+This sum is at least one. At this stage the displayed spaces describe differences at lag $g$. Letters in a class could still differ in additional directions between different positions modulo $g$.
+
+\head{Refinement step.} Start with $h=1$ or with an already aligned period $h\mid g$. We will have the selection property of page 7. If $h=g$ no refinement is needed. Otherwise write $U_j$ as in (2) for the current classes. Use a quotient map $\pi_j$ with kernel $U_j$, and set
+\[
+             b_i=\big(e_j,\ \pi_j(f_i)\big),\qquad j=i\bmod h .       \tag{9}
+\]
+Use a common direct sum for the quotient spaces, placing each output in its own summand. Here $e_j$ is the $j$th coordinate vector tagging the class. Each component of (9) is a linear test given the initial class and slot. The markers have period $g$ by construction.
+
+We may use the four-slot argument of pages 4--5. Indeed $h<g$ gives $g\ge2h$ and $n\ge3h+1$. Each class has at least three representatives in the window. Any four tested positions can exhaust at most one class. We can thus select the starting class using $h-1$ other slots, apply the prescribed linear tests and then average over the classes. This gives exactly the required comparisons.
+
+\parttitle{select}{6. How to select a class}
+
+\noindent For an aligned period $h$, the selection property means the following. Given any $h-1$ slots whose offsets have distinct residues modulo $h$, one can write the indicator of a prescribed starting class as a linear combination of products of original linear tests in those slots. The same expression works on both lists. At $h=1$ the empty product suffices.
+
+\head{A fact about rotations.} Take a primitive cyclic word of length $d$ of normalized vectors. Linear tests of tensors on $d-1$ consecutive slots span all scalar functions of its starting index. To see this, the spaces obtained at lengths $k$ increase, starting at dimension one, by the constant test. At $k+1$ the space is spanned by first-slot tests times translates of the space at $k$. If dimension ever stops increasing it stays fixed. Eventually each starting index can be isolated. For each rival choose a different slot where the target and rival have different letters, using a fresh period each time. A linear test nonzero at the target can kill the rival there. Thus dimensions increase until they reach $d$, proving the claim.
+
+\head{Passing from $h$ to $H$.} The inclusion of $e_j$ in (9) shows that $H=dh$ and that the aligning rotation respects the previous classes. Take $H-1$ slots with pairwise distinct residues modulo $H$. The residues can be read in consecutive order starting just after the missing one. Use the first $h-1$ to select a starting class modulo $h$.
+
+The remaining $H-h$ residues split into $d-1$ successive blocks of $h$ residues. At a fixed initial class modulo $h$, concatenate the entries of (9) in a block as one vector. This vector is normalized by the tag, and the word of blocks has least period $d$ since the markers have least period $H$. The rotation fact therefore distinguishes each of the $d$ subclasses. Each block test is a sum of single-slot linear tests with the old class known. Multiplying by the old selector is valid because the slots are disjoint.
+
+The chosen representatives need only have the prescribed residues. The old selector works for any such representatives, and each new marker value depends only on the residue modulo $H$. This proves the selection property at $H$.
+
+\parttitle{stop}{7. The conditional signed forms}
+
+\noindent Replace $h$ by $H$ whenever (9) has strictly larger period. Each step increases a divisor of $g$, so the procedure stops. If it stops at $H=h<g$, (9) is constant and common in each class. Thus each class lies in a common translate of $U_j$ on the two lists. If it reaches $h=g$, either quotient $\pi_j(f_i)$ is constant on that list within its class by definition of $U_j$. The conditional mean comparison below identifies the two constants.
+
+\head{One or two target slots.} The selection property lets us compare the conditional mean in each class. We may also compare any conditional product in slots $0,l$ with $1\le l\le M$. Indeed $[0,M]$ contains $0,\ldots,h$. Even after reserving $0,l$, representatives of at least $h-1$ distinct classes are free. Both lists put probability $1/h$ on the selected starting class.
+
+Apply page 3 to all tests of the form
+\[
+                        \sum_{j\bmod h}\one_{i\equiv j\bmod h}
+                                           \,a_j(f_i),\qquad a_j\in V^*.
+\]
+Their lag-zero form is the direct sum of the $\D_j/h$ and it contains the original nonzero form. On the $j$th summand the kernel consists of precisely the tests annihilating $U_j$, by the characterization using period $g$. Hence $\rank\D_j=\dim U_j$, and (4) proves the signed index bound and (2). This proves Theorem B. \hfill$\square$
+
+\head{A smaller period after selection.} Put $P=p/h$, $R=r/h$. The comparisons on any one class, at spacing $h$, hold for all products through
+\[
+                        m+1=\lfloor M/h\rfloor+1
+                            =\lfloor P/2\rfloor+1.                     \tag{10}
+\]
+Indeed the other $h-1$ classes are free for selection. In particular if $R=m+1$ then each $\D_j$ has no negative dimension, by (4) applied with these lengths. Consequently just one scalar class varies. The same conclusion follows directly at the original lengths when $r=n$.
+
+\parttitle{network}{8. Passage laws and a single active class}
+
+\noindent We now take the lists from finite irreducible continuous-time jump processes. There is a reverse for each channel, and the counts $0,\pm1$ are opposite on reversal. There is a closed walk of positive count. On every closed walk the sum of the log ratios of forward to reverse rates is its count times a fixed affinity $A>0$. The period is the gcd of all closed counts. Phase residues are determined modulo that period by counts from a fixed phase.
+
+A landing is a target of a positive channel. A turn is the time to first advance to the next integer record. Suppose each residue has one landing. The stationary start at records is then uniform over the residues, and successive durations are independent given the initial residue. Use the conditional one-turn Laplace transforms as $f_i$, normalized by $e(f)=f(0)$. Equality of joint laws gives (1), since evaluations span the dual on their finite span.
+
+By \emph{The period of a current}, pages 4--6, continuation around the first negative spectral edge of the common marginal and back to zero gives
+\[
+                \widehat f_i(0)>1,\qquad
+                  A=\frac1p\sum_i\log\widehat f_i(0).                 \tag{11}
+\]
+Hence equality of frequencies implies equality of affinities.
+
+\head{One active class.} Rotate it to class zero. Keep the positive count just for the advances across the boundary from class $h-1$ to zero and keep the negative count on their reverses. All other counts become zero. From a record in class zero, if the old count is $z$, the new count is $\lfloor z/h\rfloor$. Thus the periods become $P,R$, the affinities are multiplied by $h$, and there is still one landing per new residue.
+
+The grouped transforms are $C f_{ih}$ where $C$ is the product of the fixed transforms on the other $h-1$ classes, identical on both sides. By (10) they satisfy the grouped joint-law comparison. If the active class varies on a line, \emph{A sharp threshold on an affine line} gives equal frequencies. Multiplication by $C$ is injective since $C(0)=1$. Thus in this case $\D=0$ after all.
+
+For a single active plane the same reduction gives two lists on a plane with the full comparison length (10). No bound on their alphabet is asserted here.
+
+\parttitle{short}{9. A shorter period at most the observation length}
+
+\noindent Assume $p\ge r$ and $r\le n$. If $r\le M$, take a linear test distinguishing all letters. It has period $r$ on the shorter list, and therefore also on the longer list by the short-period correlation test on page 3 of \emph{When half the landing bound plus one turn determines the affinity}. The observable monic polynomial
+\[
+                         \av_i\prod_{j=0}^{r-1}(z-x_{i+j})
+\]
+then gives the frequencies of the values of the test $x$ in either list, as the multiplicities of its roots divided by $r$.
+
+If $p=r=n$, we are observing an entire period and the same polynomial suffices. It remains that $r=n<p$. If $\D\ne0$, page 8 gives one scalar class and page 9 rules it out. We finish this part by checking the case $\D=0$.
+
+\head{Equal second moments.} Again use a test separating the letters, now centered. Let $C_0$ be its common mean square and $C_1,\ldots,C_M$ its common lag correlations. The shorter length is $M+1$. Summing all correlations on that circle gives
+\[
+                              C_0+\sum_{j=1}^{M}C_j=0 .
+\]
+If $p=2M+1$, the longer circle gives $C_0+2\sum_{j=1}^M C_j=0$, so $C_0=0$. Both lists are constant.
+
+If $p=2M$ we obtain $C_0+2\sum_{j=1}^M C_j-C_M=0$. Thus $C_M=-C_0$ and $C_1=C_M$ by reflection on the shorter circle. The mean square of $x_i+x_{i+1}$ is zero in each list. Both lists are constant or alternate between opposite values. The common mean and mean square now suffice. This proves the first assertion of Theorem A.
+
+\head{What remains.} We prove the second assertion without any assumption on the smaller period. The next two pages give the extra information from the network that will be used for this purpose.
+
+\parttitle{cuts}{10. An integer at every real cut}
+
+\noindent We use the arc facts on pages 3--4 of \emph{A uniform bound with two turns omitted} and page 3 of \emph{A sharp threshold on an affine line}. The transforms of each network lie in a quadratic function field over $\R(s)$ and the hat of (11) is its involution. The common one-turn law is nonrational by (11), so the two fields coincide. For each letter $f$ the norm
+\[
+                                M_f=f\widehat f
+\]
+is rational with positive finite limit at infinity. Its finite zeros and poles are real. A full period has constant product of norms. On any consecutive arc the product is a positive constant times the ratio of two diagonal resolvents, each of the form $\int(s-b)^{-1}d\lambda(b)$ with $\lambda$ a compactly supported probability measure.
+
+\head{Counting orders.} For real $t$ avoiding all these zeros and poles, put
+\[
+                y_f(t)=\sum_{b>t}\ord_b M_f\in\ZZ .
+\]
+Zeros count positively and poles negatively. The constant full product and the arc identity imply
+\[
+        \boxed{\quad\sum_{i=0}^{p-1}y_{f_i}(t)=0,\qquad
+            \left|\sum_{j=0}^{l-1}y_{f_{i+j}}(t)\right|\le1\quad}     \tag{12}
+\]
+for every start and length, and likewise on the other circle. In particular each individual value belongs to $\{-1,0,1\}$.
+
+Indeed for the product $H$ on an arc take the continuous argument
+$\sum_b(\ord_b H)\arg(s-b)$ in the upper half-plane, using $0<\arg(s-b)<\pi$. The difference of the two resolvent arguments is also a continuous argument of $H$, in $(-\pi,\pi)$ by their strictly negative imaginary parts. The two choices agree at the limit of large positive real part, hence everywhere. Letting $s$ tend to $t$ from above proves the bound.
+
+We will also use that $\operatorname{sign}M_f(t)=(-1)^{y_f(t)}$, by real factorization and positivity of the limit at infinity. These conclusions allow multiple zeros and poles.
+
+\parttitle{variance}{11. Three letters and the variance of a count}
+
+\noindent Suppose a function $y$ on the letters satisfies (12) and can be measured by a linear test given the class modulo $h$. The test can depend on the class. Then the conditional comparisons on page 8 give common correlations $C_j$ of $y$ for $1\le j\le M$. Write $v_p,v_r$ for the two mean squares of $y$.
+
+For integer $y$, the $C_j$ are in $(1/g)\ZZ$ by the two denominators. Reflection gives all nonzero lags in each list. Summing all correlations on that list gives zero by the zero mean, so $v_p,v_r$ are multiples of $1/g$ as well. The mean square of a block sum in (12) yields
+\[
+               0\le n v+2\sum_{j=1}^{M}(n-j)C_j\le1
+                                \qquad(v=v_p,v_r).
+\]
+Since $g<n$, we get $v_p=v_r$. Thus the frequencies of $-1,0,1$ agree, the extreme frequencies both being $v_p/2$.
+
+\head{Three collinear letters.} Write $\delta_f$ for the difference of frequencies of a letter $f$. If the frequencies differ at at most three letters, the relation
+\[
+                           \sum_f\delta_f f=0                         \tag{13}
+\]
+forces exactly three, necessarily collinear. On the line write them as $B+xG$ at three distinct real values of $x$. We may choose $B$ to be one of them, and $G$ a nonzero difference. In particular $B(0)=1$ and $G(0)=0$.
+
+At each cut, (12) gives $\sum_f\delta_f y_f(t)=0$. On the triple the count is therefore affine in $x$, since (13) restricted to it is its unique relation up to scale. At some cut these affine values are nonconstant. Otherwise the three norms are proportional, by taking jumps of their counts. But
+\[
+                  \frac{(B+xG)(\widehat B+x\widehat G)}{M_B}
+\]
+is a quadratic in $x$ over $\R(s)$. Three constant evaluations make its leading coefficient $G\widehat G/M_B$ constant. That coefficient vanishes at zero, which is impossible in the quadratic field since $G\ne0$.
+
+\parttitle{midpoint}{12. Two active classes on one line}
+
+\noindent Continue under the three-letter discrepancy assumption. The second-moment difference has rank one, with direction $G$. Indeed $\sum_f\delta_f x_f^2\ne0$ on the triple by quadratic interpolation, and the terms constant and linear in $x$ vanish in $\D$ by (13). The lengths are different, since at equal lengths reflection and summing all lags would give $\D=0$. By page 10 and an exchange of lists if needed, we may take $p>r>n$.
+
+Every difference at lag $g$ is parallel to $G$, by page 3. Theorem B and page 9 thus give two active classes on parallel lines. Both lines are the line of the triple. Each active class must have some conditional frequency discrepancy by its nonzero $\D_j$. Fixed classes match, and if the two lines were distinct they would be disjoint, so these discrepancies could not cancel between classes. All three letters of the triple occur in active classes.
+
+If there are no additional active letters, each $y(t)$ is a linear test given the class, by page 12 and the fixed values elsewhere. Its frequencies must then agree. A nonconstant cut on the triple takes three different values, contradicting the three nonzero discrepancies. We handle arbitrary additional letters next.
+
+\head{The midpoint rule.} This observation applies to \emph{any} two active classes, even on different lines. For a fixed cut let $l,u$ be the least and greatest counts over all active letters in either list. Let $c,d$ be the sums in the two intervening fixed gaps per block of length $h$. They are integers common to both lists. Each active letter is adjacent to both gaps, one on each side. By (12),
+\[
+                             -1-l\le c,d\le1-u .
+\]
+The mean over active positions alone is $-(c+d)/2$ in each list. It is the same on both sides and strictly between $l$ and $u$ if they differ, since both extremes occur in the union. For $u-l=1$ this forces the midpoint by integrality. For $u-l=2$ we have $c=d=0$. Thus in all cases
+\[
+                   \boxed{\ \av_{\rm active} y=(l+u)/2 .\ }          \tag{14}
+\]
+The rule is unchanged by adding a common number to all the active values.
+
+\parttitle{ratio}{13. A rational parameter for the triple}
+
+\noindent A nonconstant cut on the triple takes exactly the three values $-1,0,1$ and is affine. We can therefore choose the line coordinate so the three letters are
+\[
+                  f_x=B+xG,\qquad x=-1,0,1 .
+\]
+Reverse the coordinate if necessary to have
+\[
+         0\le\kappa=\widehat G(0)/\widehat B(0)<1,\qquad
+                         C=1-\kappa^2>0 .
+\]
+The upper bound follows from (11) for $B-G$ and $B+G$. Use $M_x$ for $M_{f_x}$, $y_x$ for $y_{f_x}$ and put $R=M_{-1}/M_0$ in the rest of the proof of Theorem A.
+
+\head{Reciprocity.} At every cut,
+\[
+                             y_{-1}+y_1=2y_0 .
+\]
+Thus $M_{-1}M_1/M_0^2$ has no finite zeros or poles. Its constant value is $C$ by evaluation at zero. Interpolating the norm as a quadratic in $x$ gives
+\[
+      \boxed{\quad
+       \frac{M_x}{M_0}=F_x(R),\qquad
+            F_x(z)=1-x^2+\frac{x(x-1)}2 z+\frac{x(x+1)}2\,\frac Cz .
+                   \quad}                                             \tag{15}
+\]
+Here $R$ is nonconstant by page 12. For every additional active label $x$, all roots of $zF_x(z)$ are real and nonzero. In fact the constant term is nonzero. Every root has a finite preimage under $R$, since a nonconstant rational map takes every value on the complex sphere and the limit of $F_x(R)$ at infinity is positive and finite. The preimages are zeros of $M_x/M_0$ and so are all real.
+
+\head{Relative counts.} Let $d_x=y_x-y_0$. For $x=-1$, its values are in $\{-1,0,1\}$ by reciprocity. Where $R$ is positive the three counts agree. Where $R$ is negative they take all three values. Both claims follow by parity and the range of $d_{-1}$.
+
+\parttitle{inside}{14. A negative interval excludes interior labels}
+
+\noindent There exists an interval where $R$ is negative, since on a nonconstant cut of the triple $d_{-1}=\pm1$. Choose a connected component $I=(b,a)$ of $\{t:R(t)<0\}$, excluding poles. It is bounded by positivity at infinity. Throughout $I$ the difference $d_{-1}$ is constant, being the signed count for $R$. In particular $y_0=0$ and $M_0$ has no zeros or poles in $I$.
+
+\head{All negative values occur.} Suppose $d_{-1}=-1$ in $I$. At $a$, its value on the left minus its value on the right is the order of $R$. This order is nonzero and the outside value is at least $-1$, so $a$ is a pole. At $b$ the order is positive by the same computation, hence $b$ is a zero. When $d_{-1}=1$ the roles are reversed. Continuity proves the assertion even when a boundary is a multiple zero or pole.
+
+\head{A jump in the sum.} For $0<|x|<1$ the coefficients of $z$ and $1/z$ in (15) have opposite signs. Hence $F_x$ has a negative real root. Some point of $I$ is therefore a zero of $M_x$. For every active label, (15) shows that $M_x$ has no poles inside $I$, since $R$ is finite and nonzero there.
+
+At this point every active count thus changes by a nonnegative integer as the cut moves from right to left, with at least one strictly positive change. This contradicts (14), because the triple ensures that $l=-1$ and $u=1$ throughout $I$. Consequently every extra active label satisfies $|x|>1$.
+
+\head{Exterior labels.} For each such $x$ both coefficients of $z$ and $1/z$ are positive and $1-x^2<0$. Thus $F_x(z)<0$ for $z<0$. In $I$ this gives $y_x=\pm1$. Its frequency among active entries, averaged over the two lists with equal weights, is strictly less than $1/2$. Indeed (14) makes the two extreme masses equal, and the triple puts positive mass at zero.
+
+\parttitle{outside}{15. The smallest positive root}
+
+\noindent Assume some extra active letter remains. The discriminant of $zF_x(z)$ is
+\[
+                          (1-x^2)(1-\kappa^2 x^2).
+\]
+It is nonnegative by page 14. Since $|x|>1$ we have $\kappa>0$ and $|\kappa x|\ge1$. But $1+\kappa x=\widehat f_x(0)/\widehat B(0)>0$, so $x\ge1/\kappa$. The two roots are positive, allowing a double root.
+
+For $z_-=1-\kappa$ and $z_+=1+\kappa$ we have
+\[
+                        F_x(z_-)=1+\kappa x,\qquad
+                        F_x(z_+)=1-\kappa x .
+\]
+Hence the smaller root lies in $(z_-,z_+]$. At equality $x=1/\kappa$ both roots are $z_+$. For $z_-<z<z_+$ the quadratic $x\mapsto F_x(z)$ has negative leading coefficient $(z+C/z)/2-1$ and constant term one, so has only one positive root in $x$. At $z_+$ the test is linear in $x$ with the same uniqueness.
+
+\head{One changing entry.} Let $\rho$ be the least root over all additional active letters. Exactly one of these letters, say $x_*$, has that root. For the others $F_x(\rho)>0$. Choose any finite preimage of $\rho$ under $R$. On moving the cut past this point, only $d_{x_*}$ changes among active relative counts. It increases by a positive integer. All other $d_x$ are \emph{even} on both sides by the positive ratios, including those of the triple.
+
+If the unchanged entries are not all equal, two differ by at least two. Since every range has length at most two, these entries keep both extrema fixed. A single positive change contradicts (14). If they are all equal, the midpoint changes by exactly half the increment. Applying (14) to $d_x$ forces $x_*$ to have frequency $1/2$ among the active entries, contrary to page 15. This proves Theorem A. \hfill$\square$
+
+\parttitle{five}{16. A bound for two classes on the same line}
+
+\noindent Return to the general setting of Theorem B for networks. Suppose two classes are active and their lines coincide. We prove that the number $k$ of distinct letters in those classes is at most five, regardless of the support of the discrepancy. Letters in fixed classes are not counted in $k$.
+
+\head{Polynomial normalization.} Use a common affine coordinate $x$ on the line. For real $b$ let $m_b$ be the least order at $b$ of any active norm and set
+\[
+        H(s)=\prod_b(s-b)^{m_b},\qquad Q_x(s)=M_x(s)/H(s).
+\]
+The $Q_x$ for active letters are polynomials, with only real roots, common degree $d$ and positive leading coefficients. This follows from the finite positive norm limits at infinity and the absence of nonreal singularities. There is no common root. If $k\ge3$, $d$ is positive by the interpolation argument on page 12. The same interpolation shows that $Q_x$ is of degree at most two in $x$, with polynomial coefficients in $s$.
+
+At any root level $s=b$ at most two letters can have $Q_x(b)=0$. Indeed the polynomial in $x$ is nonzero. As $t$ moves down from positive infinity, keep the nonnegative counts
+\[
+              c_x(t)=\#\{\text{roots of }Q_x\text{ above }t\}
+\]
+with multiplicity. They start at zero and finish at $d$ for every letter. At each step one or two counts increase. They differ from the $y_x$ by a common shift. Thus their range has length at most two and their weighted mean is the midpoint of the range. Use weights given by the average of the two active frequency distributions. All weights are strictly positive.
+
+\head{The first two steps.} Suppose $k\ge6$. At every step the minimum or maximum must increase, by strict increase of the mean. The first maximum is one. Indeed a first maximum two would leave at least four entries at zero and no possible next step. At the second step the minimum still cannot increase, so the maximum reaches two. At the third step all remaining zero entries must increase, since no other move can change an extreme. Each of these steps is needed since the counts must finish equal.
+
+\parttitle{six}{17. The six-letter obstruction}
+
+\noindent Consequently $k=6$, with three disjoint pairs $A,B,C$ increased at the first, second and third steps in that order. Write $w_A,w_B,w_C$ for their total weights. At the first step $A$ reaches one and $w_A=1/2$. At the second step the mean increases by $1/2$, using increments of at most two on $B$. Thus $w_B\ge1/4$ and $w_C\le1/4$.
+
+At the third step $A$ stays at one, so the minimum becomes one. If the maximum reached three the mean would increase by one, impossible since $C$ can contribute at most $3/4$. Thus the maximum stays at two. This requires $w_C=1/4$ and both its increments to be two. Also $w_B=1/4$, so both increments of $B$ at step two were two.
+
+\head{The signs at the roots.} At the second root level the values of $Q_x$ are negative on $A$, zero on $B$ and positive on $C$, by the signs at positive infinity and the root counts. At the third level they are negative on $A$, positive on $B$ and zero on $C$.
+
+In the cyclic order of the real line closed at infinity, the two zeros of a quadratic separate its positive and negative sets into opposite arcs. At the second level the two members of $B$ must therefore separate $A$ from $C$. At the third the two members of $C$ must separate $A$ from $B$. These are incompatible. Starting from a member of $A$ and ignoring the other, the first separation requires the order $B,C,C,B$ and the second requires $C,B,B,C$. This proves the bound five. \hfill$\square$
+
+\head{Scope.} The reduction leaves the case of equal second moments, a single active plane, and two active lines in general. The five-letter bound concerns just the two classes on the same line. The proofs use a single landing per count residue.
+
+\head{Companion checks.} \texttt{PeriodicMarkers.lean} verifies selected finite steps. The script \texttt{check\_periodic\_markers.py} checks finite examples and bounds. Neither replaces the complete proof.
+
+\review
+\end{document}

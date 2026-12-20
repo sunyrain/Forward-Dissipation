@@ -1,0 +1,501 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A single interval of changes},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape A single interval of changes\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.27}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Aff}{\operatorname{aff}}
+
+\newcommand{\ov}{\overline}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\ot}{\otimes}
+
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Sp}{\operatorname{sp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ddf}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ph}{\varphi}
+\newcommand{\la}{\lambda}
+\newcommand{\z}{\zeta}
+\newcommand{\mm}{\mathcal M}
+\newcommand{\ww}{\omega}
+
+\newcommand{\dif}{\mathcal D}
+\newcommand{\len}[1]{\lVert#1\rVert_t}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\PG}{\widetilde G}
+\newcommand{\EG}{\widetilde E}
+
+\newcommand{\ad}{\mathcal A}
+\newcommand{\tprod}{\mathcal P}
+\newcommand{\mnorm}{\mathcal N}
+\newcommand{\reg}{\mathcal R}
+\newcommand{\ddel}{\Delta}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\pdfbookmark[0]{A single interval of changes}{title}
+\noindent{\color{navy}\LARGE\bfseries A single interval of changes\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Localizing the discrepancy between two stationary records\par}
+\medskip
+
+\noindent Consider two single-affinity jump processes with different periods and at most $q$ possible landings in each model. The observations are stationary joint laws of successive record durations. The precise setting is on page 2.
+
+\head{Theorem 1.} Suppose $D\ge1$ and $q\ge38D$ are integers. Agreement through $L=q-D$ turns implies equal affinities if the periods differ. All positive rates in the class are allowed, including several landings in the same residue. The total number of phases is unrestricted.
+
+\head{Theorem 2.} Assume the two periods are $p>r\ge L$, the continued label lists have least periods $p,r$, and the observed laws agree under these bounds. Put $e=p-r$. In each circle separately we can choose an origin so that
+\[
+                    x_i=x_{i+e}\qquad (i\notin[0,D]).                \tag{1}
+\]
+With the same choice, every admissible observation $w$ of width $k\le4D$, as defined on page 3, satisfies
+\[
+                w_i=w_{i+e}\qquad(i\notin[1-k-D,D]).                 \tag{2}
+\]
+Intervals are read cyclically. This includes arbitrary joint conditional laws of at most $3D$ turns after allowing $D$ slots for the row to be restored.
+
+\head{Consequence for all periods.} Combine Theorem 1 with the common-period result of \emph{Short tests on two rotated grids}, and with the previous two-turn saving and examples. For $q\ge81$ the least sufficient stationary length satisfies
+\[
+        \boxed{\displaystyle\lfloor q/2\rfloor+1\le N_{\rm st}(q)
+                          \le q-\max\{2,\lfloor q/44\rfloor\}.}
+\]
+For example, with 4,400 possible landings 4,300 turns suffice irrespective of the periods. The sharp general length remains open.
+
+
+\parttitle{input}{1. Setup and proof strategy}
+
+\noindent Take an irreducible finite continuous-time jump process. Each channel has a reverse with opposite count, with counts in $\{-1,0,1\}$. Some closed walk has positive count. On every closed walk the sum of the logarithms of the rate ratios to the reverse channels is its count times one affinity $A>0$. The period is the positive gcd of the closed-walk counts.
+
+A turn ends on first reaching the next integer record of the accumulated count. Keep the actual landing for the next turn. The initial landing has the stationary law by record index. The landings are targets of positive channels. Write $K(s)$ for the matrix of transforms of one first passage and $P=K(0)$. A phase has a count residue from an origin modulo the period $t$. Each turn advances by one residue. Write $\pi_i$ for the stationary row conditional on residue $i$, which has mass $1/t$ before conditioning.
+
+\head{Continuation.} A hat denotes continuation around the first negative spectral edge, identified by the one-turn law. By \emph{The period of a current}, pages 4--6,
+\[
+          \pi_i P=\pi_{i+1},\qquad
+          \pi_i\widehat P=x_i\pi_{i+1},\qquad
+          x_i>1,\qquad \prod_{i\bmod t}x_i=\exp(tA).                  \tag{3}
+\]
+The $x_i$ are the continued labels.
+
+Take $p>r$. The short-period comparison on pages 3--4 of \emph{When half the landing bound plus one turn determines the affinity} applies with $m=L-1$, since $q\le2m+1$. If either label list has period at most $m$, the affinities agree. Otherwise their least periods are $p,r$ since proper divisors are at most $q/2<L$. Thus for the proof we may assume
+\[
+          37D\le L\le r<p\le q,\qquad 1\le g=\gcd(p,r)\le e\le D .
+\]
+
+We build on \emph{Comparing stationary records of unequal periods}. The short support argument is strengthened by testing a periodic remainder on opposite sides of its block. The extreme nonzero entries of an autocorrelation then identify just one interval of changes. A local test at the start of a window suffices to recover the average needed for a comparison of full cycles.
+
+
+\parttitle{shifts}{2. Moving a block through a gap}
+
+\noindent A test of width $k$ is a real linear combination of products on $k$ consecutive slots of first-passage matrices. Each slot allows an ordinary argument $s\ge0$ or the continued evaluation at zero. For complex coefficients take real and imaginary parts separately. A test is admissible if in both models it has the action
+\[
+                        \pi_i\longmapsto w_i\pi_{i+k}.
+\]
+Use $\ad_k$ for these tests, and also for the lists $w$ they give in one model. The two lists need not be identical. Products on disjoint intervals give the products of the respective lists, averaging over a uniform start when the placement fits the observed window. A vacant slot uses $P$. In particular the constant one and the label $x$ belong to $\ad_1$ by (3).
+
+\head{Restoring the row.} A residue with only one landing is called a singleton. Each circle has at most $D$ other residues. Appending $D$ vacant slots to a test makes it admissible, since some one of the $D+1$ consecutive residues is a singleton. This applies to the joint conditional law from $\pi_i$ of any short group of turns.
+
+\head{A shift.} Use $S w_i=w_{i+1}$ and put
+\[
+                        v=(1-S^e)w,\qquad u=(1-S^e)x .
+\]
+The vector $u$ is nonzero by least period. The average of a product using $v$ instead of $w$ vanishes if there are at least $D$ vacant positions on both sides of the chosen block of width $k$, with all other tests disjoint and admissible.
+
+Indeed in the longer circle delete $e$ vacant positions after the chosen block, then reinsert them before it. Each comparison across circles fits the window, since the used gap has at least $p-L$ positions before deletion and $r-L$ after it. Rotate that gap outside the occupied part. In the shorter circle insert before and then delete after. This proves the assertion for either circle.
+
+\head{Using only certain positions.} Within an interval one may specify a product of admissible subblocks with vacant slots between them. If another label uses such a vacant slot, the shift argument remains valid whenever the two gaps at the chosen block are available. The assertions extend to linear combinations. We use this to distinguish an actual overlap from a placement in an unused position.
+
+
+\parttitle{bands}{3. Directed correlation intervals}
+
+\noindent Work in one circle of length $t=p$ or $r$. Write capital letters for Fourier polynomials, $W(z)=\sum_i w_i z^i$, $W^\vee(z)=W(z^{-1})$, on the $t$th roots of unity. Use $\len j$ for the cyclic distance of $j$ to zero. The coefficient of $z^j$ in $V^\vee Y$ is $\sum_i v_i y_{i+j}$.
+
+For $w\in\ad_k$ and $y\in\ad_l$ put $v_y=(1-S^e)y$. By page 3 and the intersection argument of \emph{A uniform fraction of a stationary record}, page 3,
+\[
+          \supp(V^\vee Y),\ \supp(V^\vee V_y)
+                           \ \subseteq\ [1-l-D,k+D-1].                \tag{4}
+\]
+We need only $k,l\le5D$. Indeed for $V^\vee Y$ the excluded offsets from $k+D$ to $t-l-D$ leave the required gaps. Multiplying by $1-z^{-e}$ extends this support to the left by $e$. Interchanging the tests and reflecting extends it to the right by $e$ instead. The two extra parts cannot meet around the circle, proving (4).
+
+\head{A multiplier identity.} Put $C=U^\vee U$ and $L_y=U^\vee V_y$. We have
+\[
+ \supp C\subseteq[-D,D],\qquad
+ \supp L_y\subseteq[1-l-D,D],\qquad
+                         CY=L_y X .                                  \tag{5}
+\]
+The identity follows since $U=(1-z^{-e})X$ and $V_y=(1-z^{-e})Y$. The constant coefficient of $C$ is positive as $u\ne0$.
+
+Thus $U$ and $X$ are nonzero at all but at most $2D$ roots. Indeed a nonzero Laurent polynomial on a short interval has at most its exponent span many roots after clearing negative powers. The shifts $u,Su,\ldots,S^{5D}u$ are independent by the same root bound. Moreover each $v_y$ either vanishes or is nonzero in at least $t-12D$ Fourier coordinates. Apply (4) to $V_y^\vee V_y$.
+
+
+\parttitle{overlap}{4. What a square would imply}
+
+\noindent Take $k,l\le5D$ and $\len j>k+l+3D-2$. For $w,y$ as on page 4 put $m_i=v_i x_{i+j}$. Then
+\begin{align}
+            M^\vee X&=A+B z^j,\qquad
+                  B=\sum_i v_i x_{i+j}^2,\nonumber\\
+            M^\vee Y&=A_y+z^j E_y ,                                 \tag{6}
+\end{align}
+where
+\[
+ \supp A\subseteq[-D,k+D-1],\quad
+ \supp A_y\subseteq[1-l-D,k+D-1],\quad
+ \supp E_y\subseteq[1-l,0].
+\]
+Indeed the slot $j$ leaves both gaps around $w$. Beyond the ordinary interval for $A_y$, a translated $y$ must cover slot $j$ for a nonzero coefficient by page 3. If it uses separated subblocks only the specified positions can contribute to $E_y$, with exponent $-a$ for position $a$ of that test, numbering from zero.
+
+Multiply (5) by $M^\vee$. The ordinary terms lie in $[1-l-2D,k+2D-1]$ and the other terms lie in $j+[1-l-D,D]$. They are disjoint modulo $t$ by the bound on $\len j$. Each interval has length less than $t$. Hence as Laurent polynomials
+\[
+                             C E_y=B L_y .                           \tag{7}
+\]
+If $B=0$, then $E_y=0$.
+
+\head{If $B\ne0$.} By (5)--(7), $C(Y-(E_y/B)X)=0$ on the roots. The word in parentheses is an admissible list of width $l$, since each exponent of $E_y$ gives a label within those slots. Its difference under $S^e$ is supported in frequency on at most $2D$ roots. By page 4 this difference vanishes. Thus with real coefficients,
+\[
+                y_i=\sum_{a=0}^{l-1}\alpha_a x_{i+a}+\beta_i,
+                     \qquad S^g\beta=\beta .                          \tag{8}
+\]
+The coefficients vanish at unused positions. They are unique by independence of the shifts of $u$, so this also applies linearly to tests depending on an analytic argument.
+
+
+\parttitle{twoends}{5. Place a further label on either side}
+
+\noindent We first exclude
+\[
+                  \sum_i u_i x_{i+j}^2\ne0
+                          \qquad\text{for any }\len j>5D .            \tag{9}
+\]
+Suppose (9) occurs. Taking $w=x$ on page 5 gives (8) for every test of width at most $D+g+1\le2D+1$. Put
+\[
+          I=\{i:u_i\ne0\},\qquad H=\gcd(g,\{i-i':i,i'\in I\}).
+\]
+Here $1\le H\le g$, and we rotate this circle so $I$ is in the zero class modulo $H$.
+
+\head{A shorter period for the remainder.} For a test of width $k\le D+1$ its remainder $\beta$ in (8) is itself admissible with that width. Fix $h\in[k,k+g-1]$ and take $h'$ congruent to $h$ modulo $g$ in $[-g,-1]$. Apply (8) to $\beta_i x_{i+h}$ and to $\beta_i x_{i+h'}$, beginning the latter block at $i+h'$. Each test uses at most $k+g$ slots. Subtract their translates by $e$, using $g\mid e$, to obtain
+\[
+            (\beta_i-c_l)u_{i+l}=\sum_{a=0}^{k-1}d_{l,a}u_{i+a}
+                                  \qquad(l=h,h').
+\]
+The restriction on unused positions in (8) is important here.
+
+Set $b=h-h'$. Translate the $h'$ equation by $b$ and subtract the two equations. The $\beta$ terms cancel since $g\mid b$. The other terms involve only the disjoint sets of shifts
+\[
+                    [0,k-1],\quad \{h\},\quad [b,b+k-1] .
+\]
+The largest shift is at most $2k+2g-2\le4D$. By page 4 every $d_{l,a}$ vanishes. In particular $\beta_{i-h}=c_h$ for every $i\in I$. As $h$ ranges over $g$ consecutive integers, all differences $i-i'$ with $i,i'\in I$ are periods of $\beta$. Hence $S^H\beta=\beta$.
+
+
+\parttitle{vary}{6. The labels in the varying class}
+
+\noindent Outside the zero class modulo $H$, the list $x$ is $g$-periodic because $u$ vanishes there and $\gcd(t,e)=g$. It is actually $H$-periodic there. For $1\le h\le g$ not divisible by $H$, apply (8) to $x_i x_{i+h}$. At $i\in I$, subtract the translate by $e$. Since $u_{i+h}=0$, this gives $u_i x_{i+h}=\alpha_0 u_i$, so $x_{i+h}$ is independent of $i\in I$. As before the differences within $I$ preserve the values on all remaining classes.
+
+Write $m=t/H$ and $z_i=x_{iH}$. This list has least period $m$, since all other classes are constant. By page 6, (8) applied to two labels shows that
+\[
+                 (z_i-b_l)(z_{i+l}-a_l)=w_l
+                       \qquad(1\le l\le\lfloor D/H\rfloor),           \tag{10}
+\]
+with constants $a_l,b_l,w_l$. In fact the width $lH+1$ is at most $D+1$, and only the first and last positions are used.
+
+\head{If $w_1=0$.} Necessarily $a_1=b_1=c$. Otherwise any value different from $b_1$ forces the following value to be $a_1$ and then all subsequent values to be $a_1$. The entries different from $c$ are isolated. No two can be at any distance $l$ in (10).
+
+To verify this, if there are at least three values, $c$ occurs at least $m/2$ times and is the unique most frequent value. For $w_l=0$, distinct $a_l,b_l$ would allow only those two values on the cycles in steps of $l$, and if equal they must both be $c$ by frequency. For $w_l\ne0$ the step acts by a real fractional linear map permuting at least three values and fixing $c$. It has finite order since some power fixes three points. Moving $c$ to infinity makes it affine, hence of order at most two. This would give $m\mid 2l$, impossible since $m\ge37D/H$.
+
+If only two values occur, both off-diagonal pairs at shift $l$ occur by least period. An occurrence of the value other than $c$ twice at that distance forces both diagonal pairs by the counts. Their coordinate product cannot be affine on all four pairs, contrary to (10).
+
+
+\parttitle{square}{7. Excluding the square in the label comparison}
+
+\head{Isolated changes.} Continue with $w_1=0$ and let $\Sigma$ consist of the positions in the zero class where $x_i\ne c$, in the full circle of length $t$. Every gap in $\Sigma$ exceeds $D$. If at least two positions occur, choose one with outgoing gap $a$ no greater than the incoming gap $b$. Move it forward by $e$. This is allowed by page 3, since the two initial gaps have at least $D$ vacant slots. The new set $\Sigma'$ is not a translate, because the gap pair changes to $a-e,b+e$ and $b+e>\max(a,b)$.
+
+The two products of $x_{i+j}-c$ over $j\in\Sigma$ and over $j\in\Sigma'$ must have equal averages. Outside the zero class the contributions agree individually since $H\mid e$. On the class the first product has nonzero sum because every shift fitting the support uses all of it. The second never fits. This is impossible. With just one exceptional position, $u$ has two opposite entries there and $e$ steps earlier. For $\len j>5D$, the two labels $j$ steps later are equal. They both equal $c$ if $H\mid j$ and are in the same constant class otherwise. Thus (9) is impossible in that case too.
+
+\head{If $w_1\ne0$.} The step is now an invertible fractional linear map. All $m$ entries are distinct by least period. Choose one class modulo $H$ with at most $D/H$ nonsingletons. Mark its singleton positions. They split the cycle into at most $m$ arcs, at least $m-2D/H$ of length $H$.
+
+For a length-$H$ arc with marked ends use $\Delta=\widehat P-P$. Its total-time transform is
+\[
+                        \frac{\pi_i K(s)^H\Delta\one}{x_{i+H}-1}.
+\]
+The numerator is admissible of width $H+1$ since each block of $\Delta$ restores the conditional row up to a scalar by the continuation formula on page 5 of \emph{The period of a current}. The denominator uses the singleton at the end. By (8) and page 6 this quotient is a rational expression of degree at most two in the first variable label. A possible second variable label at the end is its fractional linear successor. All other terms, including the remainder, are fixed on this class.
+
+
+\parttitle{triple}{8. Two differences and any translated label}
+
+\noindent The transforms in the last paragraph are distinct by their continued values at zero, each a fixed positive multiple of the first variable label by (3). Their parameters are distinct and the denominators are nonzero at these parameters. The arc bound of \emph{A uniform bound with two turns omitted}, pages 3--4, gives
+\[
+                       3(m-2D/H)\le2m+12 .
+\]
+Indeed a functional nonzero on their span gives a nonzero numerator polynomial of degree at most two, so any proper subspace contains at most two of them. The inequality contradicts $m\ge37D/H$. This completes the exclusion of (9) in every case.
+
+\head{Triple products.} Thus for $\len j>5D$ we have
+\[
+                            \sum_i u_i x_{i+j}^2=0 .                  \tag{11}
+\]
+We deduce for $\len j>6D$ that
+\[
+                   \sum_i u_i u_{i+j} x_{i+a}=0
+                                     \qquad\text{for every }a.        \tag{12}
+\]
+If $\len a>D$, expand $u_{i+j}$ into two labels at offsets $j,j+e$. These have cyclic distance greater than $5D$ from zero. When the offset $a$ differs from the one in the expansion use the shift rule on page 3 for the first difference. On coincidence use (11). When $\len a\le D$, instead use the origin displaced by $j$ and expand the first difference. In these coordinates $\len{a-j}>D$ and the two labels at $-j,e-j$ again have distance greater than $5D$.
+
+\head{From three positions to two.} For each $t$th root $\zeta$, let
+\[
+                P_\zeta(z)=U(\zeta/z)U(z),\qquad z^t=1 .
+\]
+Its coefficient at $z^j$ modulo $z^t-1$ is
+\[
+                       \sum_i\zeta^i u_i u_{i+j}.                    \tag{13}
+\]
+For every $\zeta$ with $X(\zeta^{-1})\ne0$, summing (12) over $a$ with weights $\zeta^{-a}$ gives zero in (13) for $\len j>6D$. There are at most $2D$ excluded roots by page 4.
+
+
+\parttitle{extremes}{9. From a short diameter to the extreme pair}
+
+\noindent We first obtain a bound on all coefficients of (13), as in the two-polynomial argument on page 12 of \emph{Comparing stationary records of unequal periods}. For any fixed $\zeta$ use
+\[
+                  P_\eta(z)P_{\zeta/\eta}(z/\eta)
+                             =P_\zeta(z) C(z/\eta).                  \tag{14}
+\]
+The identity follows by multiplying the four factors. At least $t-4D$ choices of $\eta$ have neither $\eta$ nor $\zeta/\eta$ excluded on page 9. For those choices the left side has exponents in $[-12D,12D]$.
+
+Since $\supp C\subseteq[-D,D]$ and the constant coefficient of $C$ is positive, a linear combination of the $C(z/\eta)$ equals one. Use $2D+1$ distinct allowed values of $\eta$ and the Vandermonde matrix in powers $-D,\ldots,D$. Thus every $P_\zeta$ has support in $[-12D,12D]$. Inverting (13) gives
+\[
+                     u_i u_{i+j}=0\qquad(\len j>12D).                 \tag{15}
+\]
+
+\head{A single interval.} Around a nonzero position use representatives of all nonzero positions in $[-12D,12D]$. The difference between the largest and the smallest is at most $12D$. Indeed a larger difference is at most $24D$, so its complement in the circle is greater than $12D$ since $t\ge37D$. This would contradict (15).
+
+Rotate once more so the smallest position is zero and write $\ell$ for the largest. At lag $\ell$ in $C=U^\vee U$ there is only the single term $u_0u_\ell\ne0$. No wrap can contribute. But $C$ has support in $[-D,D]$ by (5). Thus
+\[
+                   0<\ell\le D,\qquad
+                    \supp u\subseteq[0,\ell],\qquad u_0u_\ell\ne0 .   \tag{16}
+\]
+Here $\ell=0$ is excluded since $\sum_i u_i=0$. This proves (1). The extreme pair detects the true width even if autocorrelations at other lags cancel.
+
+
+\parttitle{other}{10. General tests use the same interval}
+
+\noindent Let $w\in\ad_k$ with $k\le4D$ and $v=(1-S^e)w$. First,
+\[
+                    \sum_i v_i x_{i+j}^2=0\qquad (\len j>11D).        \tag{17}
+\]
+Otherwise apply page 5 with $y=w$, possible since $2k+3D-2<11D$. Equation (8) would give $v_i=\sum_{b=0}^{k-1}\alpha_b u_{i+b}$. Each term then gives zero in the sum by (11), since $\len{j-b}>5D$.
+
+\head{Any further label.} For $\len j>13D$ we claim
+\[
+                      \sum_i u_i v_{i+j} x_{i+a}=0
+                                        \qquad\text{for every }a .   \tag{18}
+\]
+If $\len a>8D$, use (6)--(7) with first difference $u$, distant label at $a$ and the other test equal to $v$. This is an admissible test of width $k+e\le5D$. The required separation is at most $8D-1$. Equation (11) gives $B=0$, hence $E_y=0$. The ordinary interval in (6) does not contain $j$.
+
+If $\len a\le8D$, expand $u_i=x_i-x_{i+e}$. All labels used here are at distance greater than $5D$ from $j$. For two distinct labels apply page 3 to $v$ at $j$. On coincidence use (17), since both $-j,e-j$ have distance greater than $11D$ from zero.
+
+\head{The compact support is now known on one side.} For fixed $j$ in (18), the word $u_i v_{i+j}$ has Fourier polynomial of degree at most $D$ by (16). Its correlations with $x$ vanish at all lags, so its polynomial vanishes on at least $t-2D$ roots by page 4. Therefore $u_i v_{i+j}=0$ at every $i$. Taking $i=0$ gives
+\[
+                            \supp v\subseteq[-13D,13D].
+\]
+
+
+\parttitle{transfer}{11. Using the extreme pair a second time}
+
+\noindent If $v$ is nonzero, use the least and greatest representatives $a,b$ of its support in $[-13D,13D]$. The ordinary Laurent product $U^\vee V$ has its two extreme terms at $a-\ell,b$, both nonzero. All exponents lie in $[-14D,13D]$, so the endpoints persist on the circle. But (4) with first difference $u$ gives support in $[1-k-D,D]$. We have proved the slightly stronger conclusion
+\[
+                         \supp v\subseteq[1-k-D+\ell,D].             \tag{19}
+\]
+This proves Theorem 2. In particular the same rotation works for all tests, independently of test coefficients or arguments. \hfill$\square$
+
+\head{The regular interval.} We turn to Theorem 1. In each model select singleton residues at positions $a$ and $-b$ with
+\[
+                    2D+1\le a\le3D+1,\qquad 3D\le b\le4D .
+\]
+There are $D+1$ candidates in each interval. Change the origin to $a$, put $d_t=a+b\le8D$ and $M=t-d_t\ge29D$. Call the interval from $0$ to $M$ regular. It has $M$ turns, starting at $0,\ldots,M-1$. Its complement has $d_t$ turns, and both boundaries are singletons.
+
+By (1), the labels on the regular interval extend to an $e$-periodic list on the integers. Also put
+\[
+                         F_i(n;s)=\pi_i K(s)^n\one .
+\]
+For $1\le n\le2D$ these lists have $e$-periodic extensions from all starts for which the $n$ turns are contained in the enlarged interval from $-D$ to $M+D$. Indeed before changing the origin those starts satisfy
+\[
+                        i\ge D+1,\qquad i+n\le t-2D .
+\]
+Append $D$ vacant slots, so the width $k=n+D$ satisfies $i+k\le t-D$. Now (2) gives equality under the shift $e$ throughout these starts. Use bars for the periodic extensions and $\mean{\,\cdot\,}$ for their means over one period.
+
+
+\parttitle{differences}{12. Counting with the endpoints of a window}
+
+\noindent This counting rule will be used for two different normalizations. The exceptional interval is from $M=t-d_t$ to $t$. Put $m=8D$. Consider windows of length $n$ with $m\le n$ and $n+e\le M$. Write $G_n$ for the average over $t$ starts of their normalized values. Suppose there are positive $e$-periodic lists $\alpha,\gamma$ and a number $R_t$ such that the normalized value is
+\begin{itemize}
+\item $\alpha_i\gamma_{i+n}$ for starts $0\le i\le M-n$ which miss the exceptional interval,
+\item $R_t\alpha_i\gamma_{i+n-t}$ for starts $t-n\le i\le M$ which cover it.
+\end{itemize}
+Suppose also that partial overlaps are unchanged on increasing $n$ by $e$ when the endpoint strictly inside the exceptional interval stays fixed. These properties refer to actual windows in a single model.
+
+Then
+\[
+           G_{n+e}-G_n=\frac1t\sum_{i=0}^{e-1}
+               \left(R_t\alpha_i\gamma_{i+n-t}-\alpha_i\gamma_{i+n}\right).
+                                                                        \tag{20}
+\]
+Indeed the first range of starts loses $e$ positions and the second gains $e$ positions. Their common terms agree by periodicity. There is one partial overlap for each strictly interior start, and one for each strictly interior end. In each case match the two windows keeping that endpoint fixed. Here $d_t\le m$ and $n+e\le M$, so the other endpoint is regular.
+
+\head{Two consequences.} The right side is $e$-periodic in $n$. Thus $G_{m+je}$ for $0\le j\le3$ is affine in $j$, since $m+3e\le11D<M$. Also
+\[
+       \frac1e\sum_{n=m}^{m+e-1}(G_{n+e}-G_n)
+               =\frac et(R_t-1)\mean{\alpha}\mean{\gamma}.           \tag{21}
+\]
+The separate averages of the endpoint factors result from varying $n$ over an entire period. No divisibility of either $t$ by $e$ is needed.
+
+
+\parttitle{label}{13. A test supported just before the break}
+
+\noindent In each model put
+\[
+     \lambda=\left(\prod_{i=0}^{e-1}\bar x_i\right)^{1/e},\qquad
+       a_i=x_i/\lambda,\qquad R_t=\prod_{i=0}^{t-1}a_i,\qquad
+       G_n=\ave_i\prod_{j=0}^{n-1}a_{i+j}.
+\]
+Choose positive periodic $\gamma$ with $\gamma_{i+1}/\gamma_i=\bar x_i/\lambda$, and let $\alpha_i=1/\gamma_i$. Page 13 applies. A regular product telescopes, a covering one is $R_t$ divided by the regular complement, and appending or prepending $e$ regular positions to a partial overlap has factor one.
+
+\head{A common scale.} The observed averages before normalization at the four lengths on page 13 are of the form $(\lambda^e)^j(A+Bj)$ with $A>0$. This determines the positive base. If another base were $z$ times this one, the second-order recurrence with the other base would give
+\[
+                (1-z)^2(A+Bj)+2(1-z)B=0\quad(j=0,1).
+\]
+For $z\ne1$ subtraction forces $B=0$ and then $A=0$. Thus $\lambda$ is common to both models.
+
+Now (21) is measured. If zero, both $R_t$ equal one by positivity of the means. Equation (3) then gives equal affinities. Otherwise fix some $n\in[m,m+e-1]$ with $G_{n+e}-G_n\ne0$. Use the admissible test of width $n+e$
+\[
+         W_i=\left(\prod_{j=0}^{e-1}a_{i+j}-1\right)
+                                \prod_{j=e}^{e+n-1}a_{i+j}.
+\]
+It has the same nonzero mean in each model by translation. Moreover
+\[
+                      W_i=0\qquad(0\le i\le M-e).                    \tag{22}
+\]
+Only the initial $e$ factors are needed for this support restriction. The remaining $n$ factors ensure a nonzero mean for some choice of $n$.
+
+
+\parttitle{probe}{14. One probe after the local test}
+
+\noindent For $1\le j\le2D$ observe, for any $s\ge0$,
+\[
+          \frac1e\sum_{l=0}^{e-1}
+                      \ave_i W_i F_{i+n+e+l}(j;s).
+\]
+It uses at most $m+3e+2D\le13D<L$ slots. The conditional row is restored before the final total-time transform. At every contributing start, (22) gives $M-e<i<t$, hence
+\[
+             1\le i+n+e+l-t\le m+3e,\qquad m+3e+j<M .
+\]
+Thus the average over $l$ reads the regular mean $\mean{\bar F(j;s)}$. Dividing by the common nonzero mean of $W$ shows that
+\[
+                   \mean{\bar F(j;s)}\quad(1\le j\le2D)               \tag{23}
+\]
+agrees between models. This uses one segment after the test, without matching the locations of any individual changes.
+
+\head{A ratio with a short history.} Suppress $s$. In each model define
+\[
+                b_j=\frac{\bar F_{j-D}(D+1)}{\bar F_{j-D}(D)},\qquad
+              z=\left(\prod_{j=0}^{e-1}b_j\right)^{1/e}>0.
+\]
+On any arc of $l+1$ turns in the enlarged regular interval with $l\ge D$,
+\[
+                      F_i(l+1)/F_i(l)=b_{i+l}.
+\]
+Indeed among the $D+1$ residues from $i+l-D$ to $i+l$ there is a singleton. Splitting at that landing shows that changing the start to $i+l-D$ preserves the ratio. Use the periodic extensions of page 12.
+
+Choose new periodic $\gamma$ with $\gamma_{j+1}/\gamma_j=b_j/z$, and put $\alpha_i=\bar F_i(D)/(z^D\gamma_{i+D})$. Multiplication of the ratios gives
+\[
+                   F_i(l)/z^l=\alpha_i\gamma_{i+l}
+                                              \qquad(l\ge D)          \tag{24}
+\]
+on arcs contained in the enlarged interval.
+
+
+\parttitle{cycle}{15. Comparing the full-cycle transforms}
+
+\noindent In particular $\mean{\bar F(D+e)}=z^e\mean{\bar F(D)}$, so $z$ is common by (23). Moreover
+\[
+                  \mean{\alpha}\mean{\gamma}
+                      =\frac1e\sum_{j=D}^{D+e-1}
+                                    z^{-j}\mean{\bar F(j)}            \tag{25}
+\]
+is common and positive. These identities follow on the regular interval from (24), with enough positions to read complete periods.
+
+For any singleton $i$ in $[0,M]$, applying (24) to $2D$ turns starting at $i-D$ and splitting at $i$ gives $\alpha_i\gamma_i=1$. For shorter regular arcs with at least one singleton endpoint, extend by $D$ through that endpoint and divide using (24). The formula therefore holds for such arcs, including an empty arc at a singleton.
+
+\head{The second difference comparison.} Denote by $T_t(s)$ the full-cycle transform from a singleton and put $Y_t=T_t/z^t$. Apply page 13 with $G_n=\ave_i F_i(n)/z^n$ and $Y_t$ in place of $R_t$. A covering arc splits at the two singleton boundaries of the exceptional interval. If $E_t$ is the transform of that interval divided by $z^{d_t}$, the normalized value is
+\[
+          \alpha_i\gamma_M E_t\alpha_0\gamma_{i+n-t}
+                                =Y_t\alpha_i\gamma_{i+n-t},
+\]
+by using the full cycle starting at zero. For a partial overlap keep the inside endpoint fixed. Its exceptional part is unchanged and its regular part has a singleton endpoint, so changing the length by $e$ preserves the normalized value. Missing arcs are handled by (24). This verifies all the hypotheses.
+
+By (21) and the common product in (25) we have an identity of analytic germs
+\[
+                          Y_r=1-r/p+(r/p)Y_p .                       \tag{26}
+\]
+All comparisons are for total-time transforms at common argument $s$. They do not require independence across a succession of mixed residues.
+
+
+\parttitle{norm}{16. The norm of the common scale}
+
+\noindent Use the arc results on pages 3--4 of \emph{A uniform bound with two turns omitted}. We have $T_t\widehat T_t=\exp(tA_t)$, where $A_t$ is the affinity of the period-$t$ model. If successive arcs between singletons have the same transform $H$, then $H\widehat H$ is constant. Indeed the combined norm is a rational square, whereas any double zero or pole of an arc norm must have negative leading coefficient and higher orders are impossible.
+
+Take $a$ the smallest positive multiple of $e$ at least $D$. In the regular interval there are three singleton residues with successive gaps $a,a$. Indeed $a\le2D$ and at most $3D$ candidate starts are excluded by nonsingletons, while $M\ge29D$. By (24) and $\alpha_i\gamma_i=1$ at a singleton, both intervening arcs have transform $z^a$. Therefore $z\widehat z$ is constant. Here $z$ is continued as an $a$th root, avoiding any isolated zeros along the path by small detours at regular points. The endpoint values of the arc transform are nonzero by (3), and the detours leave the specified branches of the two full cycles unchanged. The product $z\widehat z$ has constant $a$th power, so is itself constant as a germ.
+
+Thus $Y_p\widehat Y_p$ and $Y_r\widehat Y_r$ are constant. Multiply (26) by its continued identity. Since $(1-r/p)r/p>0$, the sum $Y_p+\widehat Y_p$ is constant as well. A germ with constant sum and product with its conjugate solves a fixed quadratic, so is constant. At $s=0$ we have $Y_p=1$, hence also $Y_r=1$. Consequently $T_t=z^t$ for both periods and $\exp(A_t)=|z\widehat z|$ in both models. This proves Theorem 1. \hfill$\square$
+
+\head{Checks.} The companion \texttt{check\_localized\_periods.py} tests the finite combinatorics, correlations, support restrictions and placements of the local test with an inserted total time. \texttt{LocalizedPeriods.lean} checks selected algebraic and counting steps. The full spectral and probabilistic comparison remains a paper proof.
+\review
+\end{document}

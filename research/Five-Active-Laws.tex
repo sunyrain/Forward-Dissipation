@@ -1,0 +1,363 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Five laws in two varying positions},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Five laws in two varying positions\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{4pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.34}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\test}{\mathcal T}
+\newcommand{\Per}{\operatorname{per}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ot}{\otimes}
+\newcommand{\col}{\mathcal C}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+
+
+\pdfbookmark[0]{Five laws in two varying positions}{title}
+\noindent{\color{navy}\LARGE\bfseries Five laws in two varying positions\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries The remaining form of a one-dimensional second-moment discrepancy\par}
+\medskip
+
+\noindent Consider two finite single-affinity jump processes with one landing per count residue. Their periods are $p,r$. Assume the stationary joint laws of the first
+\[
+                              \lfloor\max(p,r)/2\rfloor+1
+\]
+consecutive durations agree. Denote by $\D$ the difference between the unobserved second-moment forms of the two lists of conditional one-turn transforms. The precise model and the form are on page 2.
+
+\head{Theorem.} Suppose $\rank\D=1$ and all letters with different frequencies lie on a single affine line. After grouping positions modulo a common divisor of the periods, all but two positions in a block are fixed and agree between the two models. The remaining positions take exactly four values in total. All four have different frequencies between the two lists.
+
+In fact, write the two positions as a pair. Up to reversing the order for the comparison, there are distinct letters $A,B,C,D$ such that every pair is in
+\[
+                \boxed{\quad (A,C),\ (A,D),\ (C,B),\ (D,B) .\quad}   \tag{1}
+\]
+Every pair ending in $B$ is preceded by the \emph{same} one of $(A,C),(A,D)$, in both lists. The four values lie on the given line. This theorem also applies whenever, in the reduction of \emph{Periodic markers in a stationary comparison}, the two active lines coincide and $\D\ne0$.
+
+\head{The exclusion.} The earlier bound allows five laws in the two varying positions. We show that five are impossible. The main steps involve signs at three real root levels, two ways of pairing neighboring positions, and four joint moments that distinguish two types of blocks of unequal lengths. The proof does not resolve all lists of the form (1).
+
+\parttitle{input}{1. Stationary comparison and the two reductions}
+
+\noindent A finite irreducible continuous-time jump process has reverse channels with opposite counts in $\{-1,0,1\}$. Some closed walk has positive count. The sum of the log ratios to the reverse rates on a closed walk equals its count times an affinity greater than zero. The period is the positive gcd of all closed counts. Counts from a fixed phase define phase residues modulo this period. A landing is a target of a positive channel.
+
+Assume a single landing in each residue. The duration to first advance to the next integer record, conditional on its starting landing, has transform $f_i$ in residue $i$. In stationarity by record index, the start is uniform and the durations are independent given that start. Equality of the observed joint laws implies equality of averages of all products using one linear test of $f$ in each of any selected slots within the given window. Use evaluation at zero as the constant one. For linear tests $a,b$ on the combined span put
+\[
+       \D(a,b)=\frac1p\sum_{i\bmod p}a(f_i)b(f_i)
+                   -\frac1r\sum_{i\bmod r}a(f'_i)b(f'_i) .
+\]
+
+\head{First reduction.} By \emph{Periodic markers in a stationary comparison} [M], a nonzero $\D$ permits the reduction on pages 8--9 there. All but one or two residue classes modulo some $h\mid\gcd(p,r)$ are fixed and matched after rotation. The classes with variation are called active. If $\D$ has rank one, every class varies in at most one direction, the direction of $\D$, by the kernel characterization on page 3 of [M]. A single active class on a line is impossible by page 9 of [M].
+
+If all discrepancies occur on a line, its direction is necessarily the direction of $\D$, by expanding the second moments in a coordinate there. The two active lines must coincide with it. Otherwise, since parallel distinct lines are disjoint, some class off that line would have equal frequencies and hence zero second-moment difference, contrary to Theorem B of [M]. Conversely, if the two active lines coincide then all discrepancies occur on their line and the nonzero $\D$ has rank one.
+
+\parttitle{paired}{2. The two remaining positions}
+
+\noindent By the two-relation theorem of \emph{Two varying positions in a period} [T], refine the common divisor if necessary. Still use $h$ for the final divisor. Write the two active positions of each block as $U_i,V_i$ in order, now using the same real affine coordinate on the line. For the two lists of pairs put
+\[
+        P=p/h>R=r/h,\qquad m=\lfloor P/2\rfloor,\qquad R>m+1,
+\]
+after exchanging models if needed. In particular $m\ge2$. All discarded positions are common constants in their respective classes.
+
+Write $\Delta$ for the difference of uniform averages over the two circles of pairs. We use these consequences of [T].
+\begin{enumerate}
+\item The means agree in each position and
+\[
+                             \Delta U^2\cdot\Delta V^2<0 .            \tag{2}
+\]
+\item In the alternating sequence $U_i,V_i,U_{i+1},V_{i+1},\ldots$ we can compare all products at up to four distinct positions within any five consecutive entries, starting with either type. We also have all correlations of each single type at lags $1,\ldots,m$ in the pair index.
+\item There are common real constants with
+\[
+           (U_i-a)(V_i-b)=K,\qquad
+                         (V_i-c)(U_{i+1}-d)=L                       \tag{3}
+\]
+in both lists.
+\end{enumerate}
+Changing which type starts the pairs is allowed. We can also read the two lists in reverse order for these algebraic comparisons, interchanging types and reversing the relations. This does not assert that reversed physical networks have the same duration laws.
+
+\head{Nonconstant entries.} Neither type can be constant on just one side. Otherwise all nonzero cyclic correlations of the centered test on the other circle would vanish by reflection. Their sum with lag zero vanishes by centering, forcing a constant there as well, contrary to (2). Also, each type uses at least three distinct values across the two lists, since for two values the second moment is determined by the mean.
+
+\parttitle{orders}{3. Positive weights and real root levels}
+
+\noindent Let $\mathcal A$ be the set of distinct active letters. For each $x\in\mathcal A$ write $w_x$ for the mean of its two frequencies among active entries, and $\delta_x$ for their difference. Then
+\[
+        w_x>0,\quad\sum w_x=1,\qquad
+             \sum\delta_x=\sum\delta_x x=0,\qquad \delta\ne0 .
+\]
+All frequency differences on the original circle are $2\delta_x/h$ or zero. By Theorem A of [M] at least four $\delta_x$ are nonzero. By pages 17--18 of [M] there are at most five active letters.
+
+Here is the information about the root levels from [M]. For a transform $f_x$ take its rational norm $M_x=f_x\widehat f_x$ under continuation around the first negative spectral edge. Divide all these norms by the same rational function whose order at each real point is the least of their orders. With positive normalization at infinity this gives polynomials $Q_x$ of the same positive degree with positive leading coefficients, all roots real and no common root. At fixed argument $s$ the expression $Q_x(s)$ is quadratic or lower in the affine coordinate $x$.
+
+As a real cut moves down from $+\infty$, let $n_x$ count the roots of $Q_x$ above it with multiplicity. The counts start at zero and finish all equal. At a root level at most two counts increase. Write $l=\min n_x$, $u=\max n_x$. By the signed counts and the midpoint rule on pages 11, 13 and 17 of [M],
+\[
+           u-l\le2,\qquad \sum_x w_x n_x=(l+u)/2,\qquad
+                                      \sum_x\delta_x n_x=0.          \tag{4}
+\]
+The first moment in (4) increases strictly at every step, so at least one extreme must increase.
+
+\head{Signs.} At a root level all unchanged letters have signs $(-1)^{n_x}$ for their $Q_x$ at that level. If two letters jump, those two are the roots of a quadratic in the letter coordinate. Thus on the real line closed at infinity, they separate the positive and negative unchanged letters into opposite arcs. If only one jumps, deleting it and reading the other letters cyclically from there gives at most one change of sign.
+
+\parttitle{pairs}{4. Two ways to pair positions}
+
+\noindent At any cut the $n_x$ differ by a common shift from the signed counts $y_x$ of the original norms. We use two more consequences of the arc bound (12) of [M]. For the $y$ counts, every consecutive arc in the original list has sum of absolute value at most one, and the full sum is zero. All letters in the two fixed intervening gaps per block are the same in both models.
+
+\head{Range one.} Suppose $u-l=1$. Each of the two levels has frequency $1/2$ among active entries on each side. The active $y$ values are zero and a sign $\varepsilon\in\{-1,1\}$. Each intervening gap sum is either $0$ or $-\varepsilon$, by adjoining either neighboring type of gap to any active letter. As the full sum vanishes, exactly one of the two gap sums is zero.
+
+Group the active entries in pairs across that zero gap. Each pair has at most one occurrence of $\varepsilon$, by the arc bound, so exactly one by the frequencies. We have obtained a common pairing direction and a partition of the letters into the two levels. Every pair contains one from each level.
+
+\head{Range two.} If $u-l=2$, the active $y$ values include $-1,1$, and both fixed gap sums are zero. Ignoring entries with $y=0$, the two extreme signs have to alternate. Thus, if only the two extreme levels occur, either direction of pairing puts one of each level in every pair.
+
+\head{Notation.} In what follows, letters denoted by $A,B,\ldots$ are the distinct values of the affine coordinate. A pairing by $AB$ means that every pair has precisely one entry from $\{A,B\}$. The direction specifies whether the pairs are $(U_i,V_i)$ or $(V_i,U_{i+1})$. If the directions are exchanged, we reindex the sequence as needed.
+
+We first take five active letters. The small root calculation on the next three pages determines two such pairings and one alternation.
+
+\parttitle{first}{5. Five letters at the first two levels}
+
+\noindent Assume $|\mathcal A|=5$. In the first step at most two entries change, so the minimum stays zero. The maximum can only become one. If it became two, at least three zeros would remain and neither extreme could change at the next step. In the second step the minimum still stays zero, forcing the maximum to become two. The third step must then contain every remaining zero. All three steps are necessary since the counts must end equal.
+
+\head{A first jump on one letter is impossible.} If just one letter jumps first, two new ones must jump second and the other two third. Call these groups $F,G,J$. The weight of $F$ is $1/2$. The weight of $G$ is at least $1/4$, since the mean increases by $1/2$ at the second step using increments at most two. This leaves weight at most $1/4$ for $J$.
+
+At the third step the minimum becomes one. If the maximum became three, the mean increase of one would exceed the maximum contribution $3/4$ of $J$. Thus the maximum stays at two. Both $G,J$ have weight $1/4$ and each of their entries increases by two at its jump. By the signs on page 4, the two $G$ roots separate $F$ from $J$ at the second level. At the third, the two $J$ roots separate $F$ from $G$. Starting at $F$, the first requires cyclic order $G,J,J,G$ and the second $J,G,G,J$, impossible.
+
+\head{Two new letters must jump second.} The first pair, say $A,B$, is adjacent in the cyclic order since all three remaining labels have positive sign. If only one new letter jumps second, it is at an end of the arc of the three remaining labels. Indeed at that step the unchanged letters from $A,B$ are negative and the unchanged others positive. A new root in the middle of the three would leave the two positives on opposite arcs if a second root were at $A$ or $B$. With just one jumping letter the signs would change twice.
+
+The other two labels would now be adjacent and forced to jump third. The unchanged signs would have to agree. They include a member of the first pair still at one and the maximum two attained at the second step. This is impossible.
+
+\parttitle{third}{6. The third level}
+
+\noindent Name the five labels in cyclic order $A,B,C,D,E$. At the second step the two new roots must separate $A,B$ from the last unvisited point. They are therefore $C,E$. At least one of these jumps by two.
+
+If they both jump by two, the signs just before the third step are
+\[
+                                 -,\ -,\ +,\ +,\ + .
+\]
+The step must include $D$. Deleting $D$ gives two sign changes from that point. Nor can there be a second jumping letter. Taking it at $A$ or $B$ leaves mixed signs in one arc between the roots. Taking it at $C$ or $E$ leaves all three unchanged points in one arc with mixed signs. Thus, reversing the cyclic order if necessary, the first two steps give
+\[
+                       (1,1,0,0,0),\qquad (1,1,1,0,2).
+\]
+By (4),
+\[
+         w_A+w_B=1/2,\qquad w_D=w_E<1/4,\qquad
+                  \delta_A+\delta_B=0,\quad
+                  \delta_D=\delta_E,\quad\delta_C=-2\delta_E .       \tag{5}
+\]
+
+\head{The third roots.} Now the signs are $-,-,-,+,+$. If $D$ jumps with any other point, that point can only be $A$ or $E$ by the separation rule. A jump at $D$ alone has new minimum one and maximum at most three. A new maximum two requires mean increase $1/2$, more than $2w_D$. A new maximum three requires increase one, more than $3w_D$. If $D,E$ both jump the new maximum is three and their combined contribution is at most $3w_D+w_E<1$.
+
+Hence the step is at $A,D$ and gives
+\[
+              (1+j,1,1,k,2),\qquad j\in\{1,2\},\quad k\in\{1,2,3\}.
+\]
+The relation $j\delta_A+k\delta_D=0$ and (5) show that all five $\delta$ are nonzero.
+
+If the maximum is three, the next step must contain all the minima, in particular $B,C$. The remaining three signs must agree since $B,C$ are adjacent. Comparison with $E$ at two forces $j=1,k=2$, contradicting that maximum.
+
+\parttitle{finishlevels}{7. The two required partitions}
+
+\noindent We have $j=1$ and $k=1$ or $2$. We rule out $k=1$.
+
+In this case the counts are $(2,1,1,1,2)$ and the frequency differences are proportional to $(-1,1,-2,1,1)$. Every next step must involve a positive and a negative coefficient by (4). The minimum cannot yet increase. To increase the maximum to three the step must hit $A$ or $E$. The candidates are
+\[
+                            AB,\ AD,\ AE,\ CE.
+\]
+At $AB$ the remaining signs are mixed in a single arc. At $CE$ the arc containing $A,B$ has mixed signs. At $AD$ or $AE$ the two increments must be equal by (4) and hence both are one.
+
+In the $AE$ case three minima remain when the range is already two. In the $AD$ case the counts become $(3,1,1,2,2)$, forcing a step at $B,C$ with incompatible signs at $A,D$. Neither case can finish.
+
+\head{Conclusions of the root argument.} We thus have the following first three levels.
+\[
+\begin{array}{c|ccccc|l}
+       & A&B&C&D&E & \text{consequence on active positions}\\\hline
+   1   & 1&1&0&0&0 & \text{a pairing by }AB\\
+   2   & 1&1&1&0&2 & D,E\text{ alternate after deletion of }A,B,C\\
+   3   & 2&1&1&2&2 & \text{a pairing by }BC
+\end{array}
+\]
+Here the last column uses page 5. Moreover
+\[
+             \delta\ \text{is proportional to } (-2,2,-2,1,1).
+\]
+By the mean identity this gives
+\[
+                            D+E=2(A+C-B).                           \tag{6}
+\]
+From here until the end of the five-letter case the argument only uses these frequency constraints, the two types of pairings, the alternation and the comparisons on page 3.
+
+\parttitle{directions}{8. Relations on paired slots}
+
+\head{If the directions agree.} A pair must then have types $AC,BD,BE$ up to order. The difference in their three frequencies is proportional to $(-2,1,1)$ by page 8. Comparing the mean of the product within a pair gives
+\[
+                                2AC=B(D+E).
+\]
+By (6) this would imply $(A-B)(C-B)=0$, which is impossible.
+
+So take the $AB$ pairing on $(U_i,V_i)$ and the $BC$ pairing on $(V_i,U_{i+1})$. We record two facts about any pairing by a set of two labels with two or three others on the complementary side.
+
+\head{A nonzero right side in (3).} Then in this direction every first coordinate determines the second and conversely. There are at most four different ordered pairs, since each has one of the two selected letters as either its first or its second coordinate.
+
+There are exactly four. If at most three, their frequencies would be determined by the two means. Indeed any three distinct points on a hyperbola $(u-a)(v-b)=K$ with $K\ne0$ are affinely independent, by intersecting a line with the hyperbola. Equality of frequencies would contradict (2). At four pairs both selected letters must occur in both coordinates.
+
+\head{A zero right side in (3).} Here every pair has first coordinate $a$ or second coordinate $b$. Each center occurs since either coordinate uses at least three letters. The centers must belong to the same side of the partition. Otherwise one coordinate would be confined to the side of size two, as is seen by testing which center occurs.
+
+If both centers are on the same side, every pair uses exactly one center in its prescribed coordinate. Each coordinate then uses just its center on that side. Thus there can be only two letters on the side of the centers, and these are the two distinct centers. Each occurs in just one of the coordinates. This argument also applies when both sides have size two.
+
+\parttitle{blocks}{9. A cyclic sequence of short and long blocks}
+
+\noindent In the five-letter case both right sides of (3) vanish. They cannot both be nonzero by Section 6 of [T]. If just one were nonzero, the letter $B$ common to the two selected sets would occur in both coordinates by the nonzero relation and in just one by the zero relation, contradicting page 9.
+
+Read in the direction in which the $AB$ pairing has centers $A$ in $U$ and $B$ in $V$. If necessary reverse the order of reading and interchange the two positions as on page 3. In the other pairing the centers are necessarily $B$ in $V$ and $C$ in the next $U$, because $B$ occurs only in $V$. Consequently
+\[
+                U_i=A\ \Longleftrightarrow\ V_i\ne B\
+                            \Longleftrightarrow\ U_{i+1}=C .          \tag{7}
+\]
+Here $V_i$ can never equal $C$ since that letter belongs only to the $U$ type by the $BC$ pairing. It cannot equal $A$ by the $AB$ pairing.
+
+\head{Block description.} Using (7), the lists of pairs decompose cyclically into
+\[
+ \begin{array}{ll}
+           \text{short block}& (T,B),\\
+           \text{long block}& (A,T),\ (C,B),\qquad T=D\text{ or }E.
+ \end{array}
+\]
+Indeed every $(C,B)$ has the prescribed predecessor. The letters $T$ alternate from block to block by page 8.
+
+Subtract $B$ from every coordinate so $B=0$. Set
+\[
+       a=A,\quad c=C,\quad z=a+c,\quad
+             T_s=z+s b\quad(s=\pm1),\qquad b=(D-E)/2.
+\]
+Now (6) gives $T_+=D,T_-=E$. The numbers $a,b,c,D,E$ are nonzero, with $a,c,D,E$ pairwise distinct. Put $q_0=DE=z^2-b^2$.
+
+We next use only joint moments of up to two distinct slots in a span of five successive alternating positions.
+
+\parttitle{moments}{10. Three separated products}
+
+\noindent Count blocks per \emph{pair}, dividing the raw counts by $P$ or $R$. For each sign $s$ write $L_s$ for the frequency of long blocks with letter $T_s$, $N_s$ for the frequency of all blocks with that sign, and $J_s$ for the frequency of occurrences of a long block of sign $s$ immediately followed by another long block. Put
+\[
+                       k=L_++L_-,\qquad J=J_++J_-.
+\]
+Each long block contains exactly one $A$. Thus $\lambda=\Delta k=2\delta_A\ne0$. By alternation and the block lengths, $N_s=(1-k)/2$ on each side.
+
+\head{The product $V_i V_{i+2}$.} Both factors are nonzero exactly for two successive long blocks. Their product is then $q_0$. Consequently $\Delta J=0$. Write
+\[
+                               w=\Delta(J_+-J_-).
+\]
+
+\head{The product $V_i U_{i+2}$.} The first factor requires a long block. For sign $s$, the second factor is $T_{-s}$ if the following block is short and $a$ otherwise. Thus the mean is
+\[
+              \sum_s T_s\big((L_s-J_s)T_{-s}+aJ_s\big)
+                  =q_0(k-J)+a(zJ+b(J_+-J_-)).
+\]
+The comparison says $q_0\lambda+ab w=0$.
+
+\head{The product $U_i V_{i+1}$.} This time the long block of sign $s$ starts at $i+1$. If the preceding block is short the first factor is $T_{-s}$, and if long it is $c$. The mean is
+\[
+             \sum_s T_s\big((L_s-J_{-s})T_{-s}+cJ_{-s}\big)
+                  =q_0(k-J)+c(zJ-b(J_+-J_-)).
+\]
+Thus $q_0\lambda-cb w=0$. Since $q_0\lambda\ne0$, the two equations imply
+\[
+                  w\ne0,\qquad c=-a,\qquad z=0,\qquad
+                             abw=b^2\lambda .                        \tag{8}
+\]
+
+\parttitle{lastmoment}{11. Consecutive entries of the first type}
+
+\noindent It remains to compare $U_iU_{i+1}$. Under (8) the alternating letters are $T_s=sb$, and agreement of the means of $V$ gives
+\[
+                         \Delta L_+=\Delta L_-=\lambda/2 .
+\]
+We calculate the change in the product mean directly. Consecutive entries are either within one long block or across a block boundary.
+
+\head{Inside a long block.} This contributes $ac k$ to the mean and hence $-a^2\lambda$ to its change.
+
+\head{After a long block.} Its last first-type entry is $c$. The next first-type entry is $a$ or $T_{-s}$. These boundaries contribute
+\[
+                        c\sum_s \big(aJ_s+(L_s-J_s)T_{-s}\big).
+\]
+Since $\Delta J=0$ and $\Delta(L_+-L_-)=0$, the change is $cbw=-abw$.
+
+\head{After a short block.} For a short block of sign $s$ there are $L_{-s}-J_s$ boundaries per pair leading to a long one. The other $N_s-L_s-L_{-s}+J_s$ lead to short ones. The contribution is therefore
+\[
+              \sum_s T_s\big(a(L_{-s}-J_s)
+                         +T_{-s}(N_s-L_s-L_{-s}+J_s)\big).
+\]
+Its change is $-abw+3b^2\lambda$, using $N_s=(1-k)/2$.
+
+\head{Contradiction.} The total change has to vanish. By (8) it equals
+\[
+                  -a^2\lambda-2abw+3b^2\lambda
+                                  =(b^2-a^2)\lambda .
+\]
+But $a$ differs from both $b$ and $-b$. This proves that the two refined positions cannot take five distinct values.
+
+No step in this calculation assumes that both short and long blocks occur on each side. Counts of a missing type simply vanish. All counts include the cyclic boundary between the final block and the first.
+
+\parttitle{four}{12. Four surviving letters}
+
+\noindent By page 4 we have exactly four active letters, all with nonzero frequency differences. At a root level there must be exactly two jumping letters to preserve (4). At the first step the two are adjacent in the cyclic order, since the signs of the other two letters are positive.
+
+The two increments must be equal. Otherwise they are one and two. The next root level would have to raise the two remaining zero entries. Those entries are adjacent, and the unchanged entries have opposite signs, which is impossible. Hence the first step gives counts $(1,1,0,0)$ or $(2,2,0,0)$, and page 5 gives a pairing by these two groups of two. Regard this as the direction $(U_i,V_i)$.
+
+\head{A nonzero relation would permute all four letters.} If $K\ne0$ in (3), page 9 gives four ordered pairs. The map $T(u)=b+K/(u-a)$ carries the four letters bijectively to themselves and exchanges the two groups.
+
+As a projective map on the real line with infinity, $T$ preserves or reverses cyclic order. For example the sign of the cyclic determinant of three homogeneous points, the product of their three pair determinants, is multiplied by the sign of the determinant of the map. A permutation preserving or reversing cyclic order and exchanging two adjacent groups of two has square the identity. In the preserving case only rotation by two places works. In the reversing case all reflections square to the identity.
+
+Thus there are only two \emph{unordered} pairs. Their sums and products cannot both agree since they determine the roots of a monic quadratic. The observed means of $U+V$ and $UV$ then fix their two probabilities. This contradicts the frequency discrepancy, so $K=0$.
+
+\head{The two centers.} By page 9 one of the groups consists of the two centers, say $A$ in $U$ and $B$ in $V$. The other consists of $C,D$. This gives exactly (1). All four pairs occur in the union since each type needs at least three distinct values. In particular the alternative of strict alternation between the two groups is impossible. Such alternation would force $U=A$ or $V=B$ throughout a circle.
+
+\parttitle{remaining}{13. The neighboring constraint}
+
+\noindent In (1) the alphabet for each type now has just three letters. The relation on $(V_i,U_{i+1})$ therefore cannot have a nonzero right side. If it did, it would give at most three points on its hyperbola. Their frequencies would agree by the two means, as on page 9. Write the actual relation as
+\[
+                           (V_i-c)(U_{i+1}-d)=0 .
+\]
+Also $(U_i-A)(V_i-B)=0$ and $U_i=A$ holds exactly when $V_i\ne B$.
+
+If $c=B$ and $d=A$, the presence of $V_i\ne B$ forces $U_{i+1}=A$ and hence $V_{i+1}\ne B$. This would make $U$ constant on that circle. If $c\ne B$ and $d\ne A$, any $V_i=B$ forces $U_{i+1}=d\ne A$ and hence $V_{i+1}=B$, making $V$ constant. Both contradict page 3.
+
+Thus exactly one equality holds. After reversing the order and interchanging the two types if needed, take $d=A$ and $c\ne B$. Whenever $V_i=B$ we have $U_i\ne A$, so $V_{i-1}=c$ and $U_{i-1}=A$. This is precisely the preceding pair asserted on page 1. \hfill$\square$
+
+\head{What the result leaves open.} It concerns frequency differences, which suffice for affinity identification by (11) of [M]. It neither proves nor assumes that any model with the remaining four-letter constraints is a genuine collision. Comparisons with equal second moments and those with a two-dimensional discrepancy are separate cases. Multiple landings per count residue also require other arguments.
+
+\head{Checks.} The script \texttt{check\_five\_active\_laws.py} checks finite root patterns and compares the four moment formulas with explicit cyclic listings of the blocks. The supplement \texttt{FiveActiveLaws.lean} checks selected algebraic steps. Neither replaces the proof in this note.
+
+\review
+\end{document}

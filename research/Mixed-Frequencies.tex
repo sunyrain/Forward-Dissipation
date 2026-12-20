@@ -1,0 +1,561 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A third-order obstruction for mixed landings},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape A third-order obstruction for mixed landings\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.20}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Aff}{\operatorname{aff}}
+
+\newcommand{\ov}{\overline}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\ot}{\otimes}
+
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Sp}{\operatorname{sp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ddf}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ph}{\varphi}
+\newcommand{\la}{\lambda}
+\newcommand{\z}{\zeta}
+\newcommand{\mm}{\mathcal M}
+\newcommand{\ww}{\omega}
+\pdfbookmark[0]{A third-order obstruction for mixed landings}{title}
+\noindent{\color{navy}\LARGE\bfseries A third-order obstruction for mixed landings\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Comparing two stationary records as the landing bound increases\par}
+\medskip
+
+\noindent In the single-affinity class, take successive durations between new records of a unit-step count, starting with the stationary law at records. Let $q$ bound the number of possible landing phases in each of two models. Suppose the joint population laws of $q-D$ durations agree, where
+\[
+                             q\ge 10^{13}D,\qquad D\ge1 .
+\]
+The constants in this note serve only to give a fixed proportion.
+
+\head{Theorem.} If the affinities differ, both periods are equal to some $p>q-D$. At least one model has multiple landings in some residue. For the positive scalar labels $x_i,x'_i$ of page 2 there must be a lag $j$ with
+\[
+        \boxed{\displaystyle
+                   \sum_{i\bmod p}x_i^2x_{i+j}
+                       \ne\sum_{i\bmod p}(x'_i)^2x'_{i+j}.}          \tag{1}
+\]
+Both lists have nonzero Fourier coefficients at more than half the frequencies. The missing frequencies, if any, lie in a common proper subgroup.
+
+\head{Scope.} The two occurrences of one slot in (1) are important. Every third moment on three distinct slots is already measured. The conclusion is a necessary condition on a collision. This note does not exclude (1).
+
+\head{Plan.} We consider a shortest sum of frequencies on which the Fourier phases disagree. For bounded length, tensors supported only on repeated positions force a single harmonic on a cyclic quotient. For large length a counting argument in the group gives a similar reduction. In the latter case we use passage transforms over several turns to control even an interval containing many mixed residues. No linear independence of physical transforms or bound on the total number of phases is assumed.
+
+\parttitle{input}{1. The measured products}
+
+\noindent We assume a finite irreducible continuous-time jump process. Every channel has a reverse, with opposite counts in $\{-1,0,1\}$. All rates are positive. Each closed walk has sum of log rate ratios equal to its count times one affinity $A>0$. Some walk around a cycle has positive count. The period is the positive gcd of the closed-walk counts. Each phase has a residue given by its path count from an origin, modulo this period. The targets of positive channels are the possible landings.
+
+The period comparison in \emph{Comparing stationary records of unequal periods} gives equal affinities if the periods differ. For common period $p$ we can assume $p>q-D$, since the total over $p$ turns suffices by \emph{The period of a current}. If both models have one landing per residue, \emph{Omitting a fraction of a common period} applies. Throughout, put
+\[
+         L=q-D=p-d,\qquad 1\le d\le D,\qquad p>2\cdot10^{12}D .
+\]
+Each model has at most $D$ mixed residues, those with more than one landing.
+
+\head{Input from continuation.} For the first-passage transform matrix $K(s)$ put $P=K(0)$. Write $\pi_i$ for the stationary row conditional on residue $i$, with weight $1/p$. A hat means continuation around the first negative spectral edge. Pages 4--6 of \emph{The period of a current} give
+\[
+   \pi_i P=\pi_{i+1},\qquad \pi_i\widehat P=x_i\pi_{i+1},\qquad
+          x_i>1,\qquad\prod_i x_i=e^{pA}.                            \tag{2}
+\]
+The edge is common by equality of the one-turn laws. A proper period of either label list would give equal affinities by the short-period test on pp.\ 3--4 of \emph{When half the landing bound plus one turn determines the affinity}, used with $L-1$. Assume the least periods are both $p$.
+
+Thus both models give the same value of
+\[
+                          \ave_i\prod_{j\in J} x_{i+j}                  \tag{3}
+\]
+if $J$ misses $d$ consecutive slots on the circle. Rotate them out of the window and use (2). This includes every $J$ of size at most $10^{12}+2$, by counting gaps. Newton's identities then give equality of the ordinary power sums up to the same order by summing (3) over all subsets of each size.
+
+\parttitle{relation}{2. A shortest disagreement of phases}
+
+\noindent Use the frequency group $G=\ZZ/p\ZZ$, $\omega=\exp(2\pi\ii/p)$, and
+\[
+            x_i=\sum_{a\in G}c_a\omega^{ai},\qquad
+            c_a=\ave_i x_i\omega^{-ai}.
+\]
+Means and all two-slot correlations agree, including at lag zero by the power sums. Thus $|c'_a|=|c_a|$. Write $E$ for the common support. It generates $G$ by least period and contains zero. Put
+\[
+                  \eta_a=c'_a/c_a\quad(a\in E),\qquad
+                  \eta_{-a}=\ov{\eta_a},\qquad \eta_0=1 .
+\]
+
+Call a list $a_1,\ldots,a_n\in E$ a disagreement if its sum is zero and the product of its ratios $\eta$ is different from one. Repetitions are allowed. If none exists then $\eta$ extends to a character by taking products on representations of each element. Two representations give the same answer by negating one. The character rotates the list of labels, so (2) gives the same affinity.
+
+\head{A shortest list.} Assume a disagreement of least length $n$, necessarily $n\ge3$. Define the real symmetric tensor
+\[
+      T(j_1,\ldots,j_n)=
+          \ave_i\left(\prod_{\ell=1}^n x_{i+j_\ell}
+                       -\prod_{\ell=1}^n x'_{i+j_\ell}\right).
+\]
+Its Fourier coefficients are zero except at the disagreements of length $n$, where they equal
+\[
+             (1-\prod_\ell\eta_{a_\ell})\prod_\ell c_{a_\ell}\ne0 .
+\]
+In particular $T\ne0$. Write $B\subset E$ for the frequencies occurring in these shortest disagreements. It is symmetric and excludes zero.
+
+No proper nonempty sublist sums to zero. Also, the sum of any $k$ entries of such a list, $2\le k\le n-2$, lies outside $E$. Otherwise the sublist and its complement each give a shorter zero sum on adding a single frequency, so their phase ratios cancel. More generally no such sum can be written using fewer than $\min(k,n-k)$ entries of $E$, by the same argument.
+
+\parttitle{plan}{3. The three length ranges}
+
+\head{Length three.} The case $n=3$ is precisely (1). Indeed $T$ is zero on three distinct slots by page 2 and on three equal slots by the power sums. Put $b_j=T(0,0,j)$. Summing $T(0,j,l)$ over $l$ gives zero by the first and second moments, so $b_{-j}=-b_j$.
+
+For a frequency $a$ outside $E$, take the Fourier coefficient in $l$ of the same list $T(0,j,l)$. It vanishes by page 3. Thus
+\[
+                         b_j(1-\omega^{-aj})=0.
+\]
+All missing frequencies belong to the subgroup annihilating some nonzero $j$ with $b_j\ne0$. They cannot include the zero frequency. Hence $|E|>p/2$. This proves the remaining claims of the theorem if $n=3$.
+
+\head{Length four.} In this case we show equality of the multisets of labels on pages 5--8. Only one special support needs a separate calculation, in which every odd frequency occurs. The argument allows the even frequencies to be absent or to have unrelated phases.
+
+\head{Bounded lengths from five on.} For $5\le n<10^{12}$, (3) says $T$ vanishes whenever its arguments are distinct. If $T$ is nonzero, a two-dimensional space with Fourier support in $B$ can be concentrated on at most $n$ slots. Pages 9--13 determine this configuration using a shortest disagreement. It forces the two label lists to differ only by a phase on a single harmonic along classes of length $n$. A further use of (3) on pages 14--15 compares these classes.
+
+\head{Large lengths.} For $n\ge10^{12}$, the available moments need not cover $n$ arbitrary distinct slots. Pages 16--19 use a ball of short sums in $E$ to find a cyclic quotient on which $E$ has very small width. This again gives a single harmonic. On pages 20--23 a separate argument with actual passage transforms proves equality of affinities in this situation.
+
+
+\parttitle{four}{4. Four frequencies and the missing subgroup}
+
+\noindent Suppose $n=4$. Put $J=\langle G\setminus E\rangle$ and let $H$ be its annihilator, the positions $j$ with $\omega^{aj}=1$ for every $a\in J$. Thus $|H|=[G:J]$.
+
+\head{If $|H|\ge3$.} All frequencies outside $J$ occur. Choose $a$ projecting to a generator modulo $J$. Since sums of length three have no disagreement,
+\[
+           \eta_{a+u}\eta_{a+v}=\eta_{2a+u+v}
+                             =\eta_a\eta_{a+u+v}\quad(u,v\in J).
+\]
+Consequently $\chi(u)=\eta_{a+u}/\eta_a$ is a character on $J$. The same three-term rule gives
+$\eta_{ka+u}=\eta_a^k\chi(u)$ up to $k=|H|-1$. Comparing the last coset with the inverse of the first gives $\eta_a^{|H|}=\chi(|H|a)$. Elements in $E\cap J$ also have ratio $\chi$ by adding $a$. Therefore the ratios extend to a character on $G$, impossible.
+
+\head{Repeated slots.} For any lag $j$, the word $w_i=x_i x_{i+j}$ has, on $E$, Fourier coefficients in the same ratio $\eta$ as the labels, in the sense $c'_a(w)=\eta_a c_a(w)$. This follows by convolution since every zero sum of length three has ratio one. Its autocorrelation difference is supported at $0,\pm j$, by equality at four distinct slots. The Fourier transform of this difference vanishes on $E$. For $j\ne0$ it is of the form $u+v\cos(2\pi aj/p)$ as a function of $a$. Since $E$ contains zero and generates $G$, both coefficients vanish. Thus
+\[
+                       T(0,0,j,j)=0 \qquad(j\in G)
+\]
+including $j=0$ by the power sums.
+
+For three distinct fixed positions, the remaining slot of $T$ gives a word supported on those three positions. Its sum is zero. Its Fourier coefficient at each missing frequency is zero as well. For any such frequency the positions with nonzero weights must all give the same root of unity. Indeed three distinct points on a circle are affinely independent over $\R$, and for two coincident points the third weight must vanish.
+
+\parttitle{four2}{5. The exceptional odd frequencies}
+
+\noindent For three distinct fixed slots the nonzero weights must therefore be on a single coset of $H$. If $|H|=1$ they vanish. Then $T(0,0,0,j)$ vanishes as well by summing over one of the zeros, so $T=0$. It remains to treat $|H|=2$. Write $p=2m$. Now $E$ contains every odd frequency.
+
+Put $g_j=T(0,0,0,j)$. For $j\ne0,m$, the only possibly nonzero entries using three distinct positions, up to translation and permutation, are
+\[
+              F_j=T(0,0,m,j),\qquad T(0,m,m,j)=-F_j.
+\]
+Summing $T(0,0,j,l)$ over $l$ gives $F_j=-g_j$. Translation by $m$ gives $F_{j+m}=-F_j$. Also $g_0=g_m=0$ by the fourth power sum and $\sum g_j=0$.
+
+For each $j\ne0,m$ we have
+\[
+           0=\sum_l T(0,0,l,l+j)=g_j+g_{-j}+F_{m+j}+F_{m-j}.
+\]
+Indeed the sum involves only a common two-slot correlation times a common second moment. If $l,l+j$ are themselves opposite and distinct from $0,m$, their term is zero by page 5, since the repeated position is zero. We get $g_{-j}=-g_j$.
+
+\head{The Fourier coefficients.} For four odd frequencies $a,b,c,d$ of sum zero, the preceding list gives
+\[
+      c_a c_b c_c c_d-c'_a c'_b c'_c c'_d
+          =w_a+w_b+w_c+w_d,\qquad
+      w_a=\frac4{p^3}\sum_j g_j\omega^{-aj}.                        \tag{4}
+\]
+For each choice of the last slot at $j$, the other three can all coincide, or one can be moved to the opposite position in three ways. That move changes both the sign of the entry and its Fourier multiplier. Translation supplies the factor $p$ in the numerator before normalization. The $w_a$ are purely imaginary and odd. They are not all zero, since $g$ has only odd frequencies and otherwise $T$ would vanish.
+
+\parttitle{reflection}{6. A reflection of the odd part}
+
+\noindent By (4) every quotient $c_{a+2}/c_a$ at odd $a$, divided by its modulus, has the same real pairwise inner products as its primed counterpart. Indeed use the frequencies $a+2,-a,-b-2,b$ for the inner product with the quotient at $b$. An isometry of the real spans carries one list to the other, by equality of the Gram matrices. Extend it to the plane. It is a rotation or a rotation after conjugation. As the moduli agree,
+\[
+          c'_{a+2}/c'_a=z\,c_{a+2}/c_a
+        \quad\text{or}\quad c'_{a+2}/c'_a=z\,\ov{c_{a+2}/c_a}
+\]
+with a common choice and $|z|=1$. Iterate around the odd coset. The initial ratio at $1$ in the chosen comparison is $r$ with $r^2=z$ by comparing $-1,1$. Also $z^m=1$. Thus a rotation of the primed list removes these factors at all odd frequencies.
+
+In the direct comparison the odd coefficients now agree. Adding any occupied even frequency to an odd one and using the three-term rule gives equality on the even ones too. Suppose instead $c'_a=\ov{c_a}$ for odd $a$.
+
+\head{The even part.} Fix $k\in E$ even. Put $R(a)=c_{a+k}/c_a$ for odd $a$, and let $P_0$ be the subgroup of periods of $w$ on the odd coset, within the even group. It is proper since $w$ is nonzero and odd. If $a,b$ are odd and $a+b\notin P_0$, then
+\[
+                               R(a)=R(b-k).                             \tag{5}
+\]
+Indeed replace $a,b$ by $a+k,b-k$ in (4). Both fourfold products are multiplied by $R(a)/R(b-k)$ by the three-term rule for $\eta$. The change of the right side is independent of $c,d$ with fixed $c+d=-a-b$. But $w_c+w_d=w_c-w_{c+a+b}$ varies, since a constant difference on a finite set must vanish. This proves (5).
+
+\parttitle{even}{7. Matching the remaining even part}
+
+\noindent Equation (5) gives invariance of $R$ under all reflections
+$a\mapsto t-k-a$ for $t$ even outside $P_0$. Taking their pairwise compositions gives all even translations if $P_0$ has index at least three in the even group. Indeed for any even increment one can choose $t$ avoiding two forbidden cosets. Thus $R$ is constant.
+
+For index two, $P_0$ consists of multiples of four, and $R$ is constant on the two odd classes modulo four separately. If $k\equiv2$ the reflections interchange the classes. Otherwise each class is preserved by translation by $k$, so its constant has modulus one by iteration. The identity $R(-a-k)=1/\ov{R(a)}$ then gives the same value on the two classes. This proves constancy in every case.
+
+\head{Where the odd part can occur.} Write $x_i=b_i+u_i$ for its even and odd Fourier parts. If $R(a)=r_k$ on odd $a$, comparing the Fourier coefficients of $u_i$ and $\omega^{-ki}u_i$ gives
+\[
+                           u_i\ne0\ \Longrightarrow\ \omega^{-ki}=r_k .
+\]
+Fix any $\tau$ with $u_\tau\ne0$. The three-term rule and conjugation on the odd frequencies give $\eta_k=\ov{r_k}/r_k=\omega^{2k\tau}$ at all occupied even $k$. Hence $b'_i=b_{i+2\tau}$ and $u'_i=u_{-i}$. On the support of $u$, all even exponentials present in $b$ have the same value as at $\tau$. For every such $i$ we have
+\[
+                              b_{2\tau-i}=b_i.
+\]
+Indeed each occupied even frequency has $\omega^{ki}=\omega^{k\tau}$. The reflection $i\mapsto2\tau-i$ preserves the whole class of positions with these same exponential values.
+
+Thus starting from the multiset of the common even part, both models change entries in one constant class by the same list of odd contributions. Their full multisets agree and (2) gives the same affinity. This completes the comparison at length four. \hfill$\square$
+
+
+\parttitle{slice}{8. Two vectors on a small set of positions}
+
+\noindent Assume $5\le n<10^{12}$. The tensor $T$ on page 3 vanishes on distinct slots by (3). We now use the geometry of its Fourier support $B$.
+
+\head{A small set.} For a set of positions $C$ write $W_C$ for the complex space of words supported in $C$ with Fourier support contained in $B$. There exists $C$ with
+\[
+                            |C|\le n,\qquad \dim W_C\ge2 .              \tag{6}
+\]
+To prove this, take a nonzero entry of $T$ using as many distinct positions as possible. It uses some position $i$ at least twice. Remove two copies of $i$ and fix all remaining arguments, with set of values $R$. Use $M$ for the resulting real symmetric matrix in the last two arguments. Thus $M_{ii}\ne0$, $|R|\le n-2$. Its trace is zero, since every shortest disagreement excludes two opposite frequencies.
+
+Every row of $M$ has Fourier support in $B$. If $i\in R$ then $M$ is supported on $R\times R$ by maximality of the number of distinct positions. Its rank is at least two since a nonzero real symmetric matrix of rank one cannot have zero trace. This gives (6).
+
+If $i\notin R$, off-diagonal entries outside the rows and columns in $R$ vanish by the same maximality. For any $j\notin R\cup\{i\}$ with nonzero row, the rows at $i,j$ are independent by inspection at column $i$. They are supported on $R\cup\{i,j\}$ as required. If no such $j$ exists, the matrix is supported on $R\cup\{i\}$ and the trace argument applies again.
+
+\head{Goal for this set.} We will show that $C$ must itself be a coset of size $n$. The possible frequencies of $x$ form at most three levels upon restriction to this coset. All arithmetic below is in the given cyclic group. No primality of its order is needed.
+
+\parttitle{cycle}{9. Shifts by the vertices of a shortest cycle}
+
+\noindent For any shortest disagreement take its steps $a_1,\ldots,a_n$ in any order. Use the $n$ distinct vertices $s_i=a_1+\cdots+a_i$, $0\le i<n$, with $s_0=0$. For a word $v$ write $v^*(a)$ for its Fourier coefficient at $a$. Multiplication of $v(t)$ by $\omega^{s_i t}$ shifts its Fourier support by $s_i$ while preserving its support on the positions.
+
+\head{One direction per list.} The map
+\[
+                   v\in W_C\longmapsto (v^*(a_j))_{j=1}^n            \tag{7}
+\]
+has rank at most one for \emph{each} shortest disagreement. Suppose otherwise and put two independent coordinate readings last in the order. Add the modulated copies $\omega^{s_i t}W_C$, successively for $i=0,\ldots,n-3$. In copy $i$ read at the two frequencies $s_i+a_{n-1},s_i+a_n$. Earlier copies give zero there. Indeed the difference with an earlier $s_j$ is a sum of $i-j+1$ steps in the range $2,\ldots,n-2$, impossible in $E$ by page 3. Each copy adds at least two dimensions. This gives $2(n-2)>n$ dimensions on at most $n$ positions.
+
+\head{The vertex matrix.} Take $v\in W_C$ with a nonzero reading at a step $a$ of a shortest disagreement. Such a pair exists by (6) and the definition of $B$. The $n$ columns of $\omega^{s_j t}v(t)$ read at the $n$ vertex frequencies form
+\[
+      M(v)=(v^*(s_i-s_j))_{i,j}
+           = p^{-1}F\diag(v|_C)F^\dagger,\qquad
+      F_{it}=\omega^{-s_i t}\quad(t\in C),                           \tag{8}
+\]
+where $\dagger$ denotes conjugate transpose. Only the edges between adjacent vertices in cyclic order can have nonzero entries in either direction by page 3.
+
+We will need the rank on the vertex rows even when some steps are absent from the support of $v$. The following triangular test uses other rows first.
+
+\parttitle{direction}{10. Separating the two orientations}
+
+\head{A triangular test.} Put a step $a$ with $v^*(a)\ne0$ last. Use the rows at frequencies $s_i+a$, $0\le i<n$, on the same columns. The resulting matrix has diagonal $v^*(a)$. Below the diagonal only the two corners $i-j=n-2$ can contribute, by page 3 and $v^*(0)=0$. These entries read $v^*$ on the negatives of the first and last steps among the $n-1$ other occurrences.
+
+If both corners vanish then the rank is $n$. Hence $|C|=n$, every entry of $v$ on $C$ is nonzero and $F$ in (8) is invertible. In fact the shifted rows also factor as in (8), with an extra diagonal of unit complex numbers. Thus (8) itself must have rank $n$.
+
+\head{For a real $v$.} Choose $v$ real with nonzero coefficients at all frequencies where some member of $W_C$ has nonzero coefficient. This is possible since $B$ is symmetric and we can avoid a finite union of proper real subspaces. Use a shortest list with a nonzero reading. In some ordering we have
+\[
+                                \rank M(v)\ge n-2 .
+\]
+If two or more step occurrences are missing, put two of them at the two corners of the test. The rank is then $n$. With just one missing step the vertex matrix has the two adjacent diagonals of a path with nonzero entries in both directions, of rank at least $n-1$. With no missing step the kernel equations around the cycle determine a vector from two consecutive coordinates.
+
+\head{Two readings.} We claim that no nonzero $w\in W_C$ can have zero readings both on this list and on its negative. The shifted columns for $w$ would all vanish on the vertex rows, by page 3. We will see that they have rank at least three. Together with the shifted columns of $v$ just studied, this would give at least $n+1$ dimensions on $C$, which is impossible.
+
+\parttitle{gram}{11. Why a third direction is impossible}
+
+\noindent Suppose $w$ vanishes in Fourier coordinates on both lists. Look at the Gram matrix of its shifted columns. Two columns with cyclic distance at least three in the vertex order have disjoint Fourier supports. Indeed a common frequency would write the difference of their vertices as a sum of two members of $E$, contrary to minimality on page 3.
+
+\head{Distance two.} Suppose $s_{i+2}-s_i=b-b'$ with both $w^*(b)$ and $w^*(b')$ nonzero. Replace the two intervening steps by $b,-b'$. Their product of phase ratios is unchanged since $4<n$. The new list is still a shortest disagreement. If some unchanged step has a nonzero reading on $W_C$, the old and new readings would be proportional by (7), so $w^*(b)=0$.
+
+If no unchanged step has a nonzero reading, the original list has at most two steps with nonzero readings. Put the missing occurrences at the two corners on page 11. The vertex matrix has rank $n$, whereas a matrix with at most two undirected edges has rank at most four, impossible. Thus distance two is excluded as well.
+
+\head{Rank of the Gram matrix.} Its diagonal is strictly positive and only its two adjacent diagonals can be nonzero. With no edge missing the rank is at least $n-2$. Otherwise it splits into paths. A path of size $a\ge2$ contributes rank at least $a-1$ by the first row and successively the following rows. An isolated vertex contributes one. The rank is at least $\lceil n/2\rceil$ in this latter case and therefore at least three throughout. This proves the claim on page 11.
+
+It follows by (6)--(7) that $\dim W_C=2$. The readings on the positive list and on the negative list are independent of each other, each of rank one. Take a nonzero $v$ vanishing on the negative list. The triangular test on page 11 shows $|C|=n$ and (8) has rank $n$. As only its forward edges can occur now, all steps of the positive list have nonzero coefficients. This argument applies to every shortest list whose reading on $W_C$ is nonzero.
+
+\parttitle{quotient}{12. The support is a coset}
+
+\noindent For such a $v$ we know $F$ is invertible and $M(v)$ is a weighted cyclic permutation. Consequently
+\[
+            M(v)M(v)^{-\dagger}
+                  = F\diag(v(t)/\ov{v(t)})F^{-1}
+\]
+is a weighted shift by two. Apply it to the column of $F$ indexed by $t$. The row $i+2$ gives, with a constant $\alpha_i\ne0$,
+\[
+                    v(t)/\ov{v(t)}
+                       =\alpha_i\omega^{(s_{i+2}-s_i)t}
+                       \qquad(t\in C).
+\]
+Use all permutations of the same steps, with the same $v$. The rank calculation remains valid. Thus all step pairs have the same sum modulo
+\[
+                     J=\{b:\ \omega^{b t}\text{ is constant on }C\}.
+\]
+Comparing pairs with one common occurrence, all steps project to one element $a$ modulo $J$. Its order is $n$. Indeed $na\in J$ for a representative $a$, and the $n$ rows of $F$ are independent.
+
+\head{The word on $C$.} The $n$ numbers $\omega^{at}$ for $t\in C$ are distinct by the columns of $F$, and have common $n$th power. On the frequencies $ja$, $0\le j<n$, only $j=1$ can give a nonzero reading of $v$. This follows from (8), since these readings, up to nonzero factors, occur in its first column. Thus by Fourier inversion on these $n$ points,
+\[
+                       v(t)=\alpha\omega^{at}\qquad(t\in C).
+\]
+The two words $v,\ov v$ span $W_C$.
+
+Take any frequency $b$ where $v^*(b)\ne0$ and use a shortest list containing it. The same proof gives a member of $W_C$ proportional on $C$ to $\omega^{bt}$. A linear combination of $\omega^{at},\omega^{-at}$ of constant modulus there has one coefficient zero, since $\omega^{2at}$ takes at least three values. Hence $b\equiv\pm a\bmod J$, and the negative choice was excluded. Therefore $\one_C$ has Fourier support in $J$. It is constant on cosets of the annihilator of $J$, and $C$ is contained in one such coset by definition. This proves the assertion.
+
+
+\parttitle{level}{13. One harmonic on each class}
+
+\noindent We have $[G:J]=n$ and $J$ has size $h=p/n$. Since $v$ is a nonzero exponential on $C$ and zero elsewhere, its Fourier support is exactly $a+J$. Thus $B$ contains both $a+J$ and $-a+J$.
+
+In fact each $b\in a+J$ occurs in a shortest list whose steps all project to $a$ modulo $J$. We can also see this by redistributing elements of $J$ among the original steps. The two-term product $\eta_{a+u}\eta_{a+v}$ depends only on $u+v$ by the four-term rule. Thus \emph{any} choice of $n$ steps in $a+J$ summing to zero is a shortest disagreement. By page 3 this excludes from $E$ all the cosets $ja+J$ for $2\le j\le n-2$.
+
+As on page 5, $\eta_{a+u}/\eta_a$ is a character on $J$, here by the four-term rule. It agrees with $\eta$ on $E\cap J$ by the three-term rule. Extend the character to the cyclic group and rotate the second list to remove it. Consequently for some $\lambda$ of modulus one with $\lambda^n\ne1$ we have
+\begin{align*}
+             x_i&=b_i+u_i+\ov{u_i},&
+            x'_i&=b_i+\lambda u_i+\ov{\lambda u_i},\\
+            b_{i+h}&=b_i,& u_{i+h}&=\zeta u_i,\qquad \zeta=\omega^{ah}.
+\end{align*}
+Here $u$ has Fourier support the whole coset $a+J$, and $\zeta$ is a primitive $n$th root. The translates $u_{i+r}$ for $0\le r<h$ form a basis of this space, by the Vandermonde matrix on those $h$ frequencies.
+
+\head{Taking several readings on one class.} The three words $b_{i+r},u_{i+r},\ov{u_{i+r}}$ are linear combinations of $x_{i+r+lh}$ on \emph{any three} distinct choices of $l$ modulo $n$. This is Vandermonde on three distinct powers of $\zeta$ after multiplying by one power each. A product of up to $n-2$ such readings uses only distinct slots by expansion one factor at a time. At each step at least three unused choices remain. The same combinations apply to the primed list.
+
+\parttitle{smallfinish}{14. The remaining two positions}
+
+\noindent Put $P_i=\prod_{j=0}^{n-1}x_{i+jh}$ and $z_i=P_i-P'_i$. These are $h$-periodic. We have $\sum_{i=0}^{h-1}z_i=0$ by (3). Using two further readings as on page 14, we have
+\[
+           \sum_{i=0}^{h-1} z_i u_{i+r}\ov{u_{i+s}}=0
+                            \qquad(1\le r,s<h).                       \tag{9}
+\]
+Indeed the selected class of $n$ slots uses none of the other classes. The two extra readings have cancelling phases. This uses at most $n+2$ factors, including when $r=s$.
+
+\head{Rank.} The $h$ by $h$ matrix with columns $(u_{i+r})_{i=0}^{h-1}$, $0\le r<h$, is invertible by page 14. Removing its first column gives a matrix $V$ for which $V^\dagger\diag(z)V=0$. Thus $\diag(z)$ has rank at most two, since deleting one row and one column lowers rank by at most two. If $z$ is nonzero its only two nonzero entries are opposite, say at $i$ and $i+t$ modulo $h$. By (9), there is a number $\xi$ of modulus one with
+\[
+                      u_{k+t}=\xi u_k\qquad(k\not\equiv i\bmod h).
+\]
+This follows by equality of the two row outer products, allowing the common phase for a wrap modulo $h$. By summing squares of moduli the two remaining entries have the same modulus as well.
+
+\head{The last entry.} If $u_i\ne0$ put $\xi'=u_{i+t}/u_i$. For $l=2,3$, (3) and page 14 give
+\[
+                 \sum_{k=0}^{h-1} u_k^{n-l}u_{k+t}^l=0
+\]
+since $l,n-l\le n-2$ and the comparison multiplies the sum by $\lambda^n\ne1$. Divide by $\xi^l$ and subtract. Only $k=i$ remains and $\xi'=\xi$. If $u_i=0$ the same shift rule already holds. This contradicts the independence of the columns at $0$ and $t$. Hence $z=0$ and (2) gives equal affinities. \hfill$\square$
+
+
+\parttitle{ball}{15. A ball of short frequency sums}
+
+\noindent From now on $n\ge10^{12}$. Here we derive the single harmonic by a different argument. Recall the common Fourier support $E$, of size $r$, and the shortest disagreement on page 3.
+
+\head{Two bounds on the support.} From any $r$ consecutive translates of the labels we can read a specified Fourier frequency $a\in E$, giving $\omega^{ai}$ in the first model and $\eta_a\omega^{ai}$ in the second. Use the Vandermonde matrix on $\omega^a$ for $a\in E$, dividing by the first coefficient. If $nr\le L$, use $n$ disjoint intervals in the observed window. The average of the product for a shortest disagreement would contradict (3). Thus
+\[
+                              r>p/(2n).
+\]
+
+For $l\ge1$ write $lE$ for the set of sums of at most $l$ members of $E$. It is the ball of radius $l$ in the graph of additions by $E$. Along the vertices of a shortest disagreement, cyclic distance equals graph distance by page 3. Thus the diameter is at least $\lfloor n/2\rfloor$. Also for $l<n/2$,
+\[
+                          |lE|\ \ge\ \tfrac l3 r .
+\]
+Take the translates of $E$ centered every third step along a shortest path of length $l-1$. They are disjoint and contained in $lE$.
+
+\head{A small boundary.} Set $b=\lfloor n/13\rfloor\ge n/14$ and $\rho_l=|lE|/p$. We have $\rho_b\ge1/84$. Some $j$ from $b$ through $2b-1$ satisfies
+\[
+           \rho_j^{-1}-\rho_{j+1}^{-1}\le84/b\le1176/n
+\]
+by telescoping. In particular $\rho_{j+1}/\rho_j\le(1-1176/n)^{-1}$. For $V=jE$, $\rho=\rho_j$ this gives
+\[
+                 |(V+E)\setminus V|/p
+                    =\rho_{j+1}-\rho_j\le1200\rho^2/n.             \tag{10}
+\]
+Also $3V\ne G$, since $3j<\lfloor n/2\rfloor$.
+
+\parttitle{narrow}{16. A narrow projection to a cyclic group}
+
+\noindent There is a nonconstant character $\chi$ on $G$ with
+\[
+                        |\ave_{v\in G}\one_V(v)\chi(v)|\ge\rho^2.
+\]
+Indeed the triple convolution of $\one_V$ with itself, normalized with averages, vanishes somewhere by $3V\ne G$. The constant term in its Fourier expansion is $\rho^3$. The sum of the absolute values of the other cubes is at most the largest nonconstant coefficient in modulus times $\rho$, by Parseval. This proves the assertion.
+
+Translation of $V$ by any $a\in E$ changes at most $2|(V+E)\setminus V|$ positions of its indicator. By (10),
+\[
+                           |1-\chi(a)|\le2400/n .
+\]
+If $N$ is the order of $\chi$, write $\chi(a)=\exp(2\pi\ii\alpha(a)/N)$ with the representative nearest zero. Since $|1-e^{2\pi\ii u}|\ge4|u|$ for $|u|\le1/2$,
+\[
+                    1\le m:=\max_{a\in E}|\alpha(a)|\le600N/n .       \tag{11}
+\]
+Here $E$ generates $G$. Also $\alpha(-a)=-\alpha(a)$.
+
+\head{A window test for any such projection.} Write $h=p/N$. Along each class $i,i+h,\ldots,i+(N-1)h$, every word with frequencies in $E$ is a Laurent polynomial of radius at most $m$ on successive powers of a primitive $N$th root. Indeed $\alpha(a)$ modulo $N$ equals $a$ times a unit modulo $N$. A nonzero word has at least $N-2m-\lceil d/h\rceil$ nonzero positions in the window on some such class.
+
+This number must be smaller than $n$. Otherwise any prescribed linear functional on these words could be implemented by evaluations in the window even after omitting any $n-1$ positions. Read the $n$ frequencies of a shortest disagreement, choosing each evaluation to avoid all slots already used. Multilinear expansion then contradicts (3). In particular
+\[
+                  N-2m-\lceil d/h\rceil<n,\qquad
+                  N\le1.01n,\qquad m\le606 ,                         \tag{12}
+\]
+using $\lceil d/h\rceil\le 1+N/(2\cdot10^{12})$ and (11).
+
+\parttitle{kernel}{17. The subgroup of zero integer sums}
+
+\noindent Divide every $\alpha(a)$ by their common positive gcd and write $b(a)$ for the resulting integers, with maximum absolute value $u\le606$. The gcd divided out is prime to $N$ since the residues of the $\alpha$ generate the quotient. Define
+\[
+         J=\left\{\sum_i a_i:\ a_i\in E,\ \sum_i b(a_i)=0
+                                    \text{ as an integer}\right\}.
+\]
+This is a subgroup of the kernel of $\chi$, by symmetry. We claim every element of $J$ has such a representation of length at most
+\[
+                                 M=6\cdot10^9 .
+\]
+
+\head{Short generators.} Any list of the integers $b(a_i)$ summing to zero is a concatenation after reordering of zero sums of length at most $2u+1\le1213$. In a minimal zero sum take successive terms of opposite sign to the current partial sum. The partial sums before the last are distinct, lie in $[-u,u]$ and include the initial zero. A singleton zero is allowed.
+
+Thus $J$ is generated by the set $V_0$ of sums in its definition of length at most 1,213. Some level of $b$ has at least $r/1213$ members. Subtracting one member from all on that level puts that many distinct elements in $V_0$. By (11),
+\[
+     |V_0|\ \ge\ \frac r{1213}
+       >\frac p{2426 n}
+       \ \ge\ \frac{|J|}{1500000}.
+\]
+Indeed $|J|\le p/N$ and $N\ge n/600$. Use the disjoint translates along a shortest path as on page 16. The diameter with steps $V_0$ is at most $3|J|/|V_0|\le4500000$. Since $4500000\cdot1213<M$, this proves the claim.
+
+\head{A character.} Products of phase ratios on the stated short representations define a character of $J$. Two choices agree by comparing a zero sum of length at most $2M<n$. Multiplicativity uses at most $3M<n$. Extend the character to the cyclic group and rotate the second model so that all these products are one.
+
+\parttitle{integer}{18. Only one harmonic remains}
+
+\noindent For any list with integer sum of the $b$'s equal to zero the product of the $\eta$'s is now one. Indeed this is true on the short generators by page 18 and it persists under concatenation. Therefore both the original frequency sum modulo $J$ and the ratio product depend only on the integer sum. These integers generate $\ZZ$ by division by the gcd, so for suitable $a,\lambda$ we have
+\[
+             v\equiv b(v)a\bmod J,\qquad
+             \eta_v=\lambda^{b(v)}\qquad(v\in E).
+\]
+The class of $a$ generates $G/J$. Reuse $N=[G:J]$ and $h=p/N$, so $|J|=h$. We have $N\ge n/600$ since $J\subseteq\ker\chi$. The window test on page 17 applies to this quotient of order $N$ with radius $u\le606$, giving $N\le1.01n$. Indeed $b(v)$ modulo $N$ is $v$ times a fixed unit.
+
+\head{Forcing the radius to one.} We have $\lambda^N\ne1$ since otherwise all ratios extend to a character on $G$. Write $N$ as a sum of the allowed integers $b(v)$ using at most $N/u+2u$ terms. To do this first reach the required residue modulo $u$ in at most $u-1$ steps on that cyclic group. The resulting sum has modulus at most $u(u-1)$. Finish with copies of $u$ or $-u$.
+
+The corresponding sum in $G$ lies in $J$. Cancel it by a list of length at most $M$ from page 18 with zero integer sum. We get a disagreement since its product is $\lambda^N$. Thus
+\[
+                     n\le N/u+2u+M .
+\]
+This is impossible for $u\ge2$, since $n\ge10^{12}$ and $N\le1.01n$. We conclude that $u=1$. Using simply $N$ copies of a frequency with $b=1$ also gives
+\[
+                         N\ge n-M\ge 994\cdot10^9 .
+\]
+
+
+\parttitle{block}{19. Inserting a passage transform}
+
+\noindent We now have, after rotation, a representation
+\[
+    x_i=b_i+u_i+\ov{u_i},\qquad
+    x'_i=b_i+\lambda u_i+\ov{\lambda u_i},\qquad
+    b_{i+h}=b_i,\quad u_{i+h}=\zeta u_i
+\]
+where $\zeta=\omega^{ah}$ is a primitive $N$th root, $u_i$ is the part of $x$ in the coset $a+J$, and $\lambda^N\ne1$. At least one $u_i$ is nonzero. The full coset need not occur in the Fourier support.
+
+\head{Reading a class of starts.} For any $j$ modulo $h$ the indicator of $i\equiv j\bmod h$ is a combination of exponentials from $J$. By page 18 each such exponential is a product of at most $M$ frequency readings with the same value in both lists. The Vandermonde construction on page 16 uses at most $3h$ successive slots per reading, since $|E|\le3h$. Thus any interval of $3Mh$ slots can implement the class indicator.
+
+\head{One extra block.} Put $\Delta=\widehat P-P$. For $s\ge0$ and $1\le k\le\lfloor 2D/h\rfloor+1$ consider
+\[
+                     Y_i(k;s)=\pi_i K(s)^{kh}\Delta\one.              \tag{13}
+\]
+This is a test of width $kh+1$. The continuation formula on pages 4--5 of \emph{The period of a current} gives each block of $\Delta$ in the form $t_i\pi_{i+1}$. Thus this test restores the row at the new residue, regardless of the distribution just before the last step. It can be multiplied by tests of $x$ on any disjoint slots of the observed window, using (2).
+
+In particular the sums of $Y_i$ within each class agree between the two models by reading just the indicator as well as (13). We next show that in each individual model $Y_i$ has very few frequencies along the class.
+
+\parttitle{cutoff}{20. A bound on the remaining frequencies}
+
+\noindent Fix $k,s$, putting $Y_i=Y_i(k;s)$. Reserve $kh+1$ positions at the beginning of the window for $Y$, then $3Mh$ for a class indicator. Put
+\[
+                          U=3M+k+4+\lceil d/h\rceil .
+\]
+For any fixed starting class $j$ modulo $h$, choose $r$ modulo $h$ so $u_{j+r}\ne0$. The rest of the window contains at least $N-U+2$ offsets of the form $r+lh$. This follows by dividing its length $p-d-kh-1-3Mh$ by $h$ and rounding down.
+
+For every $0\le m\le N-U$ we can thus read $u_{i+r}^m$ or $\ov{u_{i+r}}^m$ by products on distinct slots as on page 14. Comparing the resulting sums using the class indicator gives
+\[
+          \sum_{l=0}^{N-1}Y_{j+lh}\zeta^{ml}
+             =\lambda^m\sum_{l=0}^{N-1}Y'_{j+lh}\zeta^{ml},            \tag{14}
+\]
+after cancellation of $u_{j+r}^m$. Conjugate readings give exactly (14) for $-(N-U)\le m\le0$ too.
+
+\head{Two representations.} For $U\le m\le N-U$ compare (14) at $m$ and $m-N$. The sums are unchanged, but $\lambda^m\ne\lambda^{m-N}$. Both sums therefore vanish. Fourier inversion shows that $Y_{j+lh}$ is a Laurent polynomial of radius at most $U$ in $\zeta^l$ in each model. The coefficients can also be used as analytic germs in $s$, by finite Fourier inversion at every $s$ near zero.
+
+The following inequalities leave room for interpolation even on a class containing mixed residues. Put $b=2D/h$. For all the allowed $k$,
+\[
+                  b\le N/10^{12},\qquad
+                  U\le18\cdot10^9+6+2b,\qquad
+                  12U+6b<N .                                       \tag{15}
+\]
+Here $N\ge994\cdot10^9$, $d\le D$ and $p>2\cdot10^{12}D$.
+
+\parttitle{arc}{21. The restriction on arcs between singletons}
+
+\noindent A residue with just one landing is called a singleton. For any arc between two singletons, the total duration has a transform $F$ depending on its two ends and its length. It may pass through mixed residues.
+
+\head{The bound used here.} Split the cycle into $l$ such arcs. Suppose $m$ of the transforms, counted with multiplicity, are given by a single vector-valued rational function evaluated at $m$ distinct complex numbers. Its values are germs of the transforms as functions of the Laplace variable. Suppose the numerator and its common denominator have degree at most $v$ in the parameter, with no poles at those numbers. If the $m$ transforms are not all identical then
+\[
+                                  3m\le2l+6v .                         \tag{16}
+\]
+This is the hyperplane test of \emph{A uniform bound with two turns omitted}, pp.\ 3--4. The complex parameters are permissible. Any real functional nonzero on the span of the selected germs extends complex linearly and gives a nonzero polynomial after clearing the denominator, so its kernel contains at most $v$ occurrences.
+
+For clarity, the operative spectral facts are that the germs lie in a common quadratic field, $F\widehat F$ has local orders bounded by two, and the product of these norms around the whole cycle is constant. On the compact curve divide all selected germs locally by the smallest order present. The normalized orders are nonnegative. Some base argument has negative sum of the removed orders over its fiber. Otherwise all normalized orders vanish by total degree, so all ratios are constant and the germs coincide by normalization at zero. At that argument all but at most $2v$ selected norms have negative order, by the two leading evaluations on the curve. At most $l-m+2v$ remaining norms compensate them by order at most two each. This gives (16).
+
+\head{Using the inserted test.} If the arc starts at $i$ and ends at $i+kh$, both singletons, (13) gives
+\[
+                         F_i(k;s)=Y_i(k;s)/(x_{i+kh}-1).              \tag{17}
+\]
+Indeed the ending residue has only its conditional row available. On a fixed class modulo $h$, (17) is a rational parametrization of degree at most $2U$ in $\zeta^l$ by page 21, after clearing negative powers. The denominator is nonzero at the selected values by (2).
+
+\parttitle{finish}{22. Crossing a cluster of mixed residues}
+
+\noindent Choose a class modulo $h$ containing at most $b=2D/h$ mixed residues counting both models, possible by averaging. It contains $N$ positions on each circle. Work first in one model. Mark its singleton positions in this class. These split the full cycle into at most $N$ arcs. At least $N-2b$ of the arcs have length $h$, since each missing mark destroys at most two such arcs.
+
+\head{One step along the class.} All the length-$h$ arcs with marked ends have an identical transform $F$. Otherwise (16)--(17) would imply $3(N-2b)\le2N+12U$, contrary to (15). Thus on all $N-2b$ or more good starts,
+\[
+                             Y_i(1;s)=F(s)(x_{i+h}-1).
+\]
+Both sides are Laurent polynomials on the class of radius at most $U$, so this identity holds on the \emph{entire} class by interpolation. Summing it over that class gives the same $F$ in both models. The sums of $Y_i$ agree by page 20. The sums of $x_{i+h}-1$ are equal by the single harmonic formula and are positive.
+
+\head{Several steps.} For $2\le k\le\lfloor b\rfloor+1$ we prove in succession that every arc of length $kh$ with marked ends has transform $F^k$. Wherever it also has a marked intermediate position in the class, split the arc there. Conditioning at a singleton and using the earlier cases gives $F^k$. At most $3b$ starts are lost by requiring both ends and just the \emph{first} intermediate position to be marked. Hence
+\[
+                              Y_i(k;s)=F(s)^k(x_{i+kh}-1)
+\]
+holds at enough positions for interpolation by (15). It holds throughout the class, proving the claim by (17).
+
+Every gap between marks has length at most $(\lfloor b\rfloor+1)h$. Concatenating the corresponding transforms gives $F^N$ for a full cycle from any mark, in both models. Continuing the identity and evaluating at zero gives $e^{pA}$ by (2), since the cycle is the first passage through $p$ record steps. This proves equality of the affinities, finishing the theorem. \hfill$\square$
+
+\head{Checks.} The files \texttt{check\_mixed\_frequencies.py} and \texttt{MixedFrequencies.lean} check finite examples and selected algebraic steps. The spectral and tensor arguments remain paper proofs.
+\review
+\end{document}

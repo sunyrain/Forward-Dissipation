@@ -1,0 +1,257 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Five turns at large period},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Five turns at large period\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.28}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\pdfbookmark[0]{Five turns at large period}{title}
+\noindent{\color{navy}\LARGE\bfseries Five turns at large period\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Separating stationary models at the last possible period ratio\par}
+\medskip
+
+\noindent Consider a finite irreducible continuous-time jump network with channel counts $-1,0,1$ and paired reverse channels. Suppose the log rate ratio around any closed walk equals its count times the same affinity $A>0$. At least one closed walk has positive count. The period $p$ is the positive gcd of the closed-walk counts. A turn ends when the count first advances by one above the previous record. The next turn starts at the actual arrival phase. Start in the invariant law at records.
+
+A landing is a target of a positive channel. Bound their number by $q$ in both models and suppose the first period satisfies
+\[
+                              q<2p .
+\]
+The second graph and the number of its other phases are unrestricted.
+
+\head{Main result.} Under the two linear conditions on page 2 in the first model, the proposed identification bound for the exact stationary law is
+\[
+             \boxed{\textbf{Five consecutive turns suffice.}}
+\]
+The conditions hold outside a proper algebraic set of holding means on every fixed embedded jump chain. No genericity is required of the competitor. This lowers the six-turn result of \emph{Stationary identification by residue blocks} [R] in this generic regime.
+
+\head{A weaker hypothesis.} Under just the two independent families of [R], five suffice whenever $q<5p/3$. More generally five suffice under that hypothesis unless there is an integer $r\le q$ with $r=2p-\gcd(p,r)>p$ and $p/\gcd(p,r)\ge3$. The proof for $p/\gcd(p,r)=2$ uses only a planar sequence argument.
+
+\head{Scope.} The data are joint population laws. The argument gives no estimate for continuation from finitely many noisy observations and does not claim optimality of five.
+\review
+
+\parttitle{input}{1. Inputs from the record process}
+\noindent We use the identities of [R], pages 2--3, including the continuation from \emph{The period of a current}. On the unique recurrent class of record landings let $K(s)$ be the matrix of Laplace transforms to the next record. Its value $P=K(0)$ is stochastic. The residues are the path counts from a fixed starting vertex modulo $p$, and $K$ advances them by one. The stationary law puts mass $1/p$ on each residue, with conditional row $\pi_i$. In particular $p\le q$.
+
+Write $\widehat P$ for the continuation at zero around the first negative spectral edge. With $\Delta=\widehat P-P$ the identities we need are
+\[
+ \pi_iP=\pi_{i+1},\qquad \Delta_{i,i+1}=t_i\pi_{i+1},\qquad
+ \pi_i\widehat P=d_i\pi_{i+1},\qquad \prod_i d_i=e^{pA}.
+\]
+Here $t_i$ is a positive column on the $i$th class. Define germs
+\[
+ b_c(s)=(K(s)\one)_c,\qquad f_i=\pi_i K(s)\one,\qquad
+ a_i=\pi_i K(s)t_{i+1},\qquad Z_i=(1,a_i).
+\]
+
+\head{Hypotheses.} Our main result assumes
+\begin{enumerate}[label=(\roman*)]
+ \item a linear map $\Phi$ on the space of germs with $\Phi(b_c)=e_i$ for every recurrent landing $c$ in residue $i$ of the first model,
+ \item independence of the $p$ vectors $Z_i$ in that model.
+\end{enumerate}
+Here $e_i$ is the corresponding coordinate vector in $\R^p$. In particular $\Phi(f_i)=e_i$. In the weaker version only independence of $f_i$ is required in place of (i).
+
+\head{Genericity.} The two stronger conditions of \emph{When half the landing bound plus one turn determines the affinity} [G], equation (4), imply ours. As proved on pages 10--12 there, independence of all the $b_c$ and of the $a_i$ holds off a proper polynomial zero set in the positive holding means at recurrent landings. All other holding means and the jump chain are fixed. For $q\ge4$ one can use degree at most $2nq(3q+1)$ with $n$ phases. The separated holding-time proof of independence also applies at smaller $q$.
+
+\parttitle{extreme}{2. The borderline in the splitting bound}
+\noindent Write $r$ for the competing period and use primes in that model. Suppose the laws through five turns agree. We recall how the arithmetic bound of [R] arises, as we shall need its equality conditions.
+
+A two-turn observation can return the row to the stationary conditional row. Use either $P^2$ or $K(s)\Delta$, with all continued positions taken separately. Starting at $\pi_i$ these give the same row $\pi_{i+2}$ multiplied by $1$ or $a_i(s)$. Thus we may put $Z_i$ in a tensor position for two turns. At the end we may instead put $f_i$ for one turn. Gaps of unused turns use $P$. Equality gives, in particular,
+\begin{equation}
+ \frac1p\sum_i Z_i\otimes Z_{i+2}\otimes f_{i+4}
+ =\frac1r\sum_j Z'_j\otimes Z'_{j+2}\otimes f'_{j+4}.            \tag{1}
+\end{equation}
+All spaces may be restricted to finite spans of the germs in question. The constant functionals are the first coordinate and evaluation at zero, respectively.
+
+The two-factor observation $Z_i\otimes f_{i+2}$ has rank $p$ after averaging, so $r\ge p$. When $r=p$, use one more turn at the front with $\widehat P$. The weights acquire the factors $d_{i-1}$. Taking the ratio of a corresponding nonsingular $p$ by $p$ minor in the two observations gives the product of the labels by factoring the two evaluation matrices. This identifies the affinity. Suppose henceforth that $p<r<2p$.
+
+\head{Splitting.} Divide the terms on both sides of (1) into connected parts with mutually independent spans. Connected means there is no split into two nonempty lists whose spans have zero intersection. For each connected list the dimension of its span is at least
+\[
+                  1+\sum_{\ell=1}^3(D_\ell-1),                      \tag{2}
+\]
+where $D_\ell$ are its three factor dimensions. This is the \href{https://arxiv.org/abs/2103.15633}{splitting theorem of Lovitz and Petrov}, also proved in [R], page 4. Each part of (1) satisfies a separate nontrivial relation.
+
+\parttitle{parts}{3. What equality forces}
+\noindent A part containing $a$ terms on the left and $b$ on the right must have $a/p=b/r$ by the constant functionals. Thus $a,b>0$. With $g=\gcd(p,r)$ we have $a\ge p/g\ge2$. Each factor dimension is at least $a$ by independence on the left, so (2) yields
+\[
+  a+b-1\ge1+3(a-1),\qquad
+         r/p=b/a\ge2-1/a\ge 2-g/p .
+\]
+But $g$ divides $2p-r>0$, hence $r\le 2p-g$. Equality is necessary throughout. In particular
+\[
+            a=p/g,\qquad b=2a-1,\qquad r=2p-g .                   \tag{3}
+\]
+There are exactly $g$ parts. The factor dimensions are all $a$. If $C,J$ denote the starting indices of the left and right terms of a part, then $Z'_j$ lies in the span of $Z_i$, $i\in C$, whenever $j\in J$. The analogous statements hold at the two shifted factors. The coefficients in each expansion sum to one.
+
+\head{Transport by two.} The lists in the first mode alone are connected within each part. Otherwise a split of their spans would split the full product list. Distinct parts have independent first-mode spans, since they are spanned by disjoint subsets of the independent $Z_i$. The same holds for the second mode.
+
+Consequently the partitions on the combined list of first-mode factors and of second-mode factors agree after matching identical indices. Indeed a connected set cannot straddle a direct sum decomposition into sublists. Both lists are just the $Z_i,Z'_j$ with a permutation of indices. Therefore $(C+2,J+2)$ is also a part for every $(C,J)$, with shifts modulo the respective periods. It follows that
+\begin{equation}
+ j\in J\ \Longrightarrow\
+ Z'_j\in\Span\{Z_i:i\in C\},\qquad f'_j\in\Span\{f_i:i\in C\},      \tag{4}
+\end{equation}
+using the third mode four positions earlier.
+
+\parttitle{align}{4. Alignment of the parts}
+\head{Transport by three.} We can measure $Z_i\otimes f_{i+3}$ averaged over $i$ in four turns. Take the functional summing the first-factor coordinates on $C$ and the last-factor coordinates on $D$ for two parts $(C,J)$ and $(D,E)$. By (4) and the unit coefficient sums,
+\[
+     \frac{|(C+3)\cap D|}{p}=\frac{|(J+3)\cap E|}{r}.
+\]
+The two cardinalities are multiples of $a,b$ respectively by (3), so the intersections are empty or full. Thus $(C+3,J+3)$ is a part as well. Shifts by $+2$ and $+3$ together give the shift by one. This permutes the parts transitively, since the index cycle on either side is transitive. Hence $C$ and $J$ are each an entire residue class modulo $g$. Rotate the competing indexing once so that these classes match.
+
+\head{Synchronized coordinates.} For each integer $t$ let $X_t,Y_t$ be the $b$ by $a$ real coefficient matrices in
+\begin{align}
+ Z'_{t+jg}&=\sum_{i=0}^{a-1}X_t(j,i)Z_{t+ig},\nonumber\\
+ f'_{t+jg}&=\sum_{i=0}^{a-1}Y_t(j,i)f_{t+ig},\qquad 0\le j<b .       \tag{5}
+\end{align}
+Their row sums are one, as are their column sums after multiplication by $a/b$, by the unweighted marginal averages. They need not be nonnegative. Increasing $t$ by $g$ cyclically shifts both indices by one.
+
+Use the two-turn blocks at distance $k$ with arbitrary intervening positions set to $P$. Isolate the part starting at $t$ by the first-mode coordinates. Since the first model has index $i$ followed at distance $k$ by the same synchronized index $i$, the measured pairs give
+\begin{equation}
+ \frac ab X_t^\tr X_{t+k}=I\quad(k=2,3),\qquad
+ \frac ab X_t^\tr Y_{t+k}=I\quad(k=2,3,4).                         \tag{6}
+\end{equation}
+These identities require only five turns.
+
+\parttitle{plane}{5. Ruling out the ratio three to two}
+\noindent Suppose $a=2$, $b=3$. We do not use the phase map (i) in this case. Put
+\[
+ x_t=X_t(1,-1)^\tr,\qquad y_t=Y_t(1,-1)^\tr .
+\]
+The vectors belong to the plane of triples of sum zero. Use the inner product $u\cdot v=\sum_{j=0}^2 u_j v_j/3$. By (6),
+\begin{equation}
+ x_t\cdot x_{t+k}=1\quad(k=2,3),\qquad
+ x_t\cdot y_{t+k}=1\quad(k=2,3,4).                                 \tag{7}
+\end{equation}
+All the vectors are nonzero. With $(Su)_j=u_{j+1\bmod3}$ we have
+\[
+                         x_{t+g}=-S x_t .                           \tag{8}
+\]
+The map $-S$ has order six on every nonzero vector of this plane. Its cube is $-I$ and its square has only constant fixed vectors.
+
+\head{A change at neighboring positions.} Suppose $A=x_t\ne x_{t+1}=B$. These vectors are independent, since they have dot product one with a common vector. There is a unique vector $z$ with dot product one against both. By (7),
+\[
+             z=x_{t-2}=x_{t+3}=y_{t+3}=y_{t+4}.
+\]
+Consequently the four vectors $x_{t-1},A,B,x_{t+2}$ all have dot product one with $z$. Write them in order as $z/\|z\|^2+\tau_i u$, with $u$ a unit perpendicular and $1\le i\le4$. The three available pair products give
+\begin{equation}
+        \tau_1\tau_3=\tau_1\tau_4=\tau_2\tau_4=1-\|z\|^{-2}.
+                                                                    \tag{9}
+\end{equation}
+
+\head{If $z$ is not a unit vector.} Both cancellations in (9) are allowed. Thus $x_{t-1}=A$ and $x_{t+2}=B$. The three vectors $A,B,z$ are distinct and have mutual dot products one. None is a unit vector. Indeed if one were unit, the differences of the others from it would be nonzero perpendiculars to it, with mutual dot product zero. This is impossible in the plane.
+
+\parttitle{runs}{6. The planar contradiction}
+\noindent In the nonunit case we have just found the string
+\[
+                           z,\ A,\ A,\ B,\ B,\ z.
+\]
+Apply the same change argument two steps later at $B,z$. Their common vector is $A$ and is again nonunit, so the two $z$ positions are followed by $A$. Repeating gives only the three possible values $A,B,z$ from this point onward. But the subsequence with spacing $g$ must visit six distinct values by (8). Hence at every unequal neighboring pair the common vector $z$ is unit.
+
+\head{If all changes have a unit common vector.} For any nonunit $x_t$ we must have
+\[
+                         x_{t+2}=x_{t+3}=v .
+\]
+Otherwise $x_t$ would be the common vector of that change. Likewise $x_{t-3}=x_{t-2}$. The vector $v$ must be unit. If both copies of $v$ were nonunit, applying the backward equality at $t+2$ and $t+3$ would give
+\[
+                        x_{t-1}=x_t=x_{t+1}.
+\]
+The outer vectors are two apart, so their common value is unit by (7), a contradiction.
+
+Thus unit positions occur in both directions with gaps of at most three. To see this directly, three consecutive nonunit positions are excluded by the implication just proved. Unit vectors at distance two or three agree by (7). Adjacent unit vectors also agree, since otherwise each has dot product one with the same unit vector. All unit positions therefore have a single common value. Equation (8) maps one unit position to another, which contradicts the absence of a nonzero fixed vector for $-S$.
+
+This excludes $a=2$. The cases still possible in (3) require $a\ge3$, giving $r/p=2-1/a\ge5/3$. This proves the weaker assertion on page 1.
+
+\parttitle{joint}{7. A class with one landing in each residue}
+\noindent Assume now $a\ge3$ and hypothesis (i). Extend $\Phi$ to every one-variable germ in the comparison so that the sum of its coordinates is evaluation at zero. This holds on the initial span since $b_c(0)=1$. On a chosen complementary space, take evaluation at zero times a fixed coordinate vector.
+
+\head{Projected observations.} Apply $\Phi$ in each variable of a sequence of consecutive transforms. From any prescribed recurrent phase of the first model in residue $i$ this gives exactly
+\[
+                       e_i\otimes e_{i+1}\otimes\cdots .
+\]
+Indeed the last transform has the same projected row sum for every possible starting phase in its residue. Work backward one position at a time. In the second model we only know that a single transform started in its stationary conditional row in residue $t+jg$ gives the coefficient row of $Y_t$ embedded on the coordinates $t+ig$.
+
+\head{Landing counts.} Call a class $t\bmod g$ simple if each of its $b$ competing residues contains just one recurrent landing. Denote the number of extra recurrent landings in that class by $m_t$. Then
+\begin{equation}
+                 \sum_{t=0}^{g-1}m_t\le q-r<g.                    \tag{10}
+\end{equation}
+In particular some class is simple.
+
+Fix any simple class $t$. At a competing start in residue $t+jg$ let $H_j$ be the projected joint law of the next two durations, viewed as a $p$ by $p$ real matrix. Its entries sum to one. If the intermediate residue $t+1+jg$ has $n_j$ recurrent landings, then
+\begin{equation}
+                            \rank H_j\le n_j .                      \tag{11}
+\end{equation}
+Indeed condition on the actual intermediate landing. The matrix is a sum of at most $n_j$ outer products even after the two projections. The count of interest is $m_{t+1}=\sum_j(n_j-1)$.
+
+\parttitle{cost}{8. The cost of the next class}
+\noindent Use a $Z$ block starting three positions before the simple class, then three projected one-turn observations. Select the first-mode class $t-3$ as on page 4. Write $u_i$ for the $a$-dimensional coordinate vectors. For ease of notation put $E_{ki}=e_{k+ig}$, with the index reduced modulo $p$. With rows treated as column vectors in tensors, the equality is
+\begin{align}
+ &\frac1a\sum_i u_i\otimes E_{t-1,i}\otimes
+                      (E_{ti}E_{t+1,i}^{\tr})\nonumber\\
+ &\quad=\frac1b\sum_j X_{t-3}(j,\cdot)\otimes
+        \left(\sum_i Y_{t-1}(j,i)E_{t-1,i}\right)\otimes H_j.       \tag{12}
+\end{align}
+The last two turns form a single matrix factor. In the competing model, the turn before them ends at the unique recurrent landing in its residue, which makes the product across that boundary exact.
+
+\head{A second application of splitting.} All three modes admit functionals taking value one. Any connected part has counts in the ratio $a:b$, so $\gcd(a,b)=1$ forces the entire list to be connected. The left factors in each mode are independent. As $b=2a-1$, equality holds in (2), just as on page 3. Hence each $H_j$ is supported on the indicated shifted diagonal,
+\[
+               H_j=\sum_i h_{ji}E_{ti}E_{t+1,i}^\tr,\qquad
+               \sum_i h_{ji}=1,\qquad \sum_j h_{ji}=b/a.
+\]
+The column sums follow by contracting the two other modes of (12).
+
+Since $b/a=2-1/a$ is not an integer, each column must have a contribution from some $j$ with $n_j\ge2$. Indeed every row with $n_j=1$ has just one nonzero entry, equal to one, by (11). As the number of nonzero coefficients in a row is at most $n_j$, this gives
+\[
+              a\le\sum_{j:n_j\ge2} n_j\le 2m_{t+1}.
+\]
+Thus each simple class has a successor with $m_{t+1}\ge2$. These successors are distinct. Each other nonsimple class costs at least one, contradicting (10). This proves the main assertion. \hfill$\square$
+
+\parttitle{checks}{9. Reach of the result and checks}
+\noindent The proof separates the two hypotheses. Until the last two sections of the proof the comparison uses only the two independent families of [R]. In that range, a competing period must first saturate the splitting estimate, then transport the same partition under two different shifts. In particular the ratio $3/2$ is excluded without requiring a map on individual landing phases.
+
+\head{Examples.} At $p=12$ and $q=19$, (3) would require $r=18$. The planar argument excludes it, so the weaker hypothesis suffices. At $p=12$ and $q=20$, the period $r=20$ also passes (3). There $a=3$, $b=5$ and all competing residues are singletons. The second use of splitting in (12) excludes that comparison under (i). At $p=51$, $q=100$ the possible periods are $85$ and $99$. Both are excluded under (i). Adjacent mixed residues are permitted in the argument.
+
+At $q=2p$ the five-turn conclusion cannot extend uniformly to large $p$. In \emph{Hiding the affinity at multiples of a period} the example with periods $p,2p$ and $p\ge5$ has equal laws through $p$ turns. The first model has one landing per residue and independent marginal transforms, so it satisfies (i), as well as (ii).
+
+\head{Reproducibility.} Run \texttt{python -B research/check\_five\_turns.py}. The finite tests cover the arithmetic, transport of the classes, the planar constraints, and the landing count. The file \texttt{FiveTurns.lean} contains 20 statements. In particular \texttt{no\_twisted\_triples} verifies the entire contradiction from (7)--(8) on the centered plane. Its proof uses uniqueness of the common partner in place of the scalar cancellations in (9). It also gives separate checks of the dimension and landing arithmetic. The splitting theorem, the passage identities, and the extension of the observations by analytic continuation are used on paper. The argument does not decide whether four observations already suffice in the generic range.
+\end{document}

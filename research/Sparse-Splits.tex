@@ -1,0 +1,406 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Hiding the affinity at multiples of a period},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Hiding the affinity at multiples of a period\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.055}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\uA}{\mathsf A}
+\newcommand{\uB}{\mathsf B}
+\newcommand{\F}{\mathsf F}
+\newcommand{\G}{\mathsf G}
+\pdfbookmark[0]{Hiding the affinity at multiples of a period}{title}
+\noindent{\color{navy}\LARGE\bfseries Hiding the affinity at multiples of a period\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A family of reversible channels attaining the stationary window bound\par}
+\medskip
+
+\noindent A finite irreducible jump process has paired forward and reverse channels with opposite counts in $\{-1,0,1\}$. The sum of log rate ratios on each closed walk is its net count times a single affinity $A>0$. Some walk has positive count. The period is the gcd of closed-walk counts. A turn ends when the count first exceeds the previous record. The target of a positive channel is a landing. Start with the stationary distribution at records and continue from the actual landing.
+
+\head{Theorem.} For every pair of integers $p,h\ge1$ there are two such models with the following properties.
+\begin{itemize}
+\item Their periods and numbers of landings are respectively $p$ and $2hp$. Each residue has just one landing.
+\item The complete joint laws of $hp$ successive durations agree. Already the two durations at distance $hp$ have different joint laws.
+\item Their affinities satisfy
+\[
+                \boxed{\displaystyle A_1-A_2=\frac{\log(441/440)}{2hp}>0.}
+\]
+\item The first model has distinct continued labels and both independent families of \emph{Stationary identification by residue blocks}.
+\end{itemize}
+The respective total phase counts in this construction are
+\[
+             16+3p(p-1),\qquad 13hp(p-1)+82h-14.
+\]
+
+\head{Consequence.} Suppose the landing bound is $q\ge 2p$. Set $h=\lfloor q/(2p)\rfloor$. Under the one-sided independence hypothesis of that note, the worst-case stationary length at first period $p$ is at least $hp+1$. For $p\ge13$ its matching upper bound gives equality. This does not imply a lower bound at almost every choice of rates.
+
+\head{The realization problem.} Replacing two copies of a duration law by two laws averaging to it would be easy in an abstract model with independent durations. A network permits backward excursions through other links. We construct six finite networks with boundary equations that remain valid for every allowed order of the links. The two exceptional links use the split in \emph{Two landings can hide the affinity of a stationary turn}. The four others preserve the correct passage law on each side of this split.
+
+\parttitle{base}{1. The first model and the two changes}
+
+\noindent Set
+\[
+ b=11/10,\quad L=b+1,\quad H=s+1,\quad W=s+b,\quad
+ N=s^2+2Ls+L+1,\quad \tau=N/H.
+\]
+For $s\ge0$ write $x$ and $\widehat x$ for the smaller and larger roots of
+\[
+                     x^2-\tau x+L=0.                                 \tag{1}
+\]
+They are distinct, with $x(0)=1,\widehat x(0)=L$ and $0<x(s)<1$ for $s>0$. In fact $\tau=s+L+1+(b-1)s/(s+1)$.
+
+\head{The first model.} On a line of terminals use rates $L,1$ to the right and left. Give each terminal a leaf with outward and return rates $b-1,1$. The first-passage transform for advancing by one terminal, with all excursions included, is $x$. Indeed a jump left requires two advances and eliminating the leaf gives $\tau x=L+x^2$. For $s>0$ only the smaller root is at most one. Group the advances into a repeating sequence of lengths
+\[
+                k_0=8,\qquad k_i=3i\quad(1\le i<p).
+\]
+Count one on finishing each group and minus one on reversal. In the periodic quotient we have $2\sum_i k_i=16+3p(p-1)$ phases, $p$ landings, and
+\[
+                  A_1=\frac{\sum_i k_i}{p}\log L.
+\]
+Indeed a closed walk winds an integer number of times, each full winding having count $p$. The conditional transforms $x^{k_i}$ are independent by their distinct vanishing orders at infinity. The continued labels are $d_i=L^{k_i}$, since continuation at the first spectral edge interchanges the roots in (1). Equivalently $\tau$ increases strictly from $-\infty$ to $L+1$ on $(-1,0]$, crossing $2\sqrt L$ simply. Thus $a_i=(d_{i+1}-1)x^{k_i}$ in the notation of the companion note, so these germs are independent too.
+
+\head{The changes.} The two alternatives to $x^2$ are
+\[
+ f=\frac{x((s+2b-1)x-b+1)}{W},\qquad
+ g=\frac{x(Hx+b-1)}{W}.
+\]
+They equal one at zero. Directly
+\[
+              (f+g)/2=x^2,\qquad (f-g)/2=(b-1)x(x-1)/W .           \tag{2}
+\]
+
+\parttitle{period}{2. The second model}
+
+\noindent On another periodic line, consecutive terminals of types $\uA,\uB$ are joined by links. We will realize the following table. A transform $y$ is for first reaching the next terminal from the current one. Every route through the link has forward to reverse rate ratio $1/\alpha$. Sizes include the left terminal only.
+\begin{center}
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+Link & Left & Right & $y$ & $1/\alpha$ & Size\\
+\midrule
+$\F$ & $\uA$ & $\uB$ & $f$ & $2L$ & 10\\
+$\G$ & $\uB$ & $\uA$ & $g$ & $2bL$ & 6\\
+$\uA3$ & $\uA$ & $\uA$ & $x^3$ & $L^3$ & 15\\
+$\uB3$ & $\uB$ & $\uB$ & $x^3$ & $L^3$ & 11\\
+$\uA4$ & $\uA$ & $\uA$ & $x^4$ & $L^4$ & 23\\
+$\uB4$ & $\uB$ & $\uB$ & $x^4$ & $L^4$ & 18\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Order of the links.} Put $m=hp$. Use $2m$ groups in the quotient. For group $j$ write $T=\uB$ when $0\le j<m$ and $T=\uA$ when $m\le j<2m$. Take the following lists in increasing order of $j$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Position & List & Transform\\
+\midrule
+$j=0$ & $\F,\uB3,\uB3$ & $fx^6$\\
+$j=m$ & $\G,\uA3,\uA3$ & $gx^6$\\
+Other multiples of $p$ & $T4,T4$ & $x^8$\\
+$j\bmod p=i>0$ & $i$ copies of $T3$ & $x^{3i}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The terminal types match across every junction. The transform column uses the strong Markov property. Only on the last link of a group, count $+1$ on entering the right terminal from a connecting path and $-1$ on reversal. Entries from leaves are uncounted.
+
+\head{Size and affinity.} The two exceptional groups use $68$ phases. Other multiples of $p$ use $82(h-1)$. The rest use $26h\sum_{i=1}^{p-1}i$. Within each link all route ratios agree, so every closed walk has the log ratio of its winding. A full winding exists and the period is $2m$. Relative to $2h$ copies of the first period, the winding ratio changes only at the two marked changes, replacing $L^4$ by $4bL^2$. Therefore
+\[
+                 e^{2m(A_1-A_2)}=L^2/(4b)=441/440.
+\]
+
+\parttitle{windows}{3. The exact window comparison}
+
+\noindent In both models the next landing is determined by the present one. Thus the stationary start chooses the next group uniformly around the period. Given the starting point the turn durations are independent, with transforms in the corresponding order. To compare the two processes, repeat the first period $2h$ times in a list. Write its group transforms as
+\[
+                         F_j=x^{k_{j\bmod p}}\qquad(0\le j<2m).
+\]
+The new list is $F_j+\sigma_j E$, with
+\[
+ E= x^6(f-g)/2,\qquad
+ \sigma_j=\begin{cases}
+        1&j=0,\\
+       -1&j=m,\\
+        0&\text{otherwise}.
+ \end{cases}
+\]
+
+\head{Equality through $m$ turns.} Compare the products of transforms in windows starting at positions $j$ and $j+m$, modulo $2m$. The base list is identical in the two windows since $p\mid m$. Among the positions $j,\ldots,j+m-1$ exactly one has nonzero $\sigma$. In the other window it has the opposite sign, at the same offset. Hence
+\[
+ \frac12\sum_{t\in\{0,m\}}
+       \prod_{a=0}^{m-1}
+          \left[F_{j+t+a}(s_a)+\sigma_{j+t+a}E(s_a)\right]
+            =\prod_{a=0}^{m-1}F_{j+a}(s_a).
+\]
+Averaging over $0\le j<m$ proves equality as joint laws, with the Laplace variables varied separately.
+
+\head{Separation at distance $m$.} Observe only the durations at the first and last positions of an $(m+1)$-window, using the same $s>0$ at both. The transform of the second model minus that of the first is
+\[
+  \frac{1}{2m}\sum_{j=0}^{2m-1}
+       \left[(F_j+\sigma_j E)(F_j-\sigma_j E)-F_j^2\right]
+          =-\frac{E^2}{m}<0.
+\]
+The strict sign uses (2). We next establish the six physical links required by this argument.
+
+\head{Independent checks.} Run \texttt{python -B research/check\_sparse\_splits.py} for the exact algebra, pole and residue certificates and finite examples of the grouping. The script separately generates rates and tests 72 discounted terminal equations at 85-digit precision. \texttt{SparseSplits.lean} verifies selected algebraic steps. The link construction and passage argument remain paper proofs.
+\review
+
+\parttitle{junction}{4. A boundary equation at every junction}
+
+\noindent Write $\ell,r$ for the terminal types of a link. Define
+\[
+ \gamma=123/125,\qquad I_{\uA}=\frac{H^2}{W(s+\gamma)},\qquad
+ I_{\uB}=\frac H{s+\gamma}.
+\]
+For a proposed transform $y$, write $\widehat y$ for the result of replacing $x$ by $\widehat x$ in its formula. Introduce rational functions
+\[
+          u=y+\widehat y,\qquad v=(y-\widehat y)/(x-\widehat x).
+\]
+In all six cases
+\[
+                       \alpha y\widehat y= I_r/I_\ell .                \tag{3}
+\]
+For the neutral links $T3,T4$ this follows from $x\widehat x=L$. For $\F,\G$, substitution in (2) and (1) gives $f\widehat f=2LW/H$ and $g\widehat g=2bLH/W$.
+
+\head{Response to prescribe.} Give the link a forward coefficient $U$, reverse coefficient $\alpha U$ and two diagonal functions
+\[
+          U=\frac{I_r}{\alpha v},\qquad
+          D_L=\frac{I_\ell u}{2v},\qquad
+          D_R=\frac{I_r u}{2v}.                                      \tag{4}
+\]
+The required identities are
+\[
+ U/y =D_L-I_\ell(x-\widehat x)/2,\qquad
+ \alpha U y=D_R+I_r(x-\widehat x)/2 .
+\]
+Indeed the first right side equals $I_\ell\widehat y/v$ and the second $I_r y/v$. Use (3) for the first equality.
+
+Take any incoming link $i$ followed by a compatible link $j$. The terms in $x-\widehat x$ cancel at their common terminal, giving
+\[
+      \boxed{(D_{R,i}+D_{L,j})y_j=U_j+\alpha_i U_i\,y_i y_j.}          \tag{5}
+\]
+This is precisely the terminal equation after eliminating the interiors. The value $y_i y_j$ at the preceding terminal accounts for excursions in the reverse direction. The cancellation depends on the terminal type alone. This lets the exceptional links be placed far apart.
+
+\parttitle{poles}{5. Poles and diagonal residues}
+
+\noindent The formulas used to compute (4) are given here for reproducibility. Put
+\[
+ C=s^3+(4b+1)s^2+(4b^2+2b+1)s+2b^2+2b-1.
+\]
+Reducing $y$ modulo (1) gives the following expressions.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Link & $v$ & $u$\\
+\midrule
+$\F$ & $C/(HW)$ & $v\tau-2L(s+2b-1)/W$\\
+$\G$ & $H(s+2b+1)/W$ & $v\tau-2LH/W$\\
+$T3$ & $\tau^2-L$ & $\tau^3-3L\tau$\\
+$T4$ & $\tau(\tau^2-2L)$ & $\tau^4-4L\tau^2+2L^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two diagonal functions are each $s/2+O(1)$ at infinity. Set $B=\sqrt{\alpha}\,U$. Its vanishing order at infinity is one for $\F,\G$, two for $T3$, and three for $T4$. We have
+\[
+                 4(D_LD_R-B^2)=I_\ell I_r(\tau^2-4L),                \tag{6}
+\]
+by (3) and $(y-\widehat y)^2=v^2(\tau^2-4L)$.
+
+\head{Pole sets.} Write poles as $s=-\lambda$. For three sets of positive $\lambda$ use the symbols $c_j,t_j,z_j$, in increasing order within each set. The respective equations in $s$ are
+\[
+        C=0,\qquad N^2-LH^2=0,\qquad N(N^2-2LH^2)=0 .
+\]
+All are simple with the indicated real roots by page 7. Substituting the table into (4) gives no other possible poles besides $\gamma,b,2b+1$ in this sign convention. In particular $s=-1$ cancels. Only the poles listed on pages 7 and 8 occur for each link.
+
+\head{At one pole.} Define
+\[
+     a=-\res_{-\lambda} D_L,\quad d=-\res_{-\lambda} D_R,\quad
+     w=\res_{-\lambda} B .
+\]
+The tables show $a,d\ge0$. Except at $\gamma,b$, the right side of (6) is regular. Its double-pole coefficient vanishes, hence $ad=w^2$. At $\gamma,b$ the same inequality $ad\ge w^2$ follows from the tables, strictly if $w\ne0$.
+
+\parttitle{numbers}{6. Exact brackets and the two exceptional links}
+
+\noindent In the next table each integer $j$ denotes the open interval
+$(j/10^{11},(j+1)/10^{11})$ for $\lambda$. Each indicated polynomial at $s=-\lambda$ changes sign between the two endpoints. The disjoint intervals exhaust its degree.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Index & $c$ & $t$ & $z$\\
+\midrule
+1 & 94622836510 & 88456605095 & 75023442106\\
+2 & 116231759671 & 97279902383 & 95544768577\\
+3 & 329145403817 & 186629627442 & 97659611041\\
+4 & & 467633865078 & 140037542573\\
+5 & & & 324455231422\\
+6 & & & 527279404277\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Convention for all residue tables.} Each nonzero entry in a residue column is within one unit of the exact value scaled by $10^5$. Each zero is exact. In particular a negative integer denotes a strictly negative residue.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Link & $\lambda$ & $10^5 a$ & $10^5 d$ & $10^5 w$\\
+\midrule
+$\F$ & $c_1$ & 2815 & 8050 & 4760\\
+     & $\gamma$ & 342 & 2480 & $-392$\\
+     & $b$ & 4741 & 0 & 0\\
+     & $c_2$ & 6619 & 2541 & $-4101$\\
+     & $c_3$ & 209290 & 200156 & 204672\\
+\midrule
+$\G$ & $\gamma$ & 4743 & 654 & 1552\\
+     & $b$ & 0 & 4741 & 0\\
+     & $2b+1$ & 208484 & 218412 & 213390\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Verification with integers.} Use the monic common denominator $Q$ of the three functions $-D_L,-D_R,U$ in (4). The common degree is the number of rows for this link. Form the three numerator polynomials by multiplying by $Q$. At $-\lambda$ divide their values by $Q'(-\lambda)$, multiplying the last by $\sqrt{\alpha}$. The stated enclosures on this page and the next follow by 55 bisections of each nontrivial interval, then bounding each monomial by its endpoint values. For the square root enclose $10^{30}\sqrt{\alpha}$ between consecutive integers by squaring. These operations are implemented in the companion script.
+
+\parttitle{neutral}{7. The four neutral links}
+
+\noindent Here $d=a$. The entries enclose the scaled residues as on page 7.
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+\multicolumn{3}{c}{$\uA3$} & \multicolumn{3}{c}{$\uB3$}\\
+$\lambda$ & $10^5a$ & $10^5w$ & $\lambda$ & $10^5a$ & $10^5w$\\
+\midrule
+$t_1$ & 7680 & 7680 & $t_1$ & 14333 & 14333\\
+$t_2$ & 400 & $-400$ & $t_2$ & 1873 & $-1873$\\
+$\gamma$ & 313 & 47 & $\gamma$ & 2271 & 344\\
+$b$ & 5889 & $-3493$ & & &\\
+$t_3$ & 102846 & 102846 & $t_3$ & 90974 & 90974\\
+$t_4$ & 106679 & $-106679$ & $t_4$ & 103777 & $-103777$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+\multicolumn{3}{c}{$\uA4$} & \multicolumn{3}{c}{$\uB4$}\\
+$\lambda$ & $10^5a$ & $10^5w$ & $\lambda$ & $10^5a$ & $10^5w$\\
+\midrule
+$z_1$ & 15388 & 15388 & $z_1$ & 21549 & 21549\\
+$z_2$ & 983 & $-983$ & $z_2$ & 3189 & $-3189$\\
+$z_3$ & 171 & 171 & $z_3$ & 904 & 904\\
+$\gamma$ & 310 & $-20$ & $\gamma$ & 2249 & $-145$\\
+$b$ & 5255 & $-2267$ & & &\\
+$z_4$ & 41439 & 41439 & $z_4$ & 31089 & 31089\\
+$z_5$ & 106995 & $-106995$ & $z_5$ & 102228 & $-102228$\\
+$z_6$ & 53266 & 53266 & $z_6$ & 52019 & 52019\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Budget for the paths.} At every $\lambda$ with $w\ne0$ take $t=\sqrt{a/d}$. Here $t=1$ for the four neutral links. Allocate diagonal magnitudes $|w|t,|w|/t$ to the connecting paths. They do not exceed $a,d$ by page 6. If several paths use the same pole we split its signed weight into pieces of the same sign. Each uses this same $t$. Both allocated magnitudes then add correctly. Any unused positive diagonal residue will be supplied by a separate leaf.
+
+\head{Two moment identities.} Expand $B$ in simple fractions. The orders at infinity on page 6 give
+\[
+               \sum_\lambda w_\lambda=0\quad(T3,T4),\qquad
+               \sum_\lambda\lambda w_\lambda=0\quad(T4).
+\]
+We will need these exact equalities in addition to the sign tests.
+
+\parttitle{paths}{8. Three elementary paths}
+
+\noindent A path has interior matrix $M$, symmetric positive definite, with negative entries next to the diagonal and all more distant entries zero. Coupling vectors $P,Q$ are positive multiples of the first and last coordinate vectors. Consider
+\[
+            \begin{pmatrix}P^\tr\\Q^\tr\end{pmatrix}
+             (sI+M)^{-1}\begin{pmatrix}P&Q\end{pmatrix}.               \tag{7}
+\]
+The first two paths are as in \emph{Two landings can hide the affinity of a stationary turn}, p.\ 4. For $M=O\diag(\lambda_1,\ldots,\lambda_k)O^\tr$ with $O$ orthogonal, the residues are the outer products of the two couplings projected on each column of $O$.
+
+\head{One positive weight $w$ at $\lambda$.} Use $M=(\lambda)$ with $P=\sqrt{wt}$ and $Q=\sqrt{w/t}$. This has cross residue $w$ and the two diagonal residues prescribed on page 8.
+
+\head{Two weights $w,-w$ at $\lambda<\mu$.} Let $t,r$ be the corresponding positive ratios on page 8. Use
+\[
+   O=\frac1{\sqrt{t+r}}\begin{pmatrix}\sqrt t&-\sqrt r\\
+                           \sqrt r&\sqrt t\end{pmatrix},
+   \quad P=\sqrt{w(t+r)}\,e_1,\quad Q=\sqrt{w(1/t+1/r)}\,e_2 .
+\]
+Then $M_{12}=(\lambda-\mu)\sqrt{tr}/(t+r)<0$. The cross residues are $w,-w$ and the two diagonal pairs are $(wt,w/t)$ and $(wr,w/r)$.
+
+\head{Three weights $u,-u-v,v$ at $\lambda<\mu<\nu$.} Here $u,v>0$ and $u(\mu-\lambda)=v(\nu-\mu)$. Only ratios one are needed. Use
+\[
+ O=\frac1{\sqrt{2(u+v)}}\begin{pmatrix}
+  \sqrt u & \sqrt{u+v} & \sqrt v\\
+  \sqrt{2v}&0&-\sqrt{2u}\\
+  \sqrt u&-\sqrt{u+v}&\sqrt v
+ \end{pmatrix},\quad
+ P=\sqrt{2(u+v)}\,e_1,\quad Q=\sqrt{2(u+v)}\,e_3.
+\]
+The rows are orthonormal. The moment relation gives $M_{13}=0$, while $M_{12}=M_{23}=(\lambda-\nu)\sqrt{2uv}/(2(u+v))<0$. The diagonal residues at either side are $u,u+v,v$ and the cross residues have the prescribed signs and sizes.
+
+\parttitle{assign}{9. Assigning the signed residues}
+
+\noindent In this section we use exact weights and the strict inequalities certified on pages 7 and 8.
+
+\head{Links $\F,\G$.} For $\F$, pair each negative weight with part of the first positive weight. There is enough since $4759>393+4102$. Two positive weights remain, including the unused part of the first. Supply them with single vertices. For $\G$ use two single vertices. Each link requires three leaves for the diagonal remainders, two at $\gamma$ and one at $b$.
+
+\head{Links $T3$.} Pair each negative weight before the last with part of the first positive weight. For $\uA3$ we have $7679>401+3494$ and for $\uB3$ we have $14332>1874$. Pair all remaining positive weights with the last negative weight. The first identity on page 8, $\sum w=0$, ensures an exact match. This gives five pairs for $\uA3$ and four for $\uB3$.
+
+\head{Links $T4$.} Denote the first, penultimate and last rates by $\lambda,\xi,\nu$. For each negative weight $-d$ at $\mu<\xi$, form a triple at $\lambda,\mu,\nu$ with left and right positive weights
+\[
+              u=d\,\frac{\nu-\mu}{\nu-\lambda},\qquad v=d-u.
+\]
+These are positive and have the required moment relation. There is a positive remainder at $\lambda$ since $15387>984+21+2268$ for $\uA4$ and $21548>3190+146$ for $\uB4$.
+
+For every remaining positive weight $u$ at $\zeta<\xi$, form a triple at $\zeta,\xi,\nu$ with right weight $v=u(\xi-\zeta)/(\nu-\xi)$. What is left after subtracting all these triples is supported at $\xi,\nu$ and has both moments zero, by page 8. Since $\xi\ne\nu$ it vanishes identically. This proves in particular that the total requested at $\nu$ is exactly available. There are six triples for $\uA4$ and five for $\uB4$.
+
+\head{Sizes.} A neutral link of type $\uA$ has four leaves, two each from $\gamma,b$. Type $\uB$ has two from $\gamma$. Counting one left terminal and the internal vertices of all assigned paths and leaves gives precisely the six sizes on page 3.
+
+\parttitle{rates}{10. Positive rates and the first passage}
+
+\noindent For each path give its two terminal weights $1,c$ with $c=1/\sqrt{\alpha}$ and the interior weights
+\[
+                             h=M^{-1}(P+cQ).
+\]
+All interior weights are positive. Indeed for $R$ greater than the largest eigenvalue of $M$, the nonnegative matrix $I-M/R$ has spectral radius below one. Summing its powers gives $R M^{-1}$, strictly positive by the connecting path.
+
+\head{Rates.} Use couplings $P,Q$ to the terminals and $-M_{ij}$ between adjacent internal vertices. For any positive coupling $C_{ij}=C_{ji}$ set the rate from $i$ to $j$ to $C_{ij}h_j/h_i$, using the indicated terminal weights. Weights are local to each path. The interior exit rates are $M_{ii}$ by the equation for $h$. The rate ratio across the path telescopes to $1/\alpha$. For an unused diagonal residue $a>0$ at $\lambda$, add a leaf with outward and return rates $a/\lambda,\lambda$.
+
+\head{Elimination.} In the discounted backward equation, multiply the interior values by $h$ coordinatewise. The linear system then has matrix $sI+M$ and right side $P l+cQ r$ for terminal values $l,r$. Eliminating the path subtracts the diagonal terms of (7) and supplies its cross term times $c$ forward and $1/c$ in reverse. Thus the cross coefficients are exactly $U,\alpha U$. The total diagonal at each junction agrees with (5) in slope and residues, hence up to a constant. At zero the eliminated equations preserve the constant one. Equation (5) does too since all $y(0)=1$. Thus the constants agree.
+
+\head{Passage.} For sufficiently large real $s$, all six proposed transforms are positive and below one, since $x\sim L/s$ in (2). Fix a target terminal. On every terminal to its left take the product of the proposed transforms up to that target, whose value is one. Extend to the interiors by the eliminated system. With finitely many link types these values are bounded, and (5) gives the discounted backward equations everywhere before hitting. Stopping at the target or at time $t$ leaves an error bounded by a constant times $e^{-st}$. Letting $t$ increase proves the claimed transforms. Analyticity continues them to all $s>0$ and the limit at zero proves almost sure passage. This proves the theorem. \hfill$\square$
+
+\end{document}

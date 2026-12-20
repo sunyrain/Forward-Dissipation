@@ -1,0 +1,390 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Omitting a fraction of a common period},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Omitting a fraction of a common period\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.20}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Aff}{\operatorname{aff}}
+
+\newcommand{\ov}{\overline}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\ot}{\otimes}
+
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Sp}{\operatorname{sp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\HH}{\mathcal H}
+\pdfbookmark[0]{Omitting a fraction of a common period}{title}
+\noindent{\color{navy}\LARGE\bfseries Omitting a fraction of a common period\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries One landing per residue, with no exceptional rates excluded\par}
+\medskip
+
+\noindent In an irreducible finite continuous-time jump process let every channel have a reverse channel, with opposite counts in $\{-1,0,1\}$. The sum of log rate ratios around any closed walk equals its count times one affinity $A>0$. Some closed walk has positive count. The period is the positive gcd of the closed-walk counts. The path count to each phase from a fixed origin defines its residue modulo the period. The targets of positive channels are the possible landings.
+
+A turn ends at the first advance above the previous record. Start with the stationary law at records, retaining the actual landing after each turn.
+
+\head{Theorem.} Consider two models of the \emph{same} period $p\ge81$, each with exactly one landing in each residue. At any positive rates in the stated class, equal joint population laws of $L(p)$ successive durations imply equal affinities, where
+\[
+                   \boxed{\displaystyle L(p)=
+                              p-2-\left\lfloor\frac p{250000}\right\rfloor .} \tag{1}
+\]
+There is no bound on the total phase count. The constant is sufficient for the proof and is not proposed as optimal.
+
+\head{What this adds.} The previous comparison at a common period omitted two positions. Here the number omitted grows linearly with the period. The companion \emph{Comparing stationary records of unequal periods} permits multiple landings in a residue when the periods differ. For a general proportional improvement at a common landing bound, the unresolved case has equal periods with some mixed residues.
+
+\head{Outline.} A decomposition of the observed tensor either reduces the period or restricts the transforms to an affine plane. In that plane all but at most six distinct transforms can be put on one line, unless there are few transforms altogether. A rational identity then turns a specified exceptional transform into an indicator of its positions. Fourier coefficients of translated tests finish the comparison.
+
+\parttitle{tests}{1. Which moments are measured?}
+
+\noindent Use $f_i$ and $f'_i$ for the one-turn Laplace transforms at the successive landings in each model, $i$ modulo $p$. Conditional on the starting position the durations are independent. Indeed the next landing is determined. The starting position is uniform. These facts also hold for the corresponding groups of several turns spanning arcs of the cycle.
+
+Use the real space $V$ spanned by the two lists of transforms as germs at zero. Let $e$ denote evaluation at zero, so $e(f_i)=e(f'_i)=1$. Tests of an observed slot include all linear functionals on $V$, since evaluations near zero span the dual. In particular, equality of the laws in (1) gives equality between models of
+\[
+                       \ave_i\prod_{j\in J} b_j(f_{i+j})                \tag{2}
+\]
+whenever $J$ misses $d=p-L(p)$ consecutive positions on the circle. Rotate those positions out of the window.
+
+\head{Induction.} Use strong induction on $p$. For $81\le p<250000$ the theorem is \emph{Omitting two turns in a periodic network}, called the two-omission note below. For the rest of this proof $p\ge250000$ and
+\[
+       d=2+\lfloor p/250000\rfloor\le3p/250000,\qquad K=80000 .
+\]
+We have $Kd<p$, so (2) is available for \emph{every} subset of size at most $K$. Otherwise every gap between successive selected positions would be at most $d$ steps, giving $p\le Kd$.
+
+\head{Consequences.} The multisets of transforms have equal polynomial moments through degree $K$. For any functional take the same test in all selected positions, sum over subsets and apply Newton's identities to the equal elementary symmetric functions. Varying the functional supplies mixed moments as well. In particular the two lists span the same space by equality of second moments. If there are at most $K$ distinct transforms in their union, interpolation in a single separating coordinate gives identical multisets. This suffices since with a hat for continuation around the first negative spectral edge,
+\[
+                  \left(\prod_i f_i\right)
+                  \left(\prod_i \widehat f_i\right)=e^{pA},            \tag{3}
+\]
+by \emph{The period of a current}, pp.\ 2--5.
+
+\parttitle{descend}{2. Using a known class of starting positions}
+
+\noindent Suppose we can compare the models under a specified alignment of classes of starts modulo $h$, for some $h\ge2$ dividing $p$. Write $m=p/h$. We will use different amounts of information in two cases.
+
+\head{A large $h$.} If $h>d$, the positions
+\[
+                       0,h,2h,\ldots,(m-1)h                           \tag{4}
+\]
+all fit in one observed window. Suppose that after conditioning on \emph{each} starting class separately we still have equality of the products tested on these positions. Within the class, using the same linear functional on all the positions gives a product that does not depend on the start. With $z e-b$ for a separating $b$ this gives the monic root polynomial of the values of $b$ at all $m$ positions. Thus the multisets in the matched classes agree. The whole multisets then agree and (3) applies.
+
+\head{A small $h$.} If $h\le d$, suppose conditioning on \emph{one} class of starts gives agreement of at least $L(p)-h+1$ successive turns, still with uniform starts in that class. Group the turns into successive groups of $h$, taking their total times. The resulting window has length at least
+\[
+ \left\lfloor\frac{L(p)-h+1}{h}\right\rfloor
+       =m-\left\lceil\frac{d+h-1}{h}\right\rceil
+       =m-2-\left\lfloor\frac{m}{250000}\right\rfloor=L(m).
+\]
+Here $m\ge p/d>81$.
+
+This grouping is a model of the required type. Count one only on positive jumps into the specified residue class modulo $h$, minus one on their reversals and zero otherwise. More explicitly, for old jump count $b$ and starting residue $a\in\{0,\ldots,h-1\}$ relative to the chosen class, the new count is $\lfloor(a+b)/h\rfloor$. Closed counts are divided by $h$ and the affinity is multiplied by $h$. Each new residue modulo $m$ has one landing. The first advance of the new count is exactly the first advance by $h$ of the old count from that class. Induction gives the same affinity in both grouped models and hence in the originals.
+
+\parttitle{split}{3. When a tensor decomposes}
+
+\noindent Use the disjoint union of the two circles as a set of $2p$ indices. Color the first red and the second blue. At each index take the tensor of the next $n$ transforms, beginning at that index. Write $r_n$ for the dimension of the span of these tensors and use the empty product at $n=0$, so $r_0=1$.
+
+A list is connected if it has no partition into two nonempty sublists whose spans intersect only at zero. Split into connected parts with spans in direct sum, and write $b_n$ for the number of parts. These parts are unique since any connected sublist lies in one part of any direct splitting.
+
+\head{Two bounds.} For $n\le L(p)$, the sum over the red indices minus the sum over the blue indices vanishes. This relation holds separately on every part. Applying $e$ in each slot gives equal counts of the two colors in each part. Each part has a nontrivial relation, so
+\[
+                            r_n+b_n\le2p .                             \tag{5}
+\]
+When the whole list is connected, we also have
+\[
+                           r_n\ge 1+n(\dim V-1).                       \tag{6}
+\]
+This is the connected tensor bound of Lovitz and Petrov, Theorem 4 in
+\href{https://arxiv.org/abs/2103.15633}{\emph{A generalization of Kruskal's theorem on tensor decomposition}}, proved also on page 4 of \emph{Stationary identification by residue blocks}.
+
+\head{Growth of the ranks.} Unless the affinities already agree, $r_{n+1}>r_n$ for $0\le n<L(p)$. Indeed the space of scalar words on the $2p$ indices obtained by testing the tensors has dimension $r_n$. These spaces are increasing by using $e$ at the last position. They are generated recursively by shifting the preceding words one place and multiplying by a first-slot test. Thus equality at one step forces equality at all subsequent steps. The signed relation would hold through $p$ turns, giving (3) with equal products by taking a common transform argument.
+
+\head{Refinement.} The partition for $n+1$ refines that for $n$ and its one-step translate. A direct splitting remains direct upon appending or prepending a factor. All shifts here move both circles together.
+
+\parttitle{plane}{4. A reduction to an affine plane}
+
+\noindent Set $N=p-2d$. Suppose some partition with $b_n\ge2$ satisfies $b_{n+1}=b_n$ for $n<N$. By refinement that partition is invariant under the simultaneous shift. Since every part has both colors, the shift acts transitively on the parts. Thus $h=b_n$ divides $p$ and each part is one class modulo $h$ in each circle, up to a relative rotation. At length $L(p)$ the signed relation holds on each such class by refinement. Page 3 finishes the proof.
+
+Suppose instead that some part at $n\le N$ has just one red and one blue index. At every greater length through $L(p)$ these indices must stay together by refinement and balance. They therefore have identical words of transforms through $L(p)$ positions, by applying $e$ in all but one slot. The same conclusion holds for every extension to the left and right of that initial length-$n$ interval, by using the translated refinements. This identifies at least $2L(p)-n\ge p$ successive positions. Again we are done.
+
+\head{The dimension bound.} Suppose these alternatives fail and $\dim V\ge4$. Let $a$ be the largest index through $N$ for which the list is connected. By (5)--(6), $a<N$. The number of parts increases at every step from $a$ through $N$. Hence
+\[
+                  b_N\ge N-a+1,\qquad b_N\le p/2,
+\]
+where the second bound uses at least two indices of each color per part. On the other hand (6) at $a$ and strict rank growth give
+\[
+                   r_N\ge 1+3a+N-a=1+N+2a .
+\]
+Inequality (5) now gives $a\le 2p-2N-2=4d-2$, whereas $a\ge p/2-2d+1$. This is impossible since $12d<p$.
+
+Thus we need only treat $\dim V\le3$. The transforms lie in the affine slice $e=1$ of $V$, of dimension at most two. A geometric constraint from the individual passage transforms will now be essential.
+
+\parttitle{degree}{5. How many transforms can lie off a line?}
+
+\noindent Let $E$ be the \emph{set} of distinct transforms in both lists. We recall the calculation on pages 3--4 of the two-omission note. Both lists span $V$ and generate the same quadratic extension of $\R(s)$, with hat as its involution. Use its compact complex curve. For nonzero real subspaces $W\subseteq V$ define
+\[
+       a_z(W)=\min_{0\ne w\in W}\ord_z(w),\qquad
+       \dd(W)=-\sum_z a_z(W),\qquad \dd=\dd(V).
+\]
+For $f\in E$ set $\nu_z(f)=\ord_z f-a_z(V)\ge0$. Its sum over all points $z$ is $\dd$, which is positive when $E$ has more than one element.
+
+\head{Order bounds.} At each base argument $t$ put $m_t=-\sum_{z\mid t}a_z(V)$. By taking the orders in (3), $m_t\ge0$. Also $\sum_t m_t=\dd$. At each $z$ over $t$,
+\[
+                         0\le\nu_z(f)\le 3m_t.                         \tag{7}
+\]
+Indeed the sum over that fiber is $m_t+\ord_t(f\widehat f)$, at most $m_t+2$ by the diagonal resolvent bound for the norms. When $m_t=0$ every term is zero, by summing over each list separately in (3). There are at most two points over $t$.
+
+\head{A proper subspace.} For any subset $E'\subseteq E\cap W$ with $\dd(W)>0$, some proper linear subspace of $W$ contains at least
+\[
+                        |E'|\frac{\dd(W)}{6\dd}                       \tag{8}
+\]
+of its members. Indeed at $z$ the members having order larger than $a_z(W)$ belong to a proper subspace by leading evaluation. If every proper subspace has at most $b$ members, the sum of the normalized orders in $W$ over $E'$ and the entire curve is at most $6b\dd$ by (7). It is also exactly $|E'|\dd(W)$.
+
+For $\dim V=2$ this gives $|E|\le6$, since a one-dimensional linear subspace contains at most one normalized point. The case $\dim V=1$ is immediate. Assume $\dim V=3$ and $|E|>K$.
+
+\parttitle{six}{6. Six exceptional points suffice}
+
+\noindent Apply (8) to $V$. Some plane $W$ through the origin contains at least $|E|/6$ distinct points of $E$. Indeed a one-dimensional subspace cannot contain that many. Since $W$ contains two distinct normalized points, $\dd(W)>0$. Applying (8) inside $W$ gives
+\[
+                  \frac{\dd(W)}{\dd}\le\frac6{|E\cap W|}
+                    \le\frac{36}{|E|}<\frac1{100}.                    \tag{9}
+\]
+The slice $e=1$ of $W$ is an affine line.
+
+\head{Little overlap of normalized orders.} For any two distinct $f,g\in E\setminus W$, choose a nonzero combination $w$ of them lying in $W$. At each $z$ with $a_z(W)=a_z(V)$,
+\[
+                 \min\{\nu_z(f),\nu_z(g)\}\le \ord_z w-a_z(W).
+\]
+At each other $z$, every member of $E\setminus W$ has normalized order zero in $V$. This follows because adjoining \emph{any} such member to $W$ spans $V$. Consequently
+\[
+                        \sum_z\min\{\nu_z(f),\nu_z(g)\}\le\dd(W).
+\]
+
+If seven distinct points outside $W$ were available, take these seven. The sum over $z$ of the maximum of their seven normalized orders is at most $6\dd$ by (7). But it is at least
+\[
+                      7\dd-\binom72\dd(W)>6\dd
+\]
+by the preceding bound and (9). Here one can subtract all pairwise minima from the sum to bound the maximum below. This contradiction proves
+\[
+                         1\le |E\setminus W|\le6 .                    \tag{10}
+\]
+
+Take a nonzero linear functional $b$ with kernel $W$. Its values on $E$ comprise zero and at most six other real numbers. The two lists have matched multiplicities at each point outside $W$. Indeed interpolate first on the values of $b$ to select one nonzero level, then on a separating coordinate among its at most six points. The degree is at most eleven. Page 2 supplies those moments.
+
+
+\parttitle{marker}{7. Choosing one exceptional transform}
+
+\noindent The tests in (2) are linear in each slot. In general we cannot test the indicator of an individual transform directly. The next three pages show what is possible using the bound of six on page 7.
+
+Fix one transform $v\in E\setminus W$, put $c=b(v)\ne0$, and choose a linear functional $a$ with $a(v)=0$ that is nonzero on every other member of $E$ and separates the points in $E\cap W$. This is possible because no other normalized transform is proportional to $v$, and no nonzero difference of normalized transforms is proportional to $v$, by applying $e$. Define
+\[
+ B(f)=\one_{\{f=v\}},\qquad
+ Y(f)=
+ \begin{cases}
+  a(f)/(1-b(f)/c),&b(f)\ne c,\\
+  0,&b(f)=c.
+ \end{cases}                                                        \tag{11}
+\]
+In particular $Y$ separates the points of $E\cap W$.
+
+\head{Claim.} For any $m\le270$ distinct marker positions $j_1,\ldots,j_m$, the two models give the same values of
+\[
+ \ave_i\prod_{j\in J}B(f_{i+j}),\qquad
+ \ave_i Y(f_{i+l})^n\prod_{j\in J}B(f_{i+j})
+             \quad (1\le n\le9216),                                  \tag{12}
+\]
+where $J=\{j_1,\ldots,j_m\}$. The position $l$ may be arbitrary. The second average is zero when $l\in J$. Repeated markers at one position can be replaced by a single one since $B$ is an indicator.
+
+If we can identify the multiset of the values of $Y$ in each model using these tests, subtracting the common contributions of the exceptional points identifies the whole multiset of the transforms. The method does not require $b$ itself to separate the exceptional points, even on the selected level $b=c$.
+
+\parttitle{rational}{8. The measured part of a rational function}
+
+\noindent Consider $s\le271$ distinct test positions, writing $I$ for this set and $a_j$ for the linear functional used at position $j$. Define
+\[
+ G(t,u)=\ave_i
+             \prod_{j\in I}\frac{a_j(f_{i+j})}
+                            {1-t b(f_{i+j})+u a(f_{i+j})}.
+\]
+The Taylor coefficients of $G$ at $(0,0)$ through total degree $K-s$ agree. To see this, multiply by the polynomial
+\[
+                         \prod_i(1-t b(f_i)+u a(f_i)).
+\]
+It has common coefficients through degree $K$ by page 2. The product with $G$ cancels the denominators. Its terms through degree $K-s$ use at most $K$ distinct slots and are also known by (2). Divide back as formal series.
+
+\head{One variable at a time.} The coefficient $[u^j]G$ is rational in $t$ with a common denominator
+\[
+                        \prod_{\beta\ne0}(1-t\beta)^{s+j},
+\]
+where $\beta$ runs through the nonzero levels of $b$. After clearing this denominator the degree is at most $6(s+j)$. Thus this coefficient agrees as a rational function whenever $7(s+j)\le K$, by the Taylor comparison just obtained.
+
+Put $N=7s+9216$. All coefficients through $[u^N]G$ therefore agree since
+\[
+                         7(s+N)\le7(8\cdot271+9216)=79688<K .
+\]
+
+\head{Approach a whole level.} Introduce two new variables $\delta,z$ by
+\[
+                         t=(1-\delta)/c,\qquad u=\delta z .
+\]
+Every coefficient of a fixed power of $\delta$ in the resulting Laurent expansion is a rational function of $z$ regular at zero. Its Taylor coefficients through degree $N$ agree between models by the preceding paragraph. Indeed the factors with $b(f)=c$ now have denominator $\delta(1+z a(f))$. After these powers of $\delta$ are removed, all denominators are units at $(\delta,z)=(0,0)$. Hence either order of expansion gives the same coefficients.
+
+\parttitle{extract}{9. Separating one point within that level}
+
+\head{Markers alone.} To measure the first average in (12), set $s=m$ and $a_j=b$ at all chosen positions. Take the coefficient of $\delta^{-m}$. Only starts with $b=c$ at every chosen slot contribute. The resulting rational function of $z$ has denominator dividing
+\[
+                          Q(z)=\prod_{f:\,b(f)=c}(1+z a(f))^s,        \tag{13}
+\]
+over the distinct points of $E$ on this level. The cleared degree is at most $6s$. It therefore agrees identically by page 9. Let $z$ go to infinity. Only terms with $a(f)=0$ at all chosen slots survive. This gives $c^m$ times the first average in (12).
+
+\head{One additional position.} Use $s=m+1$, inserting the test $a$ at the additional position $l$. Take the coefficient of $\delta^{n-1-m}$. If $r$ of the $s$ slots are on the level $b=c$, those $r$ contribute the power $\delta^{-r}$. If $r=s$ this is the only power and does not contribute. Otherwise the remaining slots must supply degree
+\[
+                              j=n-1-m+r\le n-1
+\]
+in $\delta$, with no contribution when $j<0$. Each of those slots has a denominator of the form
+\[
+                   1-b(f)/c+\delta\big(b(f)/c+z a(f)\big).
+\]
+Thus it costs at most one degree in $z$ per degree in $\delta$. Clearing (13) now gives degree at most $6s+n-1\le N$, so the rational functions again agree identically.
+
+Divide by $z^{n-1}$ and let $z$ go to infinity. A nonzero limit requires $r=m$ and all $m$ slots on the level to have $a(f)=0$. They are precisely the marker positions, since the numerator at $l$ would vanish at $v$. The leading coefficient from the remaining slot is
+\[
+                    (-1)^{n-1}\frac{a(f)^n}{(1-b(f)/c)^n}.
+\]
+Hence the limit is $(-1)^{n-1}c^m$ times the second average in (12). This proves the claim on page 8. \hfill$\square$
+
+\parttitle{supports}{10. Short sums of cyclic frequencies}
+
+\noindent Use $G=\ZZ/p\ZZ$ for frequencies and $\omega=\exp(2\pi\ii/p)$. For a scalar word $x$ write $A(x)$ for the set of $k$ with $\sum_i x_i\omega^{-ki}\ne0$, adjoining $0$ if necessary. The subgroup generated by this set has size equal to the least period of $x$, by Fourier inversion.
+
+\head{Rational words.} If $x$ has rational entries then $A(x)$ is a union of full classes of frequencies of a given order. This follows from the common minimal polynomial of the primitive roots of each order. To recall the elementary argument, if $f$ is the monic minimal polynomial of an $n$th root $\zeta$ and $\ell\nmid n$ is prime, the minimal polynomial $g$ of $\zeta^\ell$ satisfies $f(X)\mid g(X^\ell)$. If the two integral monic factors of $X^n-1$ were distinct, reducing modulo $\ell$ would force them to share a factor since $g(X^\ell)=g(X)^\ell$ there. This would give a repeated factor of $X^n-1$ in characteristic $\ell$, which its derivative excludes. Iterate over prime factors of any positive exponent prime to $n$.
+
+In any cyclic group every element is a sum of at most three generators. In coordinates modulo its order, a residue is a sum of two units if the order is odd or the residue even. Modulo each odd prime divisor choose a first term avoiding zero and the target residue. Modulo two choose one if applicable. Combine by the Chinese remainder theorem. For an odd residue at even order subtract one first. Thus if $a$ belongs to a union of whole order classes, its entire subgroup lies in sums of at most three members of that union.
+
+\head{How many classes are needed?} Let $E_0\subseteq G$ have size $a\ge1$. Two elements of $E_0$ generate a subgroup of size at least $a^2/(2p)$. Indeed the fraction of ordered pairs in $G^2$ lying in a subgroup of index greater than $2p^2/a^2$ is at most
+\[
+              \sum_{d>2p^2/a^2}d^{-2}
+                  \le1/\lfloor 2p^2/a^2\rfloor<a^2/p^2 .
+\]
+There is at most one subgroup per index. Each further generator needed to reach $\langle E_0\rangle$ at least doubles the size, so at most $\lceil\log_2(2p^2/a^2)\rceil$ more suffice.
+
+
+\parttitle{phases}{11. Aligning a periodic scalar word}
+
+\noindent We use the following finite observation for two real words $x,x'$ of length $p$. Suppose their means and all cyclic correlations agree. The case of lag zero follows from the others and the mean by summation. Fourier transformation of the correlations gives equal moduli of all Fourier coefficients. Thus
+\[
+ A=A(x)=A(x'),\qquad H=\langle A\rangle,\qquad h=|H|
+\]
+are common. For nonzero $k\in A$ let $\eta_k$ be the ratio of the primed Fourier coefficient to the first. Use $\eta_0=1$. These are complex numbers of modulus one with $\eta_{-k}=\eta_k^{-1}$.
+
+\head{Reading a frequency.} By taking linear combinations of translates of $x_i$ and a constant, we can obtain the word $\omega^{ki}$ in the first model and $\eta_k\omega^{ki}$ in the second by the \emph{same} combination. Indeed Fourier projection followed by division by the first coefficient gives this pair. At zero use the constant word one. Even $|A|$ consecutive translates suffice, by the invertible Vandermonde matrix of the distinct numbers $\omega^k$ for $k\in A$. Complex linear combinations are allowed by multilinearity of the real tests.
+
+\head{Short product tests.} Suppose every member of $H$ is a sum of at most $M$ members of $A$. Suppose we can compare the averages of products of any $3M$ or fewer of these frequency tests, with simultaneous readings as just described. For every such tuple with zero sum of frequencies, the product of the ratios $\eta_k$ must be one.
+
+Represent each member of $H$ as a short sum and assign it the product of the corresponding ratios. Two choices agree by using one representation and the negative of the other. Applying the same test to three representations proves multiplicativity under addition. The resulting character on the cyclic subgroup $H$ is of the form $k\mapsto\omega^{jk}$ for an integer $j$, since the value at $p/h$ is an $h$th root of unity.
+
+After a rotation of the second word the two scalar words therefore agree identically. Each word $\omega^{ki}$ for $k\in H$ is now read in both models by at most $M$ factors. Indicators of the starting classes modulo $h$ are linear combinations of these words.
+
+\parttitle{dense}{12. Many frequencies of the linear test}
+
+\noindent Return to the functional $b$ of page 7. For $x_i=b(f_i)$ write
+\[
+                            a_0=|A(x)|.
+\]
+The means and correlations of $x,x'$ agree by (2). Suppose first that $a_0>p/1536$.
+
+\head{A frequent set of Fourier coefficients.} The word $x$ is a linear combination of at most six indicator words, one for each point outside $W$. Hence we can choose $v$ in (11) so that the indicator word $B_i=B(f_i)$ satisfies
+\[
+                            a=|A(B)|>p/9216.
+\]
+This counts frequencies and makes no assumption on the number of occurrences of $v$. By (12), all products of at most 270 translates of $B$ have equal averages in the two models.
+
+For the rational word $B$, page 11 shows that every element of the group generated by $A(B)$ is a sum of at most
+\[
+             3\big(2+\lceil\log_2(2p^2/a^2)\rceil\big)\le90
+\]
+members. Indeed $2\cdot9216^2<2^{28}$. Page 12 applies with $M=90$, since each reading can use any linear combination of translates. Repeated markers at the same slot in (12) cause no difficulty.
+
+\head{Moments within a starting class.} Rotate the second list as on page 12. With $h$ the period of $B$, the two models now give the same average of
+\[
+                                \one_{i\bmod h=j}\,Y(f_i)^n
+\]
+for each $j$ and $1\le n\le9216$. Indeed each indicator of a starting class is a combination of products of at most 90 translates of $B$. Use the second part of (12), including the stated zero rule at overlaps.
+
+Each class has $p/h\le p/a<9216$ elements. Newton's identities give the same multiset of $Y$ on each class. By page 8 this identifies the entire multiset of transforms. This proves the theorem in the present case. \hfill$\square$
+
+\parttitle{sparse}{13. Few frequencies of the linear test}
+
+\noindent Suppose $a_0=|A(x)|\le p/1536$. We use the linear test $x_i=b(f_i)$ itself. Its values need not be rational. Write $A=A(x)$, $H=\langle A\rangle$ and $h=|H|$. By page 7 both lists take each value of $b$ with the same multiplicity, including zero by subtraction. There are points inside and outside $W$, so each word takes zero and a nonzero value. In particular $h\ge2$. Use $E_0$ for the union of the Fourier supports of indicators of the distinct values of $x$.
+
+\head{A rational enlargement.} The set $E_0$ contains $A$. Each indicator is a polynomial in $x$ of degree at most six by interpolation. Fourier convolution therefore puts $E_0$ in the set of sums of at most six members of $A$, so it generates precisely $H$. Being a union of supports of rational words, $E_0$ is a union of full order classes. Page 11 shows that every element of $H$ is a sum of at most
+\[
+             M=18\big(2+\lceil\log_2(2p^2/a_0^2)\rceil\big)
+\]
+members of $A$.
+
+\head{Fitting the readings.} We have $3M a_0\le L(p)$. To check, set $s=\lfloor\log_2(p/a_0)\rfloor\ge10$. Then $3M\le54(2s+5)$. For $s=10$ this gives $3Ma_0/p\le1350/1536$. For $s\ge11$ the bound $54(2s+5)/2^s$ decreases from $1458/2048$. Both are below $1-3/250000$.
+
+By page 12 each of $3M$ readings can be obtained using translates of the linear test on a separate interval of $a_0$ consecutive positions. Their products are therefore observed by (2). We may rotate the second list and assume $b(f_i)=b(f'_i)$ at every position. Moreover we can read any class indicator modulo $h$ using combinations of products of at most $M$ such readings.
+
+The remaining task is to compare the original transforms conditional on these classes. We must allow other tests in the window while selecting the class. The next page explains how to avoid using any slot twice.
+
+\parttitle{place}{14. Placing the tests around the selected slots}
+
+\head{If $h>d$.} Place the selected slots (4) inside the window of length $L(p)$. For each of $M$ frequency readings reserve a separate interval of $2a_0$ positions in that window. Each interval can use all its positions except the selected slots.
+
+When $h\ge2a_0$, the interval contains at most one selected slot, so there are $a_0$ consecutive unselected positions. Otherwise the interval contains a complete period of $x$, with at most one slot to avoid in that period. Any one omitted value can be replaced in a linear combination by the known sum over the periodic word minus the other $h-1$ values. The sum is known by the mean, and the replacement is valid for every shift and in both models. Thus in either case a frequency reading uses only unselected positions. We have the conditional products required on page 3 and hence equality of affinities.
+
+\head{If $h\le d$.} The common scalar word $x$ of least period $h$ can select any one of its starting positions by a test of length $h-1$. To see this, on the circle of $h$ indices use the spaces of words generated by products of separate linear tests on $1,x$ at successive positions. The dimensions start at one and increase strictly until they reach $h$. Indeed a single failure to increase would force stability as on page 4. Eventually the products span all words. For instance at any desired position, for each other position choose an offset at which the two values of $x$ differ, and subtract the latter value at that offset. Distinct occurrences of the same offset can be placed a multiple of $h$ apart. The product selects only the desired position.
+
+Thus a prefix of $h-1$ slots can select one starting class. The remaining $L(p)-h+1$ slots have equal conditional joint laws with uniform starts in the resulting class. The grouped comparison on page 3 gives equality of affinities. This completes the induction and proves (1). \hfill$\square$
+
+\head{Checks.} The finite checks use \texttt{check\_equal\_periods.py}. Selected algebraic and numerical bounds are proved in \texttt{EqualPeriods.lean}. The spectral argument, the extraction of moments from the rational functions and the full induction remain paper proofs.
+\review
+\end{document}

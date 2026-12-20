@@ -1,0 +1,626 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={A generating graph of repeated-slot discrepancies},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape A generating graph of repeated-slot discrepancies\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.29}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Aff}{\operatorname{aff}}
+
+\newcommand{\ov}{\overline}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\ot}{\otimes}
+
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Sp}{\operatorname{sp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ddf}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ph}{\varphi}
+\newcommand{\la}{\lambda}
+\newcommand{\z}{\zeta}
+\newcommand{\mm}{\mathcal M}
+\newcommand{\ww}{\omega}
+
+\newcommand{\dif}{\mathcal D}
+\newcommand{\Mob}{\operatorname{PGL}_2(\R)}
+\newcommand{\pr}{\mathop{\rm Pr}}
+\pdfbookmark[0]{A generating graph of repeated-slot discrepancies}{title}
+\noindent{\color{navy}\LARGE\bfseries A generating graph of\\repeated-slot discrepancies\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries When a fifth-order comparison determines products at every order\par}
+\medskip
+
+\noindent Let $y,y'$ be lists of positive real numbers on $G=\ZZ/n\ZZ$. Use $\dif$ for the difference of their cyclic averages, with $X_j(t)=y_{t+j}$ in the first average and the primed list in the second. Define
+\[
+            b_j=\dif(X_0^2X_j),\qquad B=\{j:b_j\ne0\}.
+\]
+Suppose $B$ generates $G$, has at least four elements and
+\[
+                 \dif\Big(\prod_{j\in I}X_j\Big)=0
+                         \qquad(I\subseteq G,\ |I|\le5).             \tag{1}
+\]
+Only products using different positions are compared in (1).
+
+\head{Theorem A.} Equation (1) holds for \emph{all} subsets $I\subseteq G$. In particular the label multisets and the two full products agree. The short proof uses only pages 3, 5 and 6. It supplies the third-order case in \emph{A uniform fraction of a stationary record}.
+
+\head{Theorem B.} Suppose in addition that the lists have more than $5\cdot10^{11}$ distinct values. Then $B$ is the complement of a subgroup. For one list there is a class of positions, either the full circle or one parity class, on which all labels have a common algebraic parametrization in the sense of page 18. The parameter field carries every shift within the class. Equations (15) and (20) control exceptional positions even when the labels repeat.
+
+The second result is a structural assertion about lists satisfying (1). The examples on pages 22--23 have arbitrarily many distinct labels. A consequence for actual passage laws is stronger than equality of their affinities. Under the conditions on page 2, a short test of the passage times must distinguish the two joint laws. The proof uses the spectral restriction on arcs between singleton landings.
+
+
+\parttitle{input}{1. Application to a class of labels}
+
+\noindent Consider two finite irreducible continuous-time jump processes. Channels have reverses with opposite counts in $\{-1,0,1\}$. Some closed walk has positive count. The log rate ratios on every closed walk sum to its count times a single affinity $A>0$. Start with the stationary law at records, retaining each actual landing for the next turn.
+
+\head{Physical corollary.} Each model has at most $q$ targets of positive channels. Fix positive integers $q\ge512D$, $D\ge1$, and assume a common period $p>q-D$, the gcd of closed-walk counts. Suppose the label lists of (2) differ in the averages of $x_i^2x_{i+j}$ at four or more lags $j$. Suppose a coset of the subgroup they generate contains more than $5\cdot10^{11}$ distinct labels in at least one model. Then the joint laws of $q-D$ durations must differ. We assume no inequality of affinities.
+
+Suppose the laws agree. Each phase has a count residue modulo $p$ from an origin. At most $D$ residues in each model have multiple landings since each has at least one and $p\le q$. Call the others singletons.
+
+Write $K(s)$ for the first-passage transform matrix, $P=K(0)$ and $\pi_i$ for the stationary probability row conditional on residue $i$. With hats denoting continuation around the first negative spectral edge, we have
+\[
+  \pi_i P=\pi_{i+1},\quad \pi_i\widehat P=x_i\pi_{i+1},\qquad
+  x_i>1,\qquad\prod_i x_i=e^{pA}.                                   \tag{2}
+\]
+Here we use \emph{The period of a current}, pp.\ 4--6. The averages over $i$ of products of distinct $x_{i+j}$ agree whenever the selected offsets miss $d=p-(q-D)$ consecutive positions. In particular any set of size at most five works, since $5d<p$.
+
+Let $h$ be the index in $\ZZ/p\ZZ$ of the subgroup generated by the lags of the discrepancy above, and put $n=p/h$. By \emph{The active class of a repeated-slot discrepancy} the representation below follows from equality of the laws, after independent rotations.
+\[
+     x_{ht}=y_t,\qquad x'_{ht}=y'_t,\qquad
+     x_{ht+l}=x'_{ht+l}=\beta_l \quad(1\le l<h).                      \tag{3}
+\]
+For $h=1$ this retains the entire lists. The class with many labels must be the class $ht$. By Theorem A both active lists then have the same number of distinct values.
+
+
+\parttitle{graph}{2. The graph of discrepancies}
+
+\noindent Return to arbitrary lists of positive real numbers $y,y'$ on $G=\ZZ/n\ZZ$ satisfying the hypotheses on page 1. In particular
+\[
+        \dif\left(\prod_{j\in I} X_j\right)=0\qquad (|I|\le5).         \tag{4}
+\]
+Summing over all subsets of each size and using Newton's identities also gives equality of the ordinary power sums through degree five.
+
+In the physical application (4) follows from (3) by using the offsets $hj$ and cancelling the constants from all other starts. The difference at lag $hj$ in the original lists equals $b_j/h$, so the generating and size conditions on $B$ hold. The short proof of Theorem A uses no lower bound on the number of distinct labels.
+
+\head{Edges.} Put
+\[
+              b_j=\dif(X_0^2 X_j),\qquad B=\{j:b_j\ne0\}.
+\]
+We have $b_0=0$ by the power sums. Summing $\dif(X_0 X_j X_k)$ over $k$ gives zero by the means and second moments. At $j\ne0$ the only possible contributions are $b_j,b_{-j}$ by (4), so $b_{-j}=-b_j$. Join $i$ to $j$ when $j-i\in B$. This gives a connected undirected graph $\Gamma$ of degree $|B|$.
+
+\head{Full rank.} In each model the $n$ translates $X_j$ are a basis of all real words on $G$. Indeed the two translate matrices have identical Gram matrices by (4) and the second power sums. An absent Fourier frequency $a$ is therefore absent in both lists. Taking its coefficient in $k$ of $\dif(X_0X_jX_k)$ gives
+\[
+                b_j(1-\exp(-2\pi\ii aj/n))=0 .
+\]
+Since $B$ generates $G$, this forces $a=0$, excluded by positivity. The basis assertion follows by Fourier inversion.
+
+
+\parttitle{probe}{3. The additional tests}
+
+\noindent For the physical corollary we use the following tests. They are the insertion identities of Sections 6--7 in \emph{The active class of a repeated-slot discrepancy}, with the starting index chosen so the next variable label is $y_t$.
+
+Choose $r=0$ if $h=1$ and $1\le r<h$ otherwise, and write $i(t)=ht-r$. Mark $t$ when its residue $i(t)$ is a singleton. For $h>1$ choose $r$ so that the total number of unmarked positions in the two models is at most $2D/(h-1)$, by averaging. For $h=1$ it is at most $2D$. In either case each model has at most $n/125$ unmarked positions, since $4D/p<1/125$.
+
+For $k=1,2$ write $\Delta=\widehat P-P$ and
+\[
+ V_t(k;s)=\pi_{i(t)} K(s)^{kh}\Delta\one,\qquad
+ \lambda=\prod_{l=1}^{h-1}\beta_l,\qquad
+ L_0(Y)=
+ \begin{cases}
+        Y-1,& h=1,\\
+        \beta_{h-r}-1,& h>1 .
+ \end{cases}
+\]
+The insertion restores the row after its last step by the rank-one blocks of $\Delta$ in \emph{The period of a current}. For any $J$ of size at most three disjoint from $\{0,\ldots,k\}$,
+\[
+       \dif\left(V_t(k;s)\prod_{j\in J}X_j\right)
+                          \quad\text{depends only on }|J|.             \tag{5}
+\]
+Indeed accompany the block with tests of the individual labels at offsets $hj+r$. The block and three extra slots fit after rotation since $p-(2h+4)>4d$ by $p=nh$ and the assumed number of distinct active labels. Every other starting class contributes a constant power multiplying its own average of the block.
+
+Continuing only the argument $s$ gives, by (2),
+\[
+      \widehat V_t(k;0)=\lambda^k L_0(y_{t+k})
+                              \prod_{j=0}^{k-1} y_{t+j}.              \tag{6}
+\]
+If $t,t+k$ are marked, $V_t(k;s)/L_0(y_{t+k})$ is the transform of the total time along that arc of $kh$ turns. The row upon arrival at its only possible landing is fixed. The divisor is always positive by (2).
+
+
+\parttitle{overlap}{4. A word with few occupied positions}
+
+\noindent Consider corresponding words $W,W'$ on $G$. Say that a set $I$ suffices for the comparison if
+\[
+         \dif\left(W\prod_{j\in J}X_j\right)=0
+                     \quad(J\subseteq G\setminus I,\ |J|\le2).       \tag{7}
+\]
+For example, a product of at most three distinct labels satisfies (7) with $I$ its set of positions. Define the vector of overlaps
+\[
+           L_W(j)=\dif(WX_j).
+\]
+It is supported on $I$ and has sum zero by (7), since $\sum_j X_j$ is constant and the same for both lists. In particular, writing $e_j$ for the unit vector at $j$, we have
+\[
+      L_{X_iX_j}=b_{j-i}(e_i-e_j)\qquad(i\ne j).                     \tag{8}
+\]
+
+\head{Zero overlaps.} Suppose $\Gamma$ is connected outside $I$. If $L_W=0$, then the two words are given by one affine function of the $X_i$ for $i\in I$. Indeed expand $W=\sum_j r_j X_j$ in the basis on page 3. The same coefficients give $W'$ since all inner products with the basis agree and both Gram matrices coincide. On every edge $a,b$ outside $I$,
+\[
+                   0=\dif(W X_a X_b)=b_{b-a}(r_a-r_b)
+\]
+by (7)--(8). Thus $r$ is constant outside $I$. Use $\sum_j X_j$ again to obtain the affine function.
+
+\head{Connected positions.} Suppose in addition that $\Gamma$ is connected inside $I$. Subtract a combination of $X_iX_j$ on its edges to cancel $L_W$, possible by (8) along a spanning tree. Equation (7) persists by (4). Consequently $W,W'$ are given by one polynomial of degree at most two in the labels on $I$, without squared variables. The coefficients can be chosen linearly in the original words. This also works for analytic germs by taking the same linear operations in each coordinate.
+
+
+\parttitle{connect}{5. Connectivity and missing edges}
+
+\noindent Deleting fewer than $(|B|+1)/2$ vertices leaves the graph connected. Here is a proof to include all composite orders $n$. The complete graph is immediate. Otherwise let $S=B\cup\{0\}$ and define
+\[
+      \kappa=\min\{|C+S|-|C|:\ C\ne\varnothing,\ C+S\ne G\}.
+\]
+For a minimizer $C$, its exterior $G\setminus(C+S)$ is also a minimizer. Indeed its sum with $S$ avoids $C$ by symmetry. Choose a smallest minimizer $C$ containing zero by translation, and put $c_0=|C|$. Then $2c_0+\kappa\le n$.
+
+If a translate $C'$ meets $C$, the function $f(U)=|U+S|-|U|$ satisfies
+\[
+                  f(C\cap C')+f(C\cup C')\le2\kappa .
+\]
+This follows by the union formula and $(C\cap C')+S\subseteq(C+S)\cap(C'+S)$. The intersection is admissible. If the union plus $S$ is all of $G$, the second term is at least $n-2c_0+1>\kappa$, impossible. Hence the intersection is a minimizer, giving $C=C'$ by minimal size.
+
+Thus $C$ is a subgroup. Now $\kappa\ge c_0$ since $S$ generates $G$, and $\kappa\ge |S|-c_0$, so $2\kappa\ge |S|$. Any vertex cut separating a component from another has size at least $\kappa$ by taking that component for the set in the minimum.
+
+\head{A missing edge.} In particular deleting two vertices leaves the graph connected. For $j\notin B$, $j\ne0$, (8) and the zero-overlap result on page 5 give real constants $a,b,w$ such that
+\[
+                     (X_0-b)(X_j-a)=w                              \tag{9}
+\]
+in both lists. This is a common affine expression for the product $X_0X_j$.
+
+\head{All products.} Induct on the number of distinct positions, starting with (4). For a set with at least six positions, a missing edge allows (9) to reduce the product to a combination of strictly shorter products. Otherwise the set is a clique, so $|B|\ge5$. By symmetry and the absence of an involution $|B|$ is even, hence at least six. Delete three positions in this clique. The graph remains connected by the cut bound. By page 5 their product is a common polynomial of degree at most two without squares in those same positions. Multiplying by the untouched factors again reduces the size. This proves Theorem A, including equality of the multisets by the elementary symmetric polynomials. \hfill$\square$
+
+\parttitle{projective}{6. The subgroup of fractional linear shifts}
+
+\noindent For Theorem B assume the additional bound on distinct values. Put
+\[
+ L=\{s\in G:\ X_s=\phi_s(X_0)\text{ in both lists for some }\phi_s\in\Mob\}.
+\]
+A transformation is required to be finite on every label. It is unique since at least three values occur. It permutes the labels of each list, so composition makes $L$ a subgroup. Its action by transformations is faithful by independence of translates. For $s\ne0$, no affine transformation works since $1$ is a nonzero multiple of $\sum_i X_i$.
+
+For $s\in L\setminus\{0\}$, clearing the denominator expresses $X_0 X_s$ as an affine function of $X_0,X_s$, with the same coefficients in both models. This forces $b_s=0$ by (8) and the common Gram matrix. Thus $L\cap B$ is empty. If $w\ne0$ in (9) then $j\in L$. If $w=0$ then $a=b$. Otherwise every value different from $b$ is followed in steps of $j$ by $a$, and then by $a$ forever. The finite cycles would allow only $a,b$.
+
+\head{Real fixed points.} A real fractional linear transformation of finite order greater than two has no real projective fixed point. If it had one, moving it to infinity would give an affine map of finite order, of order at most two. Moreover, for a cyclic group of order greater than two every real orbit has the full size of the group. A matrix for its generator has conjugate nonreal eigenlines and its eigenvalues have ratio of the given order. Every nonidentity power has the same two eigenlines.
+
+\head{The exceptional constant.} If there is a missing edge outside $L$, (9) gives one value $c=a=b$ occurring at least $n/2$ times in each list. It is unique since each list has more than two values. All transformations in $L$ fix it by multiplicity, so $|L|\le2$. For each list put
+\[
+                         E=\{i:y_i\ne c\}.
+\]
+Use $E'$ for the corresponding set in the second list. For every $j\notin L\cup B$, (9) says $E$ and $E-j$ are disjoint, and likewise for $E'$. We next show the converse for each list separately.
+
+
+\parttitle{difference}{7. A difference set in each list}
+
+\noindent Assume $c$ exists as on page 7. We claim
+\[
+                  E-E=E'-E'=B\cup L .                              \tag{10}
+\]
+Both left sides contain $L$ by invariance of $E,E'$ under the shifts in $L$. Page 7 gives containment in $B\cup L$.
+
+Suppose $j\in B$ but $j\notin E-E$. Then the first word $(X_0-c)(X_j-c)$ vanishes identically. Denote the corresponding second word by $W$. Its mean is zero by (4). Define
+\[
+        R_l=\ave_t W(t) W(t+l),\qquad
+        T_l=\ave_t W(t)y'_{t+l}.
+\]
+By (4), $R$ vanishes outside $0,j,-j$. It is even with sum zero. Also $T=-b_j(e_0-e_j)$ by (8). Thus $W$ is nonzero, and
+\[
+                      R=C(2e_0-e_j-e_{-j}),\qquad C>0 .
+\]
+Here $j\ne-j$ by oddness of $b$. Use hats locally for Fourier coefficients normalized by averages. At frequency $a$ put $z=\exp(2\pi\ii a j/n)$. Then
+\[
+   |\widehat W_a|^2=(C/n)|1-z|^2,\qquad
+   \ov{\widehat W_a}\widehat y'_a=-(b_j/n)(1-z^{-1}).
+\]
+Thus $\widehat W_a=-(C/b_j)(1-z)\widehat y'_a$, including when $z=1$. Inverting,
+\[
+             (y'_t-c)(y'_{t+j}-c)=-(C/b_j)(y'_t-y'_{t+j}).
+\]
+A cycle in steps of $j$ containing $c$ is entirely $c$. On any other cycle $1/(y'_t-c)$ has a constant nonzero increment, impossible. This contradicts $W\ne0$. Interchange lists for the other inclusion in (10).
+
+\head{Many edges.} If $c$ exists then $|B|\ge |E|-2>10^{11}$. Otherwise $B=G\setminus L$ by page 7, of size at least $n/2$. In all cases deleting any six positions leaves $\Gamma$ connected by page 6.
+
+
+\parttitle{triangles}{8. Relations on a triangle}
+
+\noindent Set aside for now the case $B=G\setminus L$ with $[G:L]=2$. It will have a direct parametrization. In all other cases every edge is in a triangle. Indeed if $B=G\setminus L$, use a third coset. In (10) represent the edge by two points in $E$ and use a third point of $E$ outside both their $L$-cosets. Translate this triangle to the original edge.
+
+\head{Two equations.} Write $X,Y,Z$ for the labels at three positions $i,j,k$ of a triangle. Then in both models,
+\begin{align}
+ R(X,Y,Z)&=\alpha XY+\beta YZ+\gamma ZX+\ell(X,Y,Z)=0,              \tag{11}\\
+ T(X,Y,Z)&=XYZ+aXY+bYZ+c_1ZX+\ell'(X,Y,Z)=0,                       \tag{12}
+\end{align}
+with affine $\ell,\ell'$ and $\alpha\beta\gamma\ne0$. For (11) use the cyclic sum of the three edge products divided respectively by $b_{j-i},b_{k-j},b_{i-k}$. By (8) the overlaps cancel, so the result is affine by page 5. For (12) apply the connected version of that argument to $XYZ$. Page 8 supplies the required connectivity outside the triangle.
+
+\head{Eliminating a coordinate.} Write $R=R_0+R_1 Z$ and $T=T_0+T_1 Z$. The equation
+\[
+                 Q(X,Y)=R_0T_1-R_1T_0=0                            \tag{13}
+\]
+has degree at most two in each variable. Its only term of total degree four is $\alpha X^2Y^2$. In particular no line $Y=aX+b$ with $a\ne0$ is a component. For each $g\in B$ fix such a polynomial $Q_g$ for positions $0,g$ by choosing one triangle. All equations hold also after translating the offsets, since the starting position runs through $G$.
+
+For a nonedge at nonzero lag the corresponding pair satisfies (9), again with no component on a line of nonzero finite slope.
+
+
+\parttitle{pattern}{9. Four rows that cannot occur}
+
+\noindent In one list define
+\[
+                           F_u(v,w)=y_{v+w-u}.
+\]
+Consider five distinct positions $t,i,u,v,w$, with $t,u,v$ forming a triangle. We claim that their values cannot satisfy all the conditions
+\[
+\begin{aligned}
+ F_t(u,v)=F_t(u,w)=F_t(i,v)=F_t(i,w)&=C,\\
+                  F_u(i,v)=F_u(i,w)&=A,\\
+                  F_v(w,i)=F_v(w,u)&=B_0,\\
+                  A\notin\{y_v,y_w\},\qquad
+                  B_0&\notin\{y_i,y_u\}.
+\end{aligned}                                                       \tag{14}
+\]
+Indeed the offsets $i,\ i+u-t,\ i+u-v$ form a triangle, with differences $u-t,u-v,t-v$. At the four starts $v-i,w-i,v-u,w-u$ the labels are
+\[
+ \begin{array}{c|ccc}
+          &X&Y&Z\\ \hline
+     v-i  & y_v&C&y_u\\
+     w-i  & y_w&C&B_0\\
+     v-u  & A&C&y_i\\
+     w-u  & A&C&B_0
+ \end{array}
+\]
+By (11) the four rows, with $Y=C$, satisfy a relation between $1,X,Z,XZ$ with a nonzero coefficient at $XZ$. But after centering $X,Z$ at $A,B_0$ respectively, the last row eliminates the constant and the middle two rows eliminate the linear coefficients. The first row forces the remaining coefficient to vanish.
+
+\head{Why this helps.} For each $g\in B$ all pairs $(y_r,y_{r+g})$ in either model lie on $Q_g=0$. If only a few pairs lie on components where both coordinates vary, then for nearly all distinct first labels the second label belongs to a set of at most two constants. This will force (14). Later the same pattern will prevent a parametrization from being spread thinly over many classes.
+
+
+\parttitle{component}{10. A component with many observed pairs}
+
+\noindent Factor each $Q_g$ over $\C$. We claim that for some $g\in B$ one irreducible component on which both coordinates vary contains at least
+\[
+                    M=2\cdot10^7
+\]
+distinct observed pairs, counting the union of the two models. Suppose the claim fails. There are at most two components with both coordinates varying, by the degrees. The remaining components are at most two vertical and at most two horizontal lines.
+
+Write $b_* =5\cdot10^7$. Then $|L|\le b_*$. Otherwise along an orbit under $L$, the pairs for any $g\in B$ have $|L|$ different first coordinates and $|L|$ different second coordinates by page 7. At most four of these pairs belong to axis-parallel lines, and fewer than $2M$ to the other components, impossible.
+
+\head{Representatives.} Choose a set $R$ of positions in the first list with distinct labels, avoiding $c$ if present. By page 1 we can and do take
+\[
+                    r_0=|R|\ge9000b_* .
+\]
+Differences of points of $R$ outside $L$ are in $B$ by (10) or $B=G\setminus L$. For $g\in B$, let $D_g$ be the set of at most two constants of the horizontal lines of $Q_g$. Call $a\in R$ bad for $g$ if
+\[
+                    y_{a+g}\notin D_g\quad\text{or}\quad y_a\in D_g .
+\]
+For a fixed lag at most $2M+4\le b_*$ positions of $R$ are bad. The vertical lines cost at most two since the first coordinates are distinct. For the same reason each other pair costs at most one position.
+
+\head{Choosing seven positions.} Fix $t\in R$. Choose seven further positions $i$ in $R$, in distinct $L$-cosets also different from that of $t$, each satisfying both of the following conditions.
+\begin{itemize}
+ \item At most $3b_*$ positions $v\in R$ have $v-t\in B$ with $i$ bad for $v-t$.
+ \item At most $3b_*r_0$ ordered pairs $v,w\in R$ have $w-v\in B$ with $i$ bad for $w-v$.
+\end{itemize}
+The respective averages over $i$ are at most $b_*, b_*r_0$. At least $r_0/3$ positions satisfy both conditions, enough since each coset costs at most $b_*$.
+
+
+\parttitle{count}{11. Counting matched pairs of positions}
+
+\noindent Order these seven positions, called the left positions. For the right positions retain the $v\in R$ meeting the following conditions.
+\begin{itemize}
+ \item The coset $v+L$ differs from the eight already chosen.
+ \item Every left $i$ is good for $v-t$.
+ \item The position $v$ is good for all seven lags $i-t$ and all 21 lags $i-u$ with $i<u$ on the left.
+\end{itemize}
+The losses are at most $8b_*,21b_*,28b_*$ respectively. There are at least $0.99r_0$ right positions.
+
+For a fixed right $v$, the values $F_t(i,v)$ belong to $D_{v-t}$, so at least five triples of left positions share one value within the triple. The minimum count is $\binom33+\binom43=5$. Group each incidence of a right position and a triple according to two choices.
+\begin{itemize}
+ \item Record the triple and its common value $C$. There are at most two choices of $C$ per triple since $F_t(i,v)\in D_{i-t}$ for any one of its positions.
+ \item Also record the three values $F_u(i,v)\in D_{i-u}$ for $i<u$ in the triple.
+\end{itemize}
+There are at most $35\cdot2\cdot2^3=560$ groups. If $T$ is the total number of incidences, the count of ordered pairs of distinct right positions in a common group, with multiplicity, is at least
+\[
+             T^2/560-T\ \ge\ (4.95r_0)^2/560-35r_0
+                        >r_0^2/24 .
+\]
+
+Pairs with $w-v\in L$ account for at most $35b_*r_0$. For $w-v\in B$ exclude pairs with some left $i$ of their triple bad for $w-v$. This costs at most $7\cdot15\cdot3b_*r_0$ since each left position belongs to 15 triples. The total cost is $350b_*r_0<r_0^2/24$.
+
+For a surviving pair $v,w$, all three $F_v(w,i)$ belong to $D_{w-v}$ and each differs from $y_i$. Two positions $i<u$ give the same value $B_0$. The common group gives $C$ and $A$ in (14), with $A\notin\{y_v,y_w\}$ by goodness for $i-u$. This is the forbidden pattern. The claim on page 11 follows.
+
+
+\parttitle{curve}{12. Reconstructing all coordinates on one curve}
+
+\noindent Fix $g\in B$ and an irreducible component $\cc$ as on page 11, with at least $M$ distinct observed points $P_v=(y_v,y_{v+g})$ between the two models. Use the function field $\C(\cc)$. A polynomial of total degree $d$ not identically zero there has at most $8d$ distinct zeros on the affine curve. Indeed the defining polynomial has degree at most four. Choose a linear projection separating any proposed finite set of common zeros. Eliminating the other coordinate gives a nonzero resultant because the two polynomials are coprime. Its Sylvester determinant has degree at most $4d+4d$ in the projection coordinate. This gives the stated bound without any smoothness assumption.
+
+\head{Rational functions for the positions.} For every $k\in G$ we construct $z_k\in\C(\cc)$ represented by a numerator of degree at most two and a denominator of degree at most one that is nonzero in the field. Whenever an observed $P_v$ lies on $\cc$ and that denominator does not vanish at $P_v$,
+\[
+                               z_k(P_v)=y_{v+k}.                       \tag{15}
+\]
+The notation includes the primed list. Take $z_0=X,z_g=Y$, the two coordinates. For $k\ne0,g$ there are two possibilities.
+\begin{itemize}
+ \item If $0,g,k$ form a triangle, solve (11) for the last coordinate. The denominator is a linear polynomial with both variable coefficients nonzero. It cannot vanish identically because (13) excludes lines of nonzero finite slope.
+ \item If an edge from $0$ or $g$ to $k$ is missing, solve (9) using that first coordinate. The denominator is nonconstant on $\cc$.
+\end{itemize}
+For each $k$ there are at most eight exceptional parameter points.
+
+Every translated instance of (9), (11)--(13) for the relevant positions now holds with the $z$'s in the field. Indeed each relation holds at all but at most 24 of the $M$ points by (15). Clearing the at most three denominators to the fourth power gives degree at most 16, so the zero bound proves the identity. In particular, if both $z_i,z_j$ vary and $i\ne j$, neither is an affine function of the other by (9) or (13).
+
+
+\parttitle{symmetry}{13. Which shifts act on the curve?}
+
+\noindent Define the sets
+\[
+ \begin{aligned}
+ U&=\{i\in G:z_i\text{ is nonconstant}\},\\
+ H&=\{s\in G:\ \text{some }\C\text{-automorphism of }\C(\cc)
+                     \text{ sends }z_i\text{ to }z_{i+s}\text{ for all }i\}.
+ \end{aligned}
+\]
+Every constant coordinate is a real label by (15). The automorphism is unique if it exists since $z_0,z_g$ generate the field. These shifts form a subgroup $H$, and $U$ is a union of $H$-cosets. Also $0,g\in U$.
+
+\head{Two varying positions.} For every $a\in B$,
+\[
+                  U\cap(U-a)\text{ consists of at most two }H
+                                 \text{-cosets}.                      \tag{16}
+\]
+Indeed for $i$ in this intersection, $(z_i,z_{i+a})$ lies on an irreducible component of $Q_a$ with both coordinates varying. There are at most two choices by bidegree. It generates the entire field. The reconstruction on page 13 applies to this pair in place of $z_0,z_g$, solving for every $z_{i+k}$ by the same translated equations. The denominators are nonzero in the field for the same reasons.
+
+For two pairs giving the same component, identifying the two ordered pairs of generators defines a field automorphism. In detail, the polynomial relations of either pair are precisely the multiples of the component equation. An additional coprime relation would force the first coordinate to satisfy a nonzero polynomial over $\C$, by elimination, contradicting variation. We can therefore identify the coordinate rings and then their fraction fields. The reconstruction just given shows the automorphism shifts every $z_j$ by the difference of the starting indices. This proves (16).
+
+\head{The earlier shifts.} For $s\in L$ we have $z_{i+s}=\phi_s(z_i)$ by (15) and the zero bound after clearing denominators. A constant coordinate is never a pole by its actual sampled values. Thus $U+L=U$, so $L\subset U\cap(U-g)$ and
+\[
+                            [L+H:H]\le2 .                             \tag{17}
+\]
+
+
+\parttitle{concentration}{14. Many samples in one shift class}
+
+\noindent In one model some coset of $H$ supplies at least 1,200 distinct observed points on $\cc$. Suppose otherwise. One model supplies at least $M/2$ distinct points in total. Each first coordinate occurs at most twice among those points by the degree in $Y$ and irreducibility. Keep distinct first coordinates, excluding $c$ if present. There are at least $M/4-1$ left. Each coset of $L+H$ supplies fewer than 2,400 by (17), so we may take $m=2000$ representatives in distinct such cosets. All differences of distinct representatives lie in $B$ by (10) or $B=G\setminus L$.
+
+Draw an arrow $u\to v$ between distinct representatives when $v-u\in U$. Any two sources $u,w$ have at most two common targets. Indeed $v-u\in U\cap(U-(u-w))$ and (16) applies. Representatives have distinct $H$-cosets. If $d_0$ is the average indegree, counting pairs of sources and using the mean square gives
+\[
+                      m d_0(d_0-1)\le 2m(m-1),\qquad d_0<64 .
+\]
+Thus fewer than $1/30$ of the ordered distinct pairs are arrows.
+
+\head{A constant for each source.} Take a uniformly random ordered triple $u,v,w$ of distinct representatives. Set $a_u(v)=z_{v-u}$ when it is constant, and zero otherwise. By (15),
+\[
+              \pr\{F_u(v,w)\ne a_u(v)\}
+                       \le 1/30+8/(m-2)<1/26 .
+\]
+For each fixed pair $u,v$ without an arrow from $u$ to $v$, the points $P_w$ are distinct, accounting for the second term. By symmetry, $a_u(v),a_u(w)$ disagree with probability at most $2/26$. Let $c_u$ be a most frequent value of $a_u(v)$ at fixed $u$. Then
+\[
+         \pr\{a_u(v)\ne c_u\}\le\pr\{a_u(v)\ne a_u(w)\},\qquad
+         \pr\{F_u(v,w)\ne c_u\}\le3/26 .
+\]
+For the first inequality, condition on $u,w$. The fraction of the remaining $v$ matching $a_u(w)$ is at most the largest fraction among all $v\ne u$.
+
+
+\parttitle{inactive}{15. All coordinates must vary}
+
+\noindent Now choose five distinct representatives $t,i,u,v,w$ uniformly. All eight values in (14) equal the designated constants $C=c_t,A=c_u,B_0=c_v$, except with probability at most $24/26$. The four forbidden equalities in its last line cost at most $4/(m-1)$ in total since labels are distinct. The sum is less than one. This forces (14), proving the assertion at the top of page 15.
+
+Fix this model and coset $v_0+H$. Put $N=|H|\ge1200$. Suppose some $z_j$ is constant. Then $|L\cap H|\le2$. Indeed every $s\in L\cap H$ fixes that real label under $\phi_s$, and page 7 applies. For any $s\in H\setminus L$, both $z_0,z_s$ vary, so $s\in B$. Otherwise (9) has zero right side, impossible in the field. By (16),
+\[
+                         U=U\cap(U-s)
+                   \text{ consists of at most two }H\text{-cosets}.   \tag{18}
+\]
+
+\head{Edges in a constant class.} Some coset outside $U$ contains at least three elements of $B$. If $B=G\setminus L$, each such coset contains at least $N-2$. Otherwise use (10) for the fixed model. For every $i\in U$ the coset $v_0+i+H$ contains at least $1200-24$ elements of $E$. Indeed for $z_i$ at most eight sampled points can fail (15), and at most 16 others can have $z_i=c$ by the degree bound.
+
+If $E$ contains a point outside $v_0+U$, subtract from it these many elements of $E$ in $v_0+H$. At most two differences lie in $L$, so (10) suffices. If $E\subseteq v_0+U$, then $B\subseteq U-U$. Since $B$ generates $G$ and $U$ is proper containing zero, (18) forces $U/H=\{0,a\}$ with $a$ of order at least three in $G/H$. Take differences of the many elements of $E$ in the first class with one in the second. These project to $-a$, outside $U/H$, proving the assertion.
+
+
+\parttitle{fixed}{16. A forbidden fixed point}
+
+\noindent Choose two of the edges on page 16, at lags $k$ and $k-l$ in the same coset outside $U$, with $l\in H$ of order greater than two. This is possible since the cyclic group has at most two elements of order at most two. We have $l\notin L$ by $|H\cap L|\le2$, so $l\in B$ as on page 16.
+
+Consider (11) at $0,l,k$. It gives
+\[
+                R(z_0,z_l,z_k)=0,\qquad z_k\ \text{constant}.
+\]
+With this constant substituted, the equation is bilinear with nonzero coefficient of $z_0 z_l$. Both $z_0$ and $z_l$ vary, so it is nondegenerate. Indeed a factorization into a function of each variable separately is impossible in the field. Hence
+\[
+                         z_l=\phi(z_0),\qquad \phi\in\Mob.
+\]
+All coefficients are real since $z_k$ is an actual label.
+
+As $l\in H$, applying the shift automorphism repeatedly gives $z_{jl}=\phi^j(z_0)$. No nonzero position can have $z_i=z_0$ by page 13. Also a fractional linear map fixing a nonconstant function is the identity. Thus the order of $\phi$ is exactly that of $l$.
+
+But there is $r\notin U$ with $r+k\in U$, since $0\in U$ and $k\notin U$ and translation is a bijection. We have $z_r=z_{r+l}=c_*$, a real constant, since $l\in H$. The same triangle translated by $r$ gives
+\[
+                                R(c_*,c_*,z_{r+k})=0 .
+\]
+The last argument varies. Thus the equation holds identically in that argument, in particular at $z_k$. This gives a real fixed point of $\phi$, impossible by page 7.
+
+\head{Consequence.} We have proved $U=G$. Equation (16) now gives $[G:H]\le2$, and (9) rules out missing edges outside $L$. Thus $B=G\setminus L$.
+
+
+\parttitle{line}{17. The case of two projective classes}
+
+\noindent Return to the case set aside on page 9, namely $B=G\setminus L$ with $[G:L]=2$. Here take $H=L$ and $N=|H|=n/2$. There is a direct form of (15), with the projective line as parameter space in place of $\cc$.
+
+Work in the first model, with sample positions $v\in H$ and parameter $P_v=y_v$. These $N$ real numbers are distinct by the orbit property on page 7. Let $M_0$ be a real matrix for the transformation $\phi_2$ generating the cyclic group on these labels. It has no real eigenline. Given $k\in G$, a matrix
+\[
+                            M_k'=a I+b M_0
+\]
+takes the vector $(y_0,1)^\tr$ to $(y_k,1)^\tr$ for suitable real $a,b$, since that first vector and its image by $M_0$ are independent. This matrix is invertible since $M_0$ has no real eigenvalue. Its fractional linear function $z_k$ satisfies (15) throughout the samples, by commutation with $M_0$. The denominators never vanish there.
+
+These functions are nonconstant. For $s\in H$, substitution of $\phi_s$ in the parameter acts on them by $z_i\mapsto z_{i+s}$. Indeed these fractional linear functions agree on all the $N$ samples. For distinct $i,j$ in the same parity class the functions $z_i,z_j$ cannot agree by the orbit property. Also $z_2=\phi_2(z_0)$ is not affine in $z_0$ since $\phi_2$ has order $N>2$.
+
+\head{Unified setting.} In both cases $B=G\setminus L$. We have a subgroup $H$ of index one or two, and a model with at least 1,200 distinct parameters $P_v$ for positions $v$ in one coset $v_0+H$. All $z_j$ vary. Equations (15) and the degree and zero bounds of page 13 apply, using the ordinary univariate bound here. Every shift $s\in H$ acts by an automorphism on the parameter field. In either case $z_2$ is not proportional to $z_0$, and $z_e-z_f$ is nonzero for distinct $e,f$ with $e-f\in H$.
+
+
+\parttitle{transfer}{18. From 1,200 samples to a full class}
+
+\noindent Write $k=[G:H]\in\{1,2\}$, so $H$ is generated by $k$ and $N=n/k$. In the common setting of page 18 there is $\delta$ with $0\le\delta<k$ such that
+\[
+                          Z=\prod_{j=0}^{k-1} z_{\delta+j}
+                \quad\text{is nonconstant}.                         \tag{19}
+\]
+For $k=1$ this is $z_0$. For $k=2$ constancy of both $z_0z_1$ and $z_1z_2$ would make $z_2$ proportional to $z_0$. None of the functions is identically zero.
+
+\head{A counting rule.} On the coset $v_0+H$ in our fixed model consider any polynomial $F$ in $a$ of the labels, without squares and of degree at most $d$. If $F((z_j))$ is nonzero in the field, the number of positions there with $F((y_{t+j}))=0$ is at most
+\[
+                            \frac{8a+8(a+d)}{1200}\,N .               \tag{20}
+\]
+
+
+\noindent To prove (20), take 1,200 of the distinct parameter samples, with position set $S_0\subset v_0+H$. For each fixed $l\in H$, the function $F((z_{j+l}))$ is nonzero since it is an automorphic image of $F((z_j))$. On the samples, reconstruction of the $a$ coordinates after shifting by $l$ costs at most $8a$ exceptions by (15). The numerator after clearing the product of the $a$ linear denominators has degree at most $a+d$, since each variable is used at most once. At most $8(a+d)$ further samples yield zero. Sum over $l$. Every $t\in v_0+H$ appears as $v+l$ exactly 1,200 times for $v\in S_0$. This proves (20).
+
+Together with page 18, this proves Theorem B. Only the physical corollary below uses the tests of passage times on page 4. \hfill$\square$
+
+\parttitle{count2}{19. A test for the passage times}
+
+\noindent Choose distinct $e,f$ outside $\{\delta,\ldots,\delta+k\}$ with $e-f\in H$. Using the test on page 4 put
+\[
+                         W_t(s)=V_{t+\delta}(k;s)(X_e-X_f)(t).
+\]
+Then (7) holds for $I=\{\delta,\ldots,\delta+k,e,f\}$, since the constants on the two sides of the subtraction in (5) cancel even with any two further distinct labels. This is why (5) suffices without identifying those constants.
+
+The graph is complete between the different $L$-cosets. If necessary enlarge $I$ by one point outside its coset to make it connected. There are at most six positions now, and the complement is connected by page 8. Thus page 5 gives, for all $t$ in both models,
+\[
+                    W_t(s)=P_s\big((y_{t+j})_{j\in I}\big),          \tag{21}
+\]
+where $P_s$ is a polynomial of degree at most two without squared variables. Its coefficients are analytic germs in the Laplace variable $s$.
+
+\head{The arcs.} Mark the singleton positions as on page 4, restricting to $v_0+\delta+H$. In their cyclic order on the original record these marks partition the period into at most $N$ arcs. Each marked start and end $t+\delta,t+\delta+k$ gives one arc of length $kh$, since $H$ has step $k$. Restrict to $t\in v_0+H$ whose two indicated positions are marked and where $y_{t+e}\ne y_{t+f}$. At most $2n/125$ starts are lost for marks. For the difference use (20) with $a=2,d=1$ by page 18.
+
+Keep only starts $t=v+l$ admitting at least one representation with $v\in S_0,l\in H$ where (15) holds without vanishing denominators at $P_v$ for all $z_{j+l}$, $j\in I$. By the same summation over shifts, this costs at most $8|I|N/1200$. Thus
+\[
+                       m_0\ge N-2n/125-88N/1200>0.89N               \tag{22}
+\]
+arcs remain. Their genuine transforms are
+\[
+            F_t(s)=\frac{P_s((y_{t+j})_{j\in I})}
+                  {L_0(y_{t+\delta+k})\, (y_{t+e}-y_{t+f})} .         \tag{23}
+\]
+These transforms cannot all agree. Their continued values at zero are $\lambda^k\prod_{j<k}y_{t+\delta+j}$ by (6), where $j$ starts at zero. For any fixed value, (19) and (20) with $a=d=k\le2$ allow at most $48N/1200$ occurrences.
+
+
+\parttitle{finish}{20. The spectral bound gives a contradiction}
+
+\head{How many transforms can lie in one hyperplane?} Take any real linear functional on the span of the selected transforms in (23) which is nonzero on that span. Extend it to include all coefficient germs of $P_s$ in (21) by completing a basis in the resulting finite-dimensional real space. Applying it to $P_s$ gives a scalar polynomial $F$ of degree at most two without squared variables.
+
+There is a selected start $t$ with $F((y_{t+j}))\ne0$ since the denominator in (23) is a nonzero scalar. Take one admissible representation $t=v+l$ from page 20. Then $F((z_{j+l}))$ takes this same nonzero value at $P_v$. As the shift is an automorphism, $F((z_j))$ is nonzero in the field. Thus by (20) with $a\le6,d\le2$, the number of selected transforms in any proper subspace of their span is at most
+\[
+                              u=112N/1200 .
+\]
+
+\head{The restriction on arcs.} We use the hyperplane test of \emph{A uniform bound with two turns omitted}, pages 3--4. On a cycle partitioned into $l$ arcs between singletons, a selection of $m_0$ arcs whose transforms are not all equal and obey the subspace bound $u$ satisfies
+\[
+                               3m_0\le2l+6u .                         \tag{24}
+\]
+For clarity, the transforms lie in one quadratic field. The absolute values of the local orders of their norms are at most two, and the product of the norms on the cycle is constant. At each point on the compact curve, remove the minimum local order among the selected transforms. The leading evaluation after removal vanishes on at most $u$ of them. Some base argument has negative sum of the removed orders on its fiber. Otherwise the total degree forces all remaining orders to vanish everywhere, so ratios are constant and the transforms agree by normalization at zero. At this argument at least $m_0-2u$ selected norms have a pole, compensated by at most $l-m_0+2u$ other norms with order at most two each. This gives (24).
+
+But $l\le N$ and (22) imply $3m_0>2.67N$ while $2l+6u\le2.56N$. This contradiction proves the physical corollary. \hfill$\square$
+
+
+\parttitle{example}{21. Why the scalar discrepancy matters}
+
+\noindent Here is an exact family showing that (4) alone, even through all orders, cannot force the repeated-slot discrepancy to vanish. This is a scalar example. Its two lists have the same product.
+
+Take any $n\ge5$, a primitive $n$th root $\omega$, and $t$ on the unit circle with $t^n\ne\pm1$. Put
+\[
+ \psi(z)=\frac{z}{(1-z)^2},\qquad
+ R(z)=z\psi'(z)=\frac{z(1+z)}{(1-z)^3},\qquad
+ y_i=2-\psi(t\omega^i),\qquad y'_i=y_{-i}.
+\]
+All labels exceed two since $\psi(e^{\ii v})=-1/(4\sin^2(v/2))$. They are distinct because $\psi(u)=\psi(v)$ requires $u=v$ or $uv=1$.
+
+For any nonempty set $J$ of distinct offsets,
+\[
+                \ave_i\prod_{j\in J}\psi(t\omega^{i+j})
+                          =c_J\psi(t^n)
+\]
+with $c_J$ independent of $t$. Indeed the left side is invariant under $t\mapsto\omega t$. Multiplying by $(1-t^n)^2$ removes all finite poles, since the factors have disjoint poles within each term. The polynomial left over vanishes at zero and has degree less than $2n$ by decay at infinity. Thus it is a multiple of $t^n$. Inversion of $t$ implements reflection since $\psi(z)=\psi(1/z)$, so (4) follows by expansion.
+
+\head{Repeated position.} For $g\ne0$ the exact difference is
+\[
+                       b_g=n^2 R(\omega^g)R(t^n).
+\]
+Indeed only the cubic terms remain. For labels $\psi$ in place of $2-\psi$ the difference is odd under $t\mapsto1/t$, with pole order at most three since the two shifted factors at $g,-g$ agree at $t=1$. Multiply by $(1-t^n)^3$ as above. Only degrees $n,2n$ occur and oddness makes their coefficients equal. At $t=1$ the coefficient of $(t-1)^{-3}$ before multiplication is $2R(\omega^g)/n$, from the term with repeated position zero. Comparing with $R(t^n)$ and reversing the cubic sign gives the formula. In particular every nonzero lag except a possible involution is an edge.
+
+
+\parttitle{example2}{22. A shorter test for this family}
+
+\noindent For $g\in B$ the pair curve can be seen explicitly. Put $z=t\omega^i$, $r=\omega^g$ and
+\[
+       U=2+\frac1{2-y_i},\qquad V=2+\frac1{2-y_{i+g}} .
+\]
+Then $U=z+z^{-1}$, $V=rz+r^{-1}z^{-1}$. In particular
+\[
+      (V-r^{-1}U)(rU-V)=(r-r^{-1})^2,\qquad
+      z=\frac{V-r^{-1}U}{r-r^{-1}} .
+\]
+The first identity becomes a polynomial of degree two in each label after clearing denominators. The second exhibits the parameter directly.
+
+\head{Conditional consequence for records.} Suppose two physical models of common period $n$ have the labels on page 22 and one of them has at most $b$ mixed residues. If $n>4b+24$, their joint laws must differ by length
+\[
+                           n-\left\lceil (n-4)/3\right\rceil .
+\]
+This bound concerns the full laws. The affinities are equal in this example. No physical realization of the displayed scalar lists is assumed.
+
+Indeed take $h=k=1$ and the probe on page 4 with two occupied positions $0,1$. For up to two additional disjoint positions the vacant positions number at least $n-4$ in at most three gaps. Hence if the laws agreed we would have (7) for the probe itself by the same argument as on page 4, now with no other class contributing. The graph is connected on $\{0,1\}$ and on its complement. Thus the probe is a polynomial in $y_i,y_{i+1}$ without squares by page 5.
+
+In the chosen model let the actual mixed count be $b_0\le b$. The marked singletons give $n-b_0$ arcs, at least $n-2b_0$ of length one. For these last arcs divide the probe by $y_{i+1}-1$. This yields a rational function of $z$ with numerator and denominator of degree at most four. The transforms are distinct by their continued labels. Any hyperplane in their span contains at most four occurrences by the distinct parameters. Now (24) gives $3(n-2b_0)\le2(n-b_0)+24$, a contradiction.
+
+\head{Checks.} The files \texttt{check\_third\_graphs.py} and \texttt{ThirdGraphs.lean} check finite instances and selected algebraic and numerical steps. The complete argument, including the curve and spectral reductions, remains a paper proof.
+\review
+\end{document}

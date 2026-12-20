@@ -1,0 +1,462 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={What a three-turn ambiguity would require at four landings},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Three stationary turns and four possible landing phases\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.055}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\ordp}{\operatorname{ord}}
+\newcommand{\sig}{\operatorname{sgn}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\pdfbookmark[0]{Four landings}{title}
+\noindent{\color{navy}\LARGE\bfseries What a three-turn ambiguity would require at four landings\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries A spectral obstruction and a finite calculation with integer signs\par}
+\medskip
+
+\noindent Consider a finite irreducible continuous-time jump chain with reverse channels and opposite counts in $\{-1,0,1\}$. The log rate ratio around every closed walk equals the net count times an affinity $A>0$. Some closed walk has nonzero count. There are at most four different targets of positive channels. A turn ends at the first visit to the next count level. The initial phase has the stationary law at such records, and the actual landing is retained after each turn.
+
+\head{Theorem.} Suppose two such models have the same joint population law of three successive durations and different affinities. Then both have period four, with one landing per residue. In addition the following requirements hold.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item All eight minimum numbers of jumps to the next record are equal to some integer $\ell\ge1$.
+\item Both models have the same quadratic function field. If the squarefree polynomial defining it has degree $2g+2$, then $g\ge2$. At least $2g+10$ distinct energies are atoms of landing spectral measures \emph{in both models}.
+\item In each model the total phase count $n$ satisfies
+\[
+                  \boxed{n\ \ge\ 130+4\ell\ \ge\ 134.}
+\]
+\end{enumerate}
+
+\head{Consequences.} Three turns identify the affinity of any model with at most 133 phases against all competitors with at most four landings, of unrestricted total size. The same holds if a model has fewer than fourteen distinct energies carrying landing atoms. The examples on page 10 of \emph{The period of a current} agree for two turns, so the count three is sharp in the class with the phase bound.
+
+\head{What is proved.} The argument combines an analytic obstruction with an exhaustive integer calculation. No search over graphs or choices of rates is used. We do not know whether a three-turn ambiguity exists at any size. The previous bound of at most two affinities in this case is from \emph{How far can we shorten a stationary record of forward turns?}, called the window note below.
+
+\parttitle{squares}{1. The two lists of conditional laws}
+
+\noindent Let $p$ be the gcd of the closed-walk counts. The window note, pp.\ 2--12, shows that a collision as in the theorem forces $p=4$ in each model. There is one landing per count residue modulo four. Conditional on the first residue the successive durations are independent. Their Laplace transforms repeat cyclically, and the initial residue is uniform.
+
+\head{Angular coordinates.} By pp.\ 9--12 of the window note the eight conditional transforms can be written
+\[
+           L_\theta=F+X\cos\theta+Y\sin\theta
+\]
+at the four angles $i\pi/2$ of one square and the four angles $\delta+i\pi/2$ of the other, with $0<\delta<\pi/2$. Here $F,X,Y$ are linearly independent real analytic germs at zero, $F(0)=1$ and $X(0)=Y(0)=0$. Both squares use the displayed order. Indeed the centered lag-one tensor in the first is
+\[
+                 \tfrac12(X\otimes Y-Y\otimes X).
+\]
+Reversing the second order would negate this nonzero tensor. Throughout the note the eight angular positions are numbered in increasing order, starting at zero. Thus position $j$ has angle
+\[
+              \theta_j=\lfloor j/2\rfloor\,\pi/2+(j\bmod 2)\delta .
+\]
+Each temporal step advances two angular positions modulo eight.
+
+\head{The second value.} Within either square write $f_i$ for the four entries in time order and $P=\prod_i f_i$. A hat denotes continuation around the first negative spectral edge as in the window note, pp.\ 2--3. In each model
+\[
+       P\widehat P=e^{4A},\qquad
+       M_i=f_i\widehat f_i\in\R(s),\qquad f_i\in\R(s,P).                 \tag{1}
+\]
+The field has degree two. These fields are equal because each is generated by the four entries of its own square and each square spans $F,X,Y$. Their hats are the same involution. In particular $M_\theta=L_\theta\widehat L_\theta$ on the eight angles has different constant products on the two squares.
+
+We use the smooth compact curve of this field, written $w^2=D(s)$ with $D$ squarefree and real. The branch with positive real transforms for large positive $s$ is called physical. There are two different points over infinity since the physical $P$ tends to zero and its hat diverges. Thus $\deg D=2g+2$ with $g\ge0$. We will count zeros and poles explicitly.
+
+\parttitle{spectra}{2. The resolvents behind the signs}
+
+\noindent Let $U,Z,V$ collect rates of positive, zero and negative jumps and let $W$ be the diagonal of total rates. With $\rho=e^{-A}$ put
+\[
+ Q(s,z)=sI+W-Z-zU-z^{-1}V .
+\]
+The closed-walk condition gives a positive diagonal $S$ satisfying
+$Q(s,z)=S Q(s,\rho/z)^\tr S^{-1}$. For $z=\sqrt\rho\,e^{\ii t}$, the matrix $sI-S^{-1/2}Q(s,z)S^{1/2}$ is Hermitian. It is independent of $s$ and negative definite. Indeed the negative quadratic form, paired over reverse channels, is a sum of absolute squares of differences weighted by square roots of the rates and unit phases. A null vector would require unit product of forward to reverse rate ratios on every closed walk.
+
+\head{Landing spectral measures.} Average the spectral measure at landing $a_i$ over uniform $t$. Write $\mu_i$ for the resulting probability measure and
+\[
+                G_i(s)=\int\frac{d\mu_i(x)}{s-x}.
+\]
+These are the averaged diagonal inverse entries of $Q$. A landing atom means an energy $x$ with $\mu_i(\{x\})>0$ for at least one $i$. Each such energy is an eigenvalue independent of $t$, since a trigonometric polynomial vanishing on a set of positive measure vanishes identically.
+
+\head{The common radical.} The determinant factorization and cofactor calculation of the window note, p.\ 3, give
+\[
+\begin{aligned}
+ \det Q(s,z)&=U_0(s)-U_1(s)(z^4+\rho^4 z^{-4}),\\
+ \frac{U_0}{U_1}&=1/P+\rho^4 P,\qquad
+ M_i=c_i\frac{G_i}{G_{i+1}},\quad c_i>0 .
+\end{aligned}\tag{2}
+\]
+Here $U_0$ is monic of degree $n$ and $U_1\ne0$. The diagonal cofactor at each landing is independent of $z$. Averaging the reciprocal determinant gives $1/\sqrt{U_0^2-4\rho^4 U_1^2}$, with the sign fixed at large $s$. This follows, for example, by integrating the geometric series in the two factors from the cited calculation. Thus every $G_i$ is meromorphic on the same curve, since the radical is $U_1(1/P-\rho^4 P)$ up to sign.
+
+Every consecutive product of the $M_i$ is a positive constant times a quotient of two $G$'s. By pp.\ 3--4 of the window note its finite zeros and poles are real and have order at most two. A double one has negative leading coefficient. All limits at infinity are finite and strictly positive.
+
+\parttitle{contacts}{3. Four vanishing labels over each pole}
+
+\noindent Let $\mathcal T$ be the union of the pole sets of all eight $M_\theta$. It is nonempty by page 11 of the window note. For $t\in\mathcal T$, let $m_t$ be the largest pole order there. Write $m=m_t$ locally. In a neighborhood of a point of the curve write
+\[
+        (F,X,Y)=\alpha x,\qquad
+        (\hatF,\hatX,\hatY)=\beta y
+\]
+with $x,y$ holomorphic and nonzero at the point. A label $j$ vanishes on $x$ if $l_j(x)=0$ there, where
+$l_j(x)=x_0+x_1\cos\theta_j+x_2\sin\theta_j$.
+
+\head{Order table.} We recall the count from p.\ 13 of the window note. Each vector can have at most two vanishing labels, since any three rows are independent. At least four products have the full pole order of $\alpha\beta$. At most two in each square can have that order by (1) and the bound two on zero orders. Thus each vector has exactly two vanishing labels, disjoint from the other two. The fiber is unramified since the projective limits differ. It consists of two real points since both projective limits are real and distinct. The orders $d_j=\ord_t M_{\theta_j}$ in each square are
+\[
+\begin{array}{c|c}
+ m& \text{orders up to permutation}\\ \hline
+ 1 &(-1,-1,1,1)\quad\text{or}\quad(-1,-1,0,2)\\
+ 2 &(-2,-2,2,2).
+\end{array}                                                        \tag{3}
+\]
+At a vanishing label the contact order on its one vanishing side is precisely $m+d_j$. Away from $\mathcal T$, including infinity, no label can vanish on either normalized vector. Indeed some label is nonzero on both, so $\alpha\beta$ is then a unit and every product is nonzero.
+
+\head{A common minimum length.} At positive infinity each $f_i$ decays as $b_i s^{-\ell_i}$ with $b_i>0$ and $\ell_i$ the shortest first-passage jump count. Condition on shortest paths and use the bounded rates on all longer paths. By the preceding paragraph the eight orders agree. Denote the common value by $\ell$.
+
+\head{A degree for the projective map.} For $d=\sum_{t\in\mathcal T}m_t$, each nonzero linear form in $(F,X,Y)$ has total order $d$ of zeros in normalized coordinates. The totals for two forms agree since their quotient is meromorphic. Summing over the eight labels gives $8d$ by (3), proving the assertion.
+
+
+\parttitle{outer}{4. An interval between the first two poles}
+
+\noindent We travel from right to left along the real line. Consider an interval between successive members of $\mathcal T$ on which some $M_\theta$ is negative. Both points above each interior argument are real and distinct. Otherwise conjugate values would have nonnegative product, also at a real branch point by regularity. The two projective vectors can be followed separately with all label coordinates nonzero, by page 4.
+
+\head{Resolvent signs.} In a square with a negative $M_i$ the $G$'s are real and have constant nonzero signs on this interval. If any $G$ has a pole or zero there, all four have one of the same order by (2). A pole has positive residue and a zero has negative derivative. Either case gives positive ratios locally, impossible. These sign facts follow from the spectral integral, since on a real meromorphic interval it has only simple poles at atoms and strictly negative derivative elsewhere. For the latter fact one can also take the limit of $-\Im G(s+\ii\epsilon)/\epsilon$ as on page 4 of the window note.
+
+\head{The largest pole.} All eight $M$'s are positive just to its right, by the constant products and the positive limits at infinity. Hence all orders there are simple. All eight signs become negative on its left, so there is a next pole. On this intervening interval each $M_i$ is strictly monotone. In fact
+\[
+                 M_i'=M_i(G_i'/G_i-G_{i+1}'/G_{i+1})
+\]
+has the sign of $G_i$ since the two resolvent signs are opposite. A negative value cannot therefore diverge to minus infinity at both endpoints. The four full pole positions at the two ends must be complementary.
+
+In each square, at either end, the two full poles are opposite. Adjacent ones would give an arc product with a positive double leading coefficient or an order greater than two. It follows that at either end the four vanishing labels consist of an opposite pair from each square.
+
+\head{Where the two vectors point.} All eight labels on each projective vector have the same sign up to common scaling throughout this interval. Otherwise two angular neighbors differ in sign on both vectors. At either endpoint each vector must vanish at one of these two angles. Indeed it has a root on their closed short arc by continuity, and its only two roots are at labels. Thus both labels would belong to the vanishing set at both ends, contrary to complementarity.
+
+\parttitle{determinant}{5. The two angular directions must separate}
+
+\noindent At each end of the interval on page 5, the two labels vanishing on a single vector are consecutive in angular order. A real function $b_0+b_1\cos\theta+b_2\sin\theta$ with two distinct zeros has opposite signs on the intervening arcs. All remaining labels here have the same sign. Thus the two zeros come from different squares. The remaining two vanishing labels are their antipodes on the other vector.
+
+Let the four unoriented lines have angles
+\[
+                   \psi_j=\delta/2+j\pi/4,\qquad 0\le j<4 .
+\]
+Each is a reflection axis taking the first square to the second. The midpoint of an adjacent cross-square pair gives one of these directions. At an endpoint both angular coefficient vectors $(x_1,x_2),(y_1,y_2)$ have that same direction. The complementary pairs at the other endpoint give the perpendicular direction.
+
+\head{A nonzero determinant.} We claim
+\[
+                       H=X\hatY-Y\hatX\ne0                              \tag{4}
+\]
+as a function. If it vanished identically, the direction $[X:Y]$ would be the same on both sheets. On the real interval it extends continuously even through common zeros, by taking the first nonzero local coefficients. A path of unoriented lines between the two perpendicular endpoint directions must meet a third line from the displayed set at an interior point. There, each angular form is unchanged under reflection in that line, including a form with both angular coefficients zero. Hence the $M$'s are paired equally between the squares, using normalized vectors and their common product factor. This contradicts (1).
+
+\head{A count on the base line.} Since $\widehat H=-H$ we have
+$H=wR(s)$ for real rational $R$. The only possible finite poles of $R$ are in $\mathcal T$. Away from this set the normalized products make $H$ regular. At a branch point a regular odd function is divisible by the local parameter $w$. At infinity $H$ stays bounded, so $R=O(s^{-g-1})$. Also $R(0)=0$, since the two points above zero are distinct and $X(0)=Y(0)=0$.
+
+Let $Z$ be any lower bound on the number of zeros of $H$ inside the intervals considered at the start of page 5, counted with multiplicity. All poles are negative by page 3. Counting the zeros of $R$, including zero and infinity, now gives
+\[
+                 -\sum_{t\in\mathcal T}\ord_t H-Z\ \ge\ g+2 .          \tag{5}
+\]
+The orders on the two sheets at a pole agree since $\widehat H=-H$.
+
+\parttitle{axes}{6. Four more counts from the reflection axes}
+
+\noindent Let $w_j=(-\sin\psi_j,\cos\psi_j)$ and consider the linear forms
+\[
+                     B_j=-X\sin\psi_j+Y\cos\psi_j .
+\]
+These vanish at the physical point over zero. They are not identically zero since $X,Y$ are independent. Page 4 therefore gives, for each $j$,
+\[
+             \sum_{t\in\mathcal T}(b_{jt}+b'_{jt}-m_t)+Z_j\le-1.       \tag{6}
+\]
+Here $b_{jt},b'_{jt}$ are lower bounds for their zero orders on the two normalized vectors at $t$. The integer $Z_j$ counts any certified additional zeros strictly between successive members of $\mathcal T$, on either sheet. We use only zeros in intervals where some $M$ is negative.
+
+\head{Local coordinates for (5) and (6).} At each $t$ let $k$ be the first full pole label, in the angular numbering on page 2. Normalize $x$ and $y$ by $l_k(x)=l_k(y)=1$. Then $\alpha\beta=M_{\theta_k}$. Let $a<b$ be the vanishing pair on the physical vector $x$, and put $\phi=(\theta_a+\theta_b)/2$. Use unit vectors $u_\phi=(\cos\phi,\sin\phi)$ and $v_\phi=(-\sin\phi,\cos\phi)$. For $x_*=(x_1,x_2)$ one has
+\[
+\begin{aligned}
+ \sig(x_*\cdot u_\phi)\big|_t
+     &= -\sig\bigl(c_{ab}(\theta_k)\bigr),\\
+ x_*\cdot v_\phi
+     &=\frac{l_b(x)-l_a(x)}{2\sin((\theta_b-\theta_a)/2)},\\
+ c_{ab}(\theta)
+     &=\cos((\theta_b-\theta_a)/2)-\cos(\theta-\phi).
+\end{aligned}                                                       \tag{7}
+\]
+Indeed the angular form at $t$ is $c_{ab}$ divided by its value at $\theta_k$. The sign of $c_{ab}$ is negative between the two labels and positive outside. The second equality holds through the neighborhood.
+
+The known orders $m_t+d_a,m_t+d_b$ and leading signs of the two vanishing labels thus control the normal component. We use the smaller order. In a tie the sign is retained only if both signed contributions agree. Apply the same rule to $y$, writing $\chi$ for its midpoint angle.
+
+\parttitle{signs}{7. From local leading signs to zeros}
+
+\noindent A sign record $(e,\sigma)$ denotes order at least $e$ and, when $\sigma\ne0$, exact order $e$ with that sign immediately to the right. We set $\sigma=0$ whenever cancellation might occur. A nonzero sign to the left is $(-1)^e\sigma$.
+
+\head{At a pole.} To find the record of $B_j$ on $x$, if $\sin(\phi-\psi_j)$ is nonzero, take order zero and its sign times that of the first component in (7). Otherwise use the second component with the sign of $\cos(\phi-\psi_j)$. Treat $y$ in the same way.
+
+For $H$ first calculate $\det(x_*,y_*)$. If $\sin(\chi-\phi)\ne0$, its order is zero and the sign is that of this sine times the two nonzero parallel component signs. Otherwise the determinant is
+\[
+ \cos(\chi-\phi)\left((x_*\cdot u_\phi)(y_*\cdot v_\chi)
+               -(x_*\cdot v_\phi)(y_*\cdot u_\chi)\right).
+\]
+Use the smaller order and the same rule for a tie. Finally multiply by $M_{\theta_k}$, subtracting $m_t$ from the order and multiplying the sign by the right sign of that product.
+
+\head{Between poles.} For $H$, two known opposite signs facing each other force at least one zero inside. For a $B_j$ we need one more sign. If the reference labels at the two endpoints are $k,l$, multiply one sign by the sign of $l_k/l_l$ on that sheet in the interval. This corrects for the two normalizations. This ratio is continuous and nonzero in projective coordinates. The opposite-sign test now applies unchanged.
+
+\head{Integer comparisons suffice.} In units of $\pi/4$ a midpoint has form $h+ku$ with $u=2\delta/\pi\in(0,1)$. Here $h$ is $\lfloor a/2\rfloor+\lfloor b/2\rfloor$ for labels $a,b$, and $k$ counts the odd labels. The axis $\psi_j$ has coordinates $(j,1)$. In every comparison used below, the difference is constant or its open range contains no multiple of four. This is checked with integers for every retained case. Hence one sign suffices throughout the allowed angular range. A constant multiple of four gives exact parallelism, with cosine sign determined by parity of the multiple.
+
+
+\begin{center}
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\octagon}{%
+\linethickness{.45pt}\color{muted!60}
+\qbezier(46,0)(46,19.05)(32.53,32.53)
+\qbezier(32.53,32.53)(19.05,46)(0,46)
+\qbezier(0,46)(-19.05,46)(-32.53,32.53)
+\qbezier(-32.53,32.53)(-46,19.05)(-46,0)
+\qbezier(-46,0)(-46,-19.05)(-32.53,-32.53)
+\qbezier(-32.53,-32.53)(-19.05,-46)(0,-46)
+\qbezier(0,-46)(19.05,-46)(32.53,-32.53)
+\qbezier(32.53,-32.53)(46,-19.05)(46,0)}
+\newcommand{\numbers}{%
+\color{navy}\footnotesize
+\put(46,0){\circle*{4}}\put(57,0){\makebox(0,0){0}}
+\put(0,46){\circle*{4}}\put(0,57){\makebox(0,0){2}}
+\put(-46,0){\circle*{4}}\put(-57,0){\makebox(0,0){4}}
+\put(0,-46){\circle*{4}}\put(0,-57){\makebox(0,0){6}}
+\color{teal}
+\put(39.84,23){\circle*{4}}\put(49.36,28.5){\makebox(0,0){1}}
+\put(-23,39.84){\circle*{4}}\put(-28.5,49.36){\makebox(0,0){3}}
+\put(-39.84,-23){\circle*{4}}\put(-49.36,-28.5){\makebox(0,0){5}}
+\put(23,-39.84){\circle*{4}}\put(28.5,-49.36){\makebox(0,0){7}}}
+\begin{picture}(148,130)(-74,-65)
+\octagon\color{muted}\linethickness{.7pt}
+\qbezier[31](-48.3,-12.94)(0,0)(48.3,12.94)
+\linethickness{1.7pt}\color{navy}
+\qbezier(46,0)(42.92,11.5)(39.84,23)
+\qbezier(-46,0)(-42.92,-11.5)(-39.84,-23)
+\numbers
+\end{picture}\hspace{24pt}
+\begin{picture}(148,130)(-74,-65)
+\octagon\color{muted}\linethickness{.7pt}
+\qbezier[31](12.94,-48.3)(0,0)(-12.94,48.3)
+\linethickness{1.7pt}\color{navy}
+\qbezier(0,46)(-11.5,42.92)(-23,39.84)
+\qbezier(0,-46)(11.5,-42.92)(23,-39.84)
+\numbers
+\end{picture}
+\endgroup
+\end{center}
+\noindent{\small\color{muted}An example of the complementary pairs on page 6, drawn at $\delta=\pi/6$. Each heavy chord connects two labels vanishing on one sheet. Its normal direction is dotted. The proof and sign calculation allow every $0<\delta<\pi/2$.\par}
+
+\parttitle{motion}{8. A lower bound on the number of branch points}
+
+\noindent In normalized coordinates write $J=x\times dx$. We use the quadratic differential
+\[
+                          \Omega=J_0^2-J_1^2-J_2^2 .
+\]
+Changing the local representative $x$ by a factor $h$ multiplies it by $h^4$. We count orders in representatives with no common zero or pole.
+
+\head{Total order.} The total is $4d+4g-4$. Indeed, for a global meromorphic representative each component of $J$ is a meromorphic differential. The ratio $\Omega/(ds)^2$ has total order zero provided $\Omega$ is nonzero. This uses just the rational norm of a meromorphic function in the quadratic field. The differential $ds$ has a simple zero at each of the $2g+2$ branch points and a double pole at each point above infinity. Finally the sum of the orders of the scalar factors removed from a global representative is $-d$, by applying page 4 to any one label.
+
+\head{Local order.} At a point over $t\in\mathcal T$ the two angular roots are simple as roots in the angle. They vary analytically, say as $\xi,\eta$. Up to a regular nonvanishing local scalar the vector is
+\[
+ x=\big(\cos((\eta-\xi)/2),-\cos((\eta+\xi)/2),-\sin((\eta+\xi)/2)\big).
+\]
+For this representative a direct calculation gives
+\[
+                       \Omega=\sin^2((\eta-\xi)/2)\,d\xi\,d\eta .       \tag{8}
+\]
+The order of each root's displacement equals the contact order at the corresponding label by the nonzero angular derivative. Thus $\Omega$ is nonzero, and its orders at both points above $t$ sum to $8m_t-4$ by (3).
+
+\head{Extra critical points.} In an interval with a negative $M$, take angular neighbors with opposite signs on one sheet. There is a unique angular root between them. In fact there are two sign changes and precisely two distinct simple roots. If this root approaches the same endpoint angle at the two ends of the interval, Rolle's theorem supplies a zero of its derivative in the interior. If both derivatives vanish at the same argument, (8) counts both. Let $I$ be the total number of these returns over both sheets and all such intervals. Summing yields
+\[
+               4(g-1)\ge 4\sum_{t\in\mathcal T}(m_t-1)+I=:J_{\rm tot}. \tag{9}
+\]
+
+\parttitle{physical}{9. Why the physical branch matters}
+
+\noindent We need the actual order of the cycle product $P$ at $t$ on the physical sheet. All the transforms are analytic in the open upper half-plane. Use their limits from above to name this sheet on each real interval on page 5.
+
+\head{A resolvent estimate.} The transform of any fixed positive number of successive turns from a specified landing is $O(1/\epsilon)$ at $s=t+\ii\epsilon$. As on p.\ 18 of \emph{Do two turns identify the affinity with three landing phases?}, lift the states by the integer count and kill at the required final level. Replace the rate on each channel by the geometric mean with the reverse rate, keeping the original diagonal. For each path the removed factor depends only on its endpoints by the closed-walk condition. The terminal landing is fixed by its residue. The resulting killed operator is bounded and self-adjoint on the count lift, so the needed resolvent entries have magnitude at most $1/\epsilon$. This proves the claim and analyticity by the path expansion at large $s$ followed by continuation.
+
+At $t$, write $a=\ord_t\alpha$ for the scalar of the physical vector normalized as on page 7. At least six of the eight labels have that same order. In one square at least three do, so two of them are consecutive. Their product obeys the estimate just proved, giving $2a\ge-1$. The fiber is unramified. Thus $a$ is an integer and $a\ge0$.
+
+\head{An incoming step at an atom.} On the unrestricted symmetric lift, the diagonal inverse entries at two successive landings $u,v$ are $G_i,G_{i+1}$ by Fourier transformation in the integer count. Its off-diagonal entry is
+\[
+                       \text{constant}\ \cdot f_i(s)\,G_{i+1}(s).       \tag{10}
+\]
+Indeed factor at the first visit to the next level. That visit is at $v$ because the residue has just one landing. The path weight correction above gives a fixed positive constant. The identity holds first for large $s$ and then throughout the upper half-plane.
+
+If $G_{i+1}$ has an atom at $t$ and $G_i$ does not, the off-diagonal residue in (10) is zero. The spectral projection onto that energy has zero diagonal at $u$ and therefore zero row there. This can also be read by multiplying the resolvent by $\ii\epsilon$ and taking the limit from above. Consequently $f_i(t)=0$. If that label is not one of the two vanishing on $x$, we must have $a\ge1$ for \emph{both} squares.
+
+\parttitle{size}{10. Turning the local orders into a phase bound}
+
+\noindent In a single square let $v_i=\ord_t G_i\in\{-1,0,1\}$. In time order the four orders of its $M$'s are $v_i-v_{i+1}$ by (2). They recover the $v_i$ up to a common additive constant. A spread of two recovers all four uniquely, with minimum $-1$ and maximum $1$. In this case we charge one landing atom to this square. Denote this charge at $t$ by $a_t$, either zero or one. We do not charge any further atoms which might be present.
+
+If either square has spread two and a step covered by the last sentence on page 10, put $\varepsilon_t=1$. Otherwise put it equal to zero. For each square $B$ of four angular labels let
+\[
+ q_{B,t}=4\varepsilon_t+\sum_{j\in B\cap E_t}(m_t+d_j),
+ \qquad
+ c_{B,t}=a_{B,t}+q_{B,t},                                            \tag{11}
+\]
+where $E_t$ is the physical vanishing pair. Here $a_{B,t}$ denotes the charge just defined for square $B$. By page 10, $q_{B,t}$ is a lower bound for the order of its physical $P$ at $t$.
+
+\head{Accounting for both types of roots.} Each charged atom is a common root of $U_0,U_1$ in (2) by the independence of the eigenvalue from the angle. In addition, whenever $q_{B,t}>0$, the rational function $1/P+\rho^4P$ has a pole there of order at least $q_{B,t}$. This gives that many roots of the reduced denominator even at a common root of the two polynomials. Hence
+\[
+          \deg U_1\ge\sum_{t\in\mathcal T} c_{B,t}.
+\]
+At infinity $P$ has order $4\ell$ by page 4. The comparison in (2) and the monic numerator of degree $n$ give
+\[
+                   n=4\ell+\deg U_1
+                        \ \ge\ 4\ell+\sum_t c_{B,t}.                 \tag{12}
+\]
+
+We now use the signs to show that the sum in (12) is at least 130. The same enumeration will show that many of the charged energies are shared. Consider a square with $M$ orders $(-1,-1,1,1)$. Then $v=(-1,0,1,0)$ and the step from the last member to the first must vanish on the physical sheet. If neither of this square's positive-order labels is in $E_t$, we charge one atom and at least four orders of the physical cycle transform. This illustrates why the side of each contact affects (11).
+
+\parttitle{states}{11. A finite list of intervals and poles}
+
+\noindent The finite part of the proof uses \texttt{check\_four\_landings.py}. It requires only integer arithmetic and the Python standard library. We give the construction in detail so that the necessary conditions and counts can be checked separately.
+
+\head{Interval states.} If all eight $M$'s are positive, use a single symbol $*$. We allow any matching through such an interval. Otherwise retain the following data.
+\begin{enumerate}
+\item In each square, the four signs of the $G_i$'s. When the four are equal we replace them by four plus signs, allowing an unobserved common sign change in that square.
+\item The signs of all eight labels on each sheet, up to an overall sign on that sheet. Normalize the sign of label zero to plus.
+\end{enumerate}
+These states are constant along any open interval between successive poles, by page 5. The intervals beyond both extreme poles have state $*$.
+
+\head{Local list.} For each square try all four-tuples $v$ of orders from $\{-1,0,1\}$ with successive differences as in (3). Try all four signs on the right subject to sign $-v_i$ whenever $v_i\ne0$, by the sign of a pole residue or zero derivative. Flip precisely those signs with $v_i\ne0$ to obtain the left side. Multiply neighboring signs to find the signs of the $M$'s.
+
+Combine two such choices with the same $m$. Among the four non-full positions choose any two for the physical pair and give the rest to the other sheet. On the four full positions the product of the two chord signs from (7) must agree with the $M$ signs up to a single overall sign. Reject a mismatch. This fixes the relative sign of the two angular forms. At a vanishing label the other form is nonzero, so the $M$ sign fixes the missing sign on the right. On passing to the left flip each vanishing label according to the parity of its contact order. Reject any angular sign list with more than two changes.
+
+A pole record consists of the resulting right and left states, the eight orders and the physical pair. Merge duplicate records. Keep only records on walks from $*$ back to $*$, using reachability in both directions. This last step removes no possible physical sequence, since the real axis starts and ends in state $*$.
+
+
+\parttitle{moves}{12. The integers assigned to a move}
+
+\noindent Use one vertex for each retained pole and an additional vertex $0$ to separate the portions between visits to $*$. A move from $0$ goes to any pole with right state $*$ and has all weights zero. From pole $p$ go to $0$ if its left state is $*$. Otherwise go to any pole with right state equal to that left state. The move then represents pole $p$ together with the interval on its left. Every physical comparison gives a closed walk from $0$ to $0$.
+
+\head{Weights.} For a move out of $p$, take the following integers.
+\begin{itemize}
+\item Use $b(p)$ equal to the smaller of the two atom charges, and the costs $c_{B,p}$ in (11).
+\item Let $C$ be minus the recorded order of $H$ at $p$, less one if the interval test on page 8 certifies a zero of $H$.
+\item Take $J=4(m_p-1)$ plus the number of angular root returns across the interval as in (9). Set the score $r=4C-J$.
+\item For each of the four axes use $u_j=b_{jp}+b'_{jp}-m_p$ plus the number of additional zeros certified for that axis on the two sheets.
+\end{itemize}
+No interval tests are made for a move to $0$. The orders and signs here use just pages 7--8. If a vanishing label's sign on the right was discarded in a state $*$, use its left sign with the parity correction. The two adjacent states cannot both be $*$ by (3) and the signs of double orders.
+
+For the angular returns, each nonconstant row of angular signs has two sign changes. Match their two gaps to the two vanishing labels at an endpoint by incidence. This matching exists and is unique for the retained cases, checked directly by trying the two permutations. Indeed a root moving in a given gap can only approach a label bounding it. Count a return when both matched labels for that gap agree.
+
+\head{Necessary totals.} Equations (5), (6) and (9) give the following inequalities over all moves of a physical walk,
+\[
+ \sum C\ge g+2,\qquad
+ \sum J\le4(g-1),\qquad
+ \boxed{\sum r\ge12,\qquad\sum u_j\le-1\quad(0\le j<4).}               \tag{13}
+\]
+
+\parttitle{common}{13. A certificate for shared spectral atoms}
+
+\noindent The local calculation on pages 12--13 gives the following sizes, with duplicates removed before testing reachability.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Local pole records & 3,528\\
+Interval states reachable in both directions & 277\\
+Retained pole vertices, excluding $0$ & 760\\
+Directed moves, including those at $0$ & 3,408\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Two distinguished types of pole.} A start is a pole with right state $*$. Call a pole an entry if all eight $M$'s are negative on its right and each square has orders $(-1,-1,0,2)$ up to permutation. Let $s(p),h(p)$ be the indicators of these two types, zero at vertex $0$.
+
+There is a start since $\mathcal T$ is nonempty. Also there must be at least one pole with an adjacent full pair in some square, by page 13 of the window note. The following two finite facts therefore force an entry and $g\ge2$ by (9).
+\begin{enumerate}
+\item Traveling from $0$ and stopping each branch of the search at its first entry, no earlier pole has an adjacent full pair.
+\item Every move out of an entry has $J\ge2$.
+\end{enumerate}
+The script checks the first by reachability with the stated stopping rule and the second while computing the move weights.
+
+\head{The potential.} The finite graph admits an integer function $V$ on its vertices with values between $-4$ and zero and satisfying, on each move $p\to q$,
+\[
+              V(q)-V(p)\le b(p)-2C-4s(p)-2h(p).                       \tag{14}
+\]
+To reproduce the certificate start every $V$ at zero. For each move lower $V(q)$ to $V(p)$ plus the right side if this is smaller. Repeat passes until unchanged or until the number of passes reaches the vertex count. Only the final direct check of all 3,408 inequalities is needed.
+
+Summing (14) on a physical walk removes the left side. Thus
+\[
+                         \sum b(p)\ge 2(g+2)+4+2=2g+10\ge14 .
+\]
+Each charged pole is a distinct energy with a landing atom in both models.
+
+\parttitle{budget}{14. The finite phase calculation}
+
+\noindent Fix either square $B$. We test all walks of total cost at most 129 with the weights of page 13. Each nonzero vertex costs at least $2m_p\ge2$ by direct enumeration of (11). Only vertex $0$ costs zero. The test returns no closed walk meeting (13).
+
+\head{Recursion.} Start at vertex $0$ with cost, four offsets and score zero. At a given total cost retain the largest score for each pair consisting of the current vertex and the four cumulative offsets. Process costs from zero through 129. Within each cost process vertex $0$ first, then every other vertex. A move adds its cost, four $u_j$ and score to the running totals. Discard costs above budget. At every retained visit to $0$ check that the score is below 12 or some cumulative offset is nonnegative. Retaining only the largest score is valid since all continuations from a given vertex have the same available moves and add the same weights to either history.
+
+\head{A bound for pruning.} For $T$ empty, any one axis, or all four axes, calculate $B_T(v,k)$, the largest remaining sum of $r-\sum_{j\in T}u_j$ on a return from vertex $v$ to $0$ costing at most $k$. Use $-\infty$ if impossible. At each $k$ take the maximum over outgoing moves of the move's contribution plus the value at the destination with its cost subtracted. At vertex $0$ also allow stopping with value zero. This time evaluate the positive-cost vertices first and vertex $0$ last.
+
+For a partial walk at $v$ with score $R$, offsets $U_j$ and $k$ cost left, (13) would require
+\[
+               R+B_T(v,k)\ \ge\ 12+\sum_{j\in T}(1+U_j)
+\]
+for every test $T$. Discard a history failing even one test. Thus no feasible return can be lost.
+
+\head{Result.} The calculation checks 11,637 retained histories for each square, including the initial one. No history gives the required return. Consequently the sum in (12) is at least 130 in each model. This completes the theorem. \hfill$\square$
+
+\head{Interpretation.} The graph includes local patterns that may be incompatible with any single analytic family of transforms. Passing its tests would not be an existence proof.
+
+\parttitle{checks}{15. Reproduction and scope}
+
+\noindent The strongest phase bound uses four ingredients. The list below separates the continuous argument from the finite part of the proof.
+
+\begin{center}
+\begin{tabular}{@{}p{.23\textwidth}p{.48\textwidth}p{.19\textwidth}@{}}
+\toprule
+Quantity & Reason for the restriction & Pages\\
+\midrule
+$C$ & An odd determinant on the quadratic curve must be nonzero. Its rational factor needs zeros at zero and infinity. & 5--8\\[4pt]
+$u_j$ & Four projections of the angular coefficients vanish at the physical origin. & 4, 7--8\\[4pt]
+$J$ & The two angular roots move in fixed gaps. A return to the same vertex consumes a zero of the quadratic differential. & 9\\[4pt]
+$c_{B,p}$ & A pole can require a flat eigenvalue and a zero of the physical cycle transform at the same energy. & 10--11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Reproduction.} Run \texttt{python3 -B research/check\_four\_landings.py} from the repository root, with assertions enabled. No third-party modules or numerical solvers are used. The code constructs the states, verifies the angle comparisons for the whole open range, checks (14) on every move and executes the cost recursion. The table on page 14 and counts on page 15 are reproducible outputs.
+
+The companion file \texttt{FourLandings.lean} checks selected algebraic and counting steps, including the local differential identity and the rules for summing a potential and pruning histories. The graph enumeration and the analytic arguments have not been formalized in Lean.
+
+\head{What remains.} The argument gives necessary conditions for a three-turn ambiguity. Even for a large network, an explicit comparison could first test the common jump count, the branch polynomial in (2) and the common flat energies before matching any marginal transforms. The unrestricted stationary count with four landings is still three or four.
+\review
+\end{document}

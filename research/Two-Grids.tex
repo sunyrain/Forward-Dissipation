@@ -1,0 +1,503 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Short tests on two rotated grids},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Short tests on two rotated grids\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.27}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Aff}{\operatorname{aff}}
+
+\newcommand{\ov}{\overline}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\ave}{\operatorname{av}}
+\newcommand{\C}{\mathbb C}
+
+\newcommand{\ot}{\otimes}
+
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\Sp}{\operatorname{sp}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\qf}{\mathcal F}
+\newcommand{\Orb}{\mathcal O}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\ddf}{\mathcal D}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\J}{\mathcal J}
+\newcommand{\ph}{\varphi}
+\newcommand{\la}{\lambda}
+\newcommand{\z}{\zeta}
+\newcommand{\mm}{\mathcal M}
+\newcommand{\ww}{\omega}
+
+\newcommand{\dif}{\mathcal D}
+\newcommand{\len}[1]{\lVert#1\rVert_t}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\PG}{\widetilde G}
+\newcommand{\EG}{\widetilde E}
+
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\pph}{\Phi}
+\newcommand{\AB}{\mathcal A}
+\newcommand{\rw}{\mathsf r}
+\pdfbookmark[0]{Short tests on two rotated grids}{title}
+\noindent{\color{navy}\LARGE\bfseries Short tests on two rotated grids\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Mixed landings, equal periods and the length of a Fourier discrepancy\par}
+\medskip
+
+\noindent Let $q$ bound the number of possible landings after a forward turn. Consider two single-affinity models of a common period $p$. We compare the joint laws of the first $L$ durations from stationary starts at records. The precise assumptions are on page 2. All rates in the class are allowed and there is no limit on the total number of phases.
+
+\head{Theorem 1.} For every integer $D\ge1$, if $q\ge44D$, the joint law through $L=q-D$ determines the affinity among the pair.
+
+\head{Theorem 2.} Suppose $\tfrac12q<L<p$ and the joint laws agree but the affinities differ. Then the continued labels have a shortest Fourier disagreement of length $n$ as defined on page 10, and
+\[
+               \boxed{\displaystyle 3\le n<8+\frac{32p}{2L-q}.}       \tag{1}
+\]
+Thus any fixed proportion above one half reduces the common-period comparison to disagreements of bounded length. For example, $L\ge3q/4$ leaves only $n\le71$. This reduction uses the location of the observed window.
+
+\head{Theorem 3.} Suppose $p>L$ and the two label lists have one varying class with a single harmonic as on page 3. If the spacing of that class is $h$, then $L\ge q/2+7h/2$ distinguishes their joint laws. For $h=1$ it suffices to have $L\ge\lfloor q/2\rfloor+3$.
+
+The physical argument for Theorem 3 uses only a few kinds of total-time probes, even if many consecutive landings are mixed. The proof of (1) uses a cycle of shortest paths in a finite group to bring this argument into play. The sharp window and the analogue of (1) for different periods are open.
+
+
+\parttitle{model}{1. Models and the observed tests}
+
+\noindent We assume a finite irreducible continuous-time jump process. Every channel has a reverse with opposite count, with counts in $\{-1,0,1\}$. Some closed walk has positive count. On every closed walk the sum of the logarithms of the forward to reverse rate ratios equals its count times one affinity $A>0$. The period is the positive gcd of the counts of the closed walks.
+
+The count starts at zero. Each turn ends on the first advance to the next integer record. Its landing is retained as the start of the following turn. The initial landing has the stationary law at records. There are at most $q$ targets of positive channels in each model. Each phase has a count residue modulo $p$ from an origin, advanced by one each turn.
+
+Let $K(s)$ be the matrix of first-passage transforms, $P=K(0)$ and $\pi_i$ the stationary probability row conditional on residue $i$, of mass $1/p$ before conditioning. The first negative spectral edge is visible in the one-turn law. A hat denotes continuation around this edge. By pages 4--6 of \emph{The period of a current},
+\[
+      \pi_i P=\pi_{i+1},\qquad \pi_i\widehat P=x_i\pi_{i+1},
+       \qquad x_i>1,\qquad \prod_{i\bmod p}x_i=e^{pA}.              \tag{2}
+\]
+These $x_i$ are the continued labels. A residue is marked if it has a single landing. There are at most
+\[
+                             Q=q-p
+\]
+unmarked residues, since every residue contains a landing.
+
+\head{The tests.} Use primes for the second model. Taking each transform argument independently to zero on either branch compares averages of products of labels at any distinct positions within $L$ consecutive slots. More generally we may leave a final group of $a$ slots at a common argument $s$. With $i$ the start of that group, the observed tests are averages over $i$ of
+\[
+           \left(\prod_{j\in I}x_{i+j}\right)\pi_i K(s)^a\one,
+           \qquad I\subseteq\{a-L,\ldots,-1\}.                      \tag{3}
+\]
+This follows by applying (2) up to the group. No independence inside the group or restoration of the row at its end is assumed.
+
+
+\parttitle{harmonic}{2. One varying class}
+
+\noindent For Theorem 3 assume $p=Nh$, and choose a primitive $N$th root $\zeta$ and a complex number $\lambda$ with $|\lambda|=1$, $\lambda^N\ne1$. After rotations suppose that for $0\le j<h$,
+\begin{align}
+        x_{j+th}&=c_j+v_j\zeta^t+\ov{v_j}\zeta^{-t},\nonumber\\
+       x'_{j+th}&=c_j+\lambda v_j\zeta^t
+                                 +\ov{\lambda v_j}\zeta^{-t},       \tag{4}
+\end{align}
+where the $c_j$ are real and exactly one $v_j$ is nonzero. Denote its class by $j_0$. The two lists in (4) need not have different products.
+
+\head{Observation count.} Put $B=\lceil Q/h\rceil$, $F=\lfloor L/h\rfloor$ and $d=N-F$. In addition to the one-turn law, we use only the tests (3) with
+\[
+                          a=kh,\qquad 1\le k\le K_0=B+\min(d+1,4) .                \tag{5}
+\]
+For example, if $h=1$ and $q=p$, the totals after the label readings are over at most four turns. We assume equality of all these tests and derive a contradiction.
+
+Choose a class $j$ modulo $h$ with at most $2Q/h$ unmarked positions counting the two models together. This is possible by averaging. We work with that one class, in both models, and use
+\[
+       \pph_t(k;s)=\pi_{j+th} K(s)^{kh}\one,\qquad \pph_t(0;s)=1 .
+\]
+On continuation at zero, $\widehat\pph_t(1;0)$ is the product of $h$ consecutive labels starting at $j+th$. It is nonconstant in $t$ since the product has exactly one varying factor. Here $N\ge3$ by $p>L$ and either lower bound in Theorem 3.
+
+
+\head{Length parameters.} Put $S=N-B$. We only need
+\[
+                       S\ge 2d+5,\quad\text{or}\quad 2F\ge N+B+5 .
+\]
+Indeed $2F-N-B>4$ by rounding when $L\ge q/2+7h/2$. For $h=1$ use $2L-q\ge5$. Since $d\ge1$, we have $N\ge7$ and $F-K_0\ge4$.
+
+
+\parttitle{read}{3. Reading a mode on one class}
+
+\noindent For each $k$ in (5) and each $|m|\le m_k:=F-k-1$, we claim
+\[
+             \sum_{t=0}^{N-1}\pph_t(k;s)\zeta^{mt}
+                  =\lambda^m\sum_{t=0}^{N-1}\pph'_t(k;s)\zeta^{mt}.   \tag{6}
+\]
+Indeed choose the negative offsets in (3) congruent to $j_0-j$ modulo $h$. At least $F-k\ge4$ choices are available. Starting at the least offset $r$, use $r+lh$, $0\le l<F-k$. Subtract $c_{j_0}$ from each label. If the start $i$ lies outside class $j$, the resulting values are constant in $l$.
+
+For $i=j+th$ the centered labels have the form
+\[
+             a\zeta^l z+\ov a\zeta^{-l}z^{-1},
+           \qquad z=\zeta^t\text{ or }\lambda\zeta^t ,
+\]
+with a common $a\ne0$. Indeed $j+r=j_0+bh$ for a fixed integer $b$, so $a=v_{j_0}\zeta^b$. Thus (6) asks for equality of the two sums tested against the same power $z^m$ on their respective grids.
+
+\head{Reading the constant.} Subtract the product at offsets indexed by $1,2$ from the product at $0,3$. This vanishes outside class $j$. On the class, powers $z^{\pm2}$ cancel and a nonzero constant remains, since
+\[
+                    \zeta^3+\zeta^{-3}\ne\zeta+\zeta^{-1}
+\]
+for $N\ge7$. This proves (6) for $m=0$.
+
+\head{The two signs.} Proceed by induction through $1\le m\le m_k$. Take $m+1$ consecutive indices starting at zero, and omit in turn $l=0,1,2$. For $m=1$ use the three individual indices $l=0,1,2$ instead. All powers strictly between $-m$ and $m$ cancel in the comparison by induction. The two extreme coefficients as functions of $l$ are nonzero multiples of $\zeta^l,\zeta^{-l}$ in some order. In the omission construction this follows by subtracting $l$ from the sum of all $m+1$ indices. The contribution outside class $j$ is constant in $l$. The three columns $1,\zeta^l,\zeta^{-l}$ are independent by Vandermonde, proving both signs of (6).
+
+
+\parttitle{grids}{4. A common polynomial on two grids}
+
+\noindent Write $\mathcal Z=\{\zeta^t\}_{0\le t<N}$ and $\mathcal Z'=\lambda\mathcal Z$. These are disjoint since $\lambda^N\ne1$. For every $k$ in (5) there is a Laurent polynomial $P_k$ in $z$, with coefficients that are analytic germs in $s$, such that
+\[
+     P_k(\zeta^t)=\pph_t(k;s),\qquad
+     P_k(\lambda\zeta^t)=\pph'_t(k;s),\qquad
+     \operatorname{rad} P_k\le R_k=d+k .                            \tag{7}
+\]
+The radius is the largest absolute exponent with a nonzero coefficient. This common representation works even when neither grid alone would suffice for interpolation at that radius.
+
+To prove it, the $2m_k+1$ comparisons in (6) are independent linear equations on $2N$ values, by Vandermonde on the union of the grids, with a sign for the second grid. Every polynomial of radius at most $R_k=N-m_k-1$ satisfies them. Indeed each resulting exponent has modulus less than $N$, and both grids give the same sum for every such monomial. Evaluation is injective since clearing negative powers leaves degree at most $2R_k<2N$. Finally
+\[
+                   2R_k+1=2N-(2m_k+1).
+\]
+This proves the claim by dimension. The linear operations use constant complex matrices, so the coefficients are germs as stated.
+
+\head{What the radius controls.} Each evaluation of $P_k$ is one at $s=0$. But $P_1$ is nonconstant in $z$ by page 3 and uniqueness of continuation. We shall prove
+\[
+                P_k(z)=\prod_{a=0}^{k-1}P_1(\zeta^a z)
+                             \qquad(1\le k\le K_0).                 \tag{8}
+\]
+In particular if $M=\operatorname{rad} P_1$, then
+\[
+                          1\le M\le 1+\lfloor d/K_0\rfloor .          \tag{9}
+\]
+Indeed the extreme coefficient at exponent $M$ or $-M$ gives a nonzero product at $K_0$ times that exponent in the integral domain of analytic germs. Apply (7) at $K_0$.
+
+
+\parttitle{overlap}{5. Factoring through a shared interval}
+
+\noindent For $k\ge2$, consider four intervals on the record. In units of $h$ turns and relative to the starting position $i=j+th$, their endpoints are
+\[
+                       [0,k],\ [1,k-1],\ [0,k-1],\ [1,k].
+\]
+If \emph{any} residue in the common interval from $i+h$ through $i+(k-1)h$ is marked, then
+\[
+       \pph_t(k)\pph_{t+1}(k-2)
+                  =\pph_t(k-1)\pph_{t+1}(k-1).                      \tag{10}
+\]
+Here we suppress $s$. Split all four transforms at that single landing, which need not be in class $j$. Each left piece and each right piece appears once on both sides. This also handles $k=2$, with a common interval of length zero. No lower bound on the number of marks in either one of the classes is required.
+
+\head{Exceptional starts.} For $k=2$ the two models together have at most $2B$ failures of the sufficient condition by choice of $j$. For $3\le k\le N$, each model separately has at most
+\[
+                           \max(0,B-k+2)                            \tag{11}
+\]
+failures. Indeed if $b\ge1$ starts fail, the corresponding $b$ intervals of $(k-2)h+1$ unmarked positions have initial positions spaced by multiples of $h$. Cut at any marked residue of the whole circle, which exists since $p>L>q/2$. Their union contains at least $(k-2)h+1+(b-1)h$ positions, by adding the intervals in increasing order. Thus $b+k-2\le\lceil Q/h\rceil$ as claimed.
+
+\head{Induction.} Suppose (8) holds for shorter lengths, with the empty product one. At every position satisfying the condition for (10), cancel the nonzero shorter transform to get
+\[
+             P_k(z)=P_1(z)P_{k-1}(\zeta z)
+               \qquad\text{on the corresponding grid point }z .
+\]
+The difference has radius at most $2d+k$. The number of points where it vanishes exceeds twice this radius, as we check next.
+
+
+\parttitle{orders}{6. A common negative order}
+
+\noindent For $2\le k\le B+2$ there are at least $2(N-B+k-2)>2(2d+k)$ zeros by $S\ge2d+5$. For $B+2<k\le K_0$ all $2N$ points are zeros, and $2d+k\le2d+B+4<N$. Thus interpolation proves (8), and hence (9).
+
+Moreover for $K_0<k\le N$, (10) always holds since $K_0\ge B+2$. Induction now gives the product formula directly at each position, without polynomial interpolation or additional observations. In particular any arc between marked positions of class $j$ has its true total-time transform given by multiplying the successive single-block values from (7). This includes a full cycle from any such mark.
+
+\head{One quadratic field.} Put $T$ equal to the full-cycle transform from any marked landing in a model. By pp.\ 3--4 of \emph{A uniform bound with two turns omitted}, all arcs between marked landings have transforms in $\R(s,T)$, a quadratic field. Each arc transform $H$ has rational norm $H\widehat H$ of local order at least $-2$ at every base point, with $T\widehat T=e^{pA}$. The order bound includes infinity.
+
+The entries of $K$ also lie in this field. Indeed, as in that calculation, write $Q_s(w)$ for $sI$ minus the tilted generator that weights each channel by $w$ to its count in the jump term. We have
+\[
+          \det Q_s(w)=b(s)(1-w^p T)(1-e^{-pA}w^{-p}T).
+\]
+Here $b(s)$ is in the field by comparing coefficients at $w^p$. For real $s>0$ and $|w|=1$, $T<1$. Geometric expansion in these two factors gives every Laurent coefficient of $Q_s(w)^{-1}$ on that circle in the field. In fact, for the reciprocal of their product, the contributions to a given exponent sum geometrically with ratio $e^{-pA}T^2$. The adjugate is a finite Laurent polynomial.
+
+Calling the matrix coefficients $G_a$ at $w^a$, we have $G_1=K G_0$. They are the discounted occupation matrices at level $a$, so one may stop on first reaching level one. Also $sG_0\to I$ as $s\to+\infty$. This proves the assertion.
+
+
+\parttitle{negative}{7. Counting exceptional steps}
+
+\noindent The common one-turn transform lies in both quadratic fields and is nonrational by (2) and the change on continuation. Thus they are the same field. On its compact complex curve use all $2N$ values of $P_1$ from (7), counting occurrences.
+
+At each point $w$ take the minimum $a_w$ of their orders. Some base point $s_0$ has
+\[
+                            \sum_{w\mid s_0}a_w<0 .                  \tag{12}
+\]
+Otherwise the sum over the whole curve would be nonnegative. Each individual nonzero function has total order zero. Hence they would all attain every minimum, making their ratios constant, and all values identical by normalization at zero. This contradicts the variation on page 3.
+
+Above $s_0$ there are at most two points. At each one, at most $2M$ grid values fail to attain its minimum. Indeed each coefficient of $P_1$ is a complex linear combination of the grid values by interpolation. Its order there is therefore at least the minimum. Extract the coefficient at that order in a local parameter. This gives a nonzero Laurent polynomial of radius at most $M$ since at least one evaluation attains the minimum. The root bound proves the claim.
+
+Call a step of $h$ turns exceptional if its transform $\pph_t(1)$ or the corresponding primed one misses a minimum over $s_0$. There are at most $4M$ exceptional steps across both circles. On every other step the norm has negative order by (12). Here the local order of a norm on the base is the sum of orders on the fiber. At a branch point the parameter is squared, cancelling the factor of two from multiplication by the conjugate.
+
+\head{Marked endpoints.} Along a run of ordinary steps, two marks cannot be separated by three or more steps within that run. The arc would have norm of order at most $-3$ by the product formula on page 7, in conflict with the arc bound. If a circle contains a mark, at least one step must be exceptional, since otherwise the full cycle from that mark has norm of negative order. Removing the exceptional edges splits that circle into as many paths as removed edges, including isolated vertices. Each path contains at most three marks. A circle without marks contributes none.
+
+
+\parttitle{markcount}{8. The number of marks gives a contradiction}
+
+\noindent There are at least $2S$ marks on the two circles together in class $j$. Thus page 8 gives
+\[
+                       S\le 6M\le 6+6\lfloor d/K_0\rfloor .          \tag{13}
+\]
+If $d\le3$, then $K_0\ge d+1$ by (5), and $S\ge2d+5>6$ contradicts (13). For $d\ge4$ use $K_0\ge4$ to get
+\[
+                   2d+5\le S\le6+3d/2,
+\]
+also impossible. This proves Theorem 3 including the reduced list of probes. \hfill$\square$
+
+\head{Why two grids?} The radius restriction in (7) used both grids at once. For example, at $N=100$ the comparisons for modes $-36$ through $36$ give a single polynomial of radius $63$ for the two lists together. A single grid of length $100$ would not determine the coefficients at that radius. Equation (10) turns enough of the grid values into roots of an actual polynomial difference. It is unnecessary to infer independence of successive turns at a mixed residue.
+
+\head{For Theorem 2.} We return to the general comparison without assuming (4). Assume the joint laws agree for $q/2<L<p$ but the affinities differ. Each label list then has least period $p$. Indeed any proper period is at most $p/2\le L-1$, and the correlation argument on pages 3--4 of \emph{When half the landing bound plus one turn determines the affinity} applies with $m=L-1$, since $q\le2m+1$.
+
+Use $G=\ZZ/p\ZZ$ and $\omega=\exp(2\pi\ii/p)$. The circular correlations of the labels agree at all nonzero lags by reflection, since all lags up to $L-1$ are observed. The means agree, so summing over lags gives agreement at lag zero as well. Write
+\[
+                c_a=\ave_i x_i\omega^{-ai},\qquad
+          E=\{a:c_a\ne0\},\qquad \eta_a=c'_a/c_a\quad(a\in E).
+\]
+By Fourier inversion $|c_a|=|c'_a|$ for all $a$. Thus the $\eta_a$ are phases.
+
+
+
+\parttitle{frequency}{9. A disagreement and a cycle}
+
+\noindent The Fourier support $E$ contains zero, is symmetric and generates $G$ by least period. Also $\eta_0=1$ and $\eta_{-a}=\eta_a^{-1}$. A \emph{disagreement} is a list of members of $E$, allowing repetition, with sum zero and product of their phases different from one. Such a list exists. Otherwise taking phase products along representations of elements of $G$ gives a well-defined character. Multiplication of the coefficients by this character would rotate the labels, contradicting (2).
+
+Choose a shortest disagreement of length $n$, necessarily at least three. If (1) fails, then $n>8$ and
+\[
+          L\ge q/2+\frac{16p}{n-8},\qquad n\ge41                     \tag{14}
+\]
+since $L<p\le q$. Assume (14) for the rest of this comparison. Write $s_0,\ldots,s_{n-1}$ for the successive partial sums before the last step, starting at zero. Use the graph on $G$ with steps $E$ and let $D(g)$ be the distance from zero to $g$. We have
+\[
+            D(s_i-s_j)=\min(|i-j|,n-|i-j|) .                          \tag{15}
+\]
+Indeed a shorter path would split the disagreement into two shorter zero sums. The phases on the shortcut cancel, so at least one would still be a disagreement. In particular the partial sums are distinct.
+
+\head{The support size.} Put $r=|E|$. We claim the stronger estimate
+\[
+               r>\frac{2L}{n+2},\qquad \frac{nr}{p}>1+\frac{30}n .    \tag{16}
+\]
+The second inequality follows from the first and (14) by
+\[
+        \frac{n(n+24)}{(n-8)(n+2)}>1+\frac{30}n .
+\]
+For the first we may assume $r\le L$. The idea is to find two independent words supported on at most $n$ positions \emph{in the observed window only}. Their values on the remaining $p-L$ positions can be arbitrary. This will cost two occupied positions in every full interval of $r$ slots inside the window.
+
+
+\parttitle{rank}{10. A rank calculation in the observed window}
+
+\noindent Let $W=\{0,\ldots,L-1\}$, and put
+\[
+         H(j_1,\ldots,j_n)=\ave_i
+              \left(\prod_b x_{i+j_b}-\prod_b x'_{i+j_b}\right).
+\]
+Its nonzero Fourier coefficients are exactly at shortest disagreements. At frequencies $a_b$ of sum zero the coefficient is $(1-\prod_b\eta_{a_b})\prod_b c_{a_b}$ on $E^n$. No disagreement of this length contains two opposite frequencies, since they could be deleted.
+
+In each index the tensor lies in the space of words with frequencies in $E$. Restriction to $W$ is injective on this space by Vandermonde on any $r$ consecutive slots. Consequently the tensor stays nonzero after restriction in every index. Also any two-index slice with the other arguments fixed retains its rank on restriction to $W\times W$, by using a left inverse on each factor.
+
+\head{Two independent rows.} Choose a nonzero entry on $W^n$ with the greatest possible number of distinct positions. Some position $i$ repeats, since the tensor vanishes on distinct positions in $W$ by the observations. Leave two copies of $i$ free and fix the other arguments, with set of positions $R$. The resulting symmetric real matrix on the full circle has zero trace by the absence of opposite frequencies. It is nonzero, so it has rank at least two, also on $W$.
+
+If $i\in R$, the restricted matrix is supported on $R\times R$ by maximality. Otherwise it has no off-diagonal entry with both indices outside $R$. Its entry at $(i,i)$ is nonzero. If any further row at $j\notin R\cup\{i\}$ is nonzero, that row and row $i$ are independent by inspection at column $i$. They are supported on $R\cup\{i,j\}$. If no such row exists, use the rank on $R\cup\{i\}$.
+
+Thus two independent rows together occupy at most $n$ positions on $W$. This adapts the slice calculation on page 9 of \emph{A third-order obstruction for mixed landings} to a window. Since they stay independent on any $r$ consecutive slots, we have $2\lfloor L/r\rfloor\le n$. This proves (16).
+
+
+\parttitle{smooth}{11. Averaging the distance along the cycle}
+
+\noindent Put $\xi=\exp(2\pi\ii/n)$. On the circle of $n$ vertices take the complex weights $\xi^j/n$. Smooth them in $G$ by one step of the graph, putting
+\[
+          \nu(x)=\frac1{nr}\sum_{j=0}^{n-1}\sum_{a\in E}
+                          \xi^j\one_{\{x=s_j+a\}} .
+\]
+The total mass is zero. At any $x$ at most three terms contribute, since by (15) the corresponding vertices have pairwise circular distance at most two and $n>5$. Consequently
+\[
+                         \sum_x|\nu(x)|^2\le\frac3{nr} .              \tag{17}
+\]
+
+\head{The first Fourier mode of distance.} Consider the real number
+\[
+                  V=\sum_{x,y}\nu(x)\ov{\nu(y)}D(x-y).
+\]
+Before smoothing, namely with just $\xi^j/n$ at $s_j$, it is
+\[
+          V_0=\frac1n\sum_{j=0}^{n-1}\xi^j\min(j,n-j)
+          =\begin{cases}
+             -1/(n\sin^2(\pi/n)),& n\text{ even},\\
+             -1/(4n\sin^2(\pi/(2n))),& n\text{ odd}.
+            \end{cases}
+\]
+For the equality apply the second difference to the distance on that cycle. It has value $2$ at zero, $-2$ at the opposite vertex for even $n$, and $-1$ at each of the two farthest vertices for odd $n$. All other values are zero, and the Fourier multiplier is $-4\sin^2(\pi/n)$.
+
+Moving both ends by one step each changes distance by at most two. Take real parts and use Cauchy--Schwarz to obtain
+\[
+         |V-V_0|\le\frac2n\sum_{j=0}^{n-1}|\Re \xi^j|
+                     \le\sqrt2 .
+\]
+Indeed the mean square of these real parts is $1/2$. Since $|V_0|\ge n/\pi^2$, we have $|V|>(n-15)/10$. This estimate uses the whole shortest cycle and does not require a choice of scales in the group.
+
+
+\parttitle{large}{12. A large coefficient of distance}
+
+\noindent Normalize the Fourier coefficients of $D$ by averages and those of $\nu$ by sums. Then
+\[
+           V=\sum_{\chi}\widehat D(\chi)
+                     \left|\sum_x\nu(x)\chi(x)\right|^2 ,
+\]
+where $\chi$ ranges over the characters of $G$. By (17) and Parseval the weights in this sum add to at most $3p/(nr)$, and the trivial weight vanishes. Thus some nontrivial character satisfies
+\[
+     |\widehat D(\chi)|>\frac{(n-15)nr}{30p}
+             >\frac{(n-15)(n+30)}{30n}>\frac32                     \tag{18}
+\]
+by (16) and $n\ge41$.
+
+For every $a\in E$, translation by $a$ changes $D$ by at most one pointwise. Thus $|1-\chi(a)|\,|\widehat D(\chi)|\le1$. This excludes order two since $E$ generates $G$. The characters $\chi,\ov\chi$ are different, so Parseval applied to this change gives
+\[
+                   2|1-\chi(a)|^2|\widehat D(\chi)|^2\le1 .
+\]
+Write $\chi(a)=\exp(2\pi\ii u_a)$, $|u_a|\le1/2$. We have $|1-\chi(a)|<1/2$, hence $|u_a|<1/6$. By concavity on $[0,\pi/6]$, $6|u_a|\le2|\sin(\pi u_a)|=|1-\chi(a)|$. It follows that
+\[
+                         |u_a|<\frac{4n}{(n-15)(n+30)} .              \tag{19}
+\]
+
+\head{Heights.} Let $N_0$ be the order of $\chi$. Divide the integers $N_0u_a$ by their common positive gcd to obtain $b(a)$, and put $u=\max_{a\in E}|b(a)|$. The divisor is prime to $N_0$ by generation, so $b(a)$ modulo $N_0$ is given by a homomorphism on $G$. Also $b(-a)=-b(a)$ and $u\ge1$. We use the lift of \emph{A uniform fraction of a stationary record}, pages 11--13, spelling out the estimates since the available window may now be much shorter.
+
+
+\parttitle{quotient}{13. A small quotient of the lift}
+
+\noindent Form the subgroup $\PG=\langle(a,b(a)):a\in E\rangle$ of $G\times\ZZ$. Both projections are onto. Put
+\[
+                J=\{a:(a,0)\in\PG\},\qquad h=|J|,\qquad N=p/h.
+\]
+Height determines the first coordinate modulo $J$, giving a surjection $\ZZ\to G/J$. Thus $(0,l)$ belongs to the lift exactly when $N\mid l$. Indeed a first coordinate in $J$ can be cancelled at height zero. We have $N_0\mid N$ by the homomorphism on page 13. Therefore
+\[
+                       \frac uN<\frac{4n}{(n-15)(n+30)}.             \tag{20}
+\]
+
+Take $e\in E$ with $b(e)=u$. The group $\FF=\PG/\langle(e,u)\rangle$ has $uh$ elements. Each has a unique lift with height between $0$ and $u-1$, and at each such height the first coordinates form one coset of $J$. Let $T$ be the projected set of steps. It is symmetric, contains zero and has size at least $r/3$, since the original heights in a fiber differ by multiples of $u$ and lie in $[-u,u]$.
+
+For its diameter $t$, use the finite abelian growth bound (8) of \emph{A uniform fraction of a stationary record}. Namely if $t>2$ then $t\le3|\FF|/(2|T|)$. Hence for $t>2$, by (16) and (20),
+\[
+                t\le\frac{9uh}{2r}<
+                  \frac{9un^2}{2N(n+30)}
+                     <\frac{18n^3}{(n-15)(n+30)^2}.                 \tag{21}
+\]
+Thus $4t+2<n$, also immediate if $t\le2$. To check the strict inequality put $x=n-41\ge0$. Then
+\begin{align*}
+   &(n-2)(n-15)(n+30)^2-72n^3\\
+   &\hspace{10mm}= x^4+135x^3+6429x^2+108557x+149262>0.
+\end{align*}
+The diameter comparison now costs less than the shortest disagreement.
+
+
+\parttitle{character}{14. The lifted phases and the width}
+
+\noindent Choose $\mu^u=\eta_e$ and attach the normalized phases $\eta_a\mu^{-b(a)}$ to the steps. A list of at most $2t+1$ steps summing to zero in $\FF$ lifts to $l(e,u)$ with $|l|$ at most the length, by heights. Correct that sum by adding $|l|$ copies of the appropriate sign of $(e,u)$. The new length is at most $4t+2<n$, so the original phase product on this enlarged list is one. Its height is zero. Hence its normalized product is also one, and every added step has normalized phase one.
+
+Use a path of length at most $t$ to each vertex from zero. Comparing two such paths or appending a step and comparing with the chosen path to the new vertex uses at most $2t+1$ steps. Thus the normalized phases define a character on $\FF$, including when several steps have the same image. Pull back and multiply by $\mu$ to the height power. This gives a character $\theta$ on $\PG$ extending the prescribed phases.
+
+We have $\theta(0,N)\ne1$ since otherwise it descends to $G$. Reach the image of $(0,N)$ in $\FF$ by at most $t$ steps, then adjust the height by at most $N/u+t$ more steps as above. This list gives a disagreement, so
+\[
+                              n\le N/u+2t .                           \tag{22}
+\]
+As $t<n/4$, (22) gives $N/u>n/2$. Hence (21) gives $t<9$, also true if $t\le2$. Now $N/u\ge n-16$, so $t\le4$ by (21), since $(n-16)(n+30)>n^2$ for $n\ge41$. Therefore
+\[
+                       N/u\ge n-8,\qquad L\ge q/2+16h                \tag{23}
+\]
+by (14).
+
+\head{The window restricts $u$.} In a class of positions modulo $h$, a word supported in frequency on $E$ is a Laurent polynomial of radius at most $u$ on the $N$ consecutive powers of a primitive $N$th root. This follows because each $a\in E$ is $b(a)$ times a fixed generator modulo $J$. A nonzero word is nonzero on some class. The root bound gives at least $\lfloor L/h\rfloor-2u$ nonzero positions there within the observed window.
+
+
+\parttitle{one}{15. Only one class can vary}
+
+\noindent If $u\ge2$, (14) and (23) give
+\[
+              L/h\ge N/2+16N/(n-8)\ge u(n/2+12).
+\]
+Then $\lfloor L/h\rfloor-2u\ge n$. The window would still separate words with frequencies in $E$ after deleting any $n-1$ positions. Thus each specified mode can be read by a linear combination of the remaining labels, obtaining the value $\omega^{ai}$ in the first model and $\eta_a\omega^{ai}$ in the second. Indeed the evaluations span the full dual, and we divide by $c_a$. Read the $n$ steps of a shortest disagreement, expanding one factor at a time, on each term avoiding its already used positions. The two cyclic averages differ, contradicting the observations. Thus $u=1$.
+
+\head{Form of the lists.} Extend the restriction of $\theta$ at height zero to a character of $G$, possible since $G$ is cyclic. Remove it by rotating the second list. The remaining character on $\PG$ depends only on height. Thus (4) holds with possibly several varying classes, with $\lambda^N=\theta(0,N)\ne1$. Write $V_{j+th}=v_j\zeta^t$. Some $v_j$ is nonzero since height one occurs.
+
+\head{An indicator of the initial class.} Each member of $J$ is a sum of at most eight steps of total height zero. Indeed reach its image in $\FF$ in at most four steps and correct height by at most four copies of $\pm e$. Thus its exponential on the initial position $i$ can be read as a product of at most eight frequency readings with unchanged joint phase. Their linear combinations read the indicator $i\equiv0\bmod h$.
+
+For any offset $r$, the constant and the two signed pieces of $x_{i+r}$ can be read using any three slots at offsets $r+lh$ with different $l$ modulo $N$, by Vandermonde. The signed pieces are $V_{i+r},\ov{V_{i+r}}$ and acquire factors $\lambda,\ov\lambda$ in the other list. Any single frequency can similarly be read. Take the piece of the prescribed height for offsets $0\le r<h$, multiply by $\omega^{-ar}$, sum and divide by $h c_a$. This projects onto the desired frequency since frequencies of that height differ by members of $J$.
+
+
+\parttitle{finish}{16. The common-period bound}
+
+\noindent Suppose $v_j,v_l$ are nonzero for distinct $j,l$ between $0$ and $h-1$. Compare the average
+\[
+       \ave_i\one_{\{h\mid i\}} V_{i+j}^{\lfloor N/2\rfloor}
+                                  V_{i+l}^{\lceil N/2\rceil}.
+\]
+This is nonzero and gains a factor $\lambda^N\ne1$ in the second model. Yet it uses only the observed window. Indeed in each term of the indicator on page 16 one needs at most eight single-frequency readings. For each fixed offset class at most $\lceil N/2\rceil$ more readings are required. At every expansion step there are still at least three unused positions in every needed class, by (23) and $\lfloor L/h\rfloor\ge\lfloor N/2\rfloor+16$. Selecting a slot separately on each term of the expansion gives only products at distinct positions.
+
+Consequently just one class varies. Theorem 3 applies by (23), contradicting equality of the laws. This proves Theorem 2. \hfill$\square$
+
+\head{Proof of Theorem 1.} Let $q\ge44D$ and $L=q-D$. Suppose both models have period $p$. For $p\le L$ use the full product in (2). Otherwise put $\delta=p-L$. We have $\delta/p\le D/q\le1/44$, with equality possible. A set of fewer than 44 positions must miss $\delta$ consecutive slots, since otherwise the occupied positions and following gaps would have total size at most $43\delta<p$. Thus every product at up to 43 distinct positions can be compared.
+
+If the affinities differ, (1) gives
+\[
+                      n<8+32\cdot44/42<42.
+\]
+For $n=3$ use \emph{The active class of a repeated-slot discrepancy} and Theorem A of \emph{A generating graph of repeated-slot discrepancies} as on page 7 of \emph{A uniform fraction of a stationary record}. They require at most five distinct positions. For $4\le n\le41$, pages 5--15 of \emph{A third-order obstruction for mixed landings} compare full products using at most $n+2\le43$ distinct positions. This contradicts (2) in either case. \hfill$\square$
+
+
+\parttitle{scope}{17. Scope and checks}
+
+\head{Two examples of the length bounds.} If $q=4{,}400$, Theorem 1 uses 4,300 turns when the periods agree, with no restriction on the multiplicities of the landings. The earlier sufficient window $q-\lfloor q/512\rfloor$ from \emph{A uniform fraction of a stationary record} uses 4,392 turns but also handles unequal periods.
+
+For a single harmonic on the entire circle take $p=100$ and $q=106$. Then $L=56$ suffices for distinguishing the two grids by Theorem 3. Here $Q=6$, $d=44$, $K_0=10$. At $k=10$ the comparisons reach modes $-45$ through $45$, giving radius $54$ by (7). The product rule reduces the radius for a single step to at most five by (9). There are at least 188 marked positions across the two circles, while the last argument of page 8 permits at most 60. This calculation illustrates the contradiction and does not assert that the hypothetical pair is physically realizable.
+
+\head{What is measured.} Theorems 1 and 2 are statements about the stationary joint laws. Theorem 3 needs only the common one-turn law and the tests on pages 2--3. Each uses an ordinary total-time transform at the end of the window. Earlier positions enter only via the two branches at zero. No conditioning on a known initial class is requested from the observer. The algebraic conclusions concern exact population data. Analytic continuation may be unstable for statistical estimates.
+
+\head{Proof dependencies.} Theorems 2 and 3 use the continuation and short-period test cited on pages 2 and 9, the arc bound cited on page 7 and the group diameter estimate cited on page 14. The last step of Theorem 1 also uses the bounded-length scalar arguments listed on page 17. No assumption of linear independence of the physical passage transforms enters the comparison.
+
+\head{Checks.} The companion \texttt{check\_two\_grids.py} tests finite instances of the two-grid interpolation, the shared-interval identity, the counts of exceptional positions and the geometry of shortest cycles. The file \texttt{TwoGrids.lean} verifies the two-grid interpolation over a field, the induction giving the product identity and degree constraint, and selected length estimates. The full probabilistic, spectral and Fourier arguments are on paper.
+\review
+\end{document}

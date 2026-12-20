@@ -1,0 +1,299 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Stationary identification by residue blocks},
+pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Stationary identification by residue blocks\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.055}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\hatF}{\widehat F}
+\newcommand{\hatX}{\widehat X}
+\newcommand{\hatY}{\widehat Y}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathop{\rm diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\T}{\mathcal T}
+\pdfbookmark[0]{Stationary identification by residue blocks}{title}
+\noindent{\color{navy}\LARGE\bfseries Stationary identification by residue blocks\par}
+\vspace{5pt}
+\noindent{\small\color{teal}\bfseries Six turns at large periods and a sharp threshold at smaller periods\par}
+\medskip
+
+\noindent Consider a finite irreducible jump process. Each channel has a count in $\{-1,0,1\}$ and a reverse channel with the opposite count. The log rate ratio on every closed walk equals the net count times the same affinity $A>0$. Some closed walk has positive count. Let $p$ be the gcd of all closed-walk counts. A turn ends when the count first advances by one above the record. Start with the invariant law of the phases at records and continue from the actual landing after each turn.
+
+Let $q$ bound the number of different targets of positive channels, called landings. Compare exact joint population laws of consecutive durations. The competitor has the same landing bound but may have a different graph, total size and period.
+
+\head{Theorem.} Suppose the two families on page 2 are each linearly independent in the first model. No such condition is imposed on the competitor. Put
+\[
+ k=\lfloor q/p\rfloor,\qquad h=\lfloor q/(2p)\rfloor.
+\]
+Then the affinity is identified by a stationary window of length
+\[
+        \boxed{\displaystyle \max\{hp+1,\ 4k+2\}.}                     \tag{1}
+\]
+In particular \textbf{six turns suffice if $p>q/2$}, for any number of landings. Five suffice if no integer $r\le q$ has $p<r<2p$ and $r=2p-\gcd(p,r)$, provided $q<2p$.
+
+\head{Sharp regime.} For $p\ge13$ and $q\ge2p$ the answer under this one-sided hypothesis is exactly $hp+1$. The construction in \emph{Hiding the affinity at multiples of a period} has independent families in the first model and agrees for $hp$ turns with a model of period $2hp$. Thus the first possible period doubling changes the scale of the answer.
+
+\head{Genericity.} For any fixed embedded jump chain, with holding means off the recurrent landings fixed, the hypothesis holds outside a proper polynomial zero set in the remaining means. The sharpness claim concerns all models meeting the independence condition. It makes no lower-bound assertion about almost every choice of rates on a particular graph.
+
+\parttitle{blocks}{1. Two turns that restore the conditional row}
+
+\noindent We use the continuation in \emph{The period of a current}, pp.\ 2--5. Denote the first-passage transform matrix by $K(s)$, with starting phase in the row and landing in the column. Restrict it to the recurrent landing class of $P=K(0)$, which is unique. A phase has a well-defined path count modulo $p$ from a fixed origin. Each record advances this residue by one. The stationary probability row $\pi$ gives each residue mass $1/p$. Write $\pi_i$ for its conditional row in residue $i$. Thus $\pi_iP=\pi_{i+1}$ and $p\le q$.
+
+Continue around the first negative spectral edge and back to zero. Write $\widehat P$ for the result and $\Delta=\widehat P-P$. The cited calculation gives positive columns $t_i$ such that
+\[
+   \Delta_{i,i+1}=t_i\pi_{i+1},\quad
+   \pi_i\widehat P=d_i\pi_{i+1},\quad d_i=1+\pi_i t_i,\quad
+   \prod_i d_i=e^{pA}.                                                \tag{2}
+\]
+Blocks other than $i,i+1$ vanish. The observed transform is $\pi K(s_1)\cdots K(s_L)\one$. Continuing separate arguments and taking linear combinations lets us use $P,\widehat P$ or $\Delta$ at any position.
+
+\head{The families.} Define
+\[
+        a_i(s)=\pi_i K(s)t_{i+1},\qquad f_i(s)=\pi_i K(s)\one,
+        \qquad Z_i=(1,a_i).
+\]
+The block notation uses only the destination residue in each column. Our hypothesis is independence of the $p$ vectors $Z_i$ and, separately, independence of the $p$ germs $f_i$. Independence of the $a_i$ suffices for the former. We have $a_i(0)=d_{i+1}-1$.
+
+\head{The extra coordinate.} Two successive positions allow either of the operations
+\[
+        \pi_i P^2=\pi_{i+2},\qquad
+        \pi_i K(s)\Delta=a_i(s)\pi_{i+2}.                              \tag{3}
+\]
+Thus the two-turn block supplies the vector $Z_i$ while restoring precisely the conditional row two residues later. This works in \emph{both} models, including residues with several possible landings. The constant coordinate is what preserves the uniform weights in the argument.
+
+\parttitle{tensor}{2. What the stationary window measures}
+
+\noindent Regard the one-variable analytic germs used in the comparison as elements of their finite-dimensional real span. Evaluations near zero span its dual, since no nonzero germ vanishes at all these points. Consequently equal joint transforms give equal tensors. We adjoin one scalar coordinate for the first choice in (3).
+
+\head{Two tensor families.} Iterating (3), for $m\ge2$ the data through $2m$ turns give
+\[
+ T_m=\frac1p\sum_{i=0}^{p-1} Z_i\otimes Z_{i+2}\otimes\cdots
+                                   \otimes Z_{i+2m-2}.
+\]
+For $2m-1$ turns we have instead
+\[
+ U_m=\frac1p\sum_{i=0}^{p-1} Z_i\otimes Z_{i+2}\otimes\cdots
+                          \otimes Z_{i+2m-4}\otimes f_{i+2m-2}.        \tag{4}
+\]
+In either family, one additional turn at the beginning allows each summand to be multiplied by $d_{i-1}$. Use $\widehat P$ there and (2). Every factor in the unweighted tensors has a fixed linear functional taking value one, the constant coordinate for $Z$ or evaluation at zero for $f$. We use primes for the competing model and $r$ for its period.
+
+\head{Periods at most $p$.} The matrix $U_2$ has rank $p$ as a two-factor tensor. Hence the competing period satisfies $r\ge p$. If $r=p$, the original and the weighted version of $U_2$ give the product of the $d_i$ in four turns. Indeed choose $p$ functionals in each mode so that the first resulting square matrix is invertible. In either representation the matrices factor as
+\[
+                  BC^\tr/p,\qquad B\diag(d_{i-1})C^\tr/p
+\]
+with both evaluation matrices invertible, using the primed labels in the second model. The determinant ratio is $e^{pA}$ by (2).
+
+\head{Another use of (2).} For any two positions at distance $j>0$, using $\widehat P$ just at those positions gives the correlation $p^{-1}\sum_i d_i d_{i+j}$. We will also use products of labels or their differences at more positions. These are exact identities for the population law, with no assumption on numerical continuation from sampling data.
+
+\parttitle{split}{3. The dimension of a connected family}
+
+\noindent A finite list of nonzero vectors is connected if there is no partition into two nonempty sublists whose spans intersect only at zero. By successive splitting one obtains connected parts whose spans form a direct sum. Repeated vectors are permitted.
+
+\head{A splitting theorem.} If a connected list of nonzero product tensors has factor spans of dimensions $d_1,\ldots,d_m$, its span has dimension at least
+\[
+                          1+\sum_{j=1}^m(d_j-1).                       \tag{5}
+\]
+This is Theorem 4 of B.~Lovitz and F.~Petrov,
+\href{https://arxiv.org/abs/2103.15633}{\emph{A generalization of Kruskal's theorem on tensor decomposition}}. Here is a proof for use below.
+
+\head{Two factors.} Choose a basis from the list of $x\otimes y$. Start with one basis element and let $U,V$ be the spans of the left and right factors of the basis elements included so far. If some basis elements remain, a list element has coordinates supported on both the included and the remaining basis elements. Otherwise the two spans would split the list.
+
+Take one such element $w$. Include the $l$ new basis elements used in its expansion. Subtracting their terms from $w$ gives a nonzero member of $U\otimes V$. Call $B$ the span of the right factors of these $l$ elements and $w$. Then $B\cap V$ has dimension at least one, as seen by applying a linear functional in the first factor to this nonzero difference.
+
+Project the first factors modulo $U$. We get a zero sum of $l+1$ products with nonzero coefficients, including the projected term of $w$. If the increase in the left dimension is $a$, their left factors have rank at least $a$. Their right factors have rank $\dim B$. The two ranks sum to at most $l+1$, since the product of one column matrix, the invertible diagonal of coefficients and the transpose of the other column matrix is zero. The right dimension increases by at most $\dim B-1$. Thus the total increase is at most $l$.
+
+At the end the basis factors span every factor in the list, by contraction in the other mode. Starting with dimension sum two proves (5) for two factors. Grouping the last $m-1$ factors into one proves (5) by induction. The grouped list in that mode is itself connected, since a direct splitting there would split the original list.
+
+\parttitle{arithmetic}{4. The arithmetic of one part}
+
+\noindent Assume the data agree and $r>p$. Use $T_m$ or $U_m$, with $m\ge3$. Combine the unweighted summands from the two models into one list, placing coefficients $1/p$ on the first model and $-1/r$ on the second. Split this list as on page 4. The relation sums to zero separately on each connected part.
+
+\head{Uniform masses.} Suppose a part contains $a$ summands of the first model and $b$ of the competitor. Applying the constant functionals of page 3 to every mode gives
+\[
+                     a/p=b/r.                                      \tag{6}
+\]
+Both counts are positive. In every mode of this part, the $a$ factors of the first model are independent since shifting every residue by the same amount preserves distinctness. The relation is nontrivial. Thus by (5),
+\[
+                  a+b\ge 2+\sum_{j=1}^m(d_j-1)\ge2+m(a-1).            \tag{7}
+\]
+
+\head{The case of equality.} When $a+b=2+m(a-1)$, the unweighted tensors in this part span dimension $a+b-1$. Hence their relation is unique up to scale. If we have one extra turn, the weighted equality on page 3 provides a second relation in the same list. As these weights are attached to the whole tensor, it too splits on each part. Proportionality therefore forces a common value of $d_{i-1}$ and $d'_{j-1}$ for all terms in this part. If every part has equality, (6) gives
+\[
+                    \frac1p\sum_i\log d_{i-1}
+                         =\frac1r\sum_j\log d'_{j-1}.
+\]
+This is equality of affinities.
+
+\head{When $a=1$.} Here $r/p$ is an integer $b$. Inequality (7) gives
+\[
+                        \sum_{j=1}^m(d_j-1)\le b-1.                    \tag{8}
+\]
+Thus all but at most $b-1$ modes have dimension one. At each such mode every vector in the part equals the first model's vector there, since the constant functional fixes the scale. We will need an overlap argument because the positions of these modes may depend on the part.
+
+\parttitle{nonmultiple}{5. When the longer period is not a multiple}
+
+\noindent Put $g=\gcd(p,r)$ and suppose $g<p$. Every part has $a\ge p/g\ge2$ by (6). Consequently (7) gives
+\[
+              m\le 2+\frac{(r-p)a}{p(a-1)}
+                \le 2+\frac{r-p}{p-g}=:z .                             \tag{9}
+\]
+Choose $m=\lceil z\rceil$ in $U_m$. If $z$ is not integral this is impossible. If $z$ is integral, equality holds for every part and the extra turn on page 5 gives equal affinities. Thus the sufficient length for this comparison is
+\[
+                  \boxed{2\lceil z\rceil-1+\one_{\{z\in\mathbb Z\}}.}  \tag{10}
+\]
+
+\head{A uniform bound.} Put $k=\lfloor q/p\rfloor$ as in (1). Write $a_0=p/g$ and $b_0=r/g$. Then $b_0\le(k+1)a_0-1$. Hence
+\[
+           z=2+\frac{b_0-a_0}{a_0-1}
+             \le k+2+\frac{k-1}{a_0-1}\le 2k+1 .
+\]
+So $4k+2$ turns suffice here. When $q<2p$, $2<z\le3$. Equality $z=3$ occurs precisely for $r=2p-g$. Thus all these competitors are handled by five turns except for the case of equality, which takes at most six. Together with page 3 this proves the stated large-period conclusions.
+
+\head{Examples of the arithmetic.} With $p=12$ and $q=20$, competing periods $13,14,15,16,17,19$ give $z<3$. Periods $18$ and $20$ give $z=3$. With $p=51$ and $q=100$, the only possible $g<p$ dividing $51$ are $1,3,17$. The exceptional periods within the bound are $99$ and $85$. Thus in this example six turns suffice, improving the bound of 29 in \emph{When half the landing bound plus one turn determines the affinity}.
+
+A longer period that is a multiple of $p$ is different. Each part might contain just one first-model summand and several competing summands. We next locate their positions around the cycle.
+
+\parttitle{overlap}{6. An overlap for integer multiples}
+
+\noindent Now let $r=bp$ with $b\ge2$. We first treat odd $b$. Use $m=2b+1$ copies of the same block, namely $T_m$ at length $4b+2$. If a part has $a\ge2$, it contains $ba$ competing terms and (7) forces
+\[
+          m\le 2+\frac{(b-1)a}{a-1}\le 2b .
+\]
+This is impossible. Each part therefore consists of one first-model term and $b$ competing terms.
+
+\head{Good positions.} Let $J_i$ be the set of $b$ starting indices of the competitor in the part containing the first-model index $i$. The $J_i$ partition the $r$ positions. The tensor equality on this part, by (6), is
+\[
+       \bigotimes_{l=0}^{m-1}Z_{i+2l}
+          = \frac1b\sum_{j\in J_i}\bigotimes_{l=0}^{m-1} Z'_{j+2l}.     \tag{11}
+\]
+For each $i$ there are at most $b-1$ bad positions $l$ where the factor span has dimension greater than one, by (8). At every other position,
+\[
+                         Z'_{j+2l}=Z_{i+2l}\qquad(j\in J_i).
+\]
+
+\head{Transporting the sets.} Take $j\in J_i$ and let $j+2\in J_v$. Among $l=1,\ldots,m-1$ there is an index good for $i$ such that $l-1$ is good for $v$. Indeed at most $2(b-1)$ indices are forbidden and $m-1=2b$. At such an index
+\[
+               Z_{i+2l}= Z'_{j+2l}=Z_{v+2l-2}.
+\]
+Independence implies $v=i+2$. Translation is a bijection and the sizes agree, so
+\[
+                           J_{i+2}=J_i+2 .                            \tag{12}
+\]
+This step uses an overlap, since a single good position per part need not cover every target residue.
+
+If $p$ is even, iterating (12) gives $J_i+p=J_i$. If $p$ is odd, so is $r$ since $b$ is odd. Iterate $(p+r)/2$ times to get the same conclusion. Each $J_i$ therefore consists of exactly one orbit under translation by $p$.
+
+\parttitle{variance}{7. Finishing the comparison of multiples}
+
+\head{Odd $b$.} Set $v_i=d_{i+1}$ and $v'_j=d'_{j+1}$. Taking the first marginal of (11) and using the zero evaluation on page 2 gives
+\[
+              \frac1b\sum_{j\in J_i}v'_j=v_i .
+\]
+By (12) and the orbit conclusion, averaging squared orbit means yields
+\[
+ \frac1b\sum_{l=0}^{b-1}c'_{lp}=\frac1p\sum_i v_i^2=:c_0,
+ \qquad c'_k=\frac1r\sum_j v'_j v'_{j+k}.                              \tag{13}
+\]
+In fact the left side is the average product of a label with its orbit mean. A window of $\lfloor b/2\rfloor p+1$ turns measures $c'_{lp}$ for $1\le l\le\lfloor b/2\rfloor$, by page 3 and stationarity. Each equals $c_0$ by comparison with the first model. Reflection $c'_{r-k}=c'_k$ covers all the other nonzero multiples in (13). It follows that $c'_0=c_0$. Thus the mean of $(v'_j-v_i)^2$ over $j\in J_i$, then over $i$, is zero. Every label agrees with its orbit mean. This gives equal affinities by (2).
+
+\head{Even $b$.} Here the same window $\lfloor b/2\rfloor p+1$ measures all nonzero lags on the $r$-cycle up to reflection. Extend the first word periodically over that cycle. The two words have the same mean and their correlations summed over all lags each equal $r$ times its square. Hence the lag-zero correlations agree as well. The competitor now has $c'_p=c'_0$, implying $p$-periodicity by averaging the squared differences across that shift. The product of $p$ consecutive continued labels is constant in either model, equal to the exponential of $p$ times its affinity. The data include this product averaged over starting positions. Thus the affinities agree also for even $b$.
+
+\head{Combining the bounds.} The odd case uses the maximum of $4b+2$ and $\lfloor b/2\rfloor p+1$. Here $b\le k$, so $\lfloor b/2\rfloor\le h$. Pages 3 and 6 deal with all other periods. This proves (1). For $h\ge1$, $4k+2\le8h+6\le hp+1$ when $p\ge13$. The lower examples cited on page 1 then give the stated threshold. \hfill$\square$
+
+\parttitle{generic}{8. Independence on each fixed jump chain}
+
+\noindent Keep all channel probabilities, counts and mean holding times off the recurrent landing class fixed. Let $n$ be the total number of phases. In the free holding means the exceptional set is contained in the zero set of a nonzero polynomial of degree at most
+\[
+                         2^{\lfloor q/p\rfloor}np(3q+1).             \tag{14}
+\]
+We explain both properness and the degree. The mechanism is the separated-scale argument in \emph{When half the landing bound plus one turn determines the affinity}, pp.\ 10--12. We need independence only at the level of residues. This allows the same argument at every period.
+
+\head{Fixed objects.} Varying the holding means leaves the embedded passage paths, $P,\pi_i$ and $p$ unchanged. It adds only a potential difference to log rate ratios. The positive columns $t_i$ in the continuation calculation are also unchanged, by the formula on p.\ 5 of \emph{The period of a current}. Its tilted null vector is unchanged by row scaling of the generator.
+
+\head{A triangular limit.} Order the residues by the smallest number of jumps from any recurrent landing in that residue to its next record, with ties broken arbitrarily. Give every recurrent landing in the $j$th residue in this order total jump rate $\epsilon^j$, starting with $j=1$. In evaluation row $j$ use $s=\epsilon^j$ and let $\epsilon$ decrease to zero.
+
+On a shortest path attaining the minimum for residue $j$, any visit to a recurrent landing between the start and the last jump belongs to an earlier residue. Indeed the remaining path first reaches a level above that visit in fewer jumps than the original minimum. Thus the initial holding factor on this path is $1/2$ and every further holding factor tends to one. The starting landing has positive conditional probability. In a later residue already the starting factor tends to zero. Dominated convergence on the embedded paths therefore gives lower triangular limits with strictly positive diagonals for both lists $f_i$ and $a_i$, using the positive final weights for $a_i$.
+
+\head{Polynomial determinants.} The derivative of order $j$ at zero of any entry of $K$ is a polynomial of degree at most $j$ in the means. Condition on the path and expand the moment of the sum of its holding times. The coefficients are finite by the finite moment for unit means. Each independent list of analytic germs has an invertible square matrix of derivatives at zero. Taking the product of these two determinants gives a nonzero polynomial.
+
+\parttitle{degree}{9. A finite order for the derivatives}
+
+\noindent We give the details behind (14) to cover the cases where the entry field need not be quadratic. Put $k=\lfloor q/p\rfloor$. For every nonzero scalar linear combination $F$ of entries of $K(s)$, with coefficients constant in $s$, the order at zero is at most
+\[
+                            2^{k-1} n(3q+1).                         \tag{15}
+\]
+Use the argument of \emph{How many scalar observations suffice in a finite network?}, pp.\ 6--8, for a single model.
+
+\head{The passage polynomial.} With $P_*(s,z^p)=\det(I-zK)$ on the full phase set, $P_*$ has degree at most $k$ in its second argument. Denote its nonconstant coefficients by $c$. The full-rank passage system on p.\ 7 of the cited note gives
+\[
+       J F=N(s,c),\qquad J(0)\ne0,\qquad
+              \deg_s N\le nq,\qquad \deg_c N\le q+1 .
+\]
+Indeed replace the final column $\one$ there by any coordinate column, keeping the same independent rows for the common denominator. Take the desired combination of the numerators at the first turn.
+
+\head{Eliminating the roots.} As on p.\ 8 of that note, write $P_*(s,Z)=\prod_{j=1}^k (1-t_j Z)$ with zero padding. These local symbols $t_j$ are scalar roots, unrelated to the columns in (2). For $\nu=e^{-pA/2}$ use $y_j=(1+\nu t_j)/(1-\nu t_j)$. Their squares are roots of a polynomial with coefficient degrees at most $n$ in $s$ and leading coefficient nonzero at zero. Multiplying $P_*$ by $D=\prod_j(1+y_j)$ gives coefficients multi-affine in the $y_j$. The physical $D$ is analytic and nonzero at zero.
+
+Set $Y=D^{q+1}N$. The product of $w-Y$ over the $2^k$ sign choices of the $y_j$ is symmetric in their squares with individual degrees at most $2^{k-1}(q+1)$. Expressing it in elementary symmetric functions and clearing denominators as in the cited proof gives a nonzero polynomial relation on the physical $Y$, of $s$-degree at most $2^k nq+2^{k-1}n(q+1)$. Its lowest nonzero coefficient in $w$ must vanish to at least the order of $Y$. This proves (15), including repeated roots.
+
+Thus both matrices on page 9 can use derivative rows of orders at most (15). Each has size $p$, giving (14). \hfill$\square$
+
+\parttitle{use}{10. Which window is sufficient?}
+
+\noindent For an independent first model, one can take the maximum over possible competing periods $r\le q$ of the following lengths, using the identities on pages 2--3.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Competing period & Sufficient window\\
+\midrule
+$r<p$ & $3$\\
+$r=p$ & $4$\\
+$r>p$, not a multiple & Formula (10)\\
+$r=bp$, $b$ even & $(b/2)p+1$\\
+$r=bp$, $b\ge3$ odd & $\max(4b+2,\lfloor b/2\rfloor p+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two entries apply without a lower bound on $p$. If both periods are known one can also use the larger of them, by the continued product test in \emph{The period of a current}. For the specific hypotheses of \emph{When half the landing bound plus one turn determines the affinity}, one can take the better of the sufficient lengths there and here. In particular the earlier draft gives three turns under its hypotheses at $p=q$ and $p=q-1$.
+
+\head{Examples.} With $p=20$ and $q=79$, we have $k=3$ and $h=1$. The maximum of 21 and 14 is 21. With $q=80$, the possible comparison with period 80 raises the answer to 41. For $p=20$ and $q=39$, six turns are sufficient. The theorem does not decide the minimum in this last case.
+
+\head{Why a lower example needs a physical proof.} For a periodic list of independent duration laws, a longer list could repeat it $2h$ times and replace two copies of one law by a pair averaging to that law. Place the changes $hp$ slots apart. No window of $hp$ positions sees both, so this formal operation preserves its joint distribution. A change in one link of a reversible network also affects passages starting elsewhere through backward excursions. The companion construction verifies the linked equations and positive rates for actual jump processes.
+
+\head{Checks.} Run \texttt{python -B research/check\_residue\_blocks.py} for exact examples of (3), connected tensor families, the tight three-factor count, the period arithmetic and the overlapping positions. Selected algebraic and counting steps are in \texttt{ResidueBlocks.lean}. The full identification argument remains a paper proof.
+\review
+\end{document}

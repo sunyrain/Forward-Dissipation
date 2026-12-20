@@ -1,0 +1,271 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{173552}
+\definecolor{teal}{HTML}{136453}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={How hidden waiting times obstruct a fixed list of passage measurements},pdfsubject={Research note for review, 20 December 2026},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape First passage on a ring with side states\hfill\upshape Research note for review}
+\def\@oddfoot{\footnotesize\color{muted}20 December 2026\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=5000 \widowpenalty=5000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\review}{\par\medskip\noindent{\footnotesize\color{muted}OpenAI Codex assisted with the derivations, checks and presentation. This working note awaits independent mathematical review.\par}}
+\linespread{1.10}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{A growing advantage for adaptive measurements}{title}
+\noindent{\color{navy}\LARGE\bfseries How hidden waiting times obstruct\\a fixed list of passage measurements\par}
+\vspace{4pt}
+\noindent{\small\color{teal}\bfseries A growing advantage for adaptive designs on finite Markov rings\par}
+\medskip
+\noindent Consider the ring model of \emph{Forward Dissipation}. There are at most $m\ge3$ ring sites and at most $d\ge1$ states in reversible attachments, each attached at one site. Both rates across each ring bond are positive and the affinity $A$ is positive. Write $\phi(s)=\mathbb E e^{-s\tau}$ for the time to the first net advance by a whole period.
+
+Each query at a new node $s>0$ asks for $\phi(s)$. Further queries there return successive derivatives. At zero, $\phi(0)=1$ is free. The observations are exact. Let $p_{\rm fix}$ be the shortest list fixed in advance that identifies $A$ throughout the class. Put
+\[
+ k=m+2d,\qquad a=\lfloor(m-1)/2\rfloor,\qquad
+ \eta=\mathbf1_{\{m\ {\rm odd},\ d-a\ {\rm odd}\}},\qquad
+ b=\min\{2d,d+a-\eta\}.
+\]
+
+\head{Theorem 1.} For \emph{every} prescribed list of $k+b$ paid observations, two rings with $m$ sites and $d$ leaves agree on the list and have different affinities. They use the same pattern, with leaves on at most two sites. Consequently
+\[
+ \boxed{\quad p_{\rm fix}\ge k+b+1,\qquad
+        p_{\rm fix}\ge m+4d+1\quad\text{if }m\ge 2d+1.\quad}       \tag{1}
+\]
+In the second range all $d$ leaves can be attached at one prescribed ring site. The adaptive threshold of Theorem~2 of the main paper is $k+2$, giving a gap of at least $2d-1$ there. Even with $m=3$ fixed, the gap grows at least as $2\lfloor(d-1)/2\rfloor+1$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$(m,d)$ & Adaptive & Previous lower & New lower & Upper\\\midrule
+$(3,1)$ & 7 & 8 & 8 & 8\\
+$(3,3)$ & 11 & 12 & 14 & 16\\
+$(5,2)$ & 11 & 12 & 14 & 16\\
+$(7,3)$ & 15 & 16 & 20 & 24\\
+$(21,10)$ & 43 & 44 & 62 & 80\\\bottomrule
+\end{tabular}
+\end{center}
+The previous lower bound is from \emph{What one forward turn can identify}. The displayed upper bounds use \emph{Eight fixed queries suffice} and Theorem~B of the companion, giving $\min(2k-2,m+6d+1)$.
+
+\head{Idea.} At zero reverse rates a block of vanishing Taylor coefficients becomes a polynomial interpolation problem. An auxiliary polynomial gives many simultaneous zeros with a full-rank derivative. Perturbation gives actual collisions at positive rates. Page~7 proves a sharp ceiling for this construction. Pages~8--10 refine the bounds by placement. In particular, \textbf{with one attachment site exactly $2m+2d$ queries are needed when $m\le2d+1$}.
+
+\parttitle{interpolation}{1. Interpolation at the holding times}
+\noindent Write $\rho=e^{-A}$ and $D(s)=\prod_{i=1}^d(1+v_i s)$, where the $v_i$ are distinct positive return times from the leaves. The cycle identity from the main paper gives
+\[
+ R(s)=\phi(s)^{-1}+\rho\phi(s)
+ =1+\rho+\sum_{i=1}^m a_i s^i+\sum_{i=1}^d c_i\frac{s}{1+v_i s}.
+                                                        \tag{2}
+\]
+In the forward limit $\rho=0$ we will use $N=m+d$ distinct positive times $x_1,\ldots,x_N$, all different from the $v_i$, and
+\[
+ R(s)=\frac{\prod_i(1+x_i s)}{D(s)}.
+\]
+Physical realization will be checked on page~5. Our target here is a transverse zero of the first $b$ coefficients beyond order $k$ of $D^2\phi$, meaning that those coefficients vanish with Jacobian of rank $b$.
+
+\head{The interpolation rule.} For now allow just $L\le N$ nonzero $x_i$, and keep $k=m+2d$. Set $P(x)=\prod_i(x-v_i)$, $B(x)=\prod_{i=1}^L(x-x_i)$, $\gamma=k+L-3d$ and $F(x)=x^\gamma P(x)^3$. We use only $\gamma>0$. For $j\ge0$, partial fractions give
+\[
+ h_j=[t^{k+1+j}]\frac{\prod_i(1-v_i t)^3}{\prod_{i=1}^L(1-x_i t)}
+     =\sum_{i=1}^L\frac{x_i^j F(x_i)}{B'(x_i)}.                  \tag{3}
+\]
+The polynomial part has degree at most $\max(0,3d-L)<k+1$. The signs from the substitution $t=-s$ are immaterial. Here and below poles are indexed by their positive times $v_i$, corresponding to $s=-1/v_i$.
+
+For $1\le q<L$, the first $q$ values $h_0,\ldots,h_{q-1}$ vanish exactly when there is a polynomial $Y$ of degree at most $L-q-1$ such that
+\[
+                       F(x_i)=Y(x_i)\qquad(1\le i\le L).       \tag{4}
+\]
+Indeed for any polynomial of degree at most $L-2$ its values divided by $B'(x_i)$ sum to zero, by the leading coefficient in Lagrange interpolation. Apply this to $x^jY$. The $q$ rows in (3) are independent by Vandermonde, so evaluation of these polynomials $Y$ exhausts the nullspace. For $q=L$ the only possible value vector is zero, excluded here.
+
+\head{Rank without differentiating the weights.} At a solution of (4), subtract the same fixed $Y$ inside (3), an identity also valid at nearby distinct times. Then
+\[
+ \frac{\partial h_j}{\partial x_i}
+   =x_i^j\frac{(F-Y)'(x_i)}{B'(x_i)},\qquad 0\le j<q .           \tag{5}
+\]
+Every $q$ columns are independent if the chosen roots of $F-Y$ are simple. Thus it suffices to construct a polynomial with enough simple positive intersections at the right locations.
+
+\parttitle{construction}{2. A polynomial with many simple intersections}
+\noindent Sort the $x$'s and $v$'s together in increasing order. Start a counter at zero, add one at each $x$ and subtract one at each $v$. We require the counter to stay in $[0,m]$ and end at $m$. This condition allows the times to be put into $m$ alternating lists $x,v,x,\ldots,v,x$ on page~5.
+
+\head{A first case with $m\ge2d+1$.} Use $L=3d+1$, $q=2d$ and any distinct positive $v_i$. Here $\gamma=k+1$. Start with $Y=\epsilon P$ where $\epsilon>0$ is sufficiently small. Then
+\[
+                   F-Y=P(x)\big(x^\gamma P(x)^2-\epsilon\big).
+\]
+There is one simple positive root near zero and three simple roots near each $v_i$, one being $v_i$ itself. The other two straddle $v_i$. This follows by strict monotonicity on short intervals on each side of the double zeros and to the right of zero. At each $v_i$ the factor in parentheses is nonzero. Now perturb $Y$ by a sufficiently small nonzero constant. All these roots stay simple and positive and all coincidences with $v_i$ disappear. Keep these $3d+1$ roots.
+
+There is an $x$ before the first $v$, between every consecutive pair of $v$'s and after the last. Use one from each such interval in a single alternating list and the remaining $2d$ times as singletons. If $m>2d+1$, add $m-2d-1$ new bare times initially equal to zero. Each $h_j$ defined by coefficient extraction is a polynomial in all the times. By (5) and the implicit function theorem, we can move the added times to distinct small positive values and adjust $q$ old times, keeping the zeros and rank. All strict orders among the original times persist. The new times also form singleton lists.
+
+\head{Example.} For $m=5$ and $d=2$ choose $P=(x-1)(x-2)$. Then $F=x^{10}P^3$, $Y=\epsilon P+\epsilon^2$. The seven roots are grouped as
+\[
+  \underbrace{x_1}_{\text{near zero}}\quad
+  \underbrace{x_2,\ x_3,\ x_4}_{\text{near }1}\quad
+  \underbrace{x_5,\ x_6,\ x_7}_{\text{near }2}.
+\]
+The coefficients at orders $10,11,12,13$ vanish. The four equations can be maintained by varying any four of the seven roots.
+
+\head{Shorter rings.} Henceforth $m<2d+1$, $L=N$, $\gamma=2m$, $q=b$ and $u=N-b-1$. We need $Y$ of degree at most $u$. Write $m=2a+1$ or $m=2a+2$. Direct substitution gives
+\[
+\begin{array}{c|cc}
+ &u&d-u\\ \hline
+ m=2a+1,\ d-a\text{ even}&a&\text{even}\\
+ m=2a+1,\ d-a\text{ odd}&a+1&\text{even}\\
+ m=2a+2&a+1&\text{either parity}.
+\end{array}                                                     \tag{6}
+\]
+In all cases $1\le u\le d$. We can still use triples of roots, now at selected poles only. The other poles must be paired so that the counter never leaves the allowed interval.
+
+\parttitle{short}{3. Placing the roots on a shorter ring}
+\noindent Label the poles so that $0<v_1<\cdots<v_d$. Let $P=U V$, with $V$ the monic product on the first $r$ poles, $U$ the monic product on the remaining $s=d-r$. In both constructions below $r$ is even. Empty products are one.
+
+\head{Even $d-u$.} Take $s=u$, $r=d-u$, $Y=\epsilon U$. Then
+\[
+            F-Y=U\big(x^{2m}U^2 V^3-\epsilon\big).              \tag{7}
+\]
+For small positive $\epsilon$ there is one simple positive root near zero since $V(0)>0$. At each root of $U$ there is the same triple as on page~3. At each root $v_i$ of $V$ there is one nearby simple root, to the left for odd $i$ and to the right for even $i$. Indeed $V'(v_i)$ has sign $(-1)^i$, and $x^{2m}U^2V^3$ has a zero of order three with this leading sign. On either side its derivative has the same strict sign close to that zero. Perturb $Y$ by a small nonzero constant as before.
+
+The initial root raises the counter to one. The first $r$ poles, in pairs, then give the pattern $x,v,v,x$, returning to one. Each triple and its pole add two, staying between the incoming and outgoing counts. The total would be $1+2u$. By (6) the excess over $m$ is $0,1$ or $2$. With excess one, keep just the leftmost and rightmost roots of the final triple. With excess two, keep just its rightmost root. In the last case the counter enters that group at $m$, decreases to $m-1$ at the pole and returns to $m$. Thus the retained $N$ roots work in every case.
+
+\head{Odd $d-u$.} Here $m=2u\ge4$. Take $s=u-1$, $r=d-u+1$ and set
+\[
+ Y=\epsilon(x-w)U,\qquad
+ F-Y=U\big(x^{2m}U^2 V^3-\epsilon(x-w)\big).
+\]
+First take $w=0$. The same pairs and triples persist around the positive poles. At zero the bracket has a simple root of derivative $-\epsilon$, and a second simple positive root close by, solving $x^{2m-1}U^2V^3=\epsilon$. The latter function is strictly increasing near zero. Increasing $w$ slightly moves the first root to the right with derivative one at zero. Perturb $Y$ once more by a still smaller constant to separate all poles and roots. Now two positive roots precede the pairs, which move the counter between one and three. The triples bring it from two to $2+2s=m$. This gives exactly $N$ selected roots. Equation (5) proves transversality in both cases.
+
+\parttitle{rates}{4. From the forward limit to physical collisions}
+\head{Realizing the times.} Keep $m$ lists, initially empty. At an $x$ append it to a list that is empty or ends in $v$. At a $v$ append it to a list ending in $x$. The counter is the number ending in $x$, so this works and every list ends in $x$. For each list take the product
+\[
+ H(s)=\frac{\prod_{x}(1+xs)}{\prod_v(1+vs)}
+     =1+\frac{s}{w}+\sum_v\frac{\lambda_v v}{w}\frac{s}{1+vs}.
+\]
+The slope at infinity is positive, so $w>0$. Interlacing gives a negative residue at each $-1/v$, so $\lambda_v>0$. This is the reciprocal transform for a forward exit of rate $w$ with leaf launches $\lambda_v$ and returns $1/v$. Condition on the first jump. Independence of successive forward exits gives the product in (2).
+
+\head{A physical chart.} At fixed $v_i$, varying the $x_i$ independently varies all $N$ nonconstant numerator coefficients to first order. Evaluate a zero variation at each simple root. Partial fractions give the same rank in $(a,c)$, and all $c_i\ne0$ since the numerator does not vanish at any pole. Turn on all reverse ring rates at $\epsilon>0$. The cycle determinant and the branch of $\rho\phi^2-R\phi+1=0$ through $\phi(0)=1$ are smooth through $\epsilon=0$ near the origin. Keep the $b$ tests zero by adjusting $b$ old times via (5). The old rank persists. Vary one reverse rate independently. Its derivative of $\rho$ is $\epsilon^{m-1}/\prod w$, while the old derivatives are $O(\epsilon^m)$. The old square block has bounded inverse, so the Schur complement is nonzero. This makes $(a,c,v,\rho)$ open physical coordinates.
+
+\head{Arbitrary nodes.} Temporarily scale the list by a small $\lambda>0$. Use prefix divided differences of $D^2\phi$ of orders $k+1,\ldots,k+b$, including the free zero. They extend smoothly to $\lambda=0$ by the Taylor series, with values $(-1)^{k+1+j}h_j$ at the forward limit. Preserve their transverse zeros once more by the implicit function theorem. Differentiating (2) gives
+\[
+ D^2(\rho-\phi^{-2})\dot\phi=p+D^2(1-\phi)\dot\rho ,
+ \qquad p(0)=0,\qquad \deg p\le k .                            \tag{8}
+\]
+Here $p$ comes from varying $(a,c,v)$. These directions span all such $p$ by the double and simple poles, then the polynomial part. Thus the first $k$ answers $z$ together with $\rho$ are coordinates by Hermite interpolation. The multiplier of $\dot\phi$ never vanishes at the nodes.
+
+\parttitle{secant}{5. A finite change of the affinity}
+\head{Keeping the last $b$ answers.} Let $G(z,\rho)$ give the remaining $b$ answers. In (8) vary only $\rho$ in the new coordinates with $\dot\rho=1$. The first $k+1$ jets of $\dot\phi$ vanish, counting the free zero. Taking the $b$ prefix differences above gives
+\[
+      M(z,\rho)\,\partial_\rho G(z,\rho)
+      =-\left([s_0,\ldots,s_{k+1+j}](D^2\phi)\right)_{0\le j<b} .
+                                                                 \tag{9}
+\]
+Here the $s_i$ denote the scaled nodes. Indeed $p$ and $D^2$ disappear because their degrees are at most $k$. On the left the map from the remaining jets to the prefix differences is triangular with nonzero diagonal. Multiplication on jets has diagonal given by the multiplier in (8). At each new node or repetition the coefficient of the new jet in the Newton difference is nonzero. This follows by differentiating the product of the previous Newton factors at the new node to its order of repetition. Thus $M$ is invertible. At a common zero the derivative of $M$ contributes nothing, so $\partial_\rho G$ has rank $b$ as a function of the chart variables.
+
+For small $h$ define a secant with the diagonal included,
+\[
+                 C(z,\rho,h)=\int_0^1\partial_\rho G(z,\rho+t h)\,\dd t .
+\]
+At $h=0$ we have the transverse zero from (9). Solve $C=0$ for $b$ chart coordinates as functions of $h$ near zero. Both $(z,\rho)$ and $(z,\rho+h)$ stay in the open chart, and for $h\ne0$,
+\[
+                  G(z,\rho+h)-G(z,\rho)=h\,C(z,\rho,h)=0 .
+\]
+The first $k$ answers already agree. The two affinities differ because $0<\rho,\rho+h<1$. Multiplying every rate of both models by $1/\lambda$ changes each transform to $\phi(\lambda s)$, multiplying derivatives of the same order by the same power of $\lambda$. This restores the prescribed list. This proves Theorem~1.\nobreak\hfill$\square$
+
+\head{What has been used.} The three steps are distinct. The rational model produces transverse zeros of finitely many coefficients. The implicit function theorem first puts them at positive reverse rates and the desired relative node positions. Its last use turns a vanishing derivative into two different physical models. Exact coincidence alone does not estimate statistical error at a specified set of rates.
+
+
+\parttitle{limit}{6. A sharp limit for the forward construction}
+\head{Theorem 2.} In the forward model of page~2 with $L=N$, pairwise distinct positive $v_i,x_j$ and the physical counter condition, the largest number $q$ of consecutive zeros in (3) starting at $j=0$ with Jacobian of rank $q$ in the $x_i$ is exactly $b$.
+
+\head{Proof.} Attainment was proved on pages 3--4. To bound $q$, we may assume $q\ge b$. By (3)--(4), $q<N$ and $Y$ has degree at most $u=N-q-1$. Here $0\le u<2m$, $F=x^{2m}P^3$. At least $q$ chosen intersections are simple by (5). We may assume that $Y$ has degree $u$, is nonzero at zero and all $v_i$, and has only simple roots. Indeed at most $u+1$ chosen intersections are multiple. Choose disjoint neighborhoods retaining the strict order. Prescribe a small perturbation direction of $Y$ by interpolation at the multiple intersections. At each even-order contact choose its sign to split the contact, and at each odd-order contact use either nonzero sign. After a small step, strict sign brackets surround at least one root in each neighborhood. These brackets persist under a further generic perturbation of the coefficients.
+
+Write $E=(2mP+3xP')Y-xPY'$, of degree $d+u$. On each of the $d+1$ intervals cut by the $v_i$, consecutive intersections force a zero of $E$ by Rolle's theorem applied to $Y/F$. Thus $N\le 2d+u+1$, or $q\le 2d$.
+
+Now use $F/Y$ and split further at the $w\le u$ positive roots of $Y$. The signs alternate. Let $n_+,n_-$ count intervals of the two signs. At the two outer endpoints the absolute ratio tends to zero and infinity, respectively. At internal endpoints it tends to zero at a $v$ and infinity at a root of $Y$. Each positive interval containing $j$ chosen intersections uses at least $j-1$ zeros of $E$. Each negative interval with matching endpoint limits uses at least one more, by an interior extremum. Among negative intervals at most $w+\mathbf1_{\rm last-}$ have different limits, since each finite pole touches just one negative interval. Hence
+\[
+ N\le d+u+n_+-n_-+w+\mathbf1_{\rm last-}
+   =d+u+w+\mathbf1_{\rm first+}\le d+2u+1 .
+\]
+Thus $q\le d+a$. Equality in $N\le d+2u+1$ requires $w=u$ and a positive first interval. A negative last interval would have to start at a $v$, leaving no chosen $x$ after the last $v$, contrary to the counter. Both ends are therefore positive and $d+u$ is even. For odd $m$, $q=d+a$ forces $u=a$, excluding odd $d-a$. This proves the bound.\hfill$\square$
+
+\head{Scope.} This ceiling concerns the stated transverse construction at zero reverse rates. It imposes no upper bound on the length of a finite collision at positive rates. The same ceiling applies if the leaves are restricted to any two sites, by the realization on the next page.
+
+\parttitle{sites}{7. Counting attachment sites}
+
+\noindent Let $p_h(m,d)$ denote the fixed threshold if at most $h$ ring sites carry attachments, $1\le h\le m$. The bound $d$ is still on the total number of side states. One may allow arbitrary reversible finite attachments at the permitted sites.
+
+\head{Theorem 3.} In this class,
+\[
+ \boxed{\quad p_h(m,d)\le
+ \min\{m+6d+1,\ 2m+4d-2\lceil d/h\rceil\}.\quad}             \tag{10}
+\]
+In particular $h=m$ improves the unrestricted upper bound for $d>m$. The one-site lower bound and two sharp families are
+\begin{align*}
+ p_1(m,d)&\ge k+\min(2d,m-1)+1,\\
+ p_1(m,d)&=2m+2d && (3\le m\le2d+1),\\
+ p_2(3,d)&=3d+5 && (d\text{ odd}).
+\end{align*}
+The lower examples here work even if the permitted sites are prescribed. In the second line the gap from the adaptive number $k+2$ is $m-2$. The adaptive lower bound in the main paper uses a single attachment site.
+
+\head{Two sites suffice in Theorem 1.}
+Use the selected roots on pages 3--4. If there are no paired poles, take the initial root and one root to the right of each pole for one alternating list. Leave all other times as singletons. The same rule covers padding on page~3.
+
+If there are paired poles, take one initial root on site one and reserve the other initial root, if present, as a singleton. Each pair gives $x,v,v,x$. Put these in order on sites two, one, two, one. The first list again ends in $x$ and the second in $v$. After the last pair, the first triple still has a retained leftmost root. Indeed a loss of two roots occurs only at the final triple when $m=2u-1$ and there are $u\ge2$ triples. Use the first leftmost root to complete site two. Append each subsequent pole and its rightmost root to site one, starting with the pole of this first triple. Use every unassigned time as a singleton. Thus all lists are physical and at most two have leaves. Permute the lists to put these at the prescribed sites before turning on reverse rates.
+
+\head{One site.}
+For $m\ge 2d+1$ use page~3. Otherwise keep $L=m+d$, $\gamma=2m$ and use $Y=\epsilon P$ with the same small constant perturbation as there. The single root near zero and all $d$ triples exist. Retain the first root, one rightmost root per triple and any $m-1$ of the other $2d$ roots. This gives one alternating list and $m-1$ singletons. Since $\deg Y=d=L-(m-1)-1$, equations (3)--(5) apply with $q=m-1$. Pages~5--6 give the claimed collisions with $b$ replaced by $q$.
+
+
+\parttitle{gapcount}{8. How many poles can one gap contain?}
+
+\noindent Suppose two models have different affinities and order them by $\delta=\rho_1-\rho_2>0$. Use reduced pairs $R_i=P_i/D_i$ with $r_i=\deg D_i\le d$. Write $n\le m$ for the number of ring sites in the first model. The following refines the occupied-gap count of \emph{Eight fixed queries suffice}, pages~2--3.
+
+\head{Delete the attachment sites.}
+For $|y|<2\sqrt{\rho_1}$ use the Hermitian matrix of the first model representing $P_1-yD_1$ before cancellation. Its side block has determinant proportional to the unreduced denominator, in the variable $s$ of $sI+J$. Delete just the ring sites carrying attachments, at most $h$ rows and columns. The remaining principal submatrix is the direct sum of the side block and the remaining bare ring pieces.
+
+By interlacing, the number of eigenvalues below a cutoff for the full matrix minus that number for this principal submatrix stays in $[0,h]$. Each cancelled denominator root deletes one occurrence from both lists. The inequality therefore persists. Between two successive reduced full eigenvalues there can be at most $h$ remaining principal eigenvalues counted with multiplicity. This applies in particular to the poles in each spectral gap, since they lie strictly between the successive eigenvalues at $y=0$. Thus the number $g$ of occupied gaps satisfies $hg\ge r_1$. This argument does not require the side spectrum to be simple.
+
+\head{The sign test.}
+Take $S$ as in that note. Retain one pole per occupied gap, put one factor in each empty gap and include all unretained pole factors. Then $\deg S=n+2r_1-1-2g$. At each root of $P_1-yD_1$, $S D_1$ has the sign of $(P_1-yD_1)'$, since $S D_1$ is a square times a factor per gap. At every retained pole the residue of $S R_1$ is negative by the same alternating signs. Hence for $Z=S D_2^2$ the order-$p$ divided difference of
+\[
+                 Z(\delta\phi_1-R_1+R_2)
+\]
+has strict sign $(-1)^p$ when $p>m+\deg Z$. Indeed the polynomial parts disappear, and the semicircle average of $Z D_1/(P_1-yD_1)$ gives strict positivity after the sign change. The square can vanish at band roots for only finitely many $y$. Equal jets would give zero.
+
+Thus $p=m+n+2r_1+2r_2-2g$ suffices for this pair. Since $r-\lceil r/h\rceil$ is nondecreasing in $r$, the second upper bound in (10) follows. The other is Theorem B of the main companion. Substituting $h=1$, or $h=2,m=3$ and $d$ odd, proves both equalities on page~8.\hfill$\square$
+
+\parttitle{concentration}{9. An exact count from the placement of leaves}
+
+\noindent Suppose a model has a main ring site such that at most $j$ side states are attached elsewhere. The main site may be unknown. Write $p^{[j]}(m,d)$ for the fixed threshold in this class. As before $d$ bounds the total.
+
+\head{Theorem 4.} For $0\le j\le d$ we have $p^{[j]}(m,d)\le 2m+2d+2j$, with
+\[
+ \boxed{\quad p^{[j]}(m,d)=2m+2d+2j
+       \quad\text{when }3\le m\le 2(d-2j)+1 .\quad}           \tag{11}
+\]
+The lower examples use $d-j$ leaves on one prescribed ring site and $j$ on a second. For instance, with $m=5,d=10$, moving the allowed number off the main site from zero through four gives the exact thresholds $30,32,34,36,38$. The adaptive threshold stays at $27$ for these five classes since each still permits a single star.
+
+\head{Upper bound, including cancellations.}
+Use the comparison on page~9. In the first model label each unreduced denominator root by its attachment site, assigning labels even among equal roots. Mark occurrences removed by cancellation, leaving $r_1$ unmarked occurrences. Delete just the main ring site in the full Hermitian matrix at $y=0$. The new principal submatrix still contains the entire main side block as a direct summand.
+
+
+Use open intervals between successive reduced eigenvalues at $y=0$ as gaps. In each occupied gap let $a$ be the number of unmarked main roots, $b$ the number of unmarked other roots, and $c,e$ the corresponding numbers of marked roots \emph{in that gap}. The full matrix has precisely $c+e$ eigenvalues there, since all are cancelled. By interlacing the principal submatrix has at most $c+e+1$ there and at least $a+c$. Hence $a+b\le1+b+e$. Summing gives $r_1-g\le j$ because $b+e$ counts original side states off the main site in those gaps. The sign test gives the asserted upper bound.
+
+\head{Sharpness.}
+Use (7) with $r=2j$ paired poles and $s=d-2j$ triple poles. Keep the initial root, all roots from the pairs and the rightmost root of every triple. Of the $2s$ other roots keep any $m-1$, including the leftmost root of the first triple. This is possible in the stated range. The lists on page~8 then have $j+s=d-j$ and $j$ leaves, respectively. Here $L=m+d$ and $\deg Y=s$, so (4)--(5) hold with $q=L-s-1=m+2j-1$. A collision at $k+q$ observations proves (11).\hfill$\square$
+
+\head{The remaining range.}
+For every $j$, the maximum transverse block length of Theorem~2 under this placement constraint is $\min(b,m+2j-1)$. The upper bounds follow from Theorem~2 and the sign test, since any such block produces a collision by pages~5--6. If $m>2(d-2j)+1$, the lists for Theorem~1 have just $\max(0,\lceil(b+1-m)/2\rceil)\le j$ leaves away from their main site, by (6) and the choice of $r$. Otherwise (11) supplies the required block. A matching fixed threshold beyond (11) remains open.
+
+\review
+\end{document}
