@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{132F49}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{muted}{HTML}{506477}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Five conditional laws beyond adjacency},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Five conditional laws beyond adjacency\hfill\upshape Research draft}
+\def\@oddfoot{\footnotesize\color{muted}Forward-Dissipation\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.1em}
+\setlength\parskip{4pt plus .4pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000 \widowpenalty=10000 \raggedbottom
+\setlist{leftmargin=1.6em,nosep,itemsep=4pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{5pt}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\repo}[2]{\href{https://github.com/sunyrain/Forward-Dissipation/blob/1bb32451b63a9cae105032b0b66b07fa3818c14c/research/#1.tex}{#2}}
+\linespread{1.15}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Five conditional laws beyond adjacency}{title}
+\noindent{\color{navy}\LARGE\bfseries Five conditional laws beyond adjacency\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Gaps in a star, periodic tests and one exceptional position\par}
+\medskip
+
+Consider the finite single-affinity networks of Section 1. Assume one landing per count residue and at most five distinct conditional one-turn laws in the union of the two lists. Let $p\ge r$ be their prescribed periods. The data are the exact stationary joint law of successive record durations. Put
+\[
+                  m=\lfloor p/2\rfloor,\qquad n=m+1.
+\]
+
+\head{Theorem 1.} For every pair with $p\le19$, equality of the data for $n$ turns implies equality of the affinities. The length is sharp for every such pair with $p\ge2$. The upper bound uses exact finite calculations. There is no hypothesis on second moments at the same hidden position.
+
+\head{Results with no upper bound on the lengths.}
+\begin{itemize}
+\item In a star, all noncentral letters are separated. With no three letters collinear, coprime lengths, $p$ even and $p-r\ge3$, a gap of two between noncentral letters already suffices for identification. Another criterion uses the letters at the ends of runs at the minimum spacing.
+\item A scalar projection with one exceptional entry per circle on a common periodic background with aligned exceptional phases forces agreement at every visible nonzero offset. This settles the case with no three letters collinear. Even with a collinear triple it works through compressed length twenty. At larger period twenty the isolated pair is excluded.
+\item In the remaining plane comparison, a nonconstant residual of an adjacent test with period dividing $\gcd(p,r)$ must have least period $h$ satisfying $p/h\ge13$. Thus many comparisons allow the graph reduction even with a large common divisor.
+\end{itemize}
+
+The general unequal-period question is open. In particular the tests above do not force every star to have a gap of two or a projection with one exception. We separate the arguments for arbitrary lengths from the word searches in Sections 8--13.
+
+\medskip
+\noindent{\footnotesize\color{muted}Research draft, 21 December 2026. OpenAI Codex assisted with the proofs and computations. The analytic inputs, reductions and code await independent mathematical review.}
+
+\parttitle{inputs}{1. The comparison on an affine plane}
+
+The networks are finite irreducible continuous-time jump processes. Each channel has a reverse, the counts are opposite and in $\{-1,0,1\}$, and a closed walk with positive count exists. On every closed walk the log ratio of rate products is its count times a single affinity $A>0$. The positive gcd of the closed counts is the period. A landing is the target of a positive channel. A turn ends at the next unit increase of the record.
+
+Stationarity in the turn index means a uniform starting residue. Given this residue, successive durations are independent with Laplace transforms $f_i$ read around the appropriate circle. The letters are normalized by $f_i(0)=1$. Write $\Delta$ for the difference of the two uniform averages, longer minus shorter. Evaluations span the dual on the finite-dimensional span. For all affine tests on the normalized slice the data give
+\begin{equation}\label{obs}
+                  \Delta\prod_{j=0}^m L_j(f_{i+j})=0 .
+\end{equation}
+Constants omit positions. We distinguish this from the same-position form
+\[
+                       \D(X,Y)=\Delta X(f_i)Y(f_i).
+\]
+
+\head{Inputs from the earlier drafts.} By [Z] it suffices to exclude $\D\ne0$. By [U, Section 1] the remaining comparison has
+\[
+ p>r>n,\quad g=\gcd(p,r),\quad p\ge3g,\quad |E|=5,
+\]
+where $E$ is the alphabet in the union. Each list spans the same affine plane. At least four frequencies differ, no four letters are collinear and $\D$ has signature $(1,1)$ modulo constants. Every nonconstant affine coordinate has full period on each circle.
+
+\head{Signed space.} Center each list by its own average. On pairs of centered real lists use the form $[u,v]=\Delta u_i v_i$ of signature $(p-1,r-1)$ and the simultaneous shift $S$. In the window the $n$ single-position spaces are mutually orthogonal copies of signature $(1,1)$. The orthogonal complement has positive and negative indices
+\[
+                         a=p-1-n,\qquad b=r-1-n .
+\]
+A totally isotropic subspace in that complement has dimension at most $b$. The projection onto the negative coordinates of a diagonalization is injective there.
+
+\parttitle{lags}{2. Products at any fixed distance}
+
+For $1\le d\le m$ draw the graph $G_d$ of all ordered pairs of letters at forward distance $d$ in either list. For a test affine in each endpoint, center the resulting pair of lists and subtract its signed orthogonal projection onto the two endpoint spaces. Write $W$ for the space of residuals and $L=n-d$ for the number of placements. The rank of the edge tensors is $5+\dim W$ by independence of the constant and the two endpoint spaces.
+
+\head{Lemma 2.} Suppose the lengths are coprime, $L>b$, $2L>a$ and
+\begin{equation}\label{ineq}
+                          2(L-d)>a+b.
+\end{equation}
+Then the rank of the edge tensors is at most seven. If $L>a$ it is at most six.
+
+\head{Proof.} All $L$ translates belong to the complement of Section 1. Residuals at different starts have zero bracket except possibly at distance $d$, since any two disjoint pairs use distinct positions of the observed window. Set $B(u,v)=[u,S^d v]$ on $W$. If $B$ has rank at least two, choose an invertible two-by-two minor. Use shifts $0,\ldots,L-d-1$ of its row tests against shifts $d,\ldots,L-1$ of its column tests. The block triangular matrix has rank $2(L-d)$, contradicting \eqref{ineq}.
+
+Let $K$ be the left kernel of $B$. Each $w\in K$ has $L$ pairwise orthogonal translates. Their common square cannot be negative since $L>b$. If the square is zero they span a totally isotropic space of dimension less than $L$. The first dependence among successive shifts gives a shift-invariant span. In that span $S^p w-w$ vanishes on the first circle and is isotropic, hence zero. The analogous argument gives $S^r w=w$. Coprimality and centering imply $w=0$.
+
+Thus $K$ is positive definite and its $L$ translates are mutually orthogonal. This gives $L\dim K\le a$. Add at most one for the rank of $B$. \hfill$\square$
+
+\head{For a star.} Write $o$ for the center. If $G_d$ contains $(o,o)$, two independent leaf directions in each of the incoming and outgoing edges at $o$, and three independent products of leaf directions on leaf-to-leaf edges, the rank is at least eight. Indeed subtract the central vector in both factors and use the direct sum of the constant, two linear and bilinear parts. This rules out such configurations under Lemma 2, even for $d>2$.
+
+\parttitle{stars}{3. Two tests for a star}
+
+\head{Proposition 3.} Suppose no three letters are collinear, $g=1$, $p$ is even and $p-r\ge3$. If every adjacent edge touches $o$, then two leaves at distance two are impossible in the remaining comparison.
+
+\head{Proof.} At $d=2$ we have $L=m-1>a=m-2$, and \eqref{ineq} is exactly $p-r>2$. Thus the rank is at most six. The shorter circle is odd, so more than half its positions are central. This supplies the loop $(o,o)$ also at distance two.
+
+Every vertex of $G_2$ has a predecessor and a successor. Every edge lies on a directed cycle, since stepping by two partitions a circle into cycles. We impose the rank bound in the following elementary form. For any distinct vertices $i,j$, write $N$ for the union of successors and $\rho(T)=\min(3,|T|)$. Then
+\[
+ \rho(N(i))+\rho(N(j))+\rho(N(E\setminus\{i,j\}))\le6 .
+\]
+Filter the first tensor factor by the spans of $i$, of $i,j$, and of all letters. In the three successive quotients each listed first factor is nonzero. The second factors supply the stated ranks. Apply the same argument to the transpose.
+
+With the label of $o$ fixed, \texttt{phases.py} checks the 465 graphs left by these tests. In 464, deleting two rows and two columns leaves exactly one edge. Two affine tests vanishing at the respective deleted pairs multiply to its indicator after rescaling. Its common frequency must be an integer by coprimality, impossible. The last graph has no leaf-to-leaf edge. \hfill$\square$
+
+\head{Proposition 4.} For a star let $d$ be the minimum gap between leaves. Suppose $g=1$, $d\nmid r$, and all gaps greater than $d$ begin at the same letter and end at the same letter, over both lists. Then the affinities agree. Collinearity is allowed.
+
+Indeed, the shortest gap $k$ not divisible by $d$, if $k\le m$, is the only way two leaves can be $k$ steps apart. A test zero at $o$ and nonzero on the leaves therefore gives the gap indicator by multiplying its endpoint values and rescaling. Again the frequency cannot be integral. Thus the uncentered matrix correlations $C_j$ of the two coordinates based at $o$ vanish for $1\le|j|\le m$ unless $d\mid j$.
+
+\parttitle{projection}{4. A periodic background with one exception}
+
+\head{Completion of Proposition 4.} Use $p$ consecutive lag representatives in $[-m,m]$ containing zero. On reduction modulo $r$ every duplicated residue has two nonzero representatives differing by $r$. At least one is not a multiple of $d$, so its correlation is zero on both sides. Summing the correlations gives $\D=(p-r)\mu\mu^{\mathsf T}$ for the common mean vector $\mu$. This contradicts rank two. \hfill$\square$
+
+\head{Proposition 5.} Suppose an affine coordinate $X$ on the plane has, after rotations, the form
+\begin{equation}\label{imp}
+       X_i^{(N)}=u_{i\bmod t}+N\alpha\,\one_{i=0\bmod N},
+       \qquad N=p,r,\quad \alpha\ne0,
+\end{equation}
+where $u$ has least period $t\mid g$. Then the two lists of letters agree at every nonzero offset in $[-m,m]$ from the exceptions. In the exceptional residue modulo $t$ we have the full comparison at lengths $p/t,r/t$ with the corresponding half window. In particular the configuration is impossible if no three letters are collinear.
+
+\head{Proof.} Translate $X$ so that $u_0=0$. Take a nonzero affine $Y$ vanishing at the two exceptional letters. It is independent of $X$ modulo constants since their $X$ values differ. For phases $l\bmod t$ put
+\[
+ B_l=\Delta\big(\one_{i\equiv l\bmod t}Y_i\big),\qquad
+ E_j=\alpha(Y^{(p)}_{-j}-Y^{(r)}_{-j}) \quad(0<|j|\le m).
+\]
+Testing $Y_i X_{i+j}$ gives
+\begin{equation}\label{single}
+ E_j=-\sum_l B_l u_{l+j}.
+\end{equation}
+Thus $E$ is defined on residues modulo $t$, including zero via $j=t$. Its sum is zero since $\sum B_l=0$. Now test $Y_i X_{i+j}X_{i+k}$ for distinct $j,k$ in $1,\ldots,t$. There is at most one exception in the window, so
+\begin{equation}\label{double}
+ 0=\sum_l B_l u_{l+j}u_{l+k}+ E_j u_{k-j}+E_k u_{j-k}.
+\end{equation}
+The same formula holds for other distinct nonzero offsets when the three slots fit.
+
+For every $k=1,\ldots,t-1$ use offsets $k,k-t$. This gives $\sum_l B_l u_{l+k}^2=0$ since $u_0=0$. Summing this expression over all residues gives zero, so it vanishes for residue zero too. Sum \eqref{double} over $j=1,\ldots,t$ other than $k$. The square term has just vanished and the terms with $\sum u_l$ cancel by \eqref{single}. Hence
+\[
+                         \sum_j E_j u_{k-j}=0\qquad(k\bmod t).
+\]
+
+\parttitle{splice}{5. Alignment and the two spectral norms}
+
+On the cyclic group, \eqref{single} expresses $E$ as the convolution of $u$ with the negative of the reversed $B$. Thus $\widehat E$ vanishes wherever $\widehat u$ does. The last identity on the preceding page gives $\widehat E\,\widehat u=0$, so $E=0$. The $Y$ values agree at every observed nonzero offset. So do the $X$ values by \eqref{imp}. The two coordinates distinguish the letters. Only offsets of span at most $t$ were needed to get the convolution identity.
+
+\head{Remove the exceptions.} Replace the exceptional $X$ values by zero, keeping $Y$ everywhere. The modified lists still satisfy \eqref{obs}. Each product changes by single-slot corrections, since there is at most one exception. At an exceptional slot the change is the $X$ coefficient times $N\alpha$, offset by the weight $1/N$ of that start. All other factors agree between the lists by alignment.
+
+\head{Select the phase.} The $t$ rotation tensors of a primitive normalized word on $t-1$ consecutive slots admit arbitrary tests of the phase. Test spaces increase by normalization. A plateau persists since the next space is spanned by first-slot tests times translates of the current space. Eventually each start can be isolated by using a fresh period to eliminate each rival. Thus dimension $t$ is reached by length $t-1$. Use any $t-1$ distinct residues, reading after the omitted one. For $t=1$ use the constant one.
+
+In the modified lists use $X$ in slots $1,\ldots,t-1$ to select any phase. Test the letters at $0,t,\ldots,\lfloor m/t\rfloor t$. Within phase zero we can put the exceptions back by the same correction argument, now with weights $t/N$. This gives the full conditional comparison. If no three letters are collinear there are at most two ordinary letters on $X=0$ and two exceptions. By [F, Theorem 1] their frequencies agree, impossible since the exceptions have distinct nonzero $X$ values. \hfill$\square$
+
+\head{Corollary 6.} Denote the two exceptional letters by $a,b$ and their rational spectral norms by $M_f=f\widehat f$. Then $M_a/M_b$ is constant. In particular this is necessary for two off-line letters occurring once each on opposite circles, with all other letters on their common complementary line.
+
+Indeed, take $p$ consecutive representatives in $[-m,m]$. The shorter circle repeats a string of $p-r$ letters at the two ends of this interval. Neither string contains zero. By alignment the longer circle has the same two strings, now adjacent cyclically. At any real cut let $y_f$ count zeros minus poles of $M_f$ to its right. By [F, Section 15] the sum over every consecutive arc has absolute value at most one, and the sum over a full period vanishes. Two adjacent copies force the string sum to be zero by integrality. Subtraction of full sums gives $y_a=y_b$. The jumps at all real levels give the same divisor, proving proportionality. In the stated example take $X$ zero on the line. Equality of means gives \eqref{imp} at $t=1$.
+
+\parttitle{marker}{6. A periodic residual needs room for every phase}
+
+Return to general arrangements. A residual at distance one is as in Section 2. Suppose a nonzero such $w$ is $g$-periodic. By [U, Sections 14--15] its two lists agree after a rotation, with the same least period $h\mid g$. To recall why the alignment applies, the residual is centered and has zero bracket with its shift by one. For $g\ge3$ use the disjoint lag $g-1$ and periodicity. For $g=2$ use the disjoint lag two and $Sw=-w$. These placements fit by $p\ge3g$. The harmonic argument of [U] aligns all the nonzero Fourier components at one change of the original letters at spacing $g$. In particular $h\ge2$.
+
+\head{Lemma 7.} All common functions of phase modulo $h$ have zero bracket with every translate of each single-position test. Moreover $h\le r-n$.
+
+\head{Proof.} Let $V$ be the space of common phase functions with this orthogonality, including constants. It is invariant under shift. Its centered part is totally isotropic and lies in the complement from Section 1. Thus $\dim V\le b+1=r-n$.
+
+Let $A_l$ be the span of products of translates of $w$ placed on pairwise disjoint adjacent pairs in $l$ consecutive slots, starting at slot zero. Include one. These spaces increase and satisfy
+\[
+    A_0=A_1=\R\one,\qquad A_l=S A_{l-1}+w S^2 A_{l-2}.
+\]
+Two consecutive steps of unchanged rank force shift invariance and closure under multiplication by $w$, hence by all its shifts. Products of these shifts distinguish all $h$ rotations and span all phase functions by interpolation. Consequently
+\[
+                   \dim A_l\ge\min(h,1+\lfloor l/2\rfloor).
+\]
+
+Put $c=\min(h-1,b+1)$. We prove $A_l\subseteq V$ through $l=2c$. Suppose the inclusion holds at $l-1$ and the phase space is not yet full. For $v\in A_l$ and a single test $X$, the correlations $[X,S^j v]$ vanish for $1\le j\le m-l+1$ by disjoint placement. As a function of $j$ this list uses at most $h-\dim V$ Fourier modes. Indeed the complexification of the invariant space $V$ is spanned by $\dim V$ distinct characters. Each has zero bracket with $X$, so none contributes.
+
+\parttitle{tag}{7. Conditional means and products}
+
+Distinct characters are independent on as many consecutive entries as their number, by a Vandermonde determinant. We have
+\[
+ m-l+1\ \ge\ h-1-\lfloor(l-1)/2\rfloor\ \ge\ h-\dim V.
+\]
+For the first inequality use $\lfloor l/2\rfloor\le c\le b+1=r-m-1\le m-h+1$, since $r\le p-h$. There is room for these placements. If $p=3h$ then $2c\le 4h-2m-2\le m$ for $h\ge2$, and otherwise $2c\le2h-2\le m$. Thus $v\in V$. This proves the inclusion by induction. If $b+1<h$, the final rank is at least $b+2$, a contradiction. Otherwise $V$ is full. \hfill$\square$
+
+\head{Consequences.} Write $P=p/h$ and $R=r/h$. Lemma 7 gives $R\ge\lfloor P/2\rfloor+2$, excluding $P=3,4$. Now $P\ge5$ and $m\ge2h+1$. For comparison of two slots, put them at $0,j$. In slots $1,\ldots,2h+1$ place disjoint adjacent pairs with the following starts.
+\[
+\begin{cases}
+1,3,\ldots,2h-1 & h\text{ odd},\\
+1,3,\ldots,h-1,\quad h+2,h+4,\ldots,2h & h\text{ even}.
+\end{cases}
+\]
+These cover all residues of starts. Drop the pair containing $j$ if necessary. The remaining $h-1$ distinct residues select any phase by the rotation argument of Section 5, now applied to $w$. Hence all means and all nonzero-lag products in the window agree conditionally on phase.
+
+\head{Tagging the letters.} Allow independent tests in every phase. Their same-position form is the direct sum of the conditional differences divided by $h$. It has one dimension of each sign since it contains $\D$ and the $n$ translated spaces are orthogonal. A kernel test centered within its phase is $g$-periodic by the isotropic dependence argument of Section 2 with $n$ translates. It must vanish if $g=h$. It also vanishes if $r-n<2h$. Indeed a nonzero such test in one phase gives $h$ independent translates supported on distinct phases. Along with the $h-1$ centered phase functions they form a totally isotropic space in the complement, requiring $b\ge2h-1$.
+
+\parttitle{phases}{8. Refining a phase of the residual}
+
+\head{Theorem 8.} In the remaining comparison of Section 1 every nonzero $g$-periodic adjacent residual of least period $h$ satisfies $p/h\ge13$.
+
+\head{Proof.} Put $P=p/h$, $R=r/h$ as above and suppose $5\le P\le12$. If $g=h$ or $r-n<2h$, Section 7 rules out all nonzero kernel tests centered within a single phase. Checking $\lfloor P/2\rfloor+2\le R<P$ leaves just three other possibilities.
+\[
+                      (10,8),\qquad(12,9),\qquad(12,10).
+\]
+
+\head{Three copies.} At $(12,9)$ we have $g=3h$. A nonzero kernel test supported on one phase with conditional mean zero is a nonzero triple of sum zero on that phase, repeated with period $g$. Its shifts by multiples of $h$ span two dimensions, since a real invariant line under an operator of order three has eigenvalue one. Shifting through the phases gives $2h$ dimensions. They are totally isotropic by the deficient shift argument for the kernel in Section 7. Together with the centered phase functions this needs $3h-1$ dimensions, exceeding $b=3h-2$.
+
+\head{Two copies.} In the two even cases $g=2h$. If there is such a kernel test, its nonzero values on its phase alternate in sign. The amplitudes have equal absolute value by isotropy. Rotate by $h$ if necessary to align them. A single ordinary test at any position of this phase now distinguishes its two subclasses. It suffices to be able to select the original phase at the same time.
+
+For two occupied slots $0,j$ choose a third free slot of the required residue for the additional test, relative to the initial phase we wish to select. There are at least five copies of each residue in the window. Use two disjoint arrays of pairs as in Section 7, in two successive blocks of $2h+1$ slots. This fits since $4h+2\le5h+1$. Each array has one pair per residue. At least one array loses at most one pair to the three occupied slots. Thus we can select the original phase and then its subclass, yielding all conditional means and lag products modulo $2h$. The new period divides both lengths and equals $g$, so there are no further centered kernel tests.
+
+\parttitle{lines}{9. One plane or two ternary lines}
+
+Use $H=h$ or the refined modulus $H=2h$. Write $P=p/H$, $R=r/H$ for the resulting lengths. After refinement the pairs are $(5,4)$ or $(6,5)$. The sum of the affine dimensions of the classes is two. Indeed, after centering within each phase there is no nonzero kernel and the total signed rank is two. Within a class the dimension of this test space is exactly its affine dimension on the union.
+
+\head{One plane.} All but one class are fixed and common. Use offsets $0,H,\ldots,\lfloor m/H\rfloor H$ and cancel the fixed contributions. This gives the full comparison in the variable class. Grouping $H$ turns as in [M, Section 8] gives valid networks with the variable transforms multiplied by the same product of fixed transforms. This multiplication is injective since the product is one at zero. The nonzero indefinite difference persists, excluded at $P\le12$ by [U].
+
+\head{Two lines.} The lines have independent directions since the original difference has rank two. Each must contain at least three letters since its conditional variance differs. With at most five in all, each contains precisely three. Write $d_j=R c_j-P c'_j$ for the count differences on one line. They are all nonzero by equality of means and inequality of variances. Up to affine change the coordinates are $(0,d_2,-d_1)$ in the order $0,1,2$.
+
+Compare the conditional lags at $H,\ldots,\lfloor P/2\rfloor H$. Each scalar word has full period by [F, Section 1]. Each uses at least two letters by centering and summing all lags, so we may name a common letter zero. The program \texttt{phases.py} takes one representative per rotation. The entries below count matches with nonzero discrepancies, in increasing order of $R$ from $\lfloor P/2\rfloor+2$ to $P-1$.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ P&\text{Matches}&P&\text{Matches}\\\hline
+5&2&9&66,2,2\\
+6&2&10&2,10,2\\
+7&2,2&11&2,2,2,2\\
+8&10,2&12&222,66,10,2
+\end{array}
+\]
+Every variance difference is positive. The negative line is impossible, proving Theorem 8. \hfill$\square$
+
+\parttitle{exceptions}{10. Only one phase can carry a negative difference}
+
+\head{Proposition 9.} Under \eqref{imp} put $P=p/t$, $R=r/t$, $s=P-R$. Use $X,Y$ as in Sections 4--5. In exactly one phase the conditional variance of $Y$ is strictly smaller on the longer list. In all other phases the $Y$ values are common and periodic with period $\gcd(P,R)$ in steps of length $t$.
+
+\head{Proof.} Section 5 gives the full scalar comparison for $Y$ at spacing $t$ within every phase. The original $X$ means agree conditionally. The overall variance difference for $X$ is $(p-r)\alpha^2>0$. The mixed difference vanishes since both exceptional $Y$ values are zero and all remaining contributions use the common phase means. Thus some phase has negative $Y$ variance difference. Its $\lfloor P/2\rfloor+1$ shifts on the compressed circles require
+\[
+                         R>\lfloor P/2\rfloor+1
+\]
+by the negative index on the shorter centered circle. In particular $P\ge5$.
+
+\head{A duplicated segment.} In each phase the $Y$ words agree across $P$ consecutive positions by alignment, including offset zero. The long word is therefore obtained from the short word by repeating a segment of length $s$. Write the two cyclic words as $ABB$ and $AB$, with $|B|=s$. At lag $s$ the difference of the unnormalized product sums is exactly the sum of squares on $B$. The first copy maps to the second, and all other products are unchanged. Since $s\le\lfloor P/2\rfloor$, the common lag average is the average square on $B$. With $z$ the short word, the conditional variance difference equals
+\[
+    \frac{s}{P}\big(\av_i z_i z_{i+s}-\av_i z_i^2\big)
+                 =-\frac{s}{2P}\av_i (z_{i+s}-z_i)^2 .
+\]
+Equality gives the stated common period on both words.
+
+\head{Uniqueness.} In the modified lists of Section 5, any two occupied slots leave at least $t-1$ distinct residues for a phase selector since $m\ge2t$. Hence we know all means and nonzero-lag products with the phase specified. Use the centered conditional $Y$ test supported on each negative phase. They are mutually orthogonal on one slot and across the $n$ shifts. Two negative phases require $2n$ negative dimensions, exceeding $r-1$. \hfill$\square$
+
+\parttitle{short}{11. Aligned comparisons through compressed length 20}
+
+\head{Corollary 10.} Even with collinear triples, \eqref{imp} is impossible in the remaining plane comparison when $p/t\le20$. There is no bound on $t$.
+
+\head{Proof.} For the negative phase of Proposition 9, the short word determines the long word by alignment. Put $M=\lfloor P/2\rfloor$. We may write the long word by reading the short one from $-M$ through $P-1-M$, choosing its origin freely outside phase zero. In phase zero align the exceptions. At even $P$ the two endpoints at offsets $\pm M$ must then agree as well.
+
+\head{Outside phase zero.} There are at most three letters at a fixed $X$. Two or fewer cannot give unequal variances at equal mean. All three are present in the short word since it contains every long-word value. Use the coordinates from Section 9 and require a strictly negative difference and equal lag products at steps $1,\ldots,M$.
+
+\head{In phase zero.} By Section 5 the original conditional comparison holds, with strictly positive $X$ difference and zero mixed difference. A rank-two indefinite discrepancy requires at least four changing letters, since a relation on three distinct letters forces collinearity. With only four letters their relation has full support and no three can be collinear, so [F, Theorem 1] applies. Thus we need three ordinary letters on $X=0$ and the two exceptions. The latter both have $Y=0$. Each ordinary letter occurs on the short word away from zero. At least two ordinary frequencies must change.
+
+Eliminate one of the three ordinary $Y$ values by the mean equation. Use the binary quadratics described in Section 13. When two equations force a projective ratio, also check every later equation and require negative variance difference. In evaluating the latter on $q$ multiply its sign by the sign of the first nonzero diagonal coordinate of $q$. A single equation can be left undecided unless its real solutions are all excluded.
+
+\head{Counts.} Enumerate up to renaming the three ordinary symbols in order of first appearance. This gives $(3^k-3\cdot2^k+3)/6$ words with $k=R$ or $R-1$, respectively. For the 72 eligible pairs through 20, \texttt{aligned.cpp} checks $434\,717\,076$ and $144\,731\,976$ words. Neither test leaves a candidate. \hfill$\square$
+
+\parttitle{finite}{12. Stars at larger periods 16 and 18}
+
+\head{Coverage.} Equal lengths use [Z]. For $p\le15$ use [G], and for a prime length use [U]. With $p\le19$ this leaves only the eight rows below. Any possible period $h\ge2$ of a nonzero adjacent residual would give $p/h\le9$, excluded by Theorem 8. Thus [G, Proposition 4] leaves a star or a collinear triple with the other two letters never adjacent to one another or themselves.
+
+A star has center zero. Generate primitive first lists up to rotations, reflection and permutations fixing zero. Enumerate second lists up to rotation and permutations of the remaining names. Reflection of the second list is simultaneous with that of the first. Require at least three letters per list, five in the union and no adjacent nonzero letters, including across the closing edge. The second pass uses the plane test below.
+\[
+\begin{array}{rr|rr|rr}
+ & &\multicolumn{2}{c|}{\text{Star}}&\multicolumn{2}{c}{\text{Isolated pair}}\\
+ p&r&\text{Representatives}&\text{Retained}&\text{Partitions}&\text{Retained}\\\hline
+ 16&10&4\,333\,326&1\,277&1\,236&18\\
+ 16&12&25\,402\,331&4\,703&39\,728&226\\
+ 16&14&150\,251\,934&6\,879&89\,424&1\,227\\
+ 16&15&366\,119\,293&414&261\,625&5\,603\\
+ 18&12&148\,923\,236&5\,274&19\,498&100\\
+ 18&14&873\,557\,868&9\,300&87\,429&860\\
+ 18&15&2\,121\,187\,496&825&347\,128&3\,797\\
+ 18&16&5\,170\,168\,128&26\,796&791\,868&8\,600\\\hline
+ &&8\,859\,943\,612&55\,468&1\,637\,936&20\,431
+\end{array}
+\]
+
+\head{Plane test.} In the rational three-space $\delta^\perp/\R\one$ for the five count discrepancies, all observed lag forms vanish on the same real two-plane of affine tests modulo constants. We use [U, Sections 20--21]. A nonzero skew form forces its kernel line into the plane. A proper period on either list of that line is impossible. Two different forced lines determine the plane, which must separate the letters. Rank-two symmetric forms likewise require their kernel lines, and if just one line is known the remaining equations are homogeneous binary quadratics. The Python pass reports a failure on any undecided case. There were none.
+
+\parttitle{iso}{13. The isolated pair and the line coordinate}
+
+Take an affine $X$ zero on the triple. Its two other values are distinct. Otherwise a binary projection would have identical window counts after normalization, hence at most $g$ distinct windows, impossible by primitivity as in [G, Section 7]. With names $0,1,2$ the projected letters have values $(0,d_2,-d_1)$ up to scale, using projected discrepancies $d_j=r c_j-p c'_j$. Neither off-line discrepancy vanishes since at least four original frequencies differ and the means agree.
+
+\head{Scalar stage.} Enumerate the primitive projected lists up to rotations, group by counts and match all lag products. After integral scaling the common mean and lag averages belong to $g^{-1}\Z$. Each lag-zero average does too by summing all lags on that circle, since $g$ divides its length. Compare every remaining product on distinct nonconsecutive slots in the window. All other products with neighboring nonzero factors are zero. Keeping the first nonzero name equal to one leaves
+\[
+                           4,12,4,1,42,4,4,4
+\]
+pairs in table order. Each has a representation \eqref{imp}, checked directly by \texttt{template\_period} in \texttt{extension.py}. Swapping the two names preserves isolation. After minimizing rotations again, a first nonzero name of one is always possible by choosing the name following a longest zero run. Some representatives can repeat.
+
+\head{At twenty.} For $p=20$ and $r=12,14,15,16,18$ the same test in \texttt{aligned.py} gives $12,4,18,12,4$ pairs. All have form \eqref{imp}. Corollary 10 excludes these 50 pairs and all 75 above. Other shorter lengths at twenty use [U] or Section 1. We also give an independent second pass for the 75.
+
+\head{Restoring the triple.} Let $Y$ vanish at the two off-line letters. It separates the triple. As in [G], use one free $Y$ slot with up to three other $X$ slots. Treat every occurrence on the triple as a separate unknown. Merge entries when the difference of their coordinate functionals is in the rational row space, then partition the resulting classes into three nonempty sets. See Section 12 for counts.
+
+For each partition the possible triples of $Y$ values lie in a plane by their mean equation. The three coefficients cannot all vanish. In a rational basis $(s,t)$ each lag gives a quadratic on this plane. Two independent equations force $(s^2,st,t^2)$ proportional to the cross product $q$ of their coefficient rows. Reject if $q_0q_2\ne q_1^2$ or the forced ratio makes two letters equal. For a single equation one may reject if its discriminant is negative or all projective roots are collisions. The remaining cases go through the same plane test as the stars. All are excluded. Thus $\D\ne0$ is impossible in the eight rows. Apply [Z] to recover the affinity and [I] for the lower bound. This proves Theorem 1. \hfill$\square$
+
+\parttitle{evidence}{14. Reproduction and the remaining question}
+
+The checks are under \texttt{research/five}. Use \texttt{python3 -B phases.py} for Sections 3, 7 and 9. Run \texttt{python3 -B extension.py} for the scalar lists, orbit counts, partition totals and saved second passes. Add \texttt{--rebuild --jobs 6} to reproduce both screens. Run \texttt{python3 -B aligned.py --rebuild} for Sections 11 and 13, including a fresh aligned scan. The option \texttt{--all-partitions} also runs the Python plane test directly on every partition with sufficient discrepancy support.
+
+\head{Arithmetic.} Let $K=20^2$. Count differences and raw lag entries are bounded in absolute value by $K$. In the eliminated basis each lag entry is bounded by $4K^3$, and a running mixture by $54\cdot4K^3$. All are stored in signed 64-bit integers. Determinants, skew-line wedges and evaluations use signed 128-bit arithmetic. In the line test each coordinate of the basis has size at most $K$ and at most two entries are nonzero per basis vector. Each quadratic coefficient is bounded by $8K^3$. The largest fourth-degree bound $[2(8K^3)^2]^2$ is below $2^{127}$. The preliminary determinant computation modulo $2^{16}$ rejects only at a nonzero residue. The star and partition second passes use Python integers.
+
+\head{Inputs at revision 1bb3245.}
+\begin{itemize}
+\item[{[F]}] \repo{Four-Laws}{Four conditional laws on a plane}. Sections 1--2 and 15, Theorem 1.
+\item[{[G]}] \repo{Five-Law-Graphs}{Five conditional laws and the adjacency graph}. Classification, indicator tests and the previous finite range.
+\item[{[I]}] \repo{Independent-Half}{Independent durations on selected turns}. Three-law examples one turn below the stated threshold.
+\item[{[M]}] \repo{Periodic-Markers}{Periodic markers in a stationary comparison}. Grouping turns.
+\item[{[U]}] \repo{Unequal-Five-Laws}{Five conditional laws at unequal periods}. The hard plane, arithmetic reductions, harmonic alignment and exact tests.
+\item[{[Z]}] \repo{Five-Conditional-Laws}{Five conditional laws at equal periods}. The zero-form theorem, including unequal periods.
+\end{itemize}
+
+\head{What remains.} At $(20,12)$ only the star remains after Theorem 8 and Section 13. A residual of period two could first survive the new length bound at $p=26$. For arbitrary periods a uniform treatment of the gaps, of more general scalar projections, and of long compressed lists is still needed. These results concern exact stationary laws and give no finite-sample guarantee.
+\end{document}

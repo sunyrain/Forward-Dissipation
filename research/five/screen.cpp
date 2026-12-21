@@ -16,8 +16,8 @@
 using namespace std;
 using I = int64_t;
 using H = __int128_t;
-constexpr int L=15;
-using V=array<I,3>;
+constexpr int L=18;
+using V=array<H,3>;
 struct Mat { I a[5][5]{}; };
 struct Small { I a[3][3]{}; };
 struct Word {
@@ -60,9 +60,9 @@ static bool representative(const string &w,int old,bool reflect) {
 }
 static H det(const Small &m){
     auto &b=m.a;
-    return H(b[0][0])*(b[1][1]*b[2][2]-b[1][2]*b[2][1])
-          -H(b[0][1])*(b[1][0]*b[2][2]-b[1][2]*b[2][0])
-          +H(b[0][2])*(b[1][0]*b[2][1]-b[1][1]*b[2][0]);
+    return H(b[0][0])*(H(b[1][1])*b[2][2]-H(b[1][2])*b[2][1])
+          -H(b[0][1])*(H(b[1][0])*b[2][2]-H(b[1][2])*b[2][0])
+          +H(b[0][2])*(H(b[1][0])*b[2][1]-H(b[1][1])*b[2][0]);
 }
 static V wedge(V x,V y){
     return {x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]};
@@ -121,8 +121,23 @@ static bool survive(const Word &x,const Word &y,int p,int r){
         if(bilinear(f,u,u) || bilinear(f,v,v) ||
            bilinear(f,u,v) || bilinear(f,v,u))return false;
     }
+    // The forced skew line cannot have a proper period on either list.
+    if(p>=16 && u!=V{}){
+        H A[5]{};
+        for(int j=0;j<3;j++){
+            A[ids[j]]=d[k]*u[j]; A[k]-=d[ids[j]]*u[j];
+        }
+        for(const auto *row:{&x,&y}){
+            int n=row->s.size();
+            for(int h=1;h<=n/2;h++) if(n%h==0){
+                bool equal=true;
+                for(int j=h;j<n;j++) if(A[row->s[j]-'0']!=A[row->s[j-h]-'0']){equal=false;break;}
+                if(equal)return false;
+            }
+        }
+    }
     // Independent required lines must distinguish every letter.
-    if(p==15 && v!=V{}){
+    if(p>=15 && v!=V{}){
         H a[5]{},b[5]{};
         for(int t=0;t<3;t++){
             a[ids[t]]=H(d[k])*u[t]; a[k]-=H(d[ids[t]])*u[t];
@@ -167,7 +182,7 @@ struct Packed {
     Packed(const string &s,int m,int mult) {
         copy(s.begin(),s.end(),letters);
         int n=s.size();
-        const int weight[]={0,1,7,37,103,613,2039,5653};
+        const int weight[]={0,1,7,37,103,613,2039,5653,16477,37727};
         for(int i=0;i<n;i++)for(int j=1;j<=m;j++)
             h[5*(s[i]-'0')+(s[(i+j)%n]-'0')]+=weight[j]*mult;
     }
@@ -191,7 +206,7 @@ static vector<Packed> packed_words(int n,int old,int want,int m,int mult,bool st
             return;
         }
         for(int a=0;a<min(want,top+1);a++){
-            // At length 15, zero is the common center of the star.
+            // From length 15, zero is the common center of the star.
             if(star && a && (w.empty() || w.back()!='0'))continue;
             w.push_back(char('0'+a));
             again(again,w,max(top,a+1),mask|(1<<a));
@@ -200,13 +215,15 @@ static vector<Packed> packed_words(int n,int old,int want,int m,int mult,bool st
     };
     string w;rec(rec,w,old,0);return answer;
 }
+#ifndef FIVE_PARTITIONS
 int main(int argc,char **argv){
     if(argc<4 || argc>5){cerr<<"usage: screen p r output.tsv [threads]\n";return 2;}
     int p=atoi(argv[1]),r=atoi(argv[2]),nt=argc==5?atoi(argv[4]):4;
+    if(p>15 && !((p==16 || p==18) && (r==10 || r==12 || r==14 || r==15 || r==16)))return 2;
     if(!(p<=L && p>r && r>p/2+1 && 1<=nt && nt<=10))return 2;
     if (p==14 && !(r==9 || r==10 || r==12))return 2;
-    bool star=p==15;
-    if(star && !(r==9 || r==10 || r==12 || r==14))return 2;
+    bool star=p>=15;
+    if(p==15 && !(r==9 || r==10 || r==12 || r==14))return 2;
     ofstream file(argv[3]); if(!file)return 3;
     I total=0;vector<string> todo;mutex lock;
     for(int a=3;a<=5;a++){
@@ -252,3 +269,4 @@ int main(int argc,char **argv){
     cout<<p<<'\t'<<r<<'\t'<<total<<'\t'<<todo.size()<<'\n';
     return file?0:3;
 }
+#endif

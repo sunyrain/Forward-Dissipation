@@ -104,9 +104,10 @@ def merge(x,y):
     # forced on the other Y entries is an equality of actual labels.
     sites = [(w,i,c) for w,c in ((x,len(y)),(y,-len(x))) for i,t in enumerate(w) if not t]
     system = {}
-    for center in range(8):
+    n = len(x)//2 + 1
+    for center in range(n):
         for size in range(4):
-            for slots in combinations([i-center for i in range(8) if i != center],size):
+            for slots in combinations([i-center for i in range(n) if i != center],size):
                 row = tuple(c*prod(w[(i+j)%len(w)] for j in slots) for w,i,c in sites)
                 row = reduce_row(row,system)
                 if any(row):

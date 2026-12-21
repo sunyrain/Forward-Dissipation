@@ -1,0 +1,22 @@
+Closed graphs at distance two {'singleton': 464, 'star': 1}
+Marker placements checked through h=500, rank inequalities sampled 374000
+5 4 primitive pairs at positive variance, no negative pair 2
+6 5 primitive pairs at positive variance, no negative pair 2
+7 5 primitive pairs at positive variance, no negative pair 2
+7 6 primitive pairs at positive variance, no negative pair 2
+8 6 primitive pairs at positive variance, no negative pair 10
+8 7 primitive pairs at positive variance, no negative pair 2
+9 6 primitive pairs at positive variance, no negative pair 66
+9 7 primitive pairs at positive variance, no negative pair 2
+9 8 primitive pairs at positive variance, no negative pair 2
+10 7 primitive pairs at positive variance, no negative pair 2
+10 8 primitive pairs at positive variance, no negative pair 10
+10 9 primitive pairs at positive variance, no negative pair 2
+11 7 primitive pairs at positive variance, no negative pair 2
+11 8 primitive pairs at positive variance, no negative pair 2
+11 9 primitive pairs at positive variance, no negative pair 2
+11 10 primitive pairs at positive variance, no negative pair 2
+12 8 primitive pairs at positive variance, no negative pair 222
+12 9 primitive pairs at positive variance, no negative pair 66
+12 10 primitive pairs at positive variance, no negative pair 10
+12 11 primitive pairs at positive variance, no negative pair 2

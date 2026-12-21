@@ -1,0 +1,26 @@
+projection 16 10 lag 6 all 6 after swap 4 by p/t [(8, 3), (16, 1)]
+star 16 10 4333326 {'collision': 446, 'lag': 33, 'period': 790, 'two_planes': 8}
+partition 16 10 1236 {'collision': 4, 'lag': 2, 'two_planes': 12}
+projection 16 12 lag 18 all 18 after swap 12 by p/t [(4, 8), (8, 3), (16, 1)]
+star 16 12 25402331 {'collision': 1308, 'incompatible': 1, 'lag': 168, 'nonreal': 1, 'period': 3196, 'two_planes': 29}
+partition 16 12 39728 {'collision': 58, 'lag': 14, 'two_planes': 154}
+projection 16 14 lag 6 all 6 after swap 4 by p/t [(8, 3), (16, 1)]
+star 16 14 150251934 {'collision': 1881, 'incompatible': 15, 'lag': 177, 'nonreal': 36, 'period': 4678, 'two_planes': 92}
+partition 16 14 89424 {'collision': 248, 'lag': 148, 'two_planes': 831}
+projection 16 15 lag 2 all 2 after swap 1 by p/t [(16, 1)]
+star 16 15 366119293 {'collision': 262, 'incompatible': 22, 'lag': 21, 'nonreal': 9, 'two_planes': 100}
+partition 16 15 261625 {'collision': 830, 'lag': 796, 'two_planes': 3977}
+projection 18 12 lag 102 all 66 after swap 42 by p/t [(3, 35), (6, 3), (9, 3), (18, 1)]
+star 18 12 148923236 {'collision': 1438, 'incompatible': 5, 'lag': 119, 'period': 3664, 'signature': 14, 'two_planes': 34}
+partition 18 12 19498 {'collision': 28, 'lag': 18, 'two_planes': 54}
+projection 18 14 lag 6 all 6 after swap 4 by p/t [(9, 3), (18, 1)]
+star 18 14 873557868 {'collision': 1752, 'incompatible': 15, 'lag': 72, 'nonreal': 13, 'period': 7276, 'two_planes': 172}
+partition 18 14 87429 {'collision': 242, 'lag': 74, 'two_planes': 544}
+projection 18 15 lag 6 all 6 after swap 4 by p/t [(6, 3), (18, 1)]
+star 18 15 2121187496 {'collision': 440, 'incompatible': 30, 'lag': 13, 'nonreal': 13, 'period': 208, 'two_planes': 121}
+partition 18 15 347128 {'collision': 1046, 'lag': 260, 'two_planes': 2491}
+projection 18 16 lag 6 all 6 after swap 4 by p/t [(9, 3), (18, 1)]
+star 18 16 5170168128 {'collision': 6165, 'incompatible': 94, 'lag': 681, 'nonreal': 171, 'period': 19211, 'signature': 2, 'two_planes': 472}
+partition 18 16 791868 {'collision': 1868, 'lag': 940, 'two_planes': 5792}
+PASS. Totals for stars, retained stars, partitions, retained partitions 8859943612 55468 1637936 20431 zero unresolved.
+Both C++ screens reproduced.

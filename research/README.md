@@ -119,7 +119,17 @@ At periods **15 and 10**, the exact observation length for the affinity is **eig
 
 For a length-independent criterion, draw every directed adjacency found in either list. Suppose every law has two distinct successors or more, or every law has two distinct predecessors or more. At coprime periods this recovers all original frequencies. The signed-index conditions in Theorem 2 cover additional noncoprime pairs. Corollary 5 treats the case of no collinear triples and gives a necessary condition involving a consecutive repetition and a constant norm.
 
-The proof uses a finite classification of directed graphs. In the absence of a nonzero periodic adjacent residual, a hypothetical nonzero second-moment difference requires a star or a collinear triple whose two remaining letters never occur consecutively. The general comparison is open for arbitrary lengths. Appended calculations use exact integer tests with real letter coordinates. The three drafts await independent review.
+The proof uses a finite classification of directed graphs. In the absence of a nonzero periodic adjacent residual, a hypothetical nonzero second-moment difference requires a star or a collinear triple whose two remaining letters never occur consecutively. Appended calculations use exact integer tests with real letter coordinates.
+
+## Five conditional laws beyond adjacency
+
+[21 December 2026 draft](Beyond-Adjacency.pdf) · [TeX](Beyond-Adjacency.tex) · [Phase checks](five/phases.py) · [Larger periods](five/extension.py) · [Aligned words](five/aligned.py) · [Reproduction](five/README.md)
+
+For one landing per count residue and at most five conditional laws in the union, the exact stationary joint law of $\lfloor p/2\rfloor+1$ turns identifies the affinity for **every prescribed pair $2\le p\le19$, $1\le r\le p$**. This is sharp even with only three laws. The result uses eight new finite comparisons, with no equality assumption on hidden second moments.
+
+For arbitrary lengths, a nonzero residual of an adjacent test with period dividing $\gcd(p,r)$ must have least period $h$ with $p/h\ge13$ in the remaining plane comparison. The proof selects the phase using disjoint pairs. In a star with no three letters collinear, two leaves at distance two suffice for identification when $p$ is even, $p-r\ge3$ and the lengths are coprime.
+
+Suppose a scalar projection agrees with the same periodic pattern except at one position of each circle, both exceptions in the same phase. Let $t\mid\gcd(p,r)$ be the least period of the pattern. The lists agree at every observed nonzero offset from the exceptions. If the hidden second moments differ, exactly one phase has a negative variance difference in the complementary coordinate. This case is excluded if no three letters are collinear, or if $p/t\le20$ even with collinear triples. At $p=20$ this rules out the isolated pair for every shorter period, leaving the star. The general comparison remains open. The drafts and computations await independent review.
 
 ## How far can we shorten a stationary record of forward turns?
 
