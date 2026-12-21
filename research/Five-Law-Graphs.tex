@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{132F49}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{muted}{HTML}{506477}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Five conditional laws and the adjacency graph},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Five conditional laws and the adjacency graph\hfill\upshape Research draft}
+\def\@oddfoot{\footnotesize\color{muted}Forward-Dissipation\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.1em}
+\setlength\parskip{4pt plus .4pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000 \widowpenalty=10000 \raggedbottom
+\setlist{leftmargin=1.6em,nosep,itemsep=4pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{5pt}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\repo}[2]{\href{https://github.com/sunyrain/Forward-Dissipation/blob/a0231c4e39166a4b04782a8695f2c8c34e786bbc/research/#1.tex}{#2}}
+\linespread{1.15}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Five conditional laws and the adjacency graph}{title}
+\noindent{\color{navy}\LARGE\bfseries Five conditional laws and the adjacency graph\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries A half-period result through fifteen and a criterion without a length bound\par}
+\medskip
+
+Use the finite single-affinity networks of Section 1. Each residue has one landing. Two models have periods $p>r$ and at most five distinct conditional one-turn laws in their union. Assume that their stationary joint distributions of
+\[
+                  n=m+1,\qquad m=\lfloor p/2\rfloor
+\]
+successive record durations agree exactly. There is no assumption on second moments at the hidden residues.
+
+\head{Theorem 1.} If $p\le15$, the two affinities agree. In particular eight observations suffice at periods $15$ and $10$. For each prescribed pair in this range the length is sharp by [I, Theorem 2].
+
+\head{Theorem 2.} Let $g=\gcd(p,r)$. Draw a directed edge $a\to b$ when $a$ is followed by $b$ on either cyclic list of conditional laws. Suppose every vertex has at least two distinct successors, or every vertex has at least two distinct predecessors. The affinities agree whenever one of the following holds.
+\begin{enumerate}
+\item $g=1$. In this case the frequencies of the original laws agree as well.
+\item $r-1-n<1$ for even $g$, or $r-1-n<2$ for odd $g$.
+\end{enumerate}
+There is no upper bound on $p$ in this theorem.
+
+\head{Corollary 5.} Under the same length conditions, if no three distinct transforms are collinear, the original frequencies agree unless some law occurs twice in succession and its product with its continued transform is constant. This corollary needs no branching assumption.
+
+\head{Proof strategy.} A signed space measures the hidden difference at a single position. In the absence of a periodic residual, the edge tensors span at most six dimensions. A finite graph classification leaves a star or a collinear triple with the other two points isolated from one another and themselves. Sections 5--8 use this restriction at $p=15$. The comparison with $12$ also needs a separate argument for a residual of period three.
+
+Both results use exact computation. The graph classification is independent of the period bound. The search over word pairs is specific to Theorem 1. The general question remains open for the two remaining graph types and for periodic residuals at other lengths.
+
+\medskip
+\noindent{\footnotesize\color{muted}Research draft, 21 December 2026. OpenAI Codex assisted with the proofs and computations. The analytic inputs, reductions and code await independent review.}
+
+\parttitle{setup}{1. The signed comparison}
+
+Consider finite irreducible continuous-time jump processes with reverse channel pairs of opposite counts in $\{-1,0,1\}$. A closed walk of positive count exists. On each closed walk the sum of log ratios of rates to their reverses equals the count times $A>0$. The period is the positive gcd of closed counts. A landing is the endpoint of a positive channel. We use a single landing per count residue. A turn ends at the first increase of the record by one.
+
+Start at stationarity by record index. The initial residue is uniform. Conditional on it the successive durations are independent with conditional transforms cycling in order. Let $f_i$ denote the conditional Laplace transforms in either list, and $\Delta$ the long uniform average minus the short one. Evaluations span the dual of the finite span, and $f_i(0)=1$. The hypothesis gives
+\begin{equation}\label{obs}
+       \Delta\prod_{j=0}^{m}L_j(f_{i+j})=0
+\end{equation}
+for any affine tests on the normalized slice, including constant tests. The unobserved form is
+\[
+                  \D(L,K)=\Delta\, L(f_i)K(f_i).
+\]
+The two factors here use the same slot.
+
+\head{Inputs.} By [U, Section 1] and [Z, Theorem 1] we can assume the following when trying to disprove identification.
+\begin{itemize}
+\item $p>r>n$, the union has exactly five points in an affine plane and each list spans that plane. At least four frequencies differ.
+\item $\D$ has one sign of each kind and is nondegenerate modulo constants. No nonconstant affine test has a proper period on either list.
+\end{itemize}
+Four collinear points are impossible. An affine test zero on their line and one on the fifth makes the fifth frequency common. The remaining discrepancies on one line contradict [P, Theorem 2].
+
+\head{The zero-form case.} In this plane, when $\D=0$, [Z] recovers the distribution of the values continued around the first negative spectral edge. The mean of their logarithms gives the affinity. For coprime lengths, a nonempty discrepancy in the zero-form case would require exactly four collinear discrepancies by [Z, Section 2]. The remaining point would have a common positive frequency, impossible since the lengths are coprime and both lists span the plane. The lower ranks and smaller alphabets already have frequency recovery by [U, Section 1].
+
+\parttitle{res}{2. Adjacent tests and the periodic exception}
+
+Use pairs of centered real lists with the bilinear form $[u,v]=\Delta u_iv_i$ of signature $(p-1,r-1)$ and simultaneous shift $S$. The $n$ single-slot test spaces in the observed window are mutually orthogonal copies of signature $(1,1)$. Center a test $F(f_i,f_{i+1})$ affine in each variable, and subtract its signed orthogonal projection onto the four coordinates of its two endpoints. Call the result a residual.
+
+\head{Lemma 3.} Suppose there is no nonzero residual of period $g$ on the two lists. Then
+\begin{equation}\label{rank}
+              \dim\Span\{f_a\otimes f_b:a\to b\}\le6 .
+\end{equation}
+Here $f_a$ denotes the normalized vector of vertex $a$. The hypothesis is automatic for the lengths of Theorem 2.
+
+\head{Proof.} By [U, Lemma 4] the residuals that have period $g$ have codimension at most one in the residual space. Adding a constant and the four endpoint coordinates gives \eqref{rank}. For the automatic assertion, a $g$-periodic residual $w$ has $[w,w]=0$ by testing the two disjoint copies at distance $g$ if $g\ge2$. They fit since $p\ge3g$ and $m\ge g+1$. For $g=1$ centering already suffices.
+
+To justify the dimension bound even if $[w,Sw]\ne0$ is initially unknown, all $m$ shifts of $w$ are orthogonal to the single tests and have zero mutual brackets at distances from $2$ to $m-1$ by \eqref{obs}. For $g\ge3$, use distance $g-1$ to get zero at distance one. For $g=2$, centering gives $Sw=-w$. Thus the shifts span a totally isotropic space of dimension at most $r-1-n$. They include a full period. A nonzero centered shift orbit has dimension at least one, and at least two if $g$ is odd, since a real invariant line then has shift eigenvalue one. This proves the lemma. \hfill$\square$
+
+\head{Indicators.} Suppose an edge indicator $Z_i$ is an adjacent test on the union. It has common mean. Its centered version is a residual, since each endpoint is fixed on the event. If $\Delta Z_iZ_{i+1}=0$, the proof of [U, Lemma 4] gives period $g$. In particular a single non-loop edge cannot be distinguished by such an indicator under the hypothesis of Lemma 3. The same reasoning applies to any binary adjacent test orthogonal to both endpoints after centering.
+
+\parttitle{graphs}{3. A classification of five-vertex graphs}
+
+\noindent\textbf{Proposition 4.} Under the assumptions of Section 1 with nonzero form and no nonzero $g$-periodic residual, at least one vertex has a unique successor and at least one has a unique predecessor. In addition, one of the following descriptions applies.
+\begin{enumerate}
+\item In a star with center $o$, every edge has at least one endpoint $o$.
+\item Three collinear points have complement $\{d,e\}$, and no directed edge has both ends in $\{d,e\}$.
+\end{enumerate}
+
+\head{Enumerating the rank restrictions.} The two closed walks share a vertex since each uses at least three. Thus the union graph is strongly connected. There are at most two collinear triples since two different triples can share only one vertex. After naming the points $0,\ldots,4$, the possible triple lists are empty, $012$, or $012$ and $034$. The rank $\rho$ of the normalized vectors in a subset is the smaller of its size and three, except that a collinear triple has rank two. Here $E$ denotes the union. Take the maximal subsets of rank two as lines.
+
+Write $N(B)$ for the successors of a set $B$. For each line $L$ and vertex $a$ on it, require
+\[
+        \rho(N(\{a\}))+\rho(N(L\setminus\{a\}))
+                     +\rho(N(E\setminus L))\le6 .
+\]
+Indeed, filter the first tensor factor by the spans of $a,L,E$. In the three successive quotients the indicated edges give the indicated lower bounds, since their first factors project to nonzero vectors in dimension one. The transpose graph has the same restriction.
+
+\head{Removing an edge by two lines.} For any two lines delete the rows of one and columns of the other. If exactly one edge remains, two affine tests vanishing on the respective lines multiply to its indicator after scaling. A non-loop is impossible by Section 2. For a loop at $a$, suppose all other successors lie on a line missing $a$. A test taking one at $a$ and vanishing on this line, applied in the next free slot after the loop, detects two successive occurrences of the loop. Hence $\Delta Z_iZ_{i+1}=0$. The same applies with predecessors and a preceding slot.
+
+The program enumerates all assignments of five nonempty row masks, pruning partial graphs only by the monotone rank bound. It then checks connectivity, the reverse rank bound and the tests just described. The remaining exceptional graphs are handled next.
+
+\parttitle{switch}{4. Two lines with a detectable switch}
+
+The finite calculation in \texttt{graphs.py} gives these labeled graph counts for the indicated fixed triple lists. The first numeric column counts strongly connected graphs after the two rank bounds. Each remaining column counts a disjoint branch.
+\[
+\begin{array}{c|rrrrr}
+\text{Triples}&\text{Graphs}&\text{Edge indicator}&\text{Two lines}&\text{Isolated pair}&\text{Star}\\\hline
+0&2514&2504&0&0&10\\
+1&4548&2828&0&1716&4\\
+2&11622&6884&16&4722&0
+\end{array}
+\]
+The last two columns also pass the direct check for a unique successor and a unique predecessor, possibly at different vertices.
+
+\head{The sixteen graphs.} After renaming they are subgraphs of the following graph. The two lines contain $o,b,c$ and $o,d,e$ respectively.
+\[
+\begin{array}{c|ccccc}
+\text{Source}&o&b&c&d&e\\\hline
+\text{Allowed targets}&b,d&o,b,c&b&o,d,e&d
+\end{array}
+\]
+Choose coordinates $X,Y$ on these axes with $o=(0,0)$, $b=(1,0)$, $d=(0,1)$. The other two nonzero coordinates are unrestricted. The adjacent test
+\[
+                  Z_i=X_i+X_{i+1}-X_i X_{i+1}
+\]
+indicates an edge incident to $b$. Every other edge is incident to $d$. At either endpoint, multiplication by $Z_i$ preserves $X$ and kills $Y$. Thus the centered indicator is a residual.
+
+A change from an edge incident to $b$ to one incident to $d$ can occur only on $b,o,d$. Its indicator is exactly $X_iY_{i+2}$ by the allowed targets. This has common average. Since
+\[
+                   Z_i Z_{i+1}= Z_i-X_iY_{i+2},
+\]
+Section 2 forces period $g$ for the centered indicator. Both types of edges occur, contradicting the hypothesis of Lemma 3. This proves Proposition 4 and Theorem 2. \hfill$\square$
+
+\head{Proof of Corollary 5.} With no collinear triple only the star remains. If neither list has a loop, the center and the other four letters alternate strictly. Group pairs starting in the variable parity. Testing every second slot gives the shorter comparison after subtracting the fixed contribution, as in Section 6. The grouped lists have at most four letters, so [U, Section 1] gives frequency recovery. Thus a loop is necessary.
+
+For a loop at $b$, put $M_b=f_b\widehat f_b$. The adjacent arc gives $M_b^2$. By the arc facts of \emph{A sharp threshold on an affine line}, Section 2, a finite pole of $M_b$ would give either an order greater than two in the square, or a double pole with positive leading coefficient. Both are forbidden. The rational function $M_b$ has a finite limit at infinity and is therefore constant. The zero-form branch cannot have four collinear discrepancies here. \hfill$\square$
+
+\parttitle{phases}{5. The periodic exception at length fifteen}
+
+Take $p=15$, $n=8$. By [U] we need only $r=9,10,12,14$. At $r=9$, $r-1-n=0$. At $r=10$ we have $g=5$ and $r-1-n=1$. At $r=14$ the lengths are coprime. Lemma 3 therefore handles the periodic exception in all three cases. Suppose now $r=12$ and a nonzero residual $w$ has period three.
+
+\head{Selecting phases.} The three translates of $w$ span the two-dimensional centered space of functions of the phase on each circle. Their ordinary Gram matrices agree by Section 2. The same linear combinations thus identify these two spaces by an isometry commuting with shift. This identification is a rotation of the three phases. To see the discrete alignment, let $z_i$ be the complex harmonic of $w$ with eigenvalue $\omega=\exp(2\pi\mathrm i/3)$, normalized to modulus one on each side. Products of three such harmonics have equal mean. Indeed, expand each using $w$ on one of the two adjacent placements starting in $\{0,1\}$, $\{3,4\}$, $\{6,7\}$ respectively. These give disjoint pairs for all choices. Thus $z_i^3$ agrees on both lists. Rotate one list to align the harmonics.
+
+Any phase can now be selected when testing one slot or two distinct slots in the eight-slot window. Among the seven adjacent pairs at least three survive deletion of the occupied slots. If all survivors had the same residue, they would have to start at $0,3,6$. Removing the starts $1,2,4,5$ then requires occupying slots $2,5$. In that case translate the two tests together to $0,3$. There are now free starts of distinct residues. Translation just changes the phase name. This proves equality of conditional means and of all conditional nonzero-lag products through lag seven.
+
+\head{Class dimensions.} Use the three phase indicators times the two coordinate tests, centered within each phase. The eight translates of the resulting space are mutually orthogonal for the signed form. Its same-slot form is the direct sum of the three conditional differences divided by three, and contains both signs. Neither sign can occur twice. The kernel translates span a totally isotropic subspace of dimension at most $12-1-8=3$ orthogonal to eight copies of each sign. As in [U, Lemma 4], the first dependence makes each kernel test periodic with period three. Conditional centering makes it zero. Thus the sum of the affine dimensions across the three classes is two.
+
+\parttitle{fivefour}{6. One plane or two lines in three phases}
+
+\head{One plane.} Two phases are fixed at identical letters on the two circles. Test the variable class at offsets $0,3,6$. The two fixed contributions are known and cancel. As in [M, Section 8], grouping triples gives networks of periods $5,4$ with one landing per new residue. The conditional transforms in the variable class are multiplied by the common product of the two fixed transforms. [U, Theorem 1, part 1] gives equality of frequencies of the grouped laws. Cancelling the common factor contradicts the nonzero form.
+
+\head{Two lines.} Each line has a nonzero conditional variance difference, of opposite signs on the two lines. Their directions are independent since the original form has rank two. At least three different letters occur in each varying phase by equality of means and inequality of variances. Since at most five are available, each line has exactly three, including the intersection.
+
+Consider either line. Section 5 gives equal conditional scalar means and equal lag products at offsets $3,6$, hence at lags one and two in words of lengths $5,4$. Write $d_j=4c_j-5c'_j$ for the three count discrepancies. If any $d_j=0$, equality of means and distinctness imply all vanish. Otherwise, after translation and scaling, the three coordinates are
+\[
+                              (0,d_2,-d_1)
+\]
+in the order $0,1,2$. In \texttt{isolated.py} we run over all $3^5\cdot 3^4=19\,683$ pairs. Exactly $120$ pairs have nonzero discrepancies and pass both lag equalities. All have strictly positive variance difference, longer minus shorter. Hence the negative line is impossible. This finishes the periodic exception.
+
+\head{Remaining calculation.} Under the hypothesis of Lemma 3 we may now use Proposition 4 for all four comparisons. Each scalar test separating the full alphabet produces primitive words by Section 1. The next two sections explain the enumeration on each of the two graph types. Each failed necessary condition discards an entire set of real coordinate choices. No approximation to a transform or a transition rate enters the search.
+
+\parttitle{isolated}{7. A collinear triple and its isolated complement}
+
+Use an affine test $X$ vanishing on the triple. Its values on the two remaining letters must be distinct. Otherwise a binary test has matching counts of all length-eight words by taking products of its two indicators. There would be at most $g$ such words, since each count on the longer circle is a multiple of $15/g$. A primitive cyclic word has at least the smaller of its length and nine length-eight words. Indeed the number must increase at each step until a window determines its entire continuation. This contradicts Section 1.
+
+Use names $0,1,2$ for the projected alphabet, with values $0,a,b$. If $d_j=r c_j-15c'_j$ denotes the projected discrepancies, at least one of $d_1,d_2$ is nonzero since at least four original frequencies differ. Both are then nonzero. The mean fixes $(a,b)=(d_2,-d_1)$ up to scale. Enumerate primitive words up to separate rotations with no adjacent nonzeros. The long list has $2\,182$ such words. Keep all matches of the scalar products on distinct slots, first at lags one through seven and then at higher orders. Nonzero products use at most four slots.
+
+\head{Restoring the three points.} Choose $Y$ vanishing at the two off-line points. It separates the triple, since the line of its zeros is not parallel to the triple. Regard its value at each zero of $X$ as a separate unknown. For each position $k$ in the window and set $J$ of at most three other positions, impose
+\[
+                         \Delta\, Y_{i+k}\prod_{j\in J} X_{i+j}=0 .
+\]
+If the difference of two coordinate vectors belongs to this rational row space, their entries must be the same letter. Merge all these forced equalities. Partition the resulting classes into three nonempty unnamed sets, allowing further equalities. Swapping both off-line names simultaneously needs only one representative. The counts before this swap and the partition counts after it are
+\[
+\begin{array}{c|rrrrr}
+ r&\text{Short words}&\text{Lag matches}&\text{All scalar tests}&
+      \text{Max. classes}&\text{Partitions}\\\hline
+ 9&56&6&6&8&1\,869\\
+10&99&54&30&9&3\,184\\
+12&335&6&6&11&37\,576\\
+14&1\,161&2&2&13&261\,625
+\end{array}
+\]
+Discard supports of size below four and use the exact plane test of Section 8 on the rest. No partition survives.
+
+\parttitle{star}{8. Stars and the final plane test}
+
+Use zero for the center. Generate the first word up to rotation, reflection and permutation of its nonzero names. On the second circle allow rotations and permutations of the names unused in the first. As in [U], reflection acts simultaneously on both lists. Reject adjacent nonzeros including across the closing edge. Each word must use at least three names, with five in the union. We can include some pairs more than once. An independent count uses Burnside's formula with the center fixed, first choosing the independent set of positions with nonzero names.
+\[
+\begin{array}{c|rrr}
+ r&\text{Word pairs}&\text{After C++}&\text{Unresolved}\\\hline
+9 &694\,168 &116&0\\
+10&1\,726\,179&145&0\\
+12&10\,183\,484&491&0\\
+14&60\,548\,994&413&0\\ \hline
+\text{Total}&73\,152\,825&1\,165&0
+\end{array}
+\]
+
+\head{Real coordinates.} Both graph cases use [U, Sections 20--21]. With $\delta$ the five count discrepancies, work on the three-dimensional rational space $\delta^\perp/\R\one$ with scalars extended to the reals. Each observed lag form vanishes on the same two-plane of affine tests modulo constants. Nonzero skew parts and rank-two symmetric parts supply required lines. A rank-one symmetric part fixes the plane, as do two independent required lines. When only one line is forced, the remaining choice is a binary quadratic problem. Consistent undetermined cases are reported as failures. A collision, wrong signature, failed lag equality or proper period of a required test suffices to reject the proposed plane.
+
+The star calculation first uses the determinant filters of [U] with one extra check that two independent skew kernels distinguish all labels. In the integer bounds of [U] replace $196$ by $225$. The largest bound on a two-row minor is $2(35\cdot4\cdot225^3)^2<2^{63}$. Triple products fit in the signed 128-bit type. Only an initial rejection by a nonzero residue uses the ring modulo $2^{16}$. The separate Python calculation uses arbitrary precision integers.
+
+This proves $\D=0$ in every remaining comparison at $15$. Section 1 gives equality of affinities. With [U, Theorem 1] this proves Theorem 1 here. \hfill$\square$
+
+\parttitle{scope}{9. Scope and reproduction}
+
+\head{Dependencies.} References are to the other drafts in the research directory.
+\begin{itemize}
+\item[{[I]}] \emph{Independent durations on selected turns} (\texttt{Independent-Half.tex}). The construction with three conditional laws works at prescribed lengths.
+\item[{[M]}] \emph{Periodic markers in a stationary comparison} (\texttt{Periodic-Markers.tex}). Theorems A and B and the grouping argument in Section 8.
+\item[{[P]}] \emph{Four laws on two axes} (\texttt{Paired-Axes.tex}). Theorem 2 excludes a nonzero discrepancy form supported by changes confined to one line.
+\item[{[Z]}] \emph{Five conditional laws at equal periods} (\texttt{Five-Conditional-Laws.tex}). Theorem 1 applies at unequal periods if the hidden same-slot forms agree.
+\item[{[U]}] \emph{Five conditional laws at unequal periods} (\texttt{Unequal-Five-Laws.tex}). Section 1, the prime and bounded-length results, Lemma 4 and the exact plane test.
+\end{itemize}
+
+\head{Reproduction.} Use the \texttt{research/five} directory.
+\begin{itemize}
+\item \texttt{python3 -B graphs.py} checks the graph classification for all lengths. It starts with nonempty successor sets and prunes partial choices by the flag bound.
+\item \texttt{python3 -B isolated.py} runs the three-phase line calculation and the full isolated-pair branch.
+\item \texttt{python3 -B certify.py} checks the orbit counts and decides the saved candidates, including the stars at $15$. Add \texttt{--rebuild --jobs 6} to recompile and re-enumerate every pair used here and in [U]. The program compares the decompressed candidate files byte for byte.
+\end{itemize}
+
+\head{Open cases.} The present proof does not imply that every branching graph is identifiable when the common divisor permits a nonconstant residual. Nor do we have a uniform exclusion of stars or isolated pairs at all lengths. For example the comparison $16,10$ has a nine-slot window and a possible common divisor of two. Its signed index bound rules out a periodic residual. The two graph branches still need a separate argument. The results concern exact stationary laws. They give no sample-size guarantee.
+\end{document}

@@ -1,0 +1,29 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lean --trust=0 -DwarningAsError=true FiveConditionalLaws.lean
+'FiveConditionalLaws.defect_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.same_lengths' depends on axioms: [propext, Quot.sound]
+'FiveConditionalLaws.few_repeated' depends on axioms: [propext, Quot.sound]
+'FiveConditionalLaws.overlap_extension' depends on axioms: [propext, Quot.sound]
+'FiveConditionalLaws.no_two_long_gaps' depends on axioms: [propext, Quot.sound]
+'FiveConditionalLaws.no_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.one_departure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.distinct_uncovered_phases' depends on axioms: [propext, Quot.sound]
+'FiveConditionalLaws.middle_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.same_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.ratio_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.no_equal_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.equal_before_unequal' depends on axioms: [propext, Quot.sound]
+'FiveConditionalLaws.first_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.next_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.next_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.normalize_cut' depends on axioms: [propext, Quot.sound]
+'FiveConditionalLaws.neutral_gap' depends on axioms: [propext, Quot.sound]
+'FiveConditionalLaws.forced_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.alternation_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.discrepancy_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.equal_hats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveConditionalLaws.same_mean' does not depend on any axioms
+'FiveConditionalLaws.same_second' depends on axioms: [propext]
+'FiveConditionalLaws.same_two_slots' does not depend on any axioms
+'FiveConditionalLaws.distinct_products' depends on axioms: [propext]
+PASS 26 axiom reports via research/audit_lean.py check_reports at a0231c4

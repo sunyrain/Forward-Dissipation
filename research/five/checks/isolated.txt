@@ -1,0 +1,6 @@
+Phase reduction 19683 pairs, 120 survivors, all positive
+2182 long necklaces. Columns are short necklaces, lag matches, scalar matches, maximum classes and partitions tested.
+9 (56, 6, 6, 8, 1869) {'collision': 436, 'incompatible': 48, 'lag': 39, 'nonreal': 51, 'rank3': 756, 'support': 108, 'two_planes': 431}
+10 (99, 54, 30, 9, 3184) {'collision': 1335, 'incompatible': 94, 'lag': 61, 'nonreal': 90, 'support': 809, 'two_planes': 795}
+12 (335, 6, 6, 11, 37576) {'collision': 11845, 'incompatible': 3837, 'lag': 547, 'nonreal': 1806, 'rank3': 8568, 'support': 1740, 'two_planes': 9233}
+14 (1161, 2, 2, 13, 261625) {'collision': 75327, 'incompatible': 72021, 'lag': 11688, 'nonreal': 23104, 'two_planes': 79485}

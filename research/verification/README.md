@@ -1,8 +1,20 @@
 # Forward cycle times and dissipation verification record
 
-20 December 2026 · [Manuscript baseline](https://github.com/sunyrain/Forward-Dissipation/tree/aa0edc5dcf8e3e3ef210fa7aba838d650df2e642) · [中文审读](../Review.zh-CN.md) · [Research notes](../README.md)
+21 December 2026 · [Manuscript baseline](https://github.com/sunyrain/Forward-Dissipation/tree/aa0edc5dcf8e3e3ef210fa7aba838d650df2e642) · [中文审读](../Review.zh-CN.md) · [Research notes](../README.md)
 
 The ring calculation concerns exact scalar observations. The landing-phase calculation concerns laws of successive passage times. The tests for one do not establish the assumptions of the other.
+
+## Five conditional laws, 21 December 2026
+
+The [calculation replay](logs/five-laws-20261221.txt) ran `python -B verify.py --full` with Python 3.12.16. Its opening count refers to the working manifest before the final documentation and logs. The three types of checks address different parts of the proof.
+
+| Check | Scope |
+| --- | --- |
+| [Directed graphs](../five/checks/graphs.txt) | 18,684 labeled graphs after the rank and connectivity restrictions, independent of the period bound |
+| [Three-phase reduction and isolated pairs](../five/checks/isolated.txt) | 19,683 pairs of three-letter words at 5 and 4. At 15 and 10 the isolated-pair branch has 30 scalar matches before swapping names and 3,184 partitions after reducing the remaining positions. |
+| [Independent orbit counts and compiled replay](../five/checks/verification.txt) | The additional `certify.py --rebuild --jobs 6` run regenerated the 22 candidate files byte for byte. The 108,308,242,689 pairs and 67,498 second-pass inputs count the searches in the unequal-period note and the four stars at 15. Isolated pairs are separate. |
+
+The [26 earlier axiom reports](logs/five-conditional-lean-20261221.txt) were matched against the identical [Lean source](../FiveConditionalLaws.lean) using the repository audit. The replay above did not recompile Lean. These reports cover selected implications in the zero-form draft. They do not certify the graph reduction, finite search or analytic inputs. See the [reproduction instructions](../five/README.md) for individual commands.
 
 ## Replay through the uniform two-omission argument
 

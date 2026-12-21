@@ -88,6 +88,39 @@ This eliminates the last case in [Five laws in two varying positions](Five-Activ
 
 Run `python -B research/check_paired_axes.py` for 1,797 modular expansions, 3,840 rank steps and 6,582,240 comparisons by exact tensor keys. In 38 modular examples the endpoint test detects a discrepancy missed by the shorter tensor. From `lean/` run `lake env lean -DwarningAsError=true ../research/PairedAxes.lean` for 17 lemmas including the distance and endpoint calculations. OpenAI Codex assisted with the derivations and checks. The general proof awaits independent review.
 
+## Five conditional laws at equal periods
+
+[21 December 2026 draft](Five-Conditional-Laws.pdf) · [TeX](Five-Conditional-Laws.tex) · [Exact checks](check_five_conditional.py) · [Lean](FiveConditionalLaws.lean)
+
+For a single landing per residue write $E$ for the union of conditional one-turn transforms and $d$ for their linear rank. If $|E|\le d+2$ and the two hidden same-slot second-moment forms agree, the joint law of $\lfloor\max(p,r)/2\rfloor+1$ consecutive turns determines the distribution of the continued values and hence the affinity. At equal periods the moment equality follows from the observable lags. Together with the affine-line result this covers at most five laws. Original frequencies can remain undecided within a single continued value.
+
+Run `python3 -B research/check_five_conditional.py` to check the context ranks, root transitions and abstract vector examples. The 26 Lean declarations check specific combinatorial and algebraic implications. The spectral argument and assembly of the theorem require mathematical review.
+
+## Five conditional laws at unequal periods
+
+[21 December 2026 draft](Unequal-Five-Laws.pdf) · [TeX](Unequal-Five-Laws.tex) · [Arithmetic](five/check_arithmetic.py) · [Reproduction](five/README.md)
+
+Keep one landing per residue, at most five laws across the two lists, and the same observation length. No assumption on hidden second moments is needed in these families.
+
+| Periods | Conclusion |
+| --- | --- |
+| Either is prime | All original frequencies and the affinity |
+| One is a prime power, coprime to the other, and its list contains the whole alphabet | All original frequencies and the affinity |
+| The larger is twice an odd prime | The affinity |
+| The larger is at most 14 | The affinity, using finite computations for some pairs |
+
+The prime proof uses a valuation ring to allow real coordinates. For prime powers, binomial differences give a reduced period and tests on repeated phases rule out the surviving multiplicities. For twice an odd prime, adjacent products make the leading terms from the two parities agree. The comparison at 14 and 10 therefore has a proof independent of the enumeration.
+
+## Five conditional laws and the adjacency graph
+
+[21 December 2026 draft](Five-Law-Graphs.pdf) · [TeX](Five-Law-Graphs.tex) · [Graph classification](five/graphs.py) · [Isolated pairs](five/isolated.py) · [Plane test](five/certify.py) · [Reproduction](five/README.md)
+
+At periods **15 and 10**, the exact observation length for the affinity is **eight**. The proof also treats 15 against 9, 12 and 14. The preceding results cover every other shorter period. The lower bound uses only three conditional laws. These claims concern exact stationary observations and a single landing per count residue.
+
+For a length-independent criterion, draw every directed adjacency found in either list. Suppose every law has two distinct successors or more, or every law has two distinct predecessors or more. At coprime periods this recovers all original frequencies. The signed-index conditions in Theorem 2 cover additional noncoprime pairs. Corollary 5 treats the case of no collinear triples and gives a necessary condition involving a consecutive repetition and a constant norm.
+
+The proof uses a finite classification of directed graphs. In the absence of a nonzero periodic adjacent residual, a hypothetical nonzero second-moment difference requires a star or a collinear triple whose two remaining letters never occur consecutively. The general comparison is open for arbitrary lengths. Appended calculations use exact integer tests with real letter coordinates. The three drafts await independent review.
+
 ## How far can we shorten a stationary record of forward turns?
 
 [20 December 2026 draft](Shorter-Windows.pdf) · [TeX](Shorter-Windows.tex) · [Exact checks](check_shorter_windows.py) · [Lean](ShorterWindows.lean)

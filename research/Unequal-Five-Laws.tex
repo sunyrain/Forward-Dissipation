@@ -1,0 +1,470 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=27mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{132F49}
+\definecolor{teal}{HTML}{006F69}
+\definecolor{muted}{HTML}{506477}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Five conditional laws at unequal periods},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Five conditional laws at unequal periods\hfill\upshape Research draft}
+\def\@oddfoot{\footnotesize\color{muted}Forward-Dissipation\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.1em}
+\setlength\parskip{4pt plus .4pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000 \widowpenalty=10000 \raggedbottom
+\setlist{leftmargin=1.6em,nosep,itemsep=4pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{5pt}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\repo}[2]{\href{https://github.com/sunyrain/Forward-Dissipation/blob/a0231c4e39166a4b04782a8695f2c8c34e786bbc/research/#1.tex}{#2}}
+\linespread{1.15}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Five conditional laws at unequal periods}{title}
+\noindent{\color{navy}\LARGE\bfseries Five conditional laws at unequal periods\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Removing the second-moment hypothesis in four families of comparisons\par}
+\medskip
+
+Consider two finite, irreducible, single-affinity jump networks with one landing per count residue, as in Section 1. Their periods satisfy $p>r$. Suppose the union of the two lists of conditional one-turn laws has at most five elements. Compare the stationary joint laws of
+\[
+                     n=m+1,\qquad m=\lfloor p/2\rfloor
+\]
+consecutive record durations. The observations are exact population laws.
+
+\head{Theorem 1.} Equality of these observed laws implies equality of the affinities in each of the following cases, without a hypothesis on hidden second moments.
+\begin{enumerate}
+\item At least one of the two periods is prime.
+\item One period is $N=\ell^a$ for any prime $\ell$ and $a\ge2$, the other period is coprime to $N$, and the list of length $N$ contains every law in the union.
+\item The larger period is twice an odd prime.
+\item The larger period is at most $14$ (partly computer-assisted).
+\end{enumerate}
+In fact the frequencies of the original conditional laws agree in the first two cases. In the last two we use the earlier zero-form result to identify the affinity. No assertion of frequency recovery is needed there.
+
+\head{Route.} In the hard range, an affine plane gives a three-dimensional space of scalar tests. Reducing integral tests in characteristic $\ell$ forces a constant letter on a prime circle unless a scalar takes every value of that field up to affine change. Two labels absent from the prime list require a separate argument with mixed products. On a prime power, reduction instead gives a shorter period. A rational direction and repeated tests of rotations then control its multiplicity. For twice a prime, grouping consecutive pairs puts a common leading coefficient on both parities. The possible alternating lists can then be treated directly.
+
+\head{Still open.} These arguments leave general pairs of composite periods. Sections 12--15 give further constraints for any remaining plane comparison. The finite search has no cutoff on the coordinates of the five letters.
+
+\medskip
+\noindent{\footnotesize\color{muted}Research draft, 21 December 2026. OpenAI Codex assisted with the arguments and computations. This note and its analytic inputs await independent review.}
+
+\parttitle{inputs}{1. Observations and the remaining plane}
+
+Use reversible channel pairs with opposite counts in $\{-1,0,1\}$ and a positive-count closed walk. The log ratio of the forward and reverse rate products on each closed walk is its count times $A>0$. The period is the positive gcd of the closed counts. A landing is the target of a positive channel. A turn ends at the first advance to the next integer record. With one landing in each residue the conditional transforms $f_i$ cycle deterministically and durations are independent given the initial residue, which is uniform at stationary records.
+
+Let $E$ be the union of the two lists of transforms. Set $d=\dim_\R\Span E$. The linear test $e(f)=f(0)$ normalizes each letter to one. Use $\Delta$ for the difference of uniform averages, longer minus shorter. The observations give
+\begin{equation}\label{eq:obs}
+            \Delta\prod_{j=0}^{m} L_j(f_{i+j})=0
+\end{equation}
+for all linear tests, since evaluations span the dual. We use $e$ at omitted slots. Each list spans the full space. Indeed a test zero on one list has mean zero and zero correlations on the other at every nonzero lag by reflection. Summing the correlations gives zero mean square.
+
+\head{Earlier inputs.} By [M, Theorem A] take $r>n$, with at least four frequency discrepancies. By [A] and [F, Theorem 3] it suffices to treat exactly five letters with $d=3$. These lie in an affine plane. By [S] the affinity is the average of $\log\widehat f_i(0)$. For
+\[
+                    \D(L,K)=\Delta\,L(f_i)K(f_i)
+\]
+equal to zero, [Z, Theorem 1] gives this average directly. Parts 1 and 2 below exclude the hard plane in their respective settings without invoking [Z].
+
+\head{Nonzero form.} Recall [M, Theorem B] and [P, Theorem 2]. The nonzero form has at most one positive and one negative dimension. Rank one would force each varying class to be on a line parallel to its sole direction. A single such class is excluded by [M, Section 8]. Two distinct parallel lines require at least three letters each, as the conditional means agree but the second moments differ. Coincident lines are excluded by [P]. Thus the form has signature $(1,1)$ modulo constants. No nonconstant test on either list can have a proper period. A proper period is at most $m$, so the scalar short-period test of [F, Section 1] makes it a common period. Testing at this lag puts the test in the kernel of $\D$.
+
+\parttitle{prime}{2. A scalar word on a prime circle}
+
+\noindent\textbf{Lemma 2.} Let $N=2s+1$ be an odd prime. Over any field of characteristic $N$, take a cyclic scalar word $x$ of length $N$. Suppose
+\begin{equation}\label{eq:zero}
+             \sum_{i\bmod N}\prod_{j\in J}x_{i+j}=0
+                      \qquad(J\subseteq\{0,\ldots,s\}).
+\end{equation}
+Then $x_i=\alpha+\beta i$. In particular, a word using fewer than $N$ values is constant.
+
+\head{Proof.} Interpolate $x_i=f(i)$ at the elements of the prime field, with degree $d_0\le 2s$. A sum of powers over this field is zero through exponent $2s-1$, and is $-1$ at exponent $2s$. More generally, below $4s$ only exponent $2s$ contributes. The single-slot sum thus excludes degree $2s$.
+
+Suppose $s<d_0<2s$. The polynomial
+\[
+                         \sum_{i\in\F_N} f(i) f(i+t)
+\]
+has degree $2d_0-2s$ in $t$. Its leading coefficient is the negative square of the leading coefficient of $f$ times $\binom{d_0}{2d_0-2s}\ne0$. But all $2s$ nonzero arguments give zero by reflection of the two-slot sums. Hence $d_0\le s$.
+
+For $2\le d_0\le s$ put $k=\lceil 2s/d_0\rceil$ and $a=kd_0-2s$. Then
+\[
+        0\le a\le d_0-1,\qquad k\le s-d_0+2,\qquad a+k\le s+1.
+\]
+The middle inequality follows from $(d_0-2)(s-d_0)\ge0$. Now
+\[
+                    H(t_1,\ldots,t_k)=\sum_{i\in\F_N}
+                                             \prod_{j=1}^k f(i+t_j)
+\]
+has degree at most $a$, and the coefficient of $t_1^a$ is minus the $k$th power of the leading coefficient times $\binom{d_0}a$, nonzero. Yet $H$ vanishes on the distinct tuples from $\{0,\ldots,s\}$. Fix the last $k-1$ distinct entries. There are at least $a+1$ choices for the first, so its leading coefficient must vanish. This contradiction proves the lemma. \hfill$\square$
+
+\parttitle{valuation}{3. Normalization without a rationality assumption}
+
+Let $N$ be the prime period in the hard range of Section 1. Let $T$ be the other period. Thus $N\ge5$, $T<2N$, $N\nmid T$ and both lengths are at most $2m+1$. We work with real coordinates and only reduce bounded elements of a valuation ring.
+
+\head{Ring construction.} There is a local subring $\Ocal$ of $\R$ with maximal ideal $\mf$ over $(N)$ in $\Z_{(N)}$, such that for every nonzero real $u$ either $u$ or $u^{-1}$ belongs to $\Ocal$. Here $\Z_{(N)}$ consists of rationals with denominator prime to $N$. For completeness, take a maximal local extension of this ring inside $\R$ under domination (the larger maximal ideal contracts to the smaller one). Chains have local unions, so Zorn's lemma applies.
+
+If $u\notin\Ocal$, then $\mf\Ocal[u]$ is the whole ring. Otherwise localize at a maximal ideal over it to enlarge the local ring. Thus $1=\sum_{i=0}^k a_i u^i$ with $a_i\in\mf$. Taking $k$ minimal and dividing by the unit $1-a_0$ gives a monic equation for $u^{-1}$. The finite nonzero module $B=\Ocal[u^{-1}]$ cannot satisfy $\mf B=B$. Indeed a finite list of generators would be fixed by a matrix with entries in $\mf$, and the determinant of identity minus that matrix is a unit. Localizing $B$ now gives $u^{-1}\in\Ocal$ by maximality. This proves the assertion.
+
+Call elements of $\Ocal$ integral. The inverse of a nonintegral element lies in $\mf$. Among finitely many nonzero values we can choose a divisor making all their ratios to it integral and some ratio one, since divisibility is total.
+
+\head{Consequence.} For any affine test integral on all five letters, the unaveraged sums on the $N$-circle vanish modulo $\mf$. Indeed the comparison multiplied by $NT$ has coefficient $T$ there and $N$ on the other side. Lemma 2 applies. In particular no such test can have distinct reductions somewhere on the $N$-circle while using fewer than $N$ values there.
+
+\head{At most one omitted letter.} If the $N$-circle misses one letter, take a nonconstant affine test vanishing there and at one source letter. If it misses none, make it vanish at two source letters. The source spans the plane. Scale the nonzero source values as above. The test is integral on the union, and the source reductions include zero and one, using at most four values. This is impossible.
+
+\parttitle{exception}{4. Two letters missing from the prime circle}
+
+The source of length $N$ now has exactly three letters forming an affine basis. Write $z,w$ for the other two letters and $c_z,c_w$ for their positive counts on the target of length $T$.
+
+\head{A large value.} Let $U$ be the indicator of one letter on the source, extended affinely. Its source sum is a unit, since it lies strictly between zero and $N$. By equality of means,
+\[
+               T\sum_{\rm source}U=N\sum_{\rm target}U .
+\]
+At least one of $NU(z),NU(w)$ is outside $\mf$. Choose the names so that $U(w)/U(z)$ is integral and $NU(z)\notin\mf$. This is possible by total divisibility. In particular $U(z)$ is nonintegral, $1/(NU(z))$ is integral, and $U/U(z)$ reduces to the word
+\[
+                         Z=\one_z+\lambda\one_w
+\]
+on the target for some residue-field scalar $\lambda$.
+
+\head{Two separate probes.} For $a=z,w$, take an affine test $V_a$ vanishing on the other missing letter and on one source letter. Normalize its nonzero source values as in Section 3. We must have $V_a(a)\notin\Ocal$, or the consequence of Lemma 2 would fail. Thus $V_a/V_a(a)$ reduces to the indicator of $a$ on the target.
+
+For each nonzero lag $j$ modulo $T$, choose its signed representative with $1\le |j|\le m$. Compare $U$ and $V_a$ at that lag. Divide the cleared identity by $NU(z)V_a(a)$. The source coefficient is in $\mf$ since $1/(NU(z))$ is integral and $1/V_a(a)\in\mf$. Consequently
+\[
+       \sum_{i\bmod T} Z_i\one_a(i+j)=0
+                      \qquad(a=z,w,\ j\ne0).
+\]
+All these equalities are in the residue field. In particular $\lambda\ne0$, since some positive $z$-to-$w$ count is at most $\min(c_z,c_w)<N$.
+
+Sum over the nonzero lags. With $S=c_z+\lambda c_w$ we get $c_z(S-1)=c_w(S-\lambda)=0$. If both counts are units, $\lambda=1$. Use the less frequent letter as endpoint and a lag from the other letter to it. The sum is then between one and $\min(c_z,c_w)<N$, impossible. If one count is divisible by $N$, it equals $N$, and the other must equal one by these same equations and $T<2N$. A lag from the frequent letter to the singleton gives a nonzero sum again. This proves part 1. \hfill$\square$
+
+\parttitle{rational}{5. A rational test on a real plane}
+
+Assume now that the two lengths are coprime. We still work in the hard range of Section 1 with five letters and $d=3$. We show that a frequency discrepancy forces the existence of a nonconstant affine test whose five values are rational. The argument does not assume rational rates.
+
+Index letters by $0,\ldots,4$. Put $\delta_i=r c_i-p c'_i$ for their counts $c_i,c'_i$. All five coefficients are nonzero by coprimality. Write
+\[
+              L=\delta^\perp/\R\one .
+\]
+This three-dimensional space has a rational basis. The actual affine tests modulo constants form a two-plane $U\subset L$. Let $B_j$ be the bilinear form on $L$ given by the difference of the lag-$j$ correlations of two tests for $1\le j\le m$. It descends to the quotient since all representatives have common means. Its entries are rational. By \eqref{eq:obs}, $B_j$ vanishes on $U\times U$.
+
+At least one $B_j$ is nonzero. Otherwise all tests of $L$ have matching lag products. On $L$ the same-slot difference is a positive multiple of the restriction of $\operatorname{diag}(\delta)$, which is nondegenerate on the quotient. Indeed the orthogonal complement of $\delta^\perp$ for this diagonal form is the constant line. Thus the same-slot form would have rank three. Center each test by its common mean. The first $n$ simultaneous translates are mutually orthogonal copies of this form in the signed space of centered list pairs of signature $(p-1,r-1)$. Neither sign can occur twice as $2n>p-1$. This is a contradiction.
+
+If a skew part is nonzero its rational kernel line belongs to $U$, because the projected alternating form modulo that line is nondegenerate in dimension two. Otherwise take a nonzero symmetric part. A totally null two-plane excludes rank three. At rank one its kernel is $U$ itself. At rank two the kernel line belongs to $U$, by projection onto a nondegenerate two-space again. In every case we have a nonzero rational vector of $U$, as claimed.
+
+\head{Normalization.} In part 2 the $N$-circle uses all five letters. Subtract one of the rational values and rescale to make all values integral at $\ell$, with at least two distinct residues on that circle. The observed identity implies that every unaveraged product sum on this circle for distinct offsets in the window vanishes modulo $N=\ell^a$. The next six sections prove this impossible. They also apply whenever any scalar test has the stated integrality and distinct reductions, independently of how it was found.
+
+\parttitle{newton}{6. A prime power and a shorter period}
+
+Write $N=\ell^a$, $a\ge2$, $s=\lfloor N/2\rfloor$, $L_0=N/\ell$. Use $\{0,\ldots,s\}$ inside the observed window. Reduce the normalized scalar word $x$ modulo $\ell$, obtaining $f$. Then \eqref{eq:zero} holds for this word with the length now $N$. Let $S$ be the unit shift. On the circle the functions
+\[
+                 b_j(i)=\binom{i}{j}\pmod\ell,\quad 0\le j<N,
+\]
+form a basis by triangularity. They are periodic by $(1+u)^N=1+u^N$ in characteristic $\ell$. Also $(S-I)b_j=b_{j-1}$ with $b_{-1}=0$. Let $d_0$ be the highest index of $f$ in this basis. Its translates span the first $d_0+1$ basis elements. Their dot products vanish. Indeed all nonzero lags vanish by reflection, and the total of all lags is the square of the zero sum. Thus $d_0+1\le s$.
+
+\head{A test with disjoint differences.} Suppose there are $k$ indices $d_i\le d_0$ adding to $N-1$ without carries in base $\ell$, with
+\begin{equation}\label{eq:cost}
+            \sum_{i=1}^k(d_0-d_i+1)=k(d_0+1)-N+1\le s+1 .
+\end{equation}
+Place $k$ disjoint blocks of these lengths in the window. On block $i$ apply the difference $(S-I)^{d_0-d_i}$ to its first value. The sum of products of the resulting linear combinations is zero by the distinct-slot observation. But each factor has top index $d_i$, with nonzero coefficient, unchanged by shifts of the block.
+
+The product has nonzero coefficient at $b_{N-1}$. To see this, the top coefficient of a product of binomial polynomials is the multinomial coefficient at the sum of the indices. This integral identity follows by counting tuples of subsets according to their union, with top term given by disjoint subsets. Modulo $\ell$ that coefficient is nonzero under the no-carry condition, by expanding the power of a sum digit by digit. Only $b_{N-1}$ has a nonzero sum over the circle, by the binomial summation identity. This contradiction excludes \eqref{eq:cost}.
+
+If $d_0<L_0$ we already have period $L_0$ by $S^{L_0}-I=(S-I)^{L_0}$. For $\ell=2$ this already follows from $d_0<s$. For $\ell=3$, any $d_0\ge L_0$ would allow indices $L_0,L_0,L_0-1$, with cost $3(d_0+1)-N+1\le s$. This proves period $L_0$ in both small characteristics.
+
+For $\ell\ge5$, suppose $d_0\ge L_0$ and write $d_0=hL_0+b$ with $1\le h\le(\ell-1)/2$ and $0\le b<L_0$.
+
+\parttitle{digits}{7. Choosing the indices, including the case of five}
+
+Let $q=\ell-1$. First take $h\ge2$, $k=\lceil q/h\rceil$. We have $h+k\le q/2+2$ by $(h-2)(q/2-h)\ge0$. Hence $k(h+1)\le q+h-1+k\le(3\ell-1)/2$, which gives \eqref{eq:cost}.
+\begin{itemize}
+\item If $kh>q$, use $k-1$ copies of $hL_0$ and one index $(q-(k-1)h)L_0+L_0-1$.
+\item If $kh=q$, put $c=(L_0-1)/k$. Its lower digits are all $h$. For $b\ge c$ use $k$ copies of $hL_0+c$. For $b<c$ use $k$ copies of $hL_0$ and one additional index $L_0-1$. The cost still fits since
+\[
+ (k+1)(d_0+1)\le(k+1)(hL_0+c)
+    =(\ell+h+1/k)L_0-1-1/k\le(3N-1)/2 .
+\]
+\end{itemize}
+These choices all add without carries. The last construction for $b<c$ also works when $h=1$, $k=q$.
+
+\head{The high digit of degree one.} For $h=1$ write $i=t+jL_0$ with $0\le t<L_0$. Then
+\[
+                          f(i)=B(t)+j A(t)
+\]
+by the digit expansion of $(1+u)^i$. The top index of $A$ on the smaller circle is $b$, so $A\ne0$. All $\ell$ field values occur. This is impossible with five letters unless $\ell=5$. We may take $b\ge (L_0-1)/4$.
+
+Summing the product at four distinct offsets over the top digit $j$ picks out minus the product of the four corresponding $A$ values. Carries affect only the constant terms. Thus the sum over $t$ of such a product is zero. Any four offsets modulo $L_0$ of multiplicities at most two are available since the window contains two complete blocks.
+
+If $b<L_0-1$, then the translates of $A$ sum to zero. The four-factor vanishing extends to arbitrary offsets. With three positions fixed, each already used at most twice, at most one residue is unavailable, and its translate is minus the sum of the others. Free the positions successively in this manner, imposing the multiplicity restriction only on the still constrained positions. The translate span contains $b_{(L_0-1)/4}$ on the smaller circle. Its fourth power has nonzero sum by the preceding digit argument, a contradiction.
+
+\parttitle{lift}{8. The exceptional digit and the multiplicity lift}
+
+At $\ell=5$, $h=1$, $b=L_0-1$ the translates of $A$ are independent. All translates other than $A$ span a hyperplane on which the diagonal form with entries $A(t)^2$ vanishes, using two copies of $A$ and two other translates. This forces rank at most two. If $A$ has support two, a shift by the difference of the two sites overlaps it in exactly one site since $L_0$ is odd. Two copies of each translate give a nonzero sum. Thus $A$ is supported at one site.
+
+With five residues on five letters, the reduced value determines the actual letter. Hence $x_{i+L_0}-x_i$ vanishes off one class modulo $L_0$. Its five remaining values are $c+5u_j$ with $c$ a unit and $\sum_j u_j=-c$, since the differences sum to zero. Their square sum is $-5c^2$ modulo $25$. But all nonzero lag sums vanish modulo $N$ by reflection, and the zero-lag sum does too by summing all lags. The square sum must vanish modulo $25$, impossible. This proves that the reduced word always has period $L_0$.
+
+\head{Lifting.} Its least period $t$ satisfies $1<t\mid L_0$. Put $D=N/t=\ell^v$. For any chosen phase there is an integral multilinear test $G$ of $t$ successive entries whose reduction indicates that phase. Indeed linear tests of the rotation tensors of a primitive $t$-word separate all starts by length $t-1$. Their spaces increase by normalization. A plateau would persist by adjoining a new slot. Eventually one can kill each rival at a fresh differing position, so the dimension reaches $t$. Lift the resulting coefficients.
+
+If $D\ge4v+2$, use $2v+1$ successive disjoint $t$-blocks. On their $G$ values evaluate the multilinear polynomial for at least $v+1$ successes, summing products of $G$ on successes and $1-G$ on failures. It equals the chosen phase indicator modulo $\ell^{v+1}$, since an incorrect majority requires $v+1$ small factors. Its sum is $D$ modulo $\ell^{v+1}$, contradicting divisibility by $N$.
+
+For $\ell\ge5$ only $D=5$ remains. Pick representatives $a_j$ of the residues of $x_i$ by phase. For every phase $j$ sum $G_iG_{i+t}(x_{i+2t}-a_j)$ with $G$ selecting $j$. This fits the window. Modulo $25$ it gives $\sum_{i\equiv j}(x_i-a_j)=0$ since both factors are small off phase. Now sum $G_iG_{i+t}$ for one fixed phase. Off phase it is zero modulo $25$. On phase expand around the two representative blocks. All linear errors sum to zero by the preceding identities. The constant term summed five times gives $5$ modulo $25$, a contradiction. This proves part 2 for $\ell\ge5$. \hfill$\square$
+
+
+\parttitle{small}{9. Lifting a binary period}
+
+Here $N=2^a$ and $D=N/t=2^v$ with $1<t$. We give a direct lifting argument that also covers the short multiplicities. The reduced letters are binary. Use the two coordinates $1-x$ and $x$ over $\Z_{(2)}$, whose sum is one and whose reductions indicate the two letters.
+
+Put $q=D/2\ge v$. In $qt$ consecutive slots the base word for a phase $j$ is $q$ copies of its reduced rotation $B_j$ of length $t$. Each phase has $D$ starts. For any prescribed binary output $C$ of length $qt$, multiply the corresponding coordinates at those slots. The sum over all starts vanishes modulo $2^{v+1}$. The contribution of a start in phase $j$ is divisible by two for each slot at which $C$ disagrees with the repeated $B_j$.
+
+Different rotations differ in at least two sites per period since they have the same counts. Thus if $q>v$ at most one phase can contribute modulo $2^{v+1}$, so its contribution vanishes separately. For $q=v$ this conclusion also holds unless several phases are at distance $q$ from $C$. The sets of mismatches for any two such phases are disjoint, by the distance bound $2q$.
+
+\head{The extra slot.} Fix one such phase $j$ and let $S_0$ be its $q$ mismatch sites. Start a fresh interval of $qt$ positions at the first mismatch $u$, retaining all the sites in $S_0$. On this new interval prescribe the base rotation of the chosen phase except for the same changes at $S_0$. At the extra endpoint $u+qt$ test the unchanged base symbol of the chosen phase at $u$. The window fits because $qt+1=N/2+1$.
+
+Any other phase within distance $q$ on the new interval has its mismatches disjoint from $S_0$. It thus agrees with the changed symbol at $u$, and fails the extra test modulo two. Its product vanishes modulo $2^{q+1}$. On the chosen phase, the $q$ original mismatch factors are unchanged, and all other factors are one modulo two. Thus the new total equals the original contribution of phase $j$ modulo $2^{v+1}$. This proves separate vanishing also in the equality case.
+
+Summing over every output $C$ for one phase gives $D$ because the coordinates sum to one. This contradicts divisibility by $2^{v+1}$. This argument adapts the endpoint idea of [P, Sections 7--8] to errors in either binary direction. \hfill$\square$
+
+\parttitle{nine}{10. A phase repeated nine times}
+
+For $\ell=3$ the majority argument covers $D\ge27$. First let $D=9$. Write $a_j$ for an integral representative of the reduced letter in phase $j$ and set $e_i=x_i-a_{i\bmod t}$. We will prove that, within every chosen initial phase, the sums of any one error and of any two errors at distinct offsets inside the observed window are zero modulo $27$.
+
+A selector of a phase modulo three can use any $t-1$ positions of distinct residues modulo $t$. Indeed their residues read in cyclic order after the missing residue give $t-1$ consecutive letters of the reduced word. The rotation argument of Section 8 applies. Different selectors may use different missing residues. Each residue is present at least four times in the window.
+
+\head{Two errors.} Reserve the two desired slots. At most one residue now has fewer than three copies free. Use three disjoint selectors, omitting this residue if needed, and multiply them. The product is one modulo three on the desired phase and zero modulo $27$ on every other phase. Multiply by the two slot values minus the two constants prescribed for the desired phase. On that phase these factors are multiples of three, so the error in the selector is immaterial modulo $27$. Off phase the selector already vanishes modulo $27$. The observation proves the required two-error assertion.
+
+\head{One error.} Reserve the target slot and omit its residue. Four disjoint selectors remain available. Combine them with the multilinear polynomial for at least three successes out of four. This is one modulo nine on phase and zero modulo $27$ off phase. Multiplying by the target value minus its prescribed constant gives the one-error assertion.
+
+Finally take three disjoint copies of a selector for the same phase. Their product vanishes modulo $27$ off phase. On the desired phase expand around the representative word. All terms of degree at least three in the errors vanish modulo $27$, and all linear and quadratic terms sum to zero by the preceding arguments. The constant term is one modulo three and occurs nine times. This contradicts the required vanishing modulo $27$.
+
+In this calculation the two-error sum is only used at distinct physical slots. Repeated residues are permitted. The selectors used to establish each individual sum may be chosen afresh. \hfill$\square$
+
+\parttitle{three}{11. A phase repeated three times}
+
+Now $N=3t$, $t=3^b>1$. Work modulo nine. Let $f_j$ be the reduced word of least period $t$, lift its entries to $a_j$, and put
+\[
+         g_j=\sum_{i\equiv j\bmod t}(x_i-a_j)/3\pmod3.
+\]
+For any multilinear polynomial $P$ in the distinct slots of a permitted window, expansion around the lifts followed by division by three gives the identity below over $\F_3$.
+\begin{equation}\label{eq:tangent}
+      \sum_{j\bmod t}\left(P(S^j f)+dP_{S^j f}(S^j g)\right)=0 .
+\end{equation}
+Here both smaller words repeat periodically as far as needed. For each differentiated slot, summing its error over the three starts in a phase gives precisely the indicated entry of $g$. Products of two errors vanish before division.
+
+\head{Transferring a recurrence.} Let $d_1$ be the highest binomial index of $f$ on the $t$-circle, so $t/3\le d_1\le t-1$. The word $(S-I)^{d_1} f$ equals a constant $c$. Multiply the equation $(S-I)^{d_1} f-c=0$ by any test of the first $t-1$ letters. After expanding the first factor, each monomial uses at most one residue twice. We can apply \eqref{eq:tangent}. If a residue is repeated, read cyclically from that residue and place its second copy at offset $t$. Both sums in \eqref{eq:tangent} are unchanged by translation or by moving a factor by $t$ on the repeated words. Only the reduced identity is used here.
+
+Since the first factor vanishes pointwise, the surviving derivative is the test times $(S-I)^{d_1}g$. Tests of $t-1$ letters span all phase functions by Section 8, so this difference vanishes. Thus $g$ has strictly lower binomial degree than $f$, or is zero.
+
+\head{A nonzero sum.} Put $H=t/3$. If $d_1<2H$, choose target indices $H,H,H-1$. Otherwise choose $2H,H-1$. They add to $t-1$ without carries. The disjoint difference blocks of Section 6 have total length at most $t+1$ in either case. In \eqref{eq:tangent} use their product. Its sum on $f$ is nonzero by the top coefficient argument. Every derivative term has smaller total degree since one factor now uses $g$, and has sum zero. This contradiction completes the multiplicity lift and proves part 2. \hfill$\square$
+
+\parttitle{adjacent}{12. An adjacent identity transfers at every length}
+
+The next three results are independent of the enumeration. Assume the remaining plane setting with $r>m+1$ and $\D$ of signature $(1,1)$ modulo constants.
+
+\head{Lemma 3.} If any scalar test of two adjacent letters, affine in each letter separately, vanishes at all starts of one list, it vanishes at all starts of the other.
+
+\head{Proof.} On the other circle of length $N$, write $F_i$ for this test. It is centered. Let $X$ range over the two-dimensional space of centered single-slot tests. For $C_X(j)=\av_i F_i X_{i+j}$ and $B(j)=\av_i F_i F_{i+j}$, the distinct-slot comparisons give
+\[
+ \begin{array}{ll}
+ C_X(j)=0 & (1-m\le j\le m,\ j\ne0,1),\\
+ B(j)=0   & (2\le |j|\le m-1).
+ \end{array}
+\]
+Write the same letters for the generating polynomials of these correlations on $N$th roots of unity. At such a root they are the products of the Fourier coefficients, one conjugated, up to common normalization. Both vanish at $1$. Assume $F\ne0$.
+
+\head{When $N\le2m$.} Each $C_X(z)$ is a multiple of $1-z$. If $F$ has all nonconstant modes, dependence of the two polynomials would force a nonzero centered test to vanish on this circle. If a nonconstant mode is missing, all the $C_X$ vanish. Hence the tests are supported in the missing modes of $F$.
+
+For $N\le2m-1$, $B(z)$ is a nonzero multiple of $1-\Re z$ on the circle, impossible. For $N=2m$ it is $a+b\Re z+c z^m$ with $a+b+c=0$. If $b=0$, the missing modes are the even ones, forcing a short period for $X$. Otherwise only one conjugate pair of nonconstant modes can be missing, since only odd modes can be missing and the value of $\Re z$ is fixed. To accommodate the two independent tests this must be a genuine pair. Thus the two-dimensional test space is invariant by cyclic shift on this circle.
+
+If $N=p$ this is excluded on the next page. If $N=r=2m$, the larger length is $2m+1$. For every centered test, summing its correlations over the two circles shows $\Delta X^2=-\av_r X_i X_{i+m}$, since lag $m$ is counted twice on the longer circle. On a single conjugate pair, shift by $m$ is a fixed sign. This makes the form definite, impossible.
+
+\parttitle{shift}{13. The missing lag on an odd circle}
+
+\head{When $N=p=2m+1$.} Here every $C_X(z)$ is a real combination of $1,z,z^{-m}$ with coefficient sum zero. At a nonidentity root these three points of the unit circle are distinct since both $m$ and $m+1$ are coprime to $N$. Thus a missing nonconstant Fourier mode of $F$ makes every $C_X$ identically zero. The polynomial $B$ has the form
+\[
+                          a+b\Re z+c\Re z^m .
+\]
+On this grid $\Re z=2(\Re z^m)^2-1$, so the expression is a nonzero quadratic or lower polynomial in $\Re z^m$ with a root at one. At most one further conjugate pair is missing. Once again the two-dimensional test space would be invariant under shift.
+
+If $F$ has all nonconstant modes, the map $X\mapsto C_X$ is injective, so its image is the entire two-dimensional space above. Choose $X,Y$ with
+\[
+                  C_X=1-z^{-m},\qquad C_Y=z^{-m}-z .
+\]
+The second equals $z^{-m}C_X$ at the grid points. Inverting the correlations gives $Y_i=X_{i+m}$ on the longer circle, using $C_X(z)=\sum_j C_X(j)z^j$. This same relation between two nonzero centered tests is also available whenever the test space is shift invariant on that circle.
+
+\head{A forbidden translate.} In the longer list the correlation of $Y_i$ with $X_{i+m}$ equals the variance of $X$. It agrees with the correlation at lag $m-r$ since both lags are observed, nonzero, and equal modulo $r$ in the shorter list. Thus $X_{i+m}=X_{i+m-r}$ on the longer list by the zero mean square of the difference. This contradicts the absence of a short scalar period and proves Lemma 3. \hfill$\square$
+
+\head{One useful consequence.} If one circle avoids every adjacency of two letters outside a given point $a$, so does the other. Take as test the product of two affine factors vanishing at $a$ and nowhere else on the alphabet. An analogous statement holds with different forbidden sets cut out by two lines. The lemma alone does not identify the frequencies in such sparse words.
+
+\parttitle{residual}{14. Only one independent adjacent residual can vary freely}
+
+\noindent\textbf{Lemma 4.} Put $g=\gcd(p,r)$. Center any adjacent test of Lemma 3 and subtract its signed orthogonal projection on the two single-slot test spaces at its endpoints. Among the resulting residuals the ones that are $g$-periodic on each circle have codimension at most one.
+
+\head{Proof.} In the signed space of Section 5 denote simultaneous shift by $S$ and the bilinear form by brackets. The $n$ single-slot spaces are mutually orthogonal copies of signature $(1,1)$. A residual $w$ at slots $0,1$ has $m$ translates fitting in the window. All are orthogonal to all $n$ single-slot spaces by construction and \eqref{eq:obs}. The signed Gram matrix on residual translates at distances at least two is zero by disjointness. Set
+\[
+                            B(u,v)=[u,Sv].
+\]
+If $B$ has rank at least two, take $u_1,u_2,v_1,v_2$ giving an invertible two-by-two minor. Compare shifts $0,\ldots,m-2$ of the $u$ pair with shifts $1,\ldots,m-1$ of the $v$ pair. The cross matrix is block triangular with that minor at every diagonal block. Its rank is $2m-2$, whereas the complement of the single-slot spaces has dimension $p+r-2-2n\le2m-3$.
+
+For $B(w,w)=0$ the $m$ translates are pairwise orthogonal. Each sign in the complement has index at most $p-1-n<m$, forcing $[w,w]=0$. The span is then totally isotropic and has dimension less than $m$. A dependence on consecutive translates implies by shifting that all translates lie in this same isotropic span. In particular $S^p w-w$ is isotropic and zero on the first circle, so vanishes. Likewise $S^r w=w$. This gives period $g$.
+
+If $B=0$ this treats every residual. Otherwise the left kernel of the rank-one form has codimension one and consists of periodic residuals, as claimed. \hfill$\square$
+
+\head{Consequence.} For coprime lengths the periodic residuals vanish by centering. Consequently the affine tests of adjacent pairs span a space of dimension at most six on the union of starts, namely one constant, four endpoint coordinates and at most one additional direction. This bound does not require a conic parametrization.
+
+
+\parttitle{harmonic}{15. A periodic residual restricts the changing phases}
+
+Retain the hypotheses of Lemma 4. Let $w$ be any nonzero real residual with $B(w,w)=0$. The proof gave a totally isotropic shift span and period $g$. Let $h$ be the least common period of this pair of lists. We show that changes $f_{i+g}-f_i$ are confined to at most two phases modulo $h$ on each side, aligned after one rotation. If two phases occur, the changes in each lie in a line.
+
+\head{One marker.} We can compare a product of two single tests at $0,j$, $1\le j\le m$, with any translate $w_k$. Indeed $g\ge2$, $p\ge3g$, $m\ge g+1$. The admissible placements of the adjacent marker are
+\[
+        j-m\le k\le m-1,\qquad k\notin\{-1,0,j-1,j\}.
+\]
+Having all but one residue modulo $g$ suffices since $w$ sums to zero. For $j>g$ use $1,\ldots,j-2$. For $j<g$ use $0,\ldots,g-1$, replacing $0$ by $g$ and $j-1$ by $j-1-g$ when necessary, omitting $j$. For $j=g$ use $1,\ldots,g-2$. If $m\ge2g+1$ add $2g$. Otherwise $p=3g$ or $4g$, and the dimension of the isotropic shift span is at most $r-1-n\le g-2$ since it is orthogonal to the single-slot copies. This many consecutive shifts span it. For just one single test, placements $1,\ldots,g$ suffice.
+
+\head{One frequency at a time.} Take a nonzero complex Fourier component $\chi$ of $w$ by a linear combination of its shifts. Its modulus is constant on each side and equal on the two sides by isotropy. Normalize to modulus one. Enlarge the single tests by $\chi_i X_i$ for each original coordinate $X$. Their means and mixed lag products with the old tests agree by the placement argument. Products with conjugates of enlarged tests agree too, since $\chi_i\overline{\chi_{i+j}}$ is the same constant on both sides.
+
+The signed Hermitian argument of Section 1 gives rank at most two on the enlarged family, already attained by the old tests. Thus each enlarged test is an old linear combination modulo the kernel. Kernel tests are $g$-periodic by the same deficient isotropic-span proof as in Lemma 4, now using $n$ translates. Taking differences at spacing $g$ gives a common two-by-two complex matrix $T_\chi$ with
+\[
+                  T_\chi(f_{i+g}-f_i)=\chi_i(f_{i+g}-f_i)
+\]
+in affine coordinates. The changes on each side span the plane since otherwise a scalar test would have period $g$. Hence the joint eigenvalue tuples on changes agree on both sides and there are at most two. Matching one tuple aligns all Fourier components, and distinct tuples distinguish phases modulo $h$. Two distinct tuples require separate one-dimensional eigenspaces. \hfill$\square$
+
+\parttitle{double}{16. When the longer period is twice a prime}
+
+Write $p=2\ell$, $T=r$ and $s=(\ell-1)/2$ for an odd prime $\ell$. Take $\ell+1<T<2\ell$, so $\ell\nmid T$. We may assume $\ell\ge5$ since $\ell=3$ leaves just $T=5$, covered by part 1. Work with $\D\ne0$. Use the valuation ring of Section 3 with residue characteristic $\ell$. Every integral test has zero unaveraged product sums after reduction, at distinct offsets in $\{0,\ldots,\ell\}$ on this longer circle.
+
+\head{Parity lemma.} If an integral affine test uses fewer than $\ell$ values on the long circle, its reduction $x_i$ is constant on each parity.
+
+Index the even and odd values by $i\bmod\ell$, giving polynomials $f,g$ over the residue field of degrees at most $\ell-1$. The autocorrelation of $x$ vanishes at all lags, including zero by summation. For every shift modulo $\ell$ we can take both an even and an odd representative modulo $2\ell$. Adding and subtracting the two correlations gives the vanishing of every autocorrelation of $f+g$ and of $f-g$. Each thus has zero sum by summation over shifts. The first two steps of Lemma 2 exclude degrees $\ell-1$ and $s<d<\ell-1$ for each. Degree $s$ also has a nonzero square sum. Consequently $f,g$ both have degree at most $s-1$.
+
+Now read the window in consecutive pairs. Using just the first member of each pair yields the sum of the two product sums of Lemma 2 for $f(2u)$ and $g(2u)$, over all $u\bmod\ell$. This sum is zero for every subset of the $s+1$ pairs. If the higher degree $d$ is at least two and occurs only once, the proof of Lemma 2 gives a contradiction. Indeed its decisive coefficient receives no contribution from the lower degree.
+
+If both have that degree, test the product in each selected pair. The two new polynomials
+\[
+                 f(2u)g(2u+1),\qquad g(2u)f(2u+1)
+\]
+have degree $2d\le\ell-3$ and identical leading coefficients. In the proof of Lemma 2 the decisive coefficients now add to twice a nonzero element, also impossible. This covers degrees above $s$ by the two-factor argument and degrees at most $s$ by distinct tuples. A nonconstant linear polynomial would use $\ell$ values. This proves the parity lemma.
+
+\head{A frame.} Among triples of letters in the union choose a nonzero affine determinant dividing all the others in the valuation ring sense of Section 3. In the corresponding affine coordinates all letters are integral by determinant ratios. Each barycentric coordinate uses at most four values since two letters give zero. Thus the long list reduces to at most two points, whereas the frame still gives three. At least one letter is missing from the long list.
+
+\parttitle{doublemissing}{17. Missing letters and a singleton parity}
+
+\head{Two missing.} The three long-list letters form an affine basis. Choose a source indicator with count prime to $\ell$, possible since three positive multiples of $\ell$ exceed $2\ell$. The argument of Section 4 applies with $N=2\ell$, reducing in characteristic $\ell$. Indeed each normalized probe $V_a$ there must still be nonintegral at $a$. Otherwise its source reduction uses both zero and one and is constant on each parity. The two sets of letters on the parities would be disjoint. An affine test on the three basis letters would distinguish the parities exactly, violating Section 1. The mixed products of Section 4 now give the same contradiction, using $T<2\ell$ in the counts and $\ell$ for the characteristic.
+
+\head{One missing.} Denote the missing point by $z$. In the frame of Section 16 the source has exactly two distinct reductions, since the whole frame gives three. The reduction of $z$ is off the line through them. In particular the long list has disjoint alphabets on its two parities, of sizes $1,3$ or $2,2$.
+
+Suppose one parity is a single letter $a$. Take $a$ as origin. By Lemma 3 every adjacent pair on the short circle contains $a$, since the products of all coordinates on adjacent slots vanish. In particular fewer than $\ell$ short-list positions differ from $a$.
+
+For odd $T$, let $v_i$ be these two coordinates on each list and $\mu$ their common mean. Every odd lag in $[-\ell,\ell]$ has zero matrix correlation on both sides. Summing all lags in this interval counts one odd lag twice on the long circle. On the short circle each duplicated lag has representatives of opposite parity and hence contributes zero. Therefore the same-slot difference is $(2\ell-T)\mu\mu^{\mathsf T}$, contradicting signature $(1,1)$.
+
+For even $T$, take two integral tests vanishing at $a$ whose reductions indicate, respectively, the other source parity and the point $z$. These exist by the three independent reduced points, using lifts of coefficients in coordinates based at $a$. At each odd lag all four ordered products have average zero on the long circle. Reducing on the short circle gives counts less than $\ell$, hence zero. Thus every position other than $a$ lies on the same parity on the short circle as well, after alignment.
+
+Group successive turns with the fixed parity as in [M, Section 8]. More explicitly, the full average of any nonempty product at offsets $0,2,\ldots,\ell-1$ is half its average on the variable parity plus half its known fixed value. This gives the grouped comparison of length $s+1$ for periods $\ell,T/2$. Both grouped lists have the common factor $f_a$ on all transforms. Part 1 gives equal grouped frequencies. Cancelling this factor and restoring the fixed parity contradicts $\D\ne0$.
+
+\parttitle{axes}{18. Two pairs with no source letter at the intersection}
+
+Suppose the two parities have two letters each. Their joining lines are distinct by the affine span condition. Parallel lines would give a scalar test of period two, so take the intersection as origin and the lines as coordinate axes $X,Y$. By Lemma 3 neither coordinate can be nonzero at two adjacent positions of the short circle.
+
+First assume the four source letters are all nonzero. If $z$ has both coordinates nonzero, its neighbors would be the missing origin, impossible. If $z$ lies on one axis away from zero, the short list must alternate axes and $T=2R$. The other axis has two possible nonzero values and occupies half of each list. Equality of its coordinate means gives equality of the two proportions within that parity. This contradicts the coprimality of $\ell,R$ since both values occur on the long circle.
+
+\head{Suppose $z$ is the origin.} On each axis normalize the first nonzero value to one. The other is $1+\ell b$ with $b\in\Z_{(\ell)}$. Indeed the common mean gives a relation with coefficients $T c_j-2\ell d_j$ on the two values, for counts $c_j,d_j$ on the two lists. Both coefficients are units at $\ell$ and their sum is zero modulo $\ell$.
+
+On the short circle let $I,J$ indicate respectively the nonzero $X,Y$ sites. Both supports are nonempty by the span condition, and each has size less than $\ell$ by the adjacency restriction. For any ordered choice $U,V$ from $X,Y$ and any observed nonzero lag $j$ we have
+\[
+  T\sum_{\rm long}U_i V_{i+j}=2\ell\sum_{\rm short}U_i V_{i+j}.
+\]
+If the lag is incompatible with the two source parities the left side vanishes. At a compatible lag the long sum modulo $\ell^2$ is independent of the lag. All $\ell$ contributing pairs have factors one modulo $\ell$, and their linear corrections each run over one full parity. Dividing by $\ell$ and reducing gives short-list indicator correlation counts constant on compatible lags and zero otherwise, as the counts are less than $\ell$.
+
+Odd $T$ is impossible. For the mixed count the odd lag $\ell$ coincides with the even lag $\ell-T$ on the short circle, forcing every mixed count to vanish. For $T=2R$, the supports lie on opposite parities by the forbidden counts. Read them there as binary words of length $R$. Their cross-correlation is constant at every shift, and the autocorrelation of $I$ is constant off zero. If $I$ is nonconstant, its Fourier coefficients are nonzero at every nonconstant mode since the squared magnitudes are the same positive difference of counts. Then $J$ must be constant. Thus one parity is full on its axis. The mean and coprimality contradiction above applies to that axis.
+
+\parttitle{origin}{19. A source letter at the intersection}
+
+Now the long list has $(0,0),(1,0)$ on one parity and two nonzero $Y$-axis letters on the other. Write $k$ for its count of $(1,0)$, with $0<k<\ell$. On the short list let $d$ count $(1,0)$ and $c$ count the extra letter $z$. Its $X$ coordinate satisfies
+\[
+                    u=X(z)=\frac{Tk-2\ell d}{2\ell c}.
+\]
+Thus $u\ne0$, and $c<\ell$ by the adjacent restriction on $X$. The rational number $\ell u$ is a unit at $\ell$. In the cleared two-slot identity for $X,X$, multiply both sides by $\ell$ and reduce. Only pairs of $z$ survive on the right, with a unit coefficient. Their count is below $\ell$ at every nonzero lag. Hence $c=1$. Place this occurrence at zero.
+
+Let $b_j$ count long-list ordered pairs of $(1,0)$ at nonzero lag $j$, $|j|\le\ell$. On the short list put $H_i=\one_{\{(1,0)\}}(f_i)$, viewing letters in the chosen coordinates. The same identity without the extra multiplier $\ell$ now gives
+\[
+                       b_j\equiv k(H_j+H_{-j})\pmod\ell .
+\]
+Odd lags force both indicators to vanish. At nonzero even lags $b_j<k$ since a nonzero step on the $\ell$ sites of that parity generates the circle. If $2\le k\le\ell/2$, every $b_j$ must be zero, impossible. If $k>\ell/2$, every even-lag count is at least $2k-\ell>0$ and must equal $2k-\ell$, with both indicators one. Summation gives $k(k-1)=(\ell-1)(2k-\ell)$, so $k=\ell-1$.
+
+\head{One marked site.} For $k=1$, every $b_j$ is zero, so the short list has no $(1,0)$. The coordinate $X$ marks just one site on each side with equal average. Comparing $X_iY_{i+j}$ shows that the $Y$ values at all observed nonzero offsets from the two marks agree. Thus the short circle has nonzero $Y$ at every odd offset and zero at every nonzero even offset. Its center has zero $Y$ by adjacency.
+
+\head{One hole.} For $k=\ell-1$, the forced indicators imply even $T=2R$ by comparing $\ell$ and $\ell-T$. Every even site except zero is $(1,0)$ and $X$ is zero at odd sites. At lag two the mixed comparison $X_iY_{i+2}$ forces $Y(z)=0$. The mean gives $u=1-R/\ell$. Place the long-list origin at zero too. At each odd lag the mixed average equals the mean of $Y$ minus $Y_j/(2\ell)$ on each side. Hence all odd sites have nonzero $Y$ on the short circle.
+
+In both cases the nonzero $Y$ sites fill one parity on each side. In the first case odd $T$ is excluded again by $\ell,\ell-T$. The two-value mean contradiction of Section 18 proves part 3. \hfill$\square$
+
+\parttitle{search}{20. The finite comparison uses arbitrary real letters}
+
+For part 4, $r\le n$ follows from [M]. Parts 1 and 3 cover primes and twice a prime as the larger length. We enumerated all $p\le10$ with $p>r>n$, including overlaps, and $(12,8),(12,9),(12,10)$. This suffices through $14$. We also checked $p=14$ with $r=9,10,12$ after the reduction to four letters on disjoint parities in Sections 16--17.
+
+By Section 1 we need only primitive words with five labels in their union, each word using at least three. Choose the first word up to renaming, rotation and reversal. For the second allow rotations and renaming of labels unused in the first. Reversal here acts simultaneously on both words, preserving the comparison by reversing the order of tests. Some pairs can have more than one representative. No pair is lost.
+
+For each pair use the integer vector $\delta$ of Section 5, now allowing a zero entry. At least four entries are nonzero by [M]. Form the integer lag matrices
+\[
+           M_j=r\sum_{i\bmod p} e_{x_i}e_{x_{i+j}}^{\mathsf T}
+                -p\sum_{i\bmod r} e_{y_i}e_{y_{i+j}}^{\mathsf T}
+\]
+where $e_a$ are the standard coordinate vectors and $x,y$ the label words. Each $M_j$, $1\le j\le m$, vanishes on pairs from a common three-dimensional test space in $\R^5$. Therefore any linear combination has rank at most four. The first screen rejects a nonzero determinant of one such combination modulo $2^{16}$. A zero residue proves nothing.
+
+As in Section 5, restrict the forms to $L=\delta^\perp/\R\one$. For an integral basis over $\Q$, set one coordinate to zero and solve for a different one with $\delta_k\ne0$, clearing denominators. The resulting matrices $B_j$ must all vanish on $U\times U$ for one two-plane $U$ in dimension three. Therefore every linear combination of $B_j,B_j^{\mathsf T}$ is singular. Each nonzero skew part provides a required line in $U$, so the forms must vanish on every pair of these lines too. The C++ scan applies necessary tests of this kind. A second implementation in Python starts again from the word pairs that remain.
+
+\head{Integer bounds.} For $p\le14$ all entries of the unscaled $M_j,\delta$ have absolute value at most $196$. The C++ implementation divides out common factors. Its restricted entries are bounded by $4\cdot196^3$. Even the running mixtures have absolute entries at most $35\cdot4\cdot196^3$. Their two-row minors fit in signed 64 bits. Determinant contractions and bilinear products use signed 128 bits. Only the initial determinant screen intentionally uses unsigned modular arithmetic.
+
+\parttitle{certificate}{21. Deciding the remaining planes}
+
+The second pass takes the kernel of every rank-two symmetric part as a required line, in addition to the skew kernels. Rank three is impossible. Rank one fixes the plane as its kernel. Two different required lines also fix a plane. A proposed plane is rejected if any labels coincide under its tests, a required lag comparison fails, or the restricted same-slot form fails to have signature $(1,1)$.
+
+If there is only one required line, its scalar word must have full period on both lists. Take a two-dimensional rational complement. Every nonzero symmetric part of rank two now cuts out a binary quadratic equation
+\[
+                           C s^2+Bst+A t^2=0
+\]
+for the remaining projective direction. A negative discriminant is impossible. Rational roots give up to two planes to test, including the root at infinity when appropriate. A positive nonsquare discriminant gives no common solution if a second quadratic is not proportional to the first. All coefficients are integers. The program reports failure on every undecided case, including a consistent irrational direction. No such case remained.
+\[
+\begin{array}{c|r|r|r}
+\text{Lengths}&\text{Representative pairs}&\text{Second pass}&\text{Unresolved}\\ \hline
+p\le10&1\,176\,284\,052&1\,838&0\\
+12,8&3\,950\,649\,006&23\,699&0\\
+12,9&17\,851\,480\,864&9\,241&0\\
+12,10&81\,195\,991\,020&5\,801&0\\
+14\text{ (reduced)}&4\,060\,684\,922&25\,754&0\\ \hline
+\text{Total}&108\,235\,089\,864&66\,333&0
+\end{array}
+\]
+An independent orbit count checks the enumeration size using Burnside's formula on the position and color permutations and M\"obius inversion over divisors of the word length. For the long list at $14$, a separate split by parities gives $203$ representatives. These counts check the generators only. The scripts and saved second-pass inputs accompany this note.
+
+\head{Conclusion.} The nonzero second-moment difference has been excluded throughout this finite range. Applying [Z] in the zero-form case proves part 4. At coprime lengths a discrepancy on four out of five letters would leave a common positive frequency of the fifth, impossible by coprimality. The general zero-form argument allows changes within a single continued value. \hfill$\square$
+
+\parttitle{scope}{22. Dependencies and the next obstruction}
+
+\head{What the proof uses.} The cited repository revision is \texttt{a0231c4}. The links below point to its source files. [Z] is the companion draft in this directory.
+\begin{itemize}
+\item[{[S]}] \repo{Stationary-Turns}{The period of a current}, pp.~2--6. Continuation of a conditional transform around the first negative spectral edge gives a value $\widehat f(0)>1$. The uniform average of its logarithm is the affinity.
+\item[{[A]}] \repo{Affine-Line}{A sharp threshold on an affine line}, Theorem 1. One list on an affine line suffices for frequency recovery.
+\item[{[F]}] \repo{Four-Laws}{Four conditional laws on a plane}, Theorem 3 and Sections 1--2. These give the rank-plus-one case, the short-period test and the signed index argument.
+\item[{[M]}] \repo{Periodic-Markers}{Periodic markers in a stationary comparison}, Theorems A and B and Section 8. These cover the short comparison length and reduce a nonzero form to at most two varying classes.
+\item[{[P]}] \repo{Paired-Axes}{Four laws on two axes}, Theorem 2. Discrepancies confined to one affine line cannot give a nonzero form.
+\item[{[Z]}] \emph{Five conditional laws at equal periods}, Theorem 1. For possibly different lengths, equality of hidden same-slot forms and $|E|\le d+2$ imply equality of the distributions of continued values. This input is needed here for the zero-form branch of parts 3 and 4.
+\end{itemize}
+
+\head{Reproducibility.} From the \texttt{research/five} directory run \texttt{python3 -B certify.py} for the saved second pass and orbit checks. Append \texttt{--rebuild} to compile and rerun the C++ scan. The separate \texttt{check\_arithmetic.py} samples finite instances of the arithmetic steps. The program also checks the stars of length $15$ in the companion graph draft, listed separately from the totals in Section 21. The network inputs require a mathematical proof.
+
+\head{The unresolved step.} A prime power with missing letters may fail to have a rational direction that is integral on the union and nonconstant after reduction on that circle. If the affine test plane is rational and just one letter is missing, choose a rational test vanishing at that letter and one source letter, then normalize on the source. The proof of part 2 still applies under coprimality. More generally a period with several prime factors lacks the single binomial basis with one cyclic difference chain used in Section 6. At a shared prime the divisibility by $N$ can be lost. The companion draft \emph{Five conditional laws and the adjacency graph} uses the adjacent residuals above to cover the larger period $15$, including $15$ versus $10$. The arithmetic argument alone does not cover that pair.
+\end{document}

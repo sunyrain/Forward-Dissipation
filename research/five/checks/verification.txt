@@ -1,0 +1,24 @@
+5 4 396 1 {'lag': 1}
+6 5 7725 1 {'lag': 1}
+7 5 26091 5 {'collision': 2, 'lag': 1, 'two_planes': 2}
+7 6 122793 17 {'collision': 8, 'incompatible': 1, 'lag': 1, 'two_planes': 7}
+8 6 520994 115 {'collision': 85, 'lag': 1, 'period': 25, 'two_planes': 4}
+8 7 2393988 17 {'collision': 6, 'incompatible': 1, 'lag': 2, 'nonreal': 1, 'two_planes': 7}
+9 6 2113313 639 {'collision': 585, 'incompatible': 1, 'lag': 2, 'period': 42, 'signature': 3, 'two_planes': 6}
+9 7 9627651 54 {'collision': 23, 'incompatible': 2, 'lag': 3, 'nonreal': 2, 'two_planes': 24}
+9 8 43716198 170 {'collision': 73, 'incompatible': 12, 'lag': 14, 'nonreal': 10, 'two_planes': 61}
+10 7 42904923 16 {'collision': 7, 'lag': 1, 'two_planes': 8}
+10 8 193678584 634 {'collision': 335, 'incompatible': 3, 'lag': 36, 'nonreal': 1, 'period': 232, 'two_planes': 27}
+10 9 881171396 169 {'collision': 82, 'incompatible': 14, 'lag': 17, 'nonreal': 8, 'two_planes': 48}
+12 8 3950649006 23699 {'collision': 22446, 'lag': 72, 'period': 1116, 'signature': 45, 'two_planes': 20}
+12 9 17851480864 9241 {'collision': 8360, 'incompatible': 14, 'lag': 4, 'nonreal': 3, 'period': 784, 'signature': 9, 'two_planes': 67}
+12 10 81195991020 5801 {'collision': 1858, 'incompatible': 47, 'lag': 61, 'nonreal': 31, 'period': 3580, 'two_planes': 224}
+14 9 38094168 0 {}
+14 10 176832894 6084 {'collision': 2249, 'lag': 38, 'period': 3791, 'two_planes': 6}
+14 12 3845757860 19670 {'collision': 4974, 'lag': 434, 'period': 14251, 'two_planes': 11}
+15 9 694168 116 {'collision': 33, 'incompatible': 1, 'period': 77, 'two_planes': 5}
+15 10 1726179 145 {'collision': 87, 'lag': 3, 'period': 47, 'signature': 2, 'two_planes': 6}
+15 12 10183484 491 {'collision': 186, 'incompatible': 7, 'lag': 35, 'nonreal': 2, 'period': 232, 'two_planes': 29}
+15 14 60548994 413 {'collision': 238, 'incompatible': 39, 'lag': 12, 'nonreal': 8, 'two_planes': 116}
+PASS 108308242689 word pairs, 67498 second-stage candidates, zero unresolved.
+C++ scan reproduced.

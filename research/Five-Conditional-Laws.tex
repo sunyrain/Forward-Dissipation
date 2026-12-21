@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,xcolor,microtype}
+\usepackage[margin=28mm,top=25mm,bottom=26mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered,hypertexnames=false]{hyperref}
+\definecolor{navy}{HTML}{15324C}
+\definecolor{teal}{HTML}{106C68}
+\definecolor{muted}{HTML}{536678}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Five conditional laws at equal periods},pdflang={en}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\small\color{muted}\itshape Five conditional laws at equal periods\hfill\upshape Research draft}
+\def\@oddfoot{\footnotesize\color{muted}Forward-Dissipation\hfill\small\color{navy}\thepage}
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\setlength\parindent{1.1em}
+\setlength\parskip{4pt plus .4pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=10000 \widowpenalty=10000 \raggedbottom
+\setlist{leftmargin=1.5em,nosep,itemsep=3pt}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\bfseries\Large #2\par}\vspace{4pt}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\repo}[2]{\href{https://github.com/sunyrain/Forward-Dissipation/blob/a0231c4e39166a4b04782a8695f2c8c34e786bbc/research/#1.tex}{#2}}
+\linespread{1.15}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\pdfbookmark[0]{Five conditional laws at equal periods}{title}
+\noindent{\color{navy}\LARGE\bfseries Five conditional laws at equal periods\par}
+\vspace{6pt}
+\noindent{\small\color{teal}\bfseries Recovering affinity at the half-period threshold with two linear relations\par}
+\medskip
+
+Consider the finite single-affinity networks of Section 1 with one landing per count residue. Their periods are $p,r$. Compare the exact stationary joint laws of
+\[
+            n=M+1,\qquad M=\lfloor \max(p,r)/2\rfloor
+\]
+consecutive record durations. Use all the distinct conditional one-turn Laplace transforms from both lists as a set $E$ of letters. Put $d=\dim_{\R}\Span E$. Frequencies count occurrences divided by the length of the corresponding list.
+
+\head{Theorem 1.} Assume equality of the observed laws, $|E|\le d+2$, and equality of the two single-slot second-moment forms of the letters. Then the affinities are equal. In fact the frequency distribution of the \emph{continued values} $\widehat f(0)$ is the same on both sides. The moment assumption is automatic for $p=r$.
+
+\head{Corollary.} At equal periods, at most five distinct conditional laws in total suffice for affinity identification at this length. There is no bound on the number of phases away from the landings. The result also covers any number of letters of rank at least $|E|-2$. For $p=r\ge2$ the length is sharp as a uniform bound, already on a line, by [I].
+
+Indeed $d\ge3$ gives the assertion immediately. When $d\le2$ use [A], Theorem 1. The restriction to five concerns the union of the two lists. In [I], choose both periods equal to $p$. Just three letters occur in total. The first $\lfloor p/2\rfloor$ draws are independent with the same marginal in each model, yet the affinity gap is $\log(441/440)/p$.
+
+\head{What is new.} A possible discrepancy at deficit two is confined to four points on a line, even when many other letters occur. Collapsing just those four points to one color reveals enough information in two cases. For a primitive color word we use repeated windows and a short missing interval. At a shorter color period, two real spectral cuts force alternation across a split of the four letters unless their continued values already agree.
+
+\medskip
+\noindent{\footnotesize\color{muted}Research draft, 21 December 2026. OpenAI Codex assisted with the proof and checks. The analytic inputs and the general mathematical argument await independent review.}
+
+\parttitle{setup}{1. Observations and inputs}
+
+The jump process is finite and irreducible. Channels have reverses of opposite count, in $\{-1,0,1\}$. Some closed walk has positive count. The log ratio of the forward and reverse rate products around any closed walk equals its count times the same affinity $A>0$. The period is the positive gcd of all closed counts. Counts from a reference phase determine residues modulo that period. A landing is the target of a positive channel. A turn ends at the first advance to the next integer record.
+
+With one landing per residue the consecutive durations are independent given the initial record residue. Its law in stationarity by record index is uniform. Write $f_i$ for the one-turn transform at the $i$th residue, with primes for the other list. The two joint laws agree exactly when
+\begin{equation}\label{tensor}
+ \frac1p\sum_i f_i\otimes\cdots\otimes f_{i+M}
+ =\frac1r\sum_i f'_i\otimes\cdots\otimes f'_{i+M}.
+\end{equation}
+In fact the finitely many functions span a finite-dimensional space $V$, on which evaluations near zero span the dual. The test $e(f)=f(0)=1$ omits a slot. Write $\Delta$ for the first uniform average minus the second and
+\[
+               \D(a,b)=\Delta\big(a(f_i)b(f_i)\big),
+                            \qquad a,b\in V^* .
+\]
+This concerns two evaluations on the same hidden letter. It is not a moment of an individual duration. If $p=r$, all nonzero cyclic lag products agree by \eqref{tensor}, interchanging the tests for the reflected lags. On either circle of length $p$ the sum of all lag products equals $p$ times the product of the two means. Subtraction proves $\D=0$.
+
+\head{Inputs from the repository.} Use the common quadratic function field and continuation of [S], [A], [M]. The hat denotes its nonidentity automorphism, obtained by continuation around the first negative spectral edge. The nonrational common marginal fixes the same field on both sides. For $f\in E$,
+\begin{equation}\label{affinity}
+    \widehat f(0)>1,\qquad A=\av_i \log\widehat f_i(0).
+\end{equation}
+The norm $N_f=f\widehat f$ is rational with positive finite limit at infinity and only real finite zeros and poles. On each circle the full product of norms is constant. Every consecutive arc product is a positive constant times the ratio of two diagonal resolvents. We also use [M], Theorem B, only when conditioning on a shorter color period creates a nonzero second-moment difference. The equal-period proof needs no such reduction.
+
+\parttitle{line}{2. The four letters that could differ}
+
+Let $\delta_f$ be the difference of frequencies, $S=\supp\delta$, $k=|S|$ and $t=\dim\Span S$. Suppose $S\ne\varnothing$. On $\R^S$ the diagonal form with entries $\delta_f$ is nondegenerate. Its restriction to the $t$-dimensional space of linear tests of $S$ vanishes by $\D=0$. The projections of this space to both the positive and the negative coordinates are injective, so
+\[
+                  2t\le k,\qquad k-t\le |E|-d\le2.
+\]
+The second inequality follows by extending relations on $S$ by zero. As two distinct normalized letters are independent, $t\ge2$. Consequently
+\[
+               t=2,\qquad k=4,\qquad
+                V=\Span S\ \oplus\!\!\bigoplus_{g\in E\setminus S}\R g .
+\]
+All the remaining letters are independent modulo $\Span S$. They can be arbitrarily numerous.
+
+Write the four letters as $B+x_j G$ with $x_1<x_2<x_3<x_4$, $B(0)=1$, $G(0)=0$, $G\ne0$. The differences obey
+\begin{equation}\label{moment}
+             \sum_{j=1}^4\delta_j x_j^a=0\qquad (a=0,1,2).
+\end{equation}
+Lagrange interpolation gives $\delta_j$ proportional to $1/\prod_{i\ne j}(x_j-x_i)$ by taking the cubic coefficient. Up to an overall sign write
+\begin{equation}\label{sign}
+   \delta=(a,-b,c,-d_0),\qquad 0<a<b,\quad 0<d_0<c,\quad a+c=b+d_0 .
+\end{equation}
+For example $b/a=(x_3-x_1)(x_4-x_1)/((x_3-x_2)(x_4-x_2))>1$. Reversal of the four labels and a simultaneous sign change preserve these conventions.
+
+\head{A visible color.} Give the four letters a common color $\star$ and every remaining letter its own color. The direct sum allows a linear test restricted to any one color and extended by zero elsewhere. In particular, the color indicator itself is available. For any specified length-$n$ color word we may substitute at any or all slots the desired tests restricted to the indicated colors. Thus \eqref{tensor} compares the probabilities of the color windows and every single-slot vector sum in each such window, divided by the corresponding period. No extra slot is used for a color restriction.
+
+\parttitle{colors}{3. A lemma on primitive color words}
+
+\noindent\textbf{Lemma 2.} Take cyclic lists with visible colors and vector-valued marks at the positions. Assume the lengths are at most $2n-1$. For each length-$n$ color window assume equal probabilities and equal normalized sums of the marks at each offset within that window. If one color list is primitive and has length at least $n$, the lengths agree and the empirical distributions of the marks coincide. In fact within each window the two multisets of marks at each offset coincide.
+
+\head{Counting.} Let the primitive circle have length $P$. Its number of distinct windows of length $j$ is at least $\min(P,j+1)$. Indeed the number starts at one for the empty window. At any plateau each current window has a unique extension, hence determines its entire forward sequence and its start modulo $P$. The common length-$n$ probabilities are multiples of the reciprocal of the gcd of the two lengths. Since there are at least $n$ of them, the gcd is at least $n$ and both lengths equal $P$. If either color word had a proper period it would have at most $P/2<n$ windows. If $n=P$ all starts are distinguished and the assertion follows.
+
+Suppose $n<P$ and put $m=n-1$. Form a directed graph on length-$m$ words with length-$n$ words as edges from prefix to suffix. Retain only edges occurring at least twice. The two circles give the same graph and multiplicities. There are at most $P-(n+1)<n$ retained edges, counted without multiplicities.
+
+\head{No branching.} At a vertex word $w$, two different repeated right extensions would require at least four occurrences of $w$. Let $d$ be the smallest gap between successive starts of $w$. Then $d\le P/4\le m$. A gap $q$ with $q+d\le m$ gives the right extension $w_{m-q}$, in zero-based coordinates. Both $q$ and $d$ are periods of $w$ by overlap, so
+\[
+                  w_{m-q}=w_{m-q-d}=w_{m-d}.
+\]
+All these short gaps give the same right extension. At least two gaps must therefore be at least $m+1-d$, and at least two more are at least $d$. Their total would be at least $2m+2>P$. By reversal the incoming degree is also at most one. The retained graph consists of paths and cycles, including possible loops.
+
+\parttitle{cycles}{4. How a cycle of repeated windows is read}
+
+Fix any real function of the marks. For an edge $w$ write $H_j(w)$ for the difference of the sums of this function at offset $j$ in the occurrences of $w$, $0\le j<n$. On every edge of multiplicity one, all corresponding marks agree by the hypothesis, so $H_j=0$. At each vertex $v$ we have
+\[
+          \sum_{w\text{ entering }v}H_j(w)
+           =\sum_{w\text{ leaving }v}H_{j-1}(w),\qquad 1\le j<n.
+\]
+This counts the same sites after advancing the window by one. A nonzero term at offset $j$ needs $j$ further edges and $n-1-j$ preceding edges by propagation. A path has fewer than $n$ edges. Only cycles need consideration.
+
+Take a retained cycle with $d$ edges. Its successive vertices are distinct rotations of a $d$-periodic template read for $m$ letters. Here $d\le m$ and the template has least period $d$, since a shorter period repeats a vertex. On either circle let $K$ count occurrences of cycle edges. Then $K\ge2d$. Call a visit to a cycle vertex a departure if the next edge is not a cycle edge, and let $b$ count departures. The visits are occurrences of the length-$m$ vertices, so their number is $K+b$. There must be a departure since otherwise the whole word is $d$-periodic.
+
+The gap from a departure to the next visit is at least $m-d+1$. Otherwise the two length-$m$ windows overlap in at least $d$ slots, which fixes the relative phase of the primitive template. In particular the first new letter after the departing vertex is forced to continue the cycle, contrary to departure. Summing gaps gives
+\[
+             2n-1\ge P\ge K+b(n-d)\ge2d+b(n-d).
+\]
+It follows that $b=1$ and $K\le n+d-1$.
+
+The $K$ cycle edges thus form one consecutive run. Its preceding and following edges are singletons by the degree bounds. Common edge counts identify the unique incoming singleton and the unique outgoing singleton in both lists. Align the two runs starting at zero. Their phases agree from the preceding edge. Its marks fix slots $0,\ldots,n-2$. The following edge fixes slots $K,\ldots,K+n-2$. The remaining interval $[n-1,K-1]$ has at most $d$ sites of distinct phases. Each is recovered by subtracting the known offset-zero marks from the corresponding cycle edge sum. This also works with indices taken cyclically. Thus all $H_j$ vanish on cycles. Taking single-mark indicators proves Lemma 2. \hfill$\square$
+
+\parttitle{cuts}{5. Two real cuts or one continued value}
+
+It remains to study a shorter color period. We first prove a spectral statement that does not require any assumption on the ordering of the four exceptional letters. For any real $t$ avoiding all zeros and poles put
+\[
+             y_f(t)=\sum_{\lambda>t}\ord_\lambda N_f .
+\]
+Every individual value is $-1,0$ or $1$. The sum on every consecutive arc of either list has absolute value at most one, and on a full circle it is zero. To recall the argument of [M], continue the argument of the rational arc product from positive infinity through the upper half-plane. It equals the difference of arguments of two diagonal resolvents, each strictly between $-\pi$ and $0$ by its positive spectral measure. By real factorization the boundary value of this difference at $t$ is $\pi$ times the sum of the counts. The full product is constant. Multiplicity is included. The same bounds hold on longer arcs by removing full periods.
+
+\head{Lemma 3.} Under \eqref{moment}--\eqref{sign}, with no frequency differences outside the four letters, either all four $\widehat f_j(0)$ are equal, or, allowing reversal of the order on the line, the following two rows occur at two real cuts:
+\begin{equation}\label{rows}
+\begin{array}{c|rrrr}
+                 &1&2&3&4\\ \hline
+ y(t_1)           &1&0&-1&-1\\
+ y(t_2)           &1&1&0&-1
+\end{array}
+\qquad
+           \delta\ \text{is proportional to }(1,-2,2,-1).
+\end{equation}
+
+\head{Root counts.} At each finite point take the minimum order of the four norms. Divide them by the product of the corresponding powers of $s-\lambda$ to obtain four polynomials $Q_j$ of the same degree with positive leading coefficients, only real roots and no common root. They are the values at $x_j$ of a quadratic or lower polynomial in $x$ with polynomial coefficients in $s$. Indeed the original norm of $B+xG$ is quadratic, and three evaluations interpolate its coefficients after division.
+
+Let $u_j$ count roots of $Q_j$ above $t$ with multiplicities. The counts differ from $y_{f_j}$ by a common shift. They start at zero, finish equal, have range at most two and satisfy $\sum\delta_j u_j=0$ since the full products are constant. Read root levels in decreasing order. At most two entries jump at each level because a nonzero quadratic in $x$ has at most two roots. Exactly two jump, with opposite signs of $\delta$, since all four coefficients are nonzero.
+
+\parttitle{jumps}{6. The first unequal jump}
+
+Every jumping pair is adjacent in the cyclic order $1,2,3,4,1$, by the alternating signs. The other two polynomials have the same sign at that level. Indeed a quadratic with those two distinct roots has the same sign at both remaining labels. Since all leading coefficients are positive, the two unchanged counts therefore have the same parity.
+
+If all jumps have equal increments within their pair, only $14$ and $23$ can jump, by \eqref{sign}. The ratios $Q_1/Q_4$ and $Q_2/Q_3$ are constant, hence so are the corresponding norm ratios. If the continued value $z=\widehat B(0)+x\widehat G(0)$ were nonconstant in $x$, it could serve as the affine coordinate. Write the original norm as $L_0(s)+L_1(s)z+L_2(s)z^2$ with $L_2$ not identically zero, because $G\widehat G\ne0$. At zero the norm at each of the four labels is $z_j>1$. Constancy of the ratios now implies $L_0=L_2z_1 z_4=L_2 z_2 z_3$ by cross multiplication. Also $z_1+z_4=z_2+z_3$ by the degree-one and degree-two identities in \eqref{moment} and $a=d_0,\ b=c$ when both pairs jump. If no jump occurs then all norm ratios are constant, and using pairs $12,13$ already contradicts distinctness. Otherwise both pairs must jump since all degrees agree. Equal sums and products of the two pairs contradict distinctness. This proves the first alternative.
+
+At the first unequal jump the previous counts are all equal. In fact they have the form $(u,v,v,u)$. If there have been earlier jumps, $a=d_0$ and $b=c$, so the unequal pair must be $12$ or $34$. Its complement has equal parity, forcing $|u-v|$ to be zero or two. In the latter case a maximum would jump while a minimum stayed put, impossible.
+
+Subtract the common count. The new increments must be two and one. We do not yet assume which neighboring pair jumps. The next root level will fix the pair up to reversal.
+
+\parttitle{next}{7. The next root level}
+
+Write $i$ for the label increased by two and $j$ for the label increased by one. A further jump is necessary to finish equal. It cannot involve $i$, since at least one of the two zeros would stay put. It must involve $j$, since leaving $i,j$ unchanged violates parity. Thus the next pair consists of $j$ and its other neighbor $k$. The increment at $j$ is one and that at $k$ is either one or two. In particular
+\[
+             |\delta_j|=2|\delta_i|,\qquad
+             |\delta_k|\in\{|\delta_j|,|\delta_i|\}.
+\]
+In the second case $i,k$ have the same sign, so the three coefficients would sum to zero and the fourth would vanish. Hence $|\delta_k|=|\delta_j|$.
+
+The pair $jk$ with equal weights can be only $14$ or $23$. If it is $14$, the label $i$ is adjacent to $j$ on the inside and has greater weight by \eqref{sign}, impossible. Thus $jk=23$ and $i$ is an outer label. After reversal if necessary the two states are
+\[
+                        (2,1,0,0),\qquad (2,2,1,0).
+\]
+The weight ratios and zero total give the vector in \eqref{rows}. Both states have range two, so their translations into $[-1,1]$ are unique, giving the two cuts. This proves Lemma 3.\hfill$\square$
+
+\head{A consequence for consecutive positions.} Split the letters into groups $\{1,2\}$ and $\{3,4\}$. Suppose two successive specified positions are separated by a fixed list of letters, possibly empty. Suppose the possible values at their endpoints, over all occurrences of this gap on the two circles, include all four letters, and no others. At each cut the gap sum is zero. Indeed it is the same for every occurrence and adjoining one endpoint can add either $+1$ or $-1$. The absolute arc bound forces zero. A pair from the first group would now give an arc sum of two at the second cut. A pair from the second group would give minus two at the first. Consequently the endpoints are in opposite groups. This conclusion concerns actual occurrences, even if the cut counts themselves are unavailable as linear tests.
+
+\parttitle{periodic}{8. A shorter color period}
+
+Suppose the longer color word is primitive. Lemma 2 with the original letters as marks already gives equality of all frequencies, a contradiction to $S\ne\varnothing$. Otherwise the longer color word has least period $h\le M$. Every window on the other circle is $h$-periodic by the common color law. Thus the same is true globally, and matching one window of length at least $h$ aligns the two infinite color words. In particular the common least period $h$ divides both lengths.
+
+The initial class modulo $h$ is determined by the color window. Using the restricted tests in Section 2, \eqref{tensor} holds also for the tagged letters
+\[
+                      F_i=e_{i\bmod h}\otimes f_i ,
+\]
+where the $e_j$ are the coordinate vectors of $\R^h$. Indeed for each color window the required tests are prescribed on its slots and their product is observable by restriction to these colors. Sum over the windows. The tagged letters are normalized by summing $e$ over the components.
+
+Assume the second alternative of Lemma 3. Let $\D_*$ be the second-moment difference for the tagged letters. First suppose $\D_*=0$, as is always the case for equal periods. Then in every class separately the first and second moments agree. Nonstar classes are fixed and identical. For a star class $j$ write $\delta^{(j)}$ for its four differences of conditional frequencies. By \eqref{moment} and the three-row Vandermonde matrix,
+\[
+                    \delta^{(j)}=\lambda_j(1,-2,2,-1).
+\]
+If $\lambda_j\ne0$, all four letters occur in that class in the union of the two lists. Consider the gap to the next star class in cyclic order, allowing a return to the same class. Every intermediate class is fixed, so Section 7 puts the two ends in opposite groups at every occurrence. The difference of the probabilities of the first group is $-\lambda_j$. It must be negated in the next class. Thus all star classes have nonzero coefficients and these alternate in sign with the same magnitude. If there are an odd number of classes this is impossible. Otherwise their sum is zero. Either way the overall discrepancy cannot be nonzero.
+
+\parttitle{refinement}{9. When a tagged second moment changes}
+
+Only the extension to unequal periods requires this section. Suppose $\D_*\ne0$. Take $p>r$ by renaming the lists. We have $r>M$. Indeed if $r\le M$ the positions at lag $r$ agree on the shorter list. The common lag products together with $\D=0$ give zero mean square for the lag-$r$ difference of every scalar test on the longer list. Both lists would then be $r$-periodic. The observed expectation of $\prod_{j=0}^{r-1}(z-a(f_{i+j}))$ for a separating test $a$ gives the monic polynomial of one full period on each side. This contradicts the frequency difference.
+
+Apply [M], Theorem B, to the tagged letters. We recall exactly what we use. For normalized lists of lengths $p>r>M$ satisfying \eqref{tensor} with nonzero second-moment difference, there is a divisor $t$ of $g=\gcd(p,r)$ and a relative rotation such that in each class modulo $t$ the letters lie in a common affine translate of the span of their differences at spacing $g$ in that class. The sum of the dimensions of these direction spaces is at most two. This statement is for arbitrary normalized vectors.
+
+Every difference at spacing $g$ has zero projection onto tags, using the map $e_j\otimes f\mapsto e_j e(f)$. Each new class therefore has a fixed tag shared across both lists, and $h\mid t$. All but at most two classes are fixed and identical. Every varying class must have star color, so its original letters are among the four. All four must occur among the varying classes because fixed classes cancel in the frequency differences.
+
+If there is one varying class, consider successive occurrences of this class. If there are two, consider the first followed by the second in each block. Each chosen gap is fixed and the union of its possible endpoints contains all four letters. Section 7 requires opposite groups. With one class the first group consequently has frequency $1/2$ there on either circle. With two classes there is exactly one occurrence from that group per pair. In both cases the overall difference for the first group is zero, contrary to $a-b\ne0$ in \eqref{sign}.
+
+This eliminates the second alternative of Lemma 3. In the first alternative all changes are among letters of one continued value. Their total change is zero, hence the distribution of continued values agrees. Equation \eqref{affinity} proves Theorem 1.\hfill$\square$
+
+\parttitle{limits}{10. Why the spectral input matters}
+
+Consider the two scalar triples $(-2,1,1)$ and $(-1,-1,2)$. Give each scalar $x$ the vector $(1,x,0)$ and insert $h-1$ copies of $(0,0,1)$ after each, with $h\ge2$. Both lists have length $3h$, five letters in the union and rank three. The mean and single-slot second-moment forms agree. The same holds for the complete length-$\lfloor 3h/2\rfloor+1$ tensors. Indeed a window sees at most two scalar positions. Conditional on its pattern of scalar positions, the scalar means are zero and the product average of two successive scalars is $-1$ on both circles.
+
+Yet the linear test $(u,v,w)\mapsto5u+v+3w$ is greater than one everywhere and its products on the two circles have ratio
+\[
+                        \frac{3\cdot6^2}{4^2\cdot 7}=\frac{27}{28}.
+\]
+Averaging its logarithm would distinguish the two. This example is about real vectors. It gives no pair of physical networks. Lemma 3 and the bounded sums along arcs explain why the same construction cannot change the affinity in the theorem.
+
+\head{Scope.} We recover the affinity and the distribution of continued values. Where all four continued values coincide, this proof does not distinguish their four original frequencies. The second-moment hypothesis for unequal lengths is a condition on the models. The companion drafts \emph{Five conditional laws at unequal periods} and \emph{Five conditional laws and the adjacency graph} give cases where this condition can be removed. More than two independent linear relations, or several landings at a residue, need additional arguments.
+
+\head{Dependencies at the archived revision.}
+\begin{itemize}
+\item [S] \repo{Stationary-Turns}{The period of a current}, pp.~2--6, for the continuation and affinity.
+\item [A] \repo{Affine-Line}{A sharp threshold on an affine line}, pp.~1--5, for the common field and the collinear case of the corollary.
+\item [M] \repo{Periodic-Markers}{Periodic markers in a stationary comparison}, pp.~2--8 and 10--11, for Theorem B and the arc counts.
+\item [I] \repo{Independent-Half}{Independent durations on selected turns}, Theorem 2, for the matching lower bound.
+\end{itemize}
+
+\head{Checks.} The companion Python script compares the linear systems of visible contexts over the rationals and over the two-element field. It also tests root transitions and the abstract example. The Lean supplement covers selected finite implications. These checks do not establish the general spectral statements or the full proof.
+
+\end{document}

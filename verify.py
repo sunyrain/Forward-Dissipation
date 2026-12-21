@@ -77,6 +77,21 @@ def check_files():
                  "research/Paired-Axes.tex",
                  "research/PairedAxes.lean",
                  "research/check_paired_axes.py",
+                 "research/Five-Conditional-Laws.pdf",
+                 "research/Five-Conditional-Laws.tex",
+                 "research/FiveConditionalLaws.lean",
+                 "research/check_five_conditional.py",
+                 "research/Unequal-Five-Laws.pdf",
+                 "research/Unequal-Five-Laws.tex",
+                 "research/Five-Law-Graphs.pdf",
+                 "research/Five-Law-Graphs.tex",
+                 "research/five/graphs.py",
+                 "research/five/isolated.py",
+                 "research/five/screen.cpp",
+                 "research/five/certify.py",
+                 "research/five/check_arithmetic.py",
+                 "research/five/checks/counts.tsv",
+                 "research/five/README.md",
                  "research/Three-Landings.pdf",
                  "research/Three-Landings.tex",
                  "research/ThreeLandings.lean",
@@ -184,6 +199,9 @@ def main():
         subprocess.run([*python, "research/check_two_class.py"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/check_five_active_laws.py"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/check_paired_axes.py"], cwd=ROOT, check=True)
+        subprocess.run([*python, "research/check_five_conditional.py"], cwd=ROOT, check=True)
+        for script in ("check_arithmetic.py", "graphs.py", "isolated.py", "certify.py"):
+            subprocess.run([*python, f"research/five/{script}"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/check_three_landings.py"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/check_shorter_windows.py"], cwd=ROOT, check=True)
         subprocess.run([*python, "research/check_two_omissions.py"], cwd=ROOT, check=True)
