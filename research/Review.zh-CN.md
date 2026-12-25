@@ -1,5 +1,9 @@
 # 首达时间究竟能辨识多少耗散
 
+**2026 年 12 月 25 日增补**　[单作者短文第二版](Forward-Turns.pdf) · [复算与数据](retention/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25627917)
+
+计数首次达到下一整数后，仪器以相同概率独立保留该事件。在有限、单驱动力、计数步长至多为一的模型里，按事件序号平稳起步，到下一次和下两次可见事件的两个精确时长分布就能识别保留率。证明需要解析延拓，未证明由有限样本稳定反演。第 11–13 页另给确定性循环下的短间隔判据，两个示例网络在原时间单位下可用固定参数的滞后二协方差区分。以下保留早期审读。
+
 [项目首页](../README.md) · [研究笔记](README.md) · [原稿](../source/main.tex) · [伴随论文](../supplement/Forward-Dissipation-Companion.tex) · [前一轮研究](Forward-Turns.tex) · [验证记录](verification/README.md)
 
 2026 年 12 月 18 日 · [原稿版本 aa0edc5](https://github.com/sunyrain/Forward-Dissipation/tree/aa0edc5dcf8e3e3ef210fa7aba838d650df2e642) · 本次审读和补充稿由 OpenAI Codex 协助整理，新增论证尚待独立审阅。

@@ -7,6 +7,10 @@ Department of Chemical Engineering, Tsinghua University · 15 December 2026
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
 
+**25 December 2026 · Single-author supplement, version 2** · [What one forward turn can identify](research/Forward-Turns.pdf) · [New proofs and checks](research/retention/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25627917)
+
+Under independent retention of completed passage events, two exact total-time distributions determine the unknown retention probability in the specified finite single-affinity model. The argument uses analytic continuation. A separate fixed-frequency test distinguishes the two example networks for any positive retention probability. The original three-author paper above is unchanged.
+
 **Two motors can have the same first eight moments of forward cycle time and the same tail decay rate. Yet one produces twice as much entropy per turn.** How can a stopwatch tell them apart?
 
 For finite Markov rings with reversible side states, the complete distribution of forward turn times determines dissipation. A finite list of moments can give a sharp lower bound equal to the true value while leaving **every higher value possible**. A bound on the number of hidden states changes what we can infer.

@@ -7,11 +7,11 @@
 \definecolor{teal}{HTML}{136453}
 \definecolor{muted}{HTML}{536678}
 \hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
-pdftitle={What one forward turn can identify},pdfsubject={Research note for review, 17 December 2026},pdflang={en}}
+pdfauthor={Jiangjie Qiu},pdftitle={What one forward turn can identify},pdfsubject={Research note for review, 25 December 2026},pdflang={en}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}\itshape Forward passage and identification}
-\fancyhead[R]{\small\color{muted}Research note for review}
-\fancyfoot[L]{\footnotesize\color{muted}17 December 2026}
+\fancyhead[R]{\small\color{muted}Preprint \enspace $\cdot$ \enspace v2}
+\fancyfoot[L]{\footnotesize\color{muted}25 December 2026}
 \fancyfoot[R]{\small\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \setlength\parindent{1.16em}
@@ -34,9 +34,12 @@ pdftitle={What one forward turn can identify},pdfsubject={Research note for revi
 \pdfbookmark[0]{What one forward turn can identify}{title}
 \noindent{\color{navy}\LARGE\bfseries What one forward turn can identify\par}
 \vspace{3pt}
-\noindent{\small\color{teal}\bfseries Networks with hidden landing phases and a fixed-list query bound\par}
-\medskip
-\noindent A stationary one-turn histogram can conceal the affinity of a periodic network. In the example below, even the entire one-turn law agrees, but the variance of the time to complete two \emph{successive} turns differs by $14/75$. Page~2 gives a different obstruction with a single landing site. Pages~3--5 return to the original ring model and give a proposed lower bound for deterministic lists of observations fixed in advance.
+\noindent{\small\color{teal}\bfseries Hidden phases, fixed lists and independently missed passage events\par}
+\smallskip
+\noindent{\small\href{https://orcid.org/0009-0002-3658-4733}{Jiangjie Qiu}\quad Tsinghua University\quad
+\href{https://doi.org/10.5281/zenodo.25627917}{doi:10.5281/zenodo.25627917}}
+\par\medskip
+\noindent A stationary one-turn histogram can conceal the affinity of a periodic network. The examples below agree in law for one turn and differ in two-turn variance by $14/75$. Pages 3--5 treat fixed queries. From page 6, two observed total-time laws identify an unknown retention probability in finite single-affinity networks. Independent review is pending.
 
 \head{Two elementary intervals.} Write $s\ge0$, $t=s+5/2$ and take the smaller root $z$ of $z+z^{-1}=t$. Then $0<z\le z_0=1/2$. Concatenate intervals between terminals $L,R$ on a line. For a special interval add a private interior vertex $I$. The two columns give the forward and reverse rates along each listed edge.
 \begin{center}
@@ -71,7 +74,7 @@ Both routes through $S$ have forward-to-reverse rate product $(5/2)^2$ and $P$ h
  &=\left(\frac{15}4+5z\right)X^2-8z^3
    =\frac{3z^2(2z-1)^2(4z+5)}{4(z+2)^2}>0\quad(s>0).
 \end{align*}
-The root is analytic at zero with $z'(0)=-1/3$. Hence $\Delta(s)=7s^2/75+O(s^3)$. Since the two means agree, the variances of the two-turn sums differ by $14/75$, and the lag-one covariances by $7/75$. The difference would disappear if each turn were restarted independently at a new uniform phase. This calculation separates this pair of networks. A general reconstruction claim would require an additional argument.
+The root is analytic at zero with $z'(0)=-1/3$. Hence $\Delta(s)=7s^2/75+O(s^3)$. Since the two means agree, the variances of the two-turn sums differ by $14/75$, and the lag-one covariances by $7/75$. The difference would disappear if each turn were restarted independently at a new uniform phase. Page 12 separates the same pair even under independent missed events.
 
 \head{A shortcut with one landing site.} Now use four consecutive edges of rates $(u,1)$ between successive roots, $u>1$. Also connect those roots directly with rates $(c,c/u^4)$, $c>0$. All routes have affinity $4\log u$. The direct connection crosses a period, so it lies outside the model with side networks attached at one site. Passage ends at the next root and may first go backwards. Set
 \[
@@ -175,5 +178,226 @@ These rates are positive for $0<y<v<x$. At $y=1$ take two further bare sites wit
 
 \head{Restoring the nodes.} In this physical chart use nodes $\lambda s_i$ for small $\lambda>0$. Divided differences extend smoothly to $\lambda=0$ by the convergent Taylor series, including multiplicities. The rank-two zero persists. Apply the preceding secant argument, then multiply all rates of both models by $1/\lambda$. The transforms become $\phi(\lambda s)$ and jets gain the same factors on both sides. This proves the proposed collision for the prescribed list.
 
+\newcommand{\bbone}{\mathbf 1}
+\newcommand{\ct}{\mathsf C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pgtitle}[2]{\parttitle{#1}{#2}}
+\pgtitle{retention}{When completed turns go unrecorded}
+\noindent This part uses its own notation. In particular $d$ will denote a period. Suppose we see a stationary sequence of forward passages through successive integer levels. Retain each completed passage independently with the same probability $\eta\in(0,1]$. Start at a retained event. Let $Y_i$ be successive visible gaps and put
+\[
+ B_n(s)=\EE\exp[-s(Y_1+\cdots+Y_n)],\qquad B_0=1.
+\]
+We are given separate exact distributions of total times. A reset to a fresh phase between intervals would change this observation model.
+
+\head{Theorem 1.} In the finite network below, $B_1,B_2$ determine $\eta$ without any size or period bound. If a positive multiple $m$ of the count period is known, $B_1,\ldots,B_{\max(2,m)}$ also determine the affinity $A$. If only $d\le q$ is known with $q\ge2$, the first $2q-2$ laws suffice for both parameters. These sufficient lengths need not be optimal. Analytic continuation here establishes uniqueness from exact data. We give no stability guarantee for empirical continuation.
+
+\head{Network and sampling.} Each channel $e:i\to j$ in a finite irreducible continuous-time chain has rate $k_e>0$, count $d_e\in\{-1,0,1\}$ and a reverse channel $\bar e$ with opposite count. Parallel and marked self channels are allowed. Assume that some closed walk has nonzero count and that, for positive $p_i$ and $A>0$,
+\[
+ k_e/k_{\bar e}=(p_j/p_i)e^{A d_e}.
+\]
+Write $d$ for the gcd of the absolute closed-walk counts. A true event is first passage to the next higher integer, including any intervening backtracking. The start is stationary by event index. Thinning operates after passage. The chain continues even when the event is missed.
+
+\head{Exponential tilt.} Write $U,D$ for the positive and negative channel matrices, $Q$ for the zero-count rates minus the diagonal of all outgoing rates $\lambda_i$, and $P=\operatorname{diag}(p_i)$. Then
+\[
+ L_g=e^{-g}U+Q+e^gD,\qquad PL_g=L_{A-g}^{\top}P.
+\]
+The Perron eigenvalue $\psi(g)$ and positive right vector $h_g$, analytically normalized with $h_0=\bbone$, are real analytic by simplicity. We have $\psi(g)=\psi(A-g)$. The tilted rates $k_{e,g}=k_e e^{-g d_e}h_g(j)/h_g(i)$ total $\lambda_i+\psi(g)$ in row $i$. Differentiate this equality twice, writing $l_i=\log h_g(i)$. Averaging over the tilted invariant law $\pi_g$ cancels $l_j''-l_i''$, giving
+\[
+ \psi''(g)=\sum_i\pi_g(i)\sum_{e:i\to j} k_{e,g}(-d_e+l_j'-l_i')^2>0.
+\]
+Equality would force every closed count to vanish. The first derivative is minus the tilted current. Thus $s_*=\psi(A/2)<0$ is a nondegenerate minimum, and each branch covers $[s_*,\infty)$ by convexity and $\psi(0)=\psi(A)=0$.
+
+\pgtitle{kernel}{The passage kernel and its period}
+\head{A change of law at passage.} For $g\le A/2$ the tilted chain hits $+1$ almost surely from level zero. Positive current gives this by the law of large numbers. At zero current consider returns to a fixed state in the embedded chain of marked jumps. The i.i.d.\ return counts have mean zero by renewal reward and finite variance by the exponential tail of the return length. Their variance is positive, since a nonzero closed walk can be transported to that state and split at returns. The resulting centered random walk oscillates, and unit steps cannot skip level one.
+
+Let $S_1$ be the first passage time and $X$ the state. At $s=\psi(g)$, $g\le A/2$, the path density ratio up to passage before a finite cutoff, followed by monotone convergence, gives
+\[
+ K_s(i,j)=\EE_i[e^{-sS_1}\bbone_{\{X_{S_1}=j\}}]
+   = e^g\frac{h_g(i)}{h_g(j)}\PP_i^g(X_{S_1}=j).
+\]
+Consequently $K=K_s$ is continuous down to $s_*$, analytic above it, and $K/r$ is similar to a stochastic matrix for $r=e^g$. First-step conditioning gives
+\[
+ U+(Q-sI)K+DK^2=0,\qquad M_s(z)=U+(Q-sI)z+Dz^2.
+\]
+
+\head{Peripheral spectrum.} Label state $i$ by the count $c(i)$ modulo $d$ along a path from a fixed root. Reversing paths makes this well defined. Every residue occurs and $K$ goes from phase $j$ to $j+1$. For $Kx=r\omega x$, $|\omega|=1$, we have $M_s(r\omega)x=0$. Taking absolute values gives
+\[
+ (\lambda_i+s)|x_i|\le\sum_{e:i\to j}k_e e^{-g d_e}|x_j|.
+\]
+The positive left Perron vector of $L_g$ forces equality in every row. Hence $|x|$ is proportional to $h_g$, and $x_i/h_g(i)$ acquires the factor $\omega^{d_e}$ along each edge. This requires $\omega^d=1$. Conversely the vectors $h_g(i)\omega^{c(i)}$ work. Each eigenspace is simple and power boundedness of $K/r$ excludes Jordan chains. In particular $K_0$ has a unique recurrent class of period $d$. Write its invariant row as $\alpha=d^{-1}\sum_j\alpha_j$ with $\alpha_j$ the conditional law in phase $j$.
+
+\head{Factorization.} Put $B=sI-Q-DK$. The matrix $PB$ is symmetric. For $DK$ reverse each negative excursion up to its first return to level zero. Internal holding factors $(\lambda_i+s)^{-1}$ are unchanged, and rate ratios telescope to the endpoint weight ratio. The series is nonnegative and finite. After similarity by $\operatorname{diag}(h_g)$, $B$ becomes $\operatorname{diag}(\lambda_i+s)(I-T)$, where $T$ takes one level-zero step or a returning negative excursion under the tilted law. Eventual upward passage gives $T^n\to0$. Thus $B^{-1}\ge0$. Using $BK=U$ and $P D=e^{-A}U^\top P$ gives
+\begin{equation}
+ M_s(z)=-(B-zD)(zI-K),\qquad
+ B^{-1}D=e^{-A}(PB)^{-1}K^\top(PB). \label{factor}
+\end{equation}
+
+\pgtitle{continuation}{Which directions change on continuation?}
+\noindent We give the argument including singular $D$ and repeated interior eigenvalues. Set $v=e^A$. For $s\ge s_*$ keep $K=K_s$ on the original branch and write $E_s$ for the sum of its nonperipheral generalized eigenspaces. The zeros of $\det(B-zD)$ have modulus at least $v/r\ge r$ by \eqref{factor}.
+
+\head{Analytic interior space.} Near any $s_0\ge s_*$ choose a circle $|z|=\rho$ enclosing just the interior roots of $K_{s_0}$ and strictly inside its peripheral circle. Put
+\[
+ Y_m(s)=-\frac1{2\pi\ii}\int_{|z|=\rho}
+ z^m M_s(z)^{-1}(B_{s_0}-zD)\dd z,\qquad m=0,1.
+\]
+The last factor is fixed. These integrals are analytic across $s_0$ by invertibility on the contour. On the original branch \eqref{factor} writes the integrand with its minus sign as $z^m(zI-K)^{-1}$ times a matrix analytic throughout the disk. Thus the range of $Y_0$ lies in $E_s$, and $Y_1=K Y_0$ since the regular term integrates to zero. At $s_0$, $Y_0$ is the spectral projection onto $E_{s_0}$. A maximal independent set of columns therefore gives a local analytic basis of $E_s$ and the same columns of $Y_1$ give its image.
+
+\head{Replacing the peripheral directions.} For any real $g$ put $s=\psi(g)$. Define $\mathcal K(g)$ by its action on $E_s$ as $K_s$ and, using phase restrictions indicated by square brackets, by
+\[
+ \mathcal K(g)h_g^{[j+1]}=e^g h_g^{[j]}.
+\]
+The phase restrictions of a nonnegative left Perron vector of $K_s$ annihilate $E_s$ by Fourier decomposition of the peripheral left eigenvectors. Each such restriction pairs strictly positively with its corresponding $h_g^{[j]}$. Thus the displayed directions and $E_s$ are complementary, even with transient states. The basis construction shows that $\mathcal K(g)$ is real analytic on the whole real line. It agrees with $K_s$ for $g\le A/2$. At the minimum the coordinate
+$u=\operatorname{sgn}(A/2-g)\sqrt{\psi(g)-s_*}$ has a nonzero derivative, so crossing $u=0$ changes the branch.
+
+\head{Return to zero.} The second value at $s=0$ is $\mathcal K(A)$. Put $b_j=\alpha_j h_A>0$, with indices modulo $d$. On the basis above,
+\[
+ \alpha_j\mathcal K(A)=v(b_j/b_{j+1})\,\alpha_{j+1},\qquad
+ C_n=\alpha\mathcal K(A)^n\bbone=v^n u_n,\qquad
+ u_n=\frac1d\sum_j b_j/b_{j+n}\ge1 .
+\]
+The inequality is arithmetic--geometric mean. Equality holds at multiples of $d$. This recovers the unthinned period result of the earlier stationary-turn note. We now use the whole returning family to separate retention from affinity.
+
+\pgtitle{visible}{What survives independent thinning}
+\head{Visible kernel.} Write $a=1-\eta$ and $f(x)=\eta x/(1-ax)$. The number of true gaps up to the next retained event is geometric, independently of the path. Thus for $s\ge0$,
+\[
+ H_s=f(K_s),\qquad B_n(s)=\alpha H_s^n\bbone.
+\]
+The invariant start is preserved since $\alpha H_0=\alpha$. Substituting $\mathcal K(g)$ gives a meromorphic continuation along real $g$. The denominator determinant is nonzero at $g=0$. Hats indicate the returning branch $g>A/2$ and $D_n=\widehat B_n(0)$ with $D_0=1$.
+
+\head{Locating the branch point from a scalar law.} The left action on the span of the $\alpha_j$ at return is a weighted cycle $\ct$ with $\ct^d=v^d I$. For $av\ne1$ the geometric identity gives
+\[
+ D_1=\frac{\eta\sum_{k=1}^d a^{k-1}v^k u_k}{1-(av)^d}.
+\]
+This is negative if $av>1$, and at least $\eta v/(1-av)>1$ if $av<1$. If $av=1$ there is a pole. Indeed the simple positive eigenvalue $e^g$ crosses $1/a$ transversely at $A$ and its projector has coefficient $d^{-1}\sum_{k=1}^d u_k>0$ between $\alpha$ and $\bbone$, by averaging the normalized cycle powers. All interior eigenvalues have modulus less than one at return.
+
+Thus the two scalar branches differ at zero. If $B_1$ were meromorphic in $s$ through $s_*$, its Laurent expansion in $u$ would be even and the identity theorem would force equality on return. Hence $s_*$ is the first real point going left from zero that cannot be crossed meromorphically. Isolated poles are passed by local continuation. The exact law determines this point and the hatted functions on the positive real axis.
+
+\head{Recovering affinity after retention is known.} A return pole of $B_1$ gives $v=1/a$. Otherwise on the cycle put $H=f(\ct)$. For any known multiple $m>0$ of $d$, $H^m=v^m(\eta I+aH)^m$, giving
+\begin{equation}
+ v^m=\frac{D_m}{\sum_{k=0}^m \binom{m}{k}\eta^{m-k}a^kD_k}. \label{recover}
+\end{equation}
+The denominator is nonzero since $\eta I+aH=\eta(I-a\ct)^{-1}$ has nonzero row sums and entries of one weak sign by the finite geometric formula. If $d\le q$ is unknown, write
+\[
+ R(x)=\frac{\sum_{k=1}^d C_k x^{k-1}}{1-v^d x^d},\qquad
+ \sum_{n\ge1}D_n z^{n-1}=\eta R(a+\eta z)
+\]
+locally at zero by the resolvent identity. Two different periods $d,e\le q$ give a cross-multiplied difference of degree at most $d+e-2\le2q-3$ since $C_d=v^d$ cancels the leading term. Agreement of $2q-2$ coefficients forces identity. Positivity leaves the pole $1/v$ visible. Equal periods use \eqref{recover} directly.
+
+\pgtitle{large}{Two laws determine the retention probability}
+\noindent We prove the step that needs no bound on the hidden network. For large positive $s$, write $r$ and $R=v/r$ for the positive cycle roots on the original and returning branches. Then $r\to0$, $R\to\infty$. First-jump conditioning gives $\|K_s\|=O(1/s)$ and $B=sI+O(1)$. Let $\ell^\top$ be a nonnegative left Perron vector of $K=K_s$, $\ell_j$ its phase restrictions, $m_j=\|\ell_j\|_1>0$. From $\ell_j^\top K=r\ell_{j+1}^\top$,
+\begin{equation}
+ m_{j+1}\le C Rm_j/s. \label{mass}
+\end{equation}
+All constants may depend on this fixed network. Put $y=(PB)^{-1}\ell$. This vector is nonnegative since $B^{-1}\ge0$. Equation \eqref{factor} gives $B^{-1}Dy=y/R$. Hence $h=(I-K/R)^{-1}y$ is nonnegative, nonzero and $M_s(R)h=0$. It is the positive vector on the returning branch, up to scale, by irreducibility.
+
+\head{Control of the moving basis.} Write $h_j,y_j$ for phase restrictions. Since $B$ preserves phases, $y_j=s^{-1}P^{-1}\ell_j+O(m_j/s^2)$. The supports of $\ell$ and $\alpha$ are the same recurrent class because the zero pattern is unchanged and $K/r$ is similar to a stochastic matrix. In fixed dimension this proves the estimates below first for $y_j$. In $h_j=\sum_{k\ge0}R^{-k}K^k y_{j+k}$ the first term gives lower bounds. Each term is bounded by $C m_j s^{-1}(C'/s^2)^k$ using \eqref{mass}. Consequently
+\[
+ \norm{h_j}_1\asymp m_j/s,\qquad
+ \ell_j^\top h_j\asymp m_j^2/s,\qquad \alpha h_j\asymp m_j/s.
+\]
+Project along $E_s$ onto the returning directions and invert the returning action there, extending the inverse by zero on $E_s$. The respective matrices are
+\[
+ \Pi=\sum_j\frac{h_j\ell_j^\top}{\ell_j^\top h_j},\qquad
+ W=R^{-1}\sum_j\frac{h_{j+1}\ell_j^\top}{\ell_j^\top h_j}.
+\]
+Thus $\|\Pi\|=O(1)$, $\alpha\Pi\bbone\asymp1$ and $\|W\|=O(1/s)$. For $a>0$,
+\[
+ \widehat H=f(K)(I-\Pi)-(\eta/a)(I-W/a)^{-1}\Pi
+          =-(\eta/a)\Pi+O(1/s).
+\]
+Using $\Pi^2=\Pi$ shows $\widehat B_1$ is eventually negative and bounded away from zero, and
+\[
+ \boxed{\displaystyle\lim_{s\to\infty}\widehat B_2(s)/\widehat B_1(s)=-\eta/(1-\eta).}
+\]
+For $a=0$, $\widehat B_1=\alpha K(I-\Pi)\bbone+R\sum_j(\alpha h_j)m_{j+1}/(\ell_{j+1}^\top h_{j+1})\ge -C/s+cR\sum_jm_j/m_{j+1}\to\infty$ by arithmetic--geometric mean. This separates full retention and proves Theorem 1. \hfill$\square$
+\pgtitle{profiles}{Short gaps on a deterministic cycle}
+\noindent Here the hidden phases cycle through $0,\ldots,d-1$ in order, $d\ge2$. Given the starting phase, successive true durations are independent, positive, and have transforms $f_i(s)$ depending only on their starting phase. These assumptions allow arbitrary duration laws. They need not hold for a general landing chain. We retain the uniform event start and independent thinning. For $m(s)=\EE e^{-sY_i}$ let
+\[
+ R_k=\lim_{s\to\infty}\left(\frac{\EE e^{-s(Y_i+Y_{i+k})}}{m(s)^2}-1\right),
+ \qquad k\ge1 .
+\]
+In particular $R_2$ uses the first and third gaps with the intervening gap omitted.
+
+\head{Theorem 2.} Suppose $f_i=h(s)(w_i+o(1))$ with $h(s)\downarrow0$, $w_i\ge0$ and $\bar w=d^{-1}\sum_i w_i>0$. When one $w_i$ is zero and the others equal one, the joint law of three consecutive visible gaps determines $d$ and $\eta$ through
+\[
+ \boxed{\displaystyle R_1=-\frac1{(d-1)^2},\qquad
+ R_2=\frac{d\,a^{d-2}/S_d(a)-1}{(d-1)^2},\quad
+ S_d(x)=\sum_{j=0}^{d-1}x^j.}
+\]
+For general nonconstant $w$ and $d\le q$, the first $2q-2$ lags determine $\eta$ and the minimal period of $w$. This period may be smaller than $d$.
+
+\head{Proof.} Let $T$ be the forward cyclic shift, $\pi$ the uniform row, $K=\operatorname{diag}(f_i)T$,
+$H=\eta K(I-aK)^{-1}$ and $P=\eta T(I-aT)^{-1}$. The last two matrices propagate one visible gap, respectively with and without discount. Since $H=\eta h\operatorname{diag}(w)T+o(h)$, $m\sim\eta h\bar w$. The pair transform $\pi HP^{k-1}H\bbone$ gives
+\[
+ R_k=w^\top TP^{k-1}w/(d\bar w^2)-1 .
+\]
+For $w=\bbone-e_0$ and doubly stochastic $B$, $w^\top B w=d-2+B_{00}$. Use $T_{00}=0$ and $(TP)_{00}=a^{d-2}/S_d(a)$ by reducing the geometric step count modulo $d$. If $d=2$, $R_2=\eta/(2-\eta)$. For $d\ge3$ the fraction $a^{d-2}/S_d(a)$ increases strictly on $[0,1)$ since the mean index under weights $a^j$ is less than $(d-1)/2\le d-2$.
+
+Normalize $\bar w=1$. For $\omega_j=e^{2\pi\ii j/d}$, $\widehat w_j=d^{-1}\sum_l w_l\omega_j^{-l}$, Fourier expansion gives
+\[
+ R_k=\sum_{j=1}^{d-1}|\widehat w_j|^2\omega_j z_j^{k-1},\quad
+ z_j=\frac{\eta\omega_j}{1-a\omega_j},\quad
+ \eta=\frac{2(|z_j|^2-\operatorname{Re}z_j)}{|1-z_j|^2}.
+\]
+The last identity follows from $|z_j|=|\eta+a z_j|$. Distinct frequencies give distinct roots. A difference of two expansions has at most $2q-2$ roots. Vandermonde inversion proves uniqueness. A nonzero term recovers $\eta$, and the least common multiple of the orders of all visible $\omega_j=z_j/(\eta+a z_j)$ gives the minimal period. \hfill$\square$
+
+\pgtitle{sign}{A fixed test for the two networks on page one}
+\head{Theorem 3.} In the rate units of page 1 set $Z_i=e^{-7Y_i/4}$. For every $\eta\in(0,1]$,
+\[
+ \cov(Z_i,Z_{i+2})\le-\eta^3/2880\quad\text{in I},\qquad
+ \cov(Z_i,Z_{i+2})\ge\eta^3/128\quad\text{in II}.
+\]
+The statistic uses the order of the recorded gaps. Its sign does not require the retention probability. A different time scale would require rescaling the Laplace parameter.
+
+\head{Proof.} At any $s>0$ write $x=[z]$ as on page 1. Both examples have a phase with transform $xy$ at position zero and $d-1$ other phases with transform $y$. For I, $d=5$ and $y=5x(x+1)/(2(x+4))$. For II, $d=2$ and $y=x$. Put $z'=ay$, $h=\eta y/(1-z')$, $\Delta=-(1-x)h/(1-x(z')^d)$. With $H,P$ as on page 11, the row and column sums are
+\[
+ (H\bbone)_i=h+\Delta(z')^{(-i\bmod d)},\qquad
+ (\bbone^\top H)_i=h+\Delta(z')^{(i-1\bmod d)} .
+\]
+Indeed $H=\eta K+aKH=\eta K+aHK$. Away from the exceptional phase each departure of a row sum from $h$ is $z'$ times the next one. At zero the row sum is $x$ times the ordinary recursion. Solving gives $\Delta$. The column recursion runs in reverse.
+
+In $\pi HPH\bbone-(\pi H\bbone)^2$ the terms constant and linear in $\Delta$ cancel. For powers $i,j$ in the column and row sums the intervening geometric step count must be $-i-j-1$ modulo $d$, with probability $a^{(-i-j-2\bmod d)}/S_d(a)$. Thus the covariance at $s$ equals
+\[
+ \frac{(1-x)^2\eta^3 y^2 Q_d(a,y)}
+ {d^2(1-x(z')^d)^2 S_d(a)},\qquad
+ Q_d=\frac{d\sum_{i,j=0}^{d-1}(z')^{i+j}a^{(-i-j-2\bmod d)}
+       -S_d(a)S_d(z')^2}{(1-a)(1-z')^2}.
+\]
+Remainders are in $\{0,\ldots,d-1\}$. Direct division gives $Q_2=1$. At $s=7/4$, $x=1/2$ and $y=5/12$ in I. The coefficients of $Q_5(a,5/12)$ in increasing powers of $a$ are
+\[
+ \left(-1,-\tfrac{11}3,-\tfrac{581}{72},-\tfrac{101}{144},
+ \tfrac{70685}{20736},\tfrac{153875}{41472},\tfrac{1658125}{746496},
+ \tfrac{415625}{995328},\tfrac{90625}{1492992},\tfrac{15625}{2985984}\right).
+\]
+Their sum is $-5395135/1492992<-1$. Every negative nonconstant term has degree at most three, every positive term degree at least four. Thus the nonconstant part is bounded above by $a^3$ times its sum of coefficients, so $Q_5\le-1$. The bounds follow using $S_d(a)\le d$ and $(1-x(z')^d)^2\le1$. \hfill$\square$
+
+\head{Interpretation.} The two short-gap profiles have periods five and two. Their limiting $R_2$ values have opposite signs as well. The explicit frequency above avoids estimating a limit. Severe thinning can still make the covariance very small.
+
+\pgtitle{finite}{What a finite record can support}
+\noindent On the deterministic cycle, let $V_i\in[0,1]$ be a fixed function of the $\ell$ visible gaps starting at $i$. Denote the mean at a uniform start by $\mu$ and average $N$ consecutive overlapping positions to obtain $\bar V$. Even from a nonuniform initial phase, for $u>0$,
+\begin{align*}
+ \PP\{|\bar V-\mu|\ge4d/N+2u\}
+ &\le \mathcal B(N,\ell,u)\\
+ &:=2e^{-Nu^2/(8d^2)}+
+ 2\ell\,e^{-2N^2u^2/(\ell^2\lceil N/\ell\rceil)} .
+\end{align*}
+
+\head{Proof.} With $I_i$ the starting phase of gap $i$, write $f(I_i)=\EE[V_i\mid I_i]$. Group positions by index modulo $\ell$. In each group the nonoverlapping blocks give martingale differences $V_i-f(I_i)$ with conditional range length at most one. The conditional Hoeffding bound at threshold $Nu/\ell$ and a union bound give the second term.
+
+For the remaining sum solve $(I-T)q=f-\mu\bbone$ by partial sums around the cycle, taking $q_0=0$. Then $\|q\|_\infty\le d$. With $g=(I-aT)q$ one has $(I-P)g=f-\mu\bbone$ and $\|g\|_\infty\le2d$. Summing gives endpoint terms bounded by $4d$ and differences $g(I_{i+1})-(Pg)(I_i)$ with conditional range at most $4d$. Apply Hoeffding again. \hfill$\square$
+
+\head{Application.} For $n\ge3$ use
+\[
+ \widehat C_2=\frac1{n-2}\sum_{i=1}^{n-2}Z_i Z_{i+2}
+  -\left(\frac1n\sum_{i=1}^n Z_i\right)^2 .
+\]
+With probability at least $1-\mathcal B(n-2,3,u)-\mathcal B(n,1,u)$ the absolute error is at most $12d/(n-2)+6u$, using $|x^2-y^2|\le2|x-y|$ on $[0,1]$. This conservative bound accounts for overlapping pairs and gives consistency for each fixed positive $\eta$. It does not guarantee useful accuracy for short records as $\eta$ decreases.
+
+\head{Provenance and checks.} Pages 1--5 retain the results of \href{https://doi.org/10.5281/zenodo.25315063}{version 1}, a supplement to \href{https://doi.org/10.5281/zenodo.25242186}{Qiu, Yang and Chen, \emph{When forward cycle times determine dissipation}}. Pages 6--10 build on the unthinned \href{https://github.com/sunyrain/Forward-Dissipation/blob/3e00a31aefe4503cefcab058b326588942f6af0c/research/Stationary-Turns.pdf}{stationary-turn note of 20 December}. For related first-passage methods see \href{https://arxiv.org/abs/1006.2965}{D'Auria et al.} For missed transitions see \href{https://doi.org/10.1103/p8yf-12yz}{\emph{Compensating Random Transition-Detection Blackouts in Markov Networks}}. Here retention acts on completed record passages.
+
+The accompanying \texttt{check\_period.py} tests continuation on twelve networks. The script \texttt{check\_short\_gaps.py} verifies the polynomial division, computes matrix covariances and tests the Fourier formula on 108 profiles. These checks do not prove the general theorems. This PDF is distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 \review
 \end{document}

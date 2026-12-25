@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Independently missed events
+
+[What one forward turn can identify · v2](Forward-Turns.pdf) · [TeX](Forward-Turns.tex) · [Reproduction guide and tables](retention/README.md) · [Version DOI](https://doi.org/10.5281/zenodo.25627917)
+
+Pages 6–10 identify the retention probability from the first two observed total-time laws with no state-count bound. Period information then gives a sufficient number of laws for recovering affinity. Pages 11–13 use short-gap correlations in the more restrictive deterministic cycle model and give a finite-record bound. The unthinned period argument below predates this extension.
+
 ## The period of a current and the starting law
 
 [20 December 2026 draft](Stationary-Turns.pdf) · [TeX](Stationary-Turns.tex) · [Exact checks](check_stationary.py) · [Numerical continuation](continue_stationary.py) · [Lean](StationaryTurns.lean)
@@ -415,7 +421,7 @@ From the repository root run `python -B research/check_phases.py`. From `lean/` 
 
 ## What can a single forward turn identify?
 
-[Five-page review draft](Forward-Turns.pdf) · [TeX](Forward-Turns.tex) · [Lean](../lean/ForwardDissipation/Networks.lean) · [Symbolic checks](check_networks.py)
+[Examples and fixed queries · first five pages of v2](Forward-Turns.pdf) · [TeX](Forward-Turns.tex) · [Lean](../lean/ForwardDissipation/Networks.lean) · [Symbolic checks](check_networks.py)
 
 Research supplement to [the ring manuscript](../source/main.tex) and [its companion](../supplement/Forward-Dissipation-Companion.tex). This note separates a correction in the existing model from two network examples and a proposed query bound. The draft includes the chart and secant argument, explicit rates and the comparison of two consecutive turns. Independent review is pending.
 
