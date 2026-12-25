@@ -1,6 +1,6 @@
 # Missed events in forward-passage data
 
-[Jiangjie Qiu, *What one forward turn can identify*, v2](https://doi.org/10.5281/zenodo.25627917) · [PDF](../Forward-Turns.pdf) · [LaTeX](../Forward-Turns.tex) · [v1](https://doi.org/10.5281/zenodo.25315063)
+[Jiangjie Qiu, *What one forward turn can identify*, v3](https://doi.org/10.5281/zenodo.25628940) · [New one-law results](../one-law/README.md) · [Archived v2](https://doi.org/10.5281/zenodo.25627917) · [PDF](../Forward-Turns.pdf) · [LaTeX](../Forward-Turns.tex) · [v1](https://doi.org/10.5281/zenodo.25315063)
 
 Pages 6–13 extend the earlier [stationary-turn calculation](../Stationary-Turns.pdf). The original [joint paper](https://doi.org/10.5281/zenodo.25242186) and its authorship are unchanged. This independent preprint awaits mathematical review. OpenAI Codex assisted with the arguments, verification programs and writing.
 

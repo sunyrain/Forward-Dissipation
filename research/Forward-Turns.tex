@@ -10,7 +10,7 @@
 pdfauthor={Jiangjie Qiu},pdftitle={What one forward turn can identify},pdfsubject={Research note for review, 25 December 2026},pdflang={en}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{muted}\itshape Forward passage and identification}
-\fancyhead[R]{\small\color{muted}Preprint \enspace $\cdot$ \enspace v2}
+\fancyhead[R]{\small\color{muted}Preprint \enspace $\cdot$ \enspace v3}
 \fancyfoot[L]{\footnotesize\color{muted}25 December 2026}
 \fancyfoot[R]{\small\color{navy}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
@@ -34,12 +34,12 @@ pdfauthor={Jiangjie Qiu},pdftitle={What one forward turn can identify},pdfsubjec
 \pdfbookmark[0]{What one forward turn can identify}{title}
 \noindent{\color{navy}\LARGE\bfseries What one forward turn can identify\par}
 \vspace{3pt}
-\noindent{\small\color{teal}\bfseries Hidden phases, fixed lists and independently missed passage events\par}
+\noindent{\small\color{teal}\bfseries Identifying retention and affinity from one visible waiting-time law\par}
 \smallskip
 \noindent{\small\href{https://orcid.org/0009-0002-3658-4733}{Jiangjie Qiu}\quad Tsinghua University\quad
-\href{https://doi.org/10.5281/zenodo.25627917}{doi:10.5281/zenodo.25627917}}
+\href{https://doi.org/10.5281/zenodo.25628940}{doi:10.5281/zenodo.25628940}}
 \par\medskip
-\noindent A stationary one-turn histogram can conceal the affinity of a periodic network. The examples below agree in law for one turn and differ in two-turn variance by $14/75$. Pages 3--5 treat fixed queries. From page 6, two observed total-time laws identify an unknown retention probability in finite single-affinity networks. Independent review is pending.
+\noindent Pages 1--5 study hidden phases and finite observations. From page 6 we assume a single affinity and independent retention of completed passages. Two time laws identify retention in every finite network. Pages 14--31 show that in at most two states one gap law determines both retention and affinity, even from 44 exact entries. Independent review is pending.
 
 \head{Two elementary intervals.} Write $s\ge0$, $t=s+5/2$ and take the smaller root $z$ of $z+z^{-1}=t$. Then $0<z\le z_0=1/2$. Concatenate intervals between terminals $L,R$ on a line. For a special interval add a private interior vertex $I$. The two columns give the forward and reverse rates along each listed edge.
 \begin{center}
@@ -399,5 +399,376 @@ With probability at least $1-\mathcal B(n-2,3,u)-\mathcal B(n,1,u)$ the absolute
 \head{Provenance and checks.} Pages 1--5 retain the results of \href{https://doi.org/10.5281/zenodo.25315063}{version 1}, a supplement to \href{https://doi.org/10.5281/zenodo.25242186}{Qiu, Yang and Chen, \emph{When forward cycle times determine dissipation}}. Pages 6--10 build on the unthinned \href{https://github.com/sunyrain/Forward-Dissipation/blob/3e00a31aefe4503cefcab058b326588942f6af0c/research/Stationary-Turns.pdf}{stationary-turn note of 20 December}. For related first-passage methods see \href{https://arxiv.org/abs/1006.2965}{D'Auria et al.} For missed transitions see \href{https://doi.org/10.1103/p8yf-12yz}{\emph{Compensating Random Transition-Detection Blackouts in Markov Networks}}. Here retention acts on completed record passages.
 
 The accompanying \texttt{check\_period.py} tests continuation on twelve networks. The script \texttt{check\_short\_gaps.py} verifies the polynomial division, computes matrix covariances and tests the Fourier formula on 108 profiles. These checks do not prove the general theorems. This PDF is distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\pgtitle{one-law}{One visible gap in at most two states}
+\noindent We retain the assumptions on page 6, including sampling by passage index. The data now concern only $Y=Y_1$. There are no paired observations. Write
+\[
+ B(s)=\EE e^{-sY}=\alpha f(K_s)\bbone,\quad f(z)=\frac{\eta z}{1-az},
+ \qquad a=1-\eta,\quad v=e^A.
+\]
+Here $B$ denotes a scalar, superseding the auxiliary matrix on page 7. State counts refer to the physical chain before adjoining the integer level.
+
+\head{Theorem 2.} Among networks with at most two states the law of $Y$ determines both $\eta$ and $A$. The state count, channel pattern, count period and rank of $U$ need not be given. Consequently the stationary entropy production rate in units of $k_{\rm B}$ is determined and equals
+\[
+                    \frac{A}{\eta\,\EE Y}.
+\]
+Indeed the logarithmic weight ratios telescope up to endpoint terms. The true record speed equals the positive current by the law of large numbers and inversion at integer levels. Independent retention multiplies this speed by $\eta$. The reciprocal visible speed is the stationary mean gap, by the finite-state passage chain and the strong law, also for a periodic chain.
+
+\head{What a list costs.} A node $s\ge0$ used $m$ times requests the first $m$ entries of $B(s),B'(s),\ldots$ there. At zero start with $B'(0)$ since $B(0)=1$ is free. Thus repeated use of zero requests consecutive moments. All entries here are exact.
+
+\head{Theorem 3.} In the same class the following statements hold.
+\begin{itemize}
+\item Every list of 44 entries determines both targets globally.
+\item An open dense set of full measure of 15 distinct positive nodes works globally, including within any given open interval of positive length in $(0,\infty)$.
+\item Every fixed list of six entries admits two strictly positive two-state models matching the list with \emph{both} targets different. Each fixed list of seven entries determines both targets locally on an open dense set of the full positive family.
+\end{itemize}
+
+These are sufficient or necessary counts with different quantifiers. In particular, the minimum size of a globally identifying fixed list lies between 7 and 15. There is no claim of stability under sampling error. Pages 15--18 prove Theorem 2. Pages 19--23 prove Theorem 3. Page 24 specifies 15 nodes. Its first eight suffice globally for generic true models against all rivals. Pages 25--26 show how to certify particular data using 31 moments. The last sections give two extensions beyond a state bound.
+
+\head{Proof strategy.} Analytic continuation of the observed law can give several different transforms. Going once around the first real branch point only changes the leading passage directions. We identify an operation that changes every reciprocal pair of roots. The limit after that operation reveals retention. We then resolve whether alternation of the two states could mimic a different affinity. Finally a low-degree polynomial bounds how often two genuinely different transforms can agree.
+
+\pgtitle{folding}{Which branch gives retention?}
+\head{A real test.} By pages 8--10 the first loss of meromorphic continuation to the left of zero defines a particular circuit around $s_*$. Its return $\widehat B$ is unbounded at positive infinity precisely for $\eta=1$. When $d=1$ it gives
+\[
+                 D_1=\widehat B(0)=f(v),\qquad v^{-1}=a+\eta/D_1
+\]
+with $1/D_1=0$ at a pole. We must first recover $a$, and justify which period formula to use. We work with germs, so a crossing of two values alone never counts as a branch point.
+
+\head{Rank one.} Equation \eqref{factor} implies $\ker K_s=\ker U$. If $U$ has rank one the common row space is spanned by $\alpha$, since $\alpha K_0=\alpha$. Thus $B=f(r)$ with $r$ the positive passage root and $d=1$. The determinant
+\[
+               F(s,x)=\det(sI-Q-U/z-zD),\qquad x=z+v/z
+\]
+is a polynomial in $x$ by transpose symmetry under $z\mapsto v/z$. Its degree is at most one here, and it depends on $x$ since the Perron eigenvalue varies. Thus $r+v/r$ is rational. There are exactly two scalar branches, interchanged by the real circuit. For $a>0$ the second has limit $-\eta/a$ as $s\to+\infty$.
+
+\head{Full rank in two states.} Now $F$ has total degree two with coefficient $\det D\ne0$ at $x^2$. For $s>0$, \eqref{factor} gives two small roots (modulus below $\sqrt v$) and their partners $v/z$. The two small roots are distinct since the positive one is simple. At a regular point, one root per pair together with its right null direction in $M_s(z)$ specifies $K$ by diagonalization whenever the directions form a basis. These formulas are rational in the selected roots and $s$. Hence continuation can exchange the two pairs and flip either choice within a pair.
+
+Switching both small roots gives $K_{\rm all}=J_s^{-1}$ at large $s$. Indeed the downward first-passage kernel $J_s=D/s+O(s^{-2})$ satisfies the quadratic with $U,D$ exchanged, so its inverse solves the original quadratic with both large roots. Whenever this choice is reached, the corresponding scalar has, for $a>0$,
+\[
+ L=\lim_{s\to+\infty}\alpha\eta(J_s-aI)^{-1}\bbone=-\eta/a,
+ \qquad \boxed{\eta=L/(L-1)} .
+\]
+We next identify this choice using only the scalar law.
+
+\pgtitle{square}{Four choices when the count period is one}
+\head{The circuit at the real edge.} For $d=1$ and full rank the two folded roots at $s_*$ are distinct. One is $2\sqrt v$, simple because the Perron eigenvalue is simple and its quadratic minimum in $g$ becomes linear in $x=2\sqrt v\cosh(g-A/2)$. The other cannot be $-2\sqrt v$ by page 7 and \eqref{factor}. The circuit flips just the first pair. Its scalar action is visible by page 9.
+
+\head{If $F$ is irreducible over $\mathbb C(s)$.} Continuation is transitive on the two folded roots. Conjugating the circuit by an exchange gives the second single flip. The group on choices is the full symmetry group of the square. To see precisely what the scalar retains, label the four choices by the two flip bits in $\mathbb F_2^2$. Identical scalar germs define a translation-invariant equivalence relation, hence cosets of a subgroup. This subgroup is stable under swapping bits. Any nonzero such subgroup contains $(1,1)$.
+
+The full flip is visible for $a>0$ by its limit on page 15. For $a=0$ compare the two single flips at $s=0$. The first gives $v$. Switching only the other eigenvalue $\mu$ of $K_0$ to $z=v/\mu$ keeps the direction $\bbone$ for root 1. The new direction is independent of $\bbone$, since otherwise
+\[
+     0=M_0(z)\bbone=(1-z)(U-zD)\bbone
+\]
+would imply $z=v$ after multiplication by $\bbone^\top P$. Here $\mu\ne0$ and $|\mu|<1$. Thus this second switch gives scalar value 1. The two flips cannot agree, excluding an invisible full flip. This argument also applies below whenever both single flips are available.
+
+Consequently all four germs survive. The full flip is intrinsic. It is the unique nonidentity permutation commuting with every continuation on these germs. Indeed commuting with translations forces a translation, and commuting also with exchange forces its two bits to coincide.
+
+\head{If $F$ splits.} Its factors are affine by the constant leading coefficient and total degree two. Write the two eigenvalue lines as $s_i(X)=b_i+c_iX$ for $X=x/\sqrt v$. Both slopes are nonzero. To analyze their possible coincidences, write $P^{1/2}UP^{-1/2}/\sqrt v=S+C$ with $S$ symmetric and $C$ skew, $Q'=P^{1/2}QP^{-1/2}$, $\xi=z/\sqrt v$. The lines are the eigenvalues of
+\[
+         Q'+XS+(\xi^{-1}-\xi)C,\qquad X=\xi+\xi^{-1}.
+\]
+On $[-2,2]$ this matrix is Hermitian, so both lines are real.
+
+\pgtitle{split}{Recognizing a full switch from one law}
+\head{Symmetric case.} If $C=0$, the squared gap of the lines is the squared Euclidean norm of the two-vector of diagonal difference and twice the off-diagonal entry of $Q'+XS$. A perfect square requires its constant and linear parts to be collinear, by equality in Cauchy--Schwarz. Hence $Q'$ and $S$ commute. Their common eigenbasis includes the simple stationary direction $P^{1/2}\bbone$ at $z=1$. On the original germ $K_s\bbone=r\bbone$ and $B=f(r)$. Its two branch points are the endpoints of one affine line on $[-2,2]$. The real circuit gives the correct large root directly.
+
+\head{Nonsymmetric case.} If $C\ne0$, a nonzero imaginary off-diagonal part prevents equality of the lines on $(-2,2)$. They cannot coincide at $-2$ either. A coincidence would make $Q'-2S$ scalar. The squared gap would then have a simple zero from $4(4-X^2)C_{12}^2$, while the real symmetric contribution vanishes to second order. At $+2$ use Perron simplicity. Order $s_1>s_2$ throughout. We have $s_1(2)=s_*$ and $c_1>0$ by the minimum argument on page 16.
+
+Each pair has a square root with branch points $s_i(-2),s_i(2)$. The low endpoints of the two intervals are strictly ordered, as are their high endpoints. Each interval therefore has an unshared endpoint. Loops at such points realize both single flips independently. The scalar equivalence again gives a quotient of the translation group. Its order is two or four, since the first switch is visible. The full switch is visible by page 16, so in the two-germ case only the first flip acts and the scalar has just two branch points.
+
+In the four-germ case the group is abelian, distinguishing it from the irreducible case. Local permutations are independent of the paths to the branch points by commutativity. With four distinct endpoints, multiply the two \emph{distinct} local permutations, each occurring twice. With three endpoints the middle one is shared, and its local permutation already switches both pairs. This identifies the full flip from the scalar alone.
+
+\head{Remaining ambiguity.} For period two the real circuit switches both pairs by pages 7--8, so its limit also suffices. The next page shows that there are then exactly two germs. Thus with two germs we always use the real circuit for retention. With four we use the rule for the observed group. The only remaining issue is whether two germs with four branch points can arise at two different periods with different affinities.
+
+\pgtitle{alternation}{Resolving an unknown period}
+\noindent Period two forces alternation. From state $i$ let $u_i,w_i$ be the positive and negative rates to the other state. All four are positive by reversal and a nonzero closed count. Discard null self events. Set
+\[
+ \begin{gathered}
+ X=(u_1+u_2)/2,\quad Y_0=(w_1+w_2)/2,\quad M=X+Y_0,\\
+ U_0=\sqrt{u_1u_2},\qquad W=\sqrt{w_1w_2},\qquad v=U_0/W .
+ \end{gathered}
+\]
+The off-diagonal entries $x_i$ of $K_s$ obey $(s+u_i+w_i)x_i=u_i+w_i p$ with $p=x_1x_2$. With $\tau=(x_1+x_2)/2$ and the uniform start this gives
+\[
+ p+v^2/p=1+v^2+s(s+2M)/W^2,\qquad
+ B=\frac{\eta(\tau+ap)}{1-a^2p},\qquad Z=\frac B{\eta+aB}=\frac{\tau+ap}{1+a\tau}.
+\]
+The real circuit is visible, so $B$ generates this quadratic extension. Its branch points are the simple endpoints $-M\pm H,-M\pm K'$ where
+\[
+ H^2=M^2-(U_0-W)^2,\qquad (K')^2=M^2-(U_0+W)^2.
+\]
+Here $H>K'\ge0$. If $K'=0$ both rate pairs are homogeneous by arithmetic--geometric mean. The double endpoint drops out and $x_1=x_2$, so $D_1=f(v)$ as for period one. Otherwise the four points determine $M,H,K'$ and hence $U_0\pm W$ and $v$.
+
+\head{Excluding a rank-one rival.} Only rank one could also give two germs and four points at period one. It would force $ZZ^\star=V$, its own exponential affinity, with star the other branch. Since $x_i\sim u_i/s$ and $x_i^\star\sim s/w_{3-i}$, the required $V$ is $X/Y_0$ for $a>0$, or $XY_0/W^2$ for $a=0$. Page 15 would give $Z+V/Z=N/L_0$ with $N$ monic quadratic and $L_0$ linear of leading coefficient $X/V$ by the determinant and $Z\sim X/s$. The endpoints split into two pairs from $N\pm2\sqrt V L_0$. Their sums differ by $4X/\sqrt V$ in absolute value. Thus $2X/\sqrt V=H\pm K'$. Since $H^2-(K')^2=4U_0 W$, this would give
+\[
+ M^2-U_0^2-W^2=X^2/V+U_0^2W^2V/X^2.
+\]
+Put $h=X^2-U_0^2$, $k=Y_0^2-W^2$. The left minus right is respectively
+\[
+ h+k+XY_0-U_0^2W^2/(XY_0),\qquad M(h/X+k/Y_0).
+\]
+Both are strictly positive since $h,k\ge0$ and $h+k>0$. This proves Theorem 2.\hfill$\square$
+
+\pgtitle{quartic}{A small equation for the whole transform}
+\head{Degree lemma.} The primitive irreducible equation of the physical germ $y=B(s)$ over $\mathbb C$ has degrees at most $(6,4)$ in $(s,y)$. If it attains both bounds it vanishes to order at least two at $(0,1)$, counting total degree in $s,y-1$.
+
+Work first with generic strictly positive two-state rates. Write $A_s=sI-Q$ and take $z_1,z_2$ from different reciprocal pairs. Put
+\[
+ p=z_1z_2,\quad \sigma=z_1+z_2,\quad T=\operatorname{tr}(D^{-1}A_s),
+ \quad E=A_s-\sigma D,\quad W=U-pD.
+\]
+The sum of the folded roots is $T$, so $(p+v)\sigma=pT$. Cayley--Hamilton gives, on each of the four choices,
+\[
+ EK=W,\quad WK=\sigma W-pE,\quad
+ G(s,p)=(p+v)^2(p\det E-\det W)=0 .
+\]
+Substitution of $\sigma=pT/(p+v)$ gives a quartic in $p$ of degree at most two in $s$. These are its four products. Indeed at large $s$ the small roots are asymptotic to the two eigenvalues of $U$ divided by $s$. The large partners have reciprocally scaled asymptotics. The four products are distinct there since the eigenvalues are nonzero with distinct absolute values. The null directions form a basis even for a mixed choice at large $s$. The limiting small and large directions in a mixed choice are right eigenvectors of $U$ and $P^{-1}U^\top P$ for different eigenvalues and hence $P$-orthogonal.
+
+\head{An unnormalized product.} Form
+\[
+ \mathcal P(s,y)=\prod_{\rm choices}
+       \big[(1-a\sigma+a^2p)y-\eta(\alpha K\bbone-a p)\big].
+\]
+It annihilates $B$ by the two-by-two inverse formula. Its coefficients are rational in $s$ since every automorphism of the splitting field permutes the choices. At infinity the two small roots give $K=O(1/s)$, and all other choices give $K=O(s)$ by the limiting bases. The four factors grow at most as $1,s^2,s,s$, respectively. Thus $\mathcal P=O(s^4)$ coefficientwise. Its leading coefficient in $y$ is nonzero as a rational function by the individual root asymptotics.
+
+This estimate leaves room for only two finite poles if we want a polynomial of degree six in $s$. The matrix equations above explain why the apparent denominator overcounts them.
+
+\pgtitle{poles}{Counting poles and forced intersections}
+\head{Finite poles.} All selected roots stay finite and nonzero over a finite $s$ since the leading and constant coefficients of $\det M_s$ are nonzero constants. Hence $\sigma,p$ are regular on local branches, including above $p=-v$. By $K=E^{-1}W$ and $p\det E=\det W$, a pole requires a root $p_0$ of $\det W$.
+
+Generically these two roots are simple, different from $-v$, and $G(s,p_0)$ is quadratic with distinct roots in $s$. Also $h,Dh$ are independent for $h$ spanning $\ker W(p_0)$. At such a point $\partial_s G\ne0$, so $p-p_0$ is a local parameter on the product curve. Since $\sigma$ and $K$ are rational in $s,p$ here, $K$ has at most a simple pole in this parameter. Any nonzero leading column of its polar part lies in both $\ker E$ and $\ker W$ by the two matrix equations. Thus
+\[
+                        s h-\sigma D h=Qh .
+\]
+This fixes $s$ uniquely for each $p_0$. Even with ramification index $e$, the $e$ local factors of $\mathcal P$ each grow at most as $|s-s_0|^{-1/e}$. Each $p_0$ therefore contributes at most one pole counted with multiplicity to a common denominator. Clearing it gives bidegree at most $(6,4)$.
+
+\head{Generic conditions and limits.} One witness is
+\[
+ U=\begin{pmatrix}3&2\\3&8\end{pmatrix},\quad P=I,\quad v=4,\quad
+ Q_{12}=Q_{21}=25/128,\quad Q\bbone=-(U+D)\bbone .
+\]
+For $h$ the first column of $\operatorname{adj}W$, the resultants against $\det W$ in $p$ of $\det[h,Dh]$, the $s^2$ coefficient of $G$ and its $s$-discriminant are respectively
+\[
+  225/16,\qquad 45000,\qquad 114965837142381905625/33554432 .
+\]
+This verifies the open conditions, along with direct checks on $\det W$.
+
+At zero the original choice and the switch keeping root 1 both give value 1 by page 16, avoiding exceptional $\eta$ with a denominator zero. Both factors are regular there. The pole count clears any poles of the other factors separately, preserving the double zero. Normalize polynomial coefficient vectors to norm one and take subsequential limits. Passage transforms converge as shown on page 21. A nonzero limiting polynomial retains the double zero. Its physical irreducible factor inherits it if of full bidegree. A single state already has a quadratic equation by page 15.
+
+\pgtitle{contact}{From finitely many entries to a law}
+\head{The 44-entry guarantee.} Let $F_i(s,y)$ be the primitive irreducible equations of two candidate transforms $B_i$. If the equations differ up to scale, their nonzero resultant in $y$ has $s$-degree at most
+\[
+                  m_1n_2+m_2n_1\le48,\qquad
+ (m_i,n_i)=(\deg_s F_i,\deg_y F_i).
+\]
+Near a node factor $F_i=(y-B_i)R_i$ with analytic polynomial coefficients by monic division. The resultant contains $B_1-B_2$ locally by multiplicativity, even if a leading coefficient vanishes. Agreement on the list thus costs at least 45 zeros with multiplicities, including the free value at zero. This exceeds the bound if either bidegree is smaller than $(6,4)$.
+
+At full bidegree both $R_i(0,1)=0$. Thus at zero the two cross resultants and the resultant between the $R_i$ each contribute at least one extra zero. At infinity the reversed equations $t^6F_i(1/t,y)$ share the zero $y=0$ at $t=0$, since the physical germs tend to zero. Their resultant is $t^{48}$ times the original evaluated at $1/t$. The original has degree at most 47, whereas the finite zeros cost at least $45+3=48$. This proves impossibility.
+
+For the same equation, two different germs would make its nonzero $y$-discriminant vanish to at least twice the contact order at each node, by division by both linear factors. Its degree is at most $(2n-2)m\le36$ for $n\ge2$, again impossible. Thus the laws agree and Theorem 2 applies.
+
+\head{Regularity used in the proof.} In two states use parameters
+\[
+ U_{11},U_{12},U_{21},U_{22},\ c=Q_{12},\ p=P_{22},\ v,\ \eta ,
+ \qquad P_{11}=1,\quad Q_{21}=c/p,
+\]
+with $D=P^{-1}U^\top P/v$ and row sums as on page 20. For $s\ge0$ the linearization in $K$ is $X\mapsto -B_s X+D X K$, with $B_s=sI-Q-DK$. It is invertible by \eqref{factor}, since $\rho(B_s^{-1}D)\rho(K)\le1/v<1$. Along admissible perturbations the physical $K$ is continuous. At zero, any limit is stochastic and dominates the least nonnegative solution, itself stochastic. For $s>0$ truncate in time, with tail error bounded by $e^{-sT}$ uniformly. Simplicity of the invariant row and the implicit function theorem give local analyticity, including the moment expansion at zero.
+
+\pgtitle{global-nodes}{Fifteen fixed Laplace values}
+\head{A redundant parameter.} The interior family ($U_{ij},c>0$, $p>0$, $v>1$, $0<\eta<1$) has eight parameters. In this family vary $p$ slightly to $p'$ and put $P'=\operatorname{diag}(1,p')$. Choose a rotation $O$ taking the direction of $P^{1/2}\bbone$ to that of $(P')^{1/2}\bbone$. Choose the positive scalar $\gamma$ so that
+\[
+ T=\gamma(P')^{-1/2}OP^{1/2},\qquad T\bbone=\bbone,\qquad T^\top P'T=\gamma^2 P .
+\]
+Conjugate $U,D,Q$ by $T$ on the left and $T^{-1}$ on the right. The identities for $P'$ and the row sums are preserved. Strict positivity of the required rates persists locally. The transformed kernel is $TK_sT^{-1}$ by uniqueness of the small solution near infinity (use the implicit equation in $1/s$ at zero), then continuation to zero. Its invariant row is $\alpha T^{-1}$. This varies $p$ while leaving the entire scalar law and both targets unchanged.
+
+\head{Dimension argument.} Consider pairs of models with different target vectors. Use the interior above, the allowed boundary pieces of dimension at most seven, and the single-state family of dimension at most three. These are semialgebraic sets. Indeed admissible patterns are finite in number after rate aggregation. The physical kernel for $s\ge0$ is the least entrywise nonnegative solution of the quadratic. First-step iteration from zero with diagonal denominators $s+\lambda_i$ and nonnegative numerators sums all finite passage paths by their nested returns. This describes the least solution by polynomial inequalities and quantifiers. Elimination of real quantifiers, the unique normalized invariant row and the visible resolvent give a semialgebraic $B$.
+
+Adjoin 15 distinct positive nodes at which both models agree. Each pair admits finitely many such tuples by page 21. On a pair of pieces with $j$ interior members the resulting incidence set therefore has dimension at most $14+j$. Projection onto the nodes has fibers of dimension at least $j$ by the independent changes of $p$. Its image has dimension at most 14 by semialgebraic fiber dimension (see \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{Coste, \emph{An Introduction to Semialgebraic Geometry}, \S4.1}). The finite union of these exceptional images has closure of measure zero and empty interior in the space of 15-tuples. In particular rational identifying lists exist in every positive interval. Page 24 gives a specific transcendental list.
+
+\pgtitle{jacobian}{Why six entries can fail}
+\head{An exact rank calculation.} Take the witness on page 20 with $\eta=1/2$. Here $K_0$ has eigenvalues $1,1/4$, as verified by the stochastic solution in \texttt{models.py}. Write $K_s=\sum_{n\ge0}K^{[n]}s^n$ and similarly $H_s=f(K_s)$. For $n\ge1$ use
+\[
+\begin{split}
+ (Q+DK_0)K^{[n]}+DK^{[n]}K_0
+   &= K^{[n-1]}-D\sum_{j=1}^{n-1} K^{[j]}K^{[n-j]},\\
+ (I-aK_0)H^{[n]} &= \eta K^{[n]}+a\sum_{j=1}^n K^{[j]}H^{[n-j]} .
+\end{split}
+\]
+Differentiate the quadratic and $(I-aK)H=\eta K$ coefficientwise. The same operators solve the linearized equations, including order zero, and
+\[
+            \dot\alpha=\alpha\dot K_0(I-K_0+\bbone\alpha)^{-1}.
+\]
+For the Jacobian of the first $m$ nonconstant coefficients $\alpha H^{[n]}\bbone$, the exact minors below are given modulo 101. Columns $U$ follow row order. All denominators of the reported reduced determinants are units modulo 101.
+\[
+\begin{array}{c|ccc}
+ (m,\text{columns})&(6,U,c,v)&(6,U,c,\eta)&(7,U,c,v,\eta)\\ \hline
+ \det\bmod 101 &1&32&42
+\end{array}
+\]
+The calculation in \texttt{jacobian.py} uses only rational arithmetic. With $p$ fixed the first two minors permit a curve of equal six entries on which both $v$ and $\eta$ vary to first order, by implicit differentiation. The last minor gives local inversion at fixed $p$. Page 22 brings any sufficiently close rival to that slice without altering either target.
+
+\head{Arbitrary fixed nodes.} Increase all rates by $1/\epsilon$, giving $B(\epsilon s)$. Include the free zero value, rescale derivatives to the contracted nodes and take successive Newton divided differences, using derivatives at repeated nodes. This is an invertible triangular change of the data for $\epsilon>0$. As $\epsilon\downarrow0$ the divided differences and their parameter derivatives converge to the Taylor coefficients and their derivatives by analyticity. Thus the same minors are nonzero for sufficiently small $\epsilon$ in the original parameter coordinates before scaling. This proves the six-entry failure for every list. For seven, nonvanishing extends to an open dense set by real analyticity on the connected interior. This completes Theorem 3. \hfill$\square$
+
+\pgtitle{explicit}{An explicit choice of Laplace nodes}
+\noindent The dimension argument on page 22 also specifies a deterministic list. Fix a time unit, let $p_j$ denote the $j$th prime and use
+\[
+ \boxed{\displaystyle s_j=\exp(\sqrt{p_j}/10),\qquad 1\le j\le15.}
+\]
+All the nodes lie between 1 and 2. Only values of $B(s_j)$ are required.
+
+\head{Corollary.} These 15 nodes identify both targets globally in the entire class of Theorem 2. Their first eight identify both globally for an open dense set of true models in the strictly positive interior, against \emph{every} allowed rival. Their first seven leave at most finitely many possible target pairs for a generic interior true model. The same statements hold after multiplying every node by the same positive constant, by scaling all rates.
+
+\head{Why this list works.} The semialgebraic description on page 22 is over $\mathbb Q$. In particular the parameters are quantified variables, $v>1$ is used directly, and disagreement in affinity is simply inequality of the two values of $v$. Real quantifier elimination preserves rational coefficients. Every lower-dimensional semialgebraic subset of $\R^m$ over $\mathbb Q$ lies in the zero set of a nonzero rational polynomial. In a finite sign description every nonempty piece must impose some nontrivial equality, since strict inequalities alone give open sets. Multiply the corresponding polynomials.
+
+The square roots of distinct primes are \href{https://kam.mff.cuni.cz/~klazar/tomek_pr.pdf}{linearly independent over $\mathbb Q$}. Thus distinct monomials in the $s_j$ are exponentials of distinct algebraic numbers. By the \href{https://arxiv.org/abs/2306.14352}{Lindemann--Weierstrass theorem} they are linearly independent over $\mathbb Q$. Consequently every prefix avoids all such lower-dimensional exceptional sets, proving the 15-node assertion.
+
+\head{Shorter prefixes.} For $m=7,8$ repeat the incidence construction, keeping the true interior parameters, the $m$ nodes and only the rival's two target parameters. Before dropping the other rival parameters the dimension is at most $8+7+j$ with $j=1$ for an interior rival and zero otherwise. Dropping them removes at least $j$ dimensions by the similarity variation on page 22. Thus the projected set has dimension at most 15. Outside a lower-dimensional semialgebraic set of node tuples over $\mathbb Q$, the fiber has dimension at most $15-m$ by semialgebraic triviality. Fiber dimension conditions are definable over $\mathbb Q$ by testing for interior of coordinate projections.
+
+For eight nodes the bad true models thus have dimension at most seven. For seven nodes the set of true models with positive-dimensional target fiber has dimension at most seven. Zero-dimensional semialgebraic fibers are finite. Removing the respective closures proves the claims. These are exact node formulas. Rounding the nodes loses the algebraic independence argument.
+
+\pgtitle{certificate}{A certificate from 31 moments}
+\noindent A smaller calculation can certify particular data globally. Set $b_n=(-1)^n\EE Y^n/n!$ and $b(s)=\sum_{n=0}^{31} b_n s^n$. Solve for the 35 coefficients of $F=\sum_{i=0}^6\sum_{j=0}^4 c_{ij}s^iy^j$ from the 34 homogeneous linear equations
+\[
+     F(s,b(s))=0\bmod s^{32},\qquad F_y(0,1)=0,\qquad c_{60}=0 .
+\]
+\head{Corollary.} Rank 34 certifies that the first 31 moments determine the law and both targets against \emph{all} models of Theorem 2. This rank holds on an open dense subset of the full positive two-state family.
+
+Indeed each model has a nonzero annihilator satisfying the extra constraints by the normalized limit on page 20 and $B(+\infty)=0$. In one state multiply its quadratic by $y-1$. At rank 34 the same polynomial therefore annihilates every compatible physical germ. Take its square-free part, removing factors depending only on $s$. Two distinct germs agreeing to order at least 32 would cost at least 64 zeros in a discriminant of degree at most 36, as on page 21. This proves uniqueness. The directed example below witnesses rank 34, so analyticity gives the density assertion. The test is sufficient. Failure of the test leaves identification undecided.
+
+\head{A calculation with hidden rates withheld.} The files \texttt{aligned.txt} and \texttt{directed.txt} in \texttt{research/one-law} give exact rational coefficients from order 0 to 48. The inversion in \texttt{recover.py} reads through order 31 only. Both systems have rank 34 and produce quartics. For roots $y_1,\ldots,y_4$ form the three pair sums of products $H=y_1y_2+y_3y_4$ and its two alternatives. For the monic quartic with lower coefficients $b,c,d,e$ in descending order, these satisfy
+\[
+           H^3-cH^2+(bd-4e)H+4ce-b^2e-d^2=0 .
+\]
+Each cubic has a unique rational root $H$ in $\mathbb C(s)$, checked by a nonsquare discriminant of the remaining quadratic. Also $H^2-4e$ is nonsquare in both examples, so continuation exchanges the two pair products. This rules out a fixed root of the quartic. Two orbits of size two would give a second invariant pairing. Hence the four germs are conjugate. These nonsquare checks use odd multiplicity of a nonconstant factor over $\mathbb Q$, which persists at its simple roots over $\mathbb C$.
+
+The full switch gives the invariant pairing by page 16. The physical limit zero determines its partner at infinity from the other pair's product. This yields $\eta$ by page 15.
+
+\pgtitle{example}{Distinguishing the two return values}
+\noindent Here are the quartic root values, with multiplicities. The invariant $H$ on page 25 is unrelated to the visible matrix $H_s$.
+\[
+\begin{array}{c|c|c|c}
+ &s=\infty&H(\infty)&s=0\\ \hline
+\text{aligned}&0,-2/3,-4/21,-10/21&40/441&1,1,-8/7,-8/7\\
+\text{directed}&0,-1,-7/60,-77/80&539/4800&1,1,-2,-4102/2033
+\end{array}
+\]
+In the directed case $H(\infty)=(-7/60)(-77/80)$, so the partner of zero is $-1$. At zero the two 1's cannot be partners by $H(0)$, and the real return differs from 1 by page 9. Thus the 1 outside the physical pair must be the second single flip.
+
+To distinguish the remaining two numbers let $r$ be the physical germ and $z$ its proposed partner. With $p=r+z$, $q=-b-p$, $u=rz$, use
+\[
+                  pq=c-H,\qquad uq+(H-u)p=-d .
+\]
+For both proposed $z(0)$, $p(0)\ne q(0)$. The derivative of the first equation gives $p'(0)$, hence $z'(0)$ using $r'(0)=-85/243$. Only $z(0)=-4102/2033$ satisfies the derivative of the second. Thus $D_1=-2$. In the aligned case the two nonunit values coincide and $D_1=-8/7$. In both cases there are four germs, so $d=1$. The recovered pairs $(\eta,v)$ are $(1/2,4)$ for directed and $(2/5,4)$ for aligned.
+
+\head{Independent verification.} The directed rates are on page 20. For aligned use $U=\operatorname{diag}(2,5)$, $c=5/4$, $P=I$ and $v=4$. In each case the folded quadratic has nonsquare discriminant in $s$ and the physical orbit has four germs by page 16. The script \texttt{check.py} eliminates $p$ from $G$ on page 19 and the scalar resolvent using the rates. Its primitive result agrees up to scale with the interpolated polynomial of bidegree $(6,4)$, showing sharpness of the degree lemma. All held-out orders 32 through 48 also vanish in the relation.
+
+In the directed case using the first switch alone in the full-switch formula gives $77/157$ instead of $1/2$. Twice the average of all four limits gives $-499/480$, also giving an incorrect retention. The next result explains where that averaging method does work.
+
+\pgtitle{trace}{An arbitrary number of states with symmetric rates}
+\head{Theorem 4.} Within the class $D=U/v$, one exact visible gap determines $\eta$ and $A$ without a state or rank bound. Equivalently $PU$ is symmetric. The matrices $Q,U$ need not commute. This result compares models in this class.
+
+\head{A spectral representation.} Put $A_s=sI-Q$, $Z_s=A_s^{-1}U$, $w=U\bbone$ and $C=\bbone^\top P w>0$. The matrix $PA_s$ is positive definite for $s\ge0$. Indeed $Q$ describes the reversible zero-count moves with killing at rate $(1+1/v)w_i$. Each zero-count component contains a state with positive killing by irreducibility. Thus $Z_s$ is self-adjoint for the inner product with matrix $PA_s$. For a nonzero eigenvalue $1/t$, let $\Pi_t$ denote the whole spectral projection. Then $K_s$ is zero on the kernel and has scalar eigenvalues $r_t$ on these projections, with
+\[
+                    r_t^2-vt r_t+v=0,\qquad |r_t|<\sqrt v.
+\]
+Indeed $K=Z_s(I+K^2/v)$ selects this analytic solution at infinity. Since $Z_0\bbone=\bbone/(1+1/v)$ and $Z_s$ is nonnegative with row sums at most that value, the small-root series converges throughout $s\ge0$. At zero the left eigenvector proportional to $\bbone^\top PA_0$ gives $\alpha=\bbone^\top PU/C$.
+
+\head{Taking the trace.} Let $\overline B$ be the average of all distinct scalar germs over $\mathbb C(s)$, a rational function determined by the law. Each term in $B=\sum_t\alpha\Pi_t\bbone f(r_t)$ averages over both roots with equal weight, giving
+\[
+             \overline B=\sum_t\alpha\Pi_t\bbone\,
+                      \frac{\eta}{2}\frac{t-2a}{1/v+a^2-at}.
+\]
+Here is why the averaging is valid even for dependent radicals. The projection onto a distinct eigenvalue is rational in $s,t$ by polynomial interpolation with the square-free minimal polynomial. Over $\mathbb C(s,t)$, $t^2-4/v$ is a nonsquare. Indeed take the irreducible factor for $t$ in $\det(sI-Q-tU)$. It can be made monic in $s$ and depends on $s$ and $t$. Near $t=2/\sqrt v$ its roots in $s$ are analytic by the real symmetric pencil after conjugation by $P^{1/2}$ and \href{https://arxiv.org/abs/1109.2080}{Rellich's theorem}. Embedding the factor's function field in such meromorphic germs gives a simple zero of $t^2-4/v$, impossible for a square.
+
+\pgtitle{trace-return}{Reading two values of the rational trace}
+\noindent Average over a finite normal splitting field containing all these functions. Every scalar conjugate has equal multiplicity. Conditional on the image of a given $t$, its two roots are equally frequent by the nonsquare argument. Summing over the images permutes the complete set of distinct $t$'s, proving the trace formula. No simultaneous independent choice of signs is needed.
+
+\head{Recovering retention.} For $a>0$ write $T=a+1/(av)$. Since $\alpha$ annihilates $\ker U$, partial fractions give
+\[
+ \overline B(s)=-\frac{\eta}{2a}
+  -\frac{\eta(1/v-a^2)}{2a^2C}\,w^\top P(sI-Q-TU)^{-1}w .
+\]
+Indeed $C\alpha\Pi_t\bbone=\|\Pi_t\bbone\|_{PA_s}^2/t$ and the quadratic form in the resolvent is $\sum_t C\alpha\Pi_t\bbone/(t-T)$. The identity holds rationally, also when the prefactor vanishes. Thus $2\overline B(+\infty)=-\eta/a$. For $a=0$ the trace is instead
+\[
+             \overline B(s)=\frac{v}{2C}
+                  \operatorname{dist}_{PA_s}(\bbone,\ker U)^2 .
+\]
+It diverges since $PA_s\ge sP$ and $w\ne0$.
+
+\head{Recovering affinity.} Put $t_0=1+1/v$. Since $A_0\bbone=t_0w$, for $T\ne t_0$ the vector $\bbone/(t_0-T)$ solves $(A_0-TU)x=w$. Consequently the resolvent quadratic form at zero equals $C/(t_0-T)$ even when the matrix is singular. Its kernel is $P$-orthogonal to $w$, so the pole is removable in this form. At $T=t_0$ there is a pole since $\bbone$ lies in the kernel and $C>0$. This is $av=1$ for $0<a<1$, with a nonzero prefactor. In the unthinned case $\bbone$ is $PA_0$-orthogonal to $\ker U$. Substitution gives in all cases
+\[
+                  2\overline B(0)-1=f(v),
+                  \qquad \frac1v=a+\frac{\eta}{2\overline B(0)-1},
+\]
+using the reciprocal-zero convention at a pole. This proves Theorem 4. \hfill$\square$
+
+For example the aligned quartic on page 26 has $\overline B(+\infty)=-1/3$ and $2\overline B(0)-1=-8/7$. The two formulas therefore give $2/5$ and $\log4$ directly. The directed example violates $PU=U^\top P$ and its unequal single-flip weights invalidate the trace shortcut.
+
+\pgtitle{many}{A second extension to larger networks}
+\head{Theorem 5.} Consider the following class, allowing different finite sizes $n$.
+\begin{itemize}
+\item $U$ is invertible, $d=1$, and $F(s,x)=\det(sI-Q-U/z-zD)$, $x=z+v/z$, is irreducible in $x$ over $\mathbb C(s)$.
+\item At $s_*$ all $n$ folded roots are distinct.
+\end{itemize}
+Within this class one exact visible gap determines $\eta$ and $A$.
+
+\head{Proof.} The unthinned case is recognized by page 10. Otherwise the real circuit flips a single pair as on page 16. No other folded root equals $-2\sqrt v$ by the period. Transitivity on folded roots gives every single flip by conjugation. Away from exceptional points the physical $K$ is specified by the selected roots and their null directions as on page 15. Continuing this identity defines all choices. In particular the full flip gives $J_s^{-1}$ by the downward quadratic, so is visible since its scalar limit is $-\eta/a$.
+
+The $n$ flips commute and act transitively on the choices, hence on the scalar germs. Some may induce identical permutations there. Their distinct images are precisely the conjugates of the observed real circuit in the scalar continuation group. Indeed conjugation permutes the original flips transitively, and passing to scalar germs is a surjective group homomorphism. Each distinct image thus occurs equally often in the list of $n$ flips. That multiplicity must be odd since otherwise the full flip would act trivially. The product of the \emph{distinct} conjugates therefore gives the full flip without knowing $n$. Page 15 now recovers both targets. \hfill$\square$
+
+\head{How large is this class?} The conditions hold on an open dense subset at each fixed size in the strictly positive rate family. To see nonemptiness first take $U=\operatorname{diag}(u_i)$ with distinct positive entries, $P=\operatorname{diag}(\pi)$ for a strictly positive probability vector, and $Q=c(\bbone\pi^\top-I)-(1+1/v)U$. In $X=x/v-(1+1/v)$ and $Y=s+c$ the determinant is
+\[
+        \prod_i(Y-u_iX)-c\sum_i\pi_i\prod_{j\ne i}(Y-u_jX).
+\]
+The two homogeneous parts are coprime, so this is irreducible. In a factorization one factor would be homogeneous by comparing lowest and highest degrees. For large $c$, $s_*>-c$ by the Rayleigh quotient on $\bbone$. At $Y=s_*+c>0$ the roots in $X$ are simple since they are the eigenvalues of a diagonal matrix with entries $Y/u_i$ perturbed by a symmetric rank-one matrix with all components nonzero.
+
+\par To finish the density argument, the folded polynomial has fixed total degree $n$ by the determinant expansion and reciprocity. Reducibility is closed algebraic at fixed degree, by homogenizing and taking the finite union of projective multiplication images. The discriminant at $s_*$ is real analytic in the rates by simplicity of the Perron eigenvalue. The witness on page 29 persists under small strictly positive perturbations, and these exceptional zero sets have empty interior in the connected positive family. The period there is one by counted self channels.
+
+\pgtitle{noise}{Exact identification and numerical sensitivity}
+\noindent A finite list need not separate models uniformly in the presence of noise. In fact take any two networks with different targets and multiply all rates in both by the same factor $R$. Their transforms become $B_i(s/R)$. At any fixed list of nodes all values tend to 1 and derivatives of each positive order tend to zero as $R\to\infty$, while the targets stay separated. Thus on an unrestricted time scale no fixed finite list has a uniformly continuous inverse for the targets. This argument does not address normalized or compact parameter sets.
+
+\head{Two globally identifying designs.} The proof on page 24 works unchanged if the individual nodes are multiplied by different positive rational constants, since this preserves algebraic independence. For the directed example on page 20 with $\eta=1/2$ compare the stated nodes with a second list $2^{j-6}s_j$, $1\le j\le15$. Both lists have the same exact global guarantee. Their sensitivity at this particular network differs substantially.
+
+Fix $P=I$ as a local slice and form the $15\times7$ matrix
+\[
+ J_{ij}=\frac{\partial\log B(s_i)}{\partial\log\theta_j},
+ \qquad \theta=(U_{11},U_{12},U_{21},U_{22},c,v,\eta).
+\]
+For ordinary least squares on log transform values, the first-order parameter change is $J^\dagger\delta\log B$ at a full-rank point. The row norms of the Moore--Penrose inverse give worst-case linear amplification in $A=\log v$ and $\log\eta$ for unit Euclidean input error.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Page 24 nodes & Spread nodes\\
+\midrule
+Node range (rounded)& $1.15$ to $1.98$ & $0.036$ to $1016$\\
+Smallest singular value & $2.44\times10^{-13}$ & $3.93\times10^{-8}$\\
+Condition number & $6.18\times10^{12}$ & $8.03\times10^7$\\
+Amplification in $A$ & $7.60\times10^{11}$ & $4.69\times10^5$\\
+Amplification in $\log\eta$ & $4.15\times10^{11}$ & $2.73\times10^5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion \texttt{sensitivity.py} uses centered log-coordinate differences, with 72 and 108 decimal digits and steps $10^{-24}$ and $10^{-36}$. Estimates agree to relative error below $10^{-20}$ between runs. This is a numerical check at one network. Both designs can strongly amplify errors even here. An experimental design would also have to account for correlation among the empirical transform values and their different variances.
+
+\pgtitle{scope}{Scope and verification}
+\head{Why a restriction matters.} Page 1 already rules out recovering affinity from one gap in the unrestricted class, even with $\eta=1$. In each periodic example subtract the stated per-segment affinity times the count from each log rate ratio. The remainder sums to zero on every closed walk and is therefore a difference of vertex potentials, as required on page 6. The examples have more than two states and periods 5 and 2. Thus Theorem 2 and the counterexample concern different candidate families.
+
+Here retention acts on completed record passages. The internal state continues across misses. Missing individual jumps or sampling at an arbitrary time would change the question.
+
+\begin{center}
+\begin{tabular}{@{}p{.43\linewidth}p{.49\linewidth}@{}}
+\toprule
+Candidate family & Sufficient exact input for both targets\\
+\midrule
+At most two states & One gap law, or any 44 entries as on page 14\\
+$D=U/v$ in any finite size & One gap law, by its rational trace\\
+Folded conditions on page 29 & One gap law, by the circuit and its conjugates\\
+General finite chain, $d\le q$, $q\ge2$ & Total-time laws of lengths 1 through $2q-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The one-law results compare candidates within the indicated family. Whether one gap identifies \emph{retention alone} for every finite network remains open here. Page 24 gives explicit nodes. Closing the 7--15 gap for global fixed lists and controlling statistical error on restricted families remain separate problems. The sensitivity calculation on page 30 illustrates the latter issue.
+
+\head{Version and reproducibility.} This version extends \href{https://doi.org/10.5281/zenodo.25627917}{version 2} with pages 14--31. The \href{https://github.com/sunyrain/Forward-Dissipation/tree/main/research/one-law}{companion directory} contains the two rational series, forward generator, scalar recovery, exact derivatives and independent elimination checks. The version record links a fixed repository revision. These examples check calculations in the proofs and do not independently validate the general statements. The PDF is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 \review
 \end{document}

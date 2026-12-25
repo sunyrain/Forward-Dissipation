@@ -4,7 +4,9 @@
 
 ## Independently missed events
 
-[What one forward turn can identify · v2](Forward-Turns.pdf) · [TeX](Forward-Turns.tex) · [Reproduction guide and tables](retention/README.md) · [Version DOI](https://doi.org/10.5281/zenodo.25627917)
+[What one forward turn can identify · v3](Forward-Turns.pdf) · [TeX](Forward-Turns.tex) · [One-law calculations](one-law/README.md) · [Earlier checks](retention/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
+
+Pages 14–18 recover independent retention and affinity from one visible gap law in networks of at most two states. Pages 19–26 give finite observation bounds, an explicit 15-node list and two exact inversions using only the first 31 moments. Pages 27–29 treat two classes without a state bound. Page 30 shows why exact identification can coexist with large numerical sensitivity. These preprint arguments await independent review.
 
 Pages 6–10 identify the retention probability from the first two observed total-time laws with no state-count bound. Period information then gives a sufficient number of laws for recovering affinity. Pages 11–13 use short-gap correlations in the more restrictive deterministic cycle model and give a finite-record bound. The unthinned period argument below predates this extension.
 
