@@ -55,6 +55,10 @@ For one physical state with independent Gaussian duration errors of fixed positi
 
 Independent Gaussian duration errors with unknown offset and variance admit a calibration-free design using blocks through length $2M-1$. The paper gives a polynomial upper bound in the ratio of clock width to $r$. At width comparable to $r$, two consecutive durations in the full two-state class give squared risk at most $C\min\{1,(nr^2)^{-1}\}$. The assumptions include one affinity, compact rate, drift and cut bounds, and signed readings. The general powers are sufficient bounds.
 
+**[A hidden time offset at a nilpotent forward rate](2026-12-28/hidden-offset/Hidden-Offset.pdf)** · [中文导读与复算](2026-12-28/hidden-offset/README.md)
+
+For the full compact two-state class, 4866 distinct positive frequencies of one measured gap yield a uniform half-Hölder inverse, including zero direct first-passage coefficient. Near a balanced nilpotent point an unknown offset cancels a physical first variation. With signed Gaussian readings at fixed positive scaled variance, the local adaptive information from $A$ adjacent pairs among $N$ readings has order $r\min\{Nr,A[1+\log_+(Nr/A)]\}$ for $A>0$. The matching lower bound includes optional offset calibration. When the variance is fixed at zero the endpoint changes the rate.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)
