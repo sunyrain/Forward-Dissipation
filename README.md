@@ -23,6 +23,10 @@ The uniform $C/(nr)$ bound fails even for families of strictly positive two-stat
 
 A change of count period alone preserves the uniform $C/(nr)$ squared risk bound on the stated two-state families. Local constancy of the forward rank suffices. The proof allows comparisons across periods and across ranks separated in the compact family. It uses fifteen one-gap Laplace values or a 1025-point integer grid with exact timing.
 
+**[Sharp recovery near a loss of forward rank](research/2026-12-28/rank-contact/Rank-Contact.pdf)** · [中文导读及复算](research/2026-12-28/rank-contact/README.md)
+
+The one-gap inverse is uniformly $1/2$-Hölder on the stated two-state compact families allowing changes of both rank and period. The theorem excludes rank-one two-state limits with both counted row sums constant across states. With exact consecutive gaps, the combined squared risk is at most $C\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}$. This order is sharp on these families when they contain the two curves of the rank-change example. Independent mathematical review is pending.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.

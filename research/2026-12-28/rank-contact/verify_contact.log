@@ -1,0 +1,10 @@
+frame               12 checks    PASS
+signs                4 checks    PASS
+products             5 checks    PASS
+obstruction          6 checks    PASS
+affine               7 checks    PASS
+triangular           3 checks    PASS
+laurent             13 checks    PASS
+match                8 checks    PASS
+Total exact checks: 58
+The analytic and statistical estimates require separate review.

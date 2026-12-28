@@ -1,0 +1,678 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Sharp recovery near a loss of forward rank},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Loss of forward rank}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.17}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\e}{\mathbf1}
+\newcommand{\MR}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\trans}{^{\!\top}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\sg}{\varsigma}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pol}{\mathcal L}
+\newcommand{\ca}{\mathfrak a}
+\newcommand{\cb}{\mathfrak b}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\ur}{\mathfrak u}
+\newcommand{\limq}[1]{[#1]}
+\newcommand{\diagp}{\mathsf D}
+\newcommand{\ZZ}{\mathcal Z}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Loss of forward rank}{title}
+\noindent{\color{navy}\LARGE\bfseries Sharp recovery near a loss\\of forward rank\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+\head{Question.}
+A detector independently keeps an unknown fraction $r\tau$ of successive integer highs in a continuous-time counter. We observe exact gaps between retained highs. With at most two hidden states, a forward rate matrix of rank one can be approached by full-rank matrices. How much precision does that cost?
+
+\head{Result.}
+On the compact single-affinity classes of Section~1, allow arbitrary changes of rank and period. Exclude the two-state limits where the forward matrix has rank one and \emph{both} counted row sums are constant across states. Fifteen fixed values of a one-gap Laplace transform then give the inverse estimate
+\[
+ \boxed{\displaystyle
+ \|\Delta(v,\tau,j)\|\le C\left(\max_i|\Delta A(s_i)|\right)^{1/2}.}
+\]
+The stronger Lipschitz estimate holds outside one explicit type of pair of rank-one limits. Each such pair can be realized with positive physical rates and matching first derivatives. A pair of this type in \cite{J} forces the exponent $1/2$. The estimate here covers arbitrary perturbations of that pair, including additional hidden rates and a varying retention scale.
+
+\head{Statistical interpretation.}
+For squared error on $n$ consecutive gaps and known $r$, combining this result with the two-gap estimate of \cite{S} gives
+\[
+ C\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}.
+\]
+This is the minimax order on every such compact family containing the two curves of \cite{J}. The affinity is $\log v$ and $j$ is the base current.
+
+\head{Method.}
+As a rank-one model is perturbed, its scalar transform can stop tracking the primary passage root. We compute their leading discrepancy on the two reciprocal branches. An elementary determinant and a positivity constraint handle a non-affine folded root, even for nilpotent forward rates. For an affine folded root the ambiguous first-order comparison leaves an unavoidable second-order pole.
+
+\head{Boundary.}
+The excluded limit has a homogeneous count and a hidden coordinate that decouples from it. The proof does not settle a uniform estimate up to that limit. The paper uses continuation and sampling results from the earlier working supplements specified in Section~2.
+
+\topic{model}{1. Model and theorem}
+\noindent In $N\le2$ states let $U,D,O$ be nonnegative rate matrices for steps of count $+1,-1,0$, with $O_{ii}=0$. Counted self events are allowed. Write $\e$ for the all-ones column. Set
+\[
+ Q=O-\diag((U+D+O)\e),\qquad G=U+Q+D,\qquad
+ \pi G=0,\quad j=\pi(U-D)\e
+\]
+with $\pi$ an invariant probability. There is a positive diagonal matrix $P$ of trace one with $PU=vD^\top P$ and $PQ=Q^\top P$. The count period is the greatest common divisor of nonzero closed-walk counts.
+
+Fix $0<\eps<1<R$. Rates are at most $R$. Across every proper nonempty directed cut the sum of outgoing rates is at least $\eps$. Require
+\[
+ P_{ii},j\ge\eps,\qquad 1+\eps\le v\le R,\qquad
+ \eps\le\tau\le R,\qquad 0\le r\le\frac{\eps}{2R(1+\eps)}.
+\]
+In particular $h=1-r\tau$ satisfies $h\sqrt v>1$ uniformly. Physical rates at $r>0$ are base rates divided by $r$. Each successive integer high is retained independently with probability $r\tau$.
+
+\head{One observed gap.}
+At base frequency $s\ge0$ let $K_s$ be the transform matrix for the first passage from count zero to one. This is the unique substochastic solution of
+\begin{equation}
+ U+(Q-sI)K_s+DK_s^2=0 .                                    \label{ric}
+\end{equation}
+Let $\alpha$ be the invariant probability of $K_0$. Starting at a retained event with state law $\alpha$, write $Y$ for the next retained gap. For $s>0$ put
+\[
+ H_s=\tau K_s(I-hK_s)^{-1},\qquad
+ A(s)=\alpha H_s\e=r^{-1}\EE e^{-sY/r}.
+\]
+At $r=0$ use only the matrix formula, which is continuous there.
+
+\head{Theorem 1.}
+Take any closed family in this envelope. At size two exclude every point satisfying all three conditions
+\begin{equation}
+ \operatorname{rank}U=1,\qquad U\e\in\R\e,\qquad D\e\in\R\e .       \label{exclude}
+\end{equation}
+In particular this applies to limits at $r=0$. At any common $r$, for any fixed positive $s_i$ algebraically independent over $\mathbb Q$,
+\begin{equation}
+ \|\Delta\theta\|^2\le C\max_{1\le i\le15}|\Delta A(s_i)|,\qquad
+ \theta=(v,\tau,j).                                              \label{goal}
+\end{equation}
+The same holds on any grid of 1025 distinct fixed positive nodes. Models of different sizes, ranks and count periods can be compared. Constants may depend on the family and the nodes.
+
+\head{Theorem 2.}
+If the family contains no limiting pair described in Section~10 with the same $r$ and common scalar germ, the exponent two on the left of \eqref{goal} can be replaced by one. In particular the Lipschitz estimate holds when every two-state rank-one limit has the non-affine root of Section~3.
+
+\topic{input}{2. Reduction to a pair of limiting models}
+\noindent Write $\eta$ for the grid discrepancy on 1025 nodes. Suppose \eqref{goal} fails. Extract convergent pairs at fixed respective sizes with $\eta=o(\|\Delta\theta\|^2)$ and nonzero target differences. For Theorem~2 use $\eta=o(\|\Delta\theta\|)$ instead. We specify the inputs from \cite{Q,S,H}.
+
+\head{Continuation.}
+On a common chain of regular analytic charts from a positive interval, discrepancies of $A$ and its fixed derivatives are $O(\eta)$. This holds also for $1/A$ where regular by starting with the reciprocal values at the same nodes. Indeed the two-term valence bound of \cite[Section~6]{S} is 1024. In particular the limiting scalar germs agree, hence so do the limiting targets by \cite[Sections~3--4]{S} and \cite[Theorem~2]{Q}. The direction argument of \cite[Sections~13 and 16]{S} controls a rational grid by the stated fifteen nodes, extending first to $r=0$ and only then restricting the family.
+
+\head{First real branch point.}
+The primary passage root $z$ on the physical sheet is the Perron root of $K_s$. The real return replaces $z$ by $z^\star=v/z$ and, at period one, keeps the other direction. The first real branch point is visible and is the same in both limits. The physical reciprocal has derivative $1/(\tau j)$ at zero. For a period-one limit the period remains one nearby, and the returned reciprocal there equals $r-(1-1/v)/\tau$. Thus for two period-one limits
+\begin{equation}
+ \left|\Delta\frac{1-1/v}{\tau}\right|+|\Delta(\tau j)|=O(\eta). \label{beta}
+\end{equation}
+These statements use \cite[Sections~3 and 8--9]{S}, including when the physical scalar has a pole. In particular $\|\Delta\theta\|\lesssim|\Delta\log\tau|+\eta$ here.
+
+\head{Which ranks remain?}
+If both limiting ranks persist, the period-change result \cite{H} applies to the two converging sequences after deleting finitely many terms. Otherwise at least one limit has two states and rank one. It has period one by \cite[Section~4]{S}. A full-rank period-one limit with its same scalar must have constant counted row sums by \cite[Section~16.2]{S}. An alternating limit must have equal rates across states \cite[Section~4.1]{S}, \cite[p.~18]{Q}. These mixed comparisons are treated in Section~14.
+
+\topic{fold}{3. The folded root at rank one}
+\noindent Put $p=v^{-1/2}$, $k=1+p^2$ and
+\[
+ X(z)=z^{-1}+z/v-k,\qquad t=\tr U,\qquad m=-\tr G,\qquad \delta=\det U .
+\]
+Here $m>0$ is the relaxation rate. In two states balance and expansion of the determinant give
+\begin{equation}
+ \det(U/z+Q+zD-sI)
+ =\delta X^2-(ts+\lambda)X+s(s+m).                               \label{fold}
+\end{equation}
+Indeed the coefficients of $z^{-2}$ and $z^{-1}$ determine the two nonconstant terms in $X$. Reciprocity gives the other side and at $X=0$ the determinant is $s(s+m)$. This defines $\lambda$, which is positive since differentiating at $s=0,z=1$ on the Perron branch gives $\lambda=mj/(1-1/v)$. Here $z'(0)=-1/j$.
+
+\head{Two kinds of rank-one limits.}
+At rank one the passage kernel has a fixed row space spanned by $\alpha$. Thus both the physical and returned scalar are $\tau z/(1-hz)$ with the respective choice of root. In particular
+\begin{equation}
+ X_0(s)=\frac{s(s+m)}{ts+\lambda}                              \label{X}
+\end{equation}
+is known at the limit. Call it affine if $mt=\lambda$, in which case $t>0$ and $X_0=s/t$. This is the scalar law of a spatially homogeneous count, even though the hidden start state can affect the individual passage kernel. In the non-affine case $t,m,\lambda$ are uniquely determined by the rational function, including when $t=0$. A full-rank or one-state comparison in Section~2 can occur only in the affine case.
+
+\head{Nearby models.}
+For each fixed positive $s$, $z,z^\star$ denote the primary roots in the two charts of \cite[Section~8]{S}. The small secondary root $y$ is fixed by this return. It is analytic near the rank-one limit where it vanishes. This follows also by writing the second solution of \eqref{fold} as
+\[
+ 1/X(y)=\delta/(ts+\lambda-\delta X(z)).
+\]
+The root near $y=0$ has derivative one with respect to $1/X(y)$ there. At zero frequency put $\mu=y(0)$. It may have either sign. In particular
+\begin{equation}
+ \delta=\frac{\lambda\mu}{(1-\mu)(1-\mu/v)}.                     \label{det}
+\end{equation}
+
+\topic{frame}{4. Coordinates aligned with the entrance law}
+\noindent Use a $P$-orthogonal basis. Choose its first column along $P^{-1}\alpha^\top$ and normalize by $\alpha f_1=1$. Take a second column in $\ker\alpha$ of the same $P$-norm. It has two possible signs. In this basis
+\[
+ \alpha=(1,0),\qquad \e=(1,q)^\top,\qquad
+ D=U^\top/v,\quad Q=Q^\top,\quad
+ K_0=\begin{pmatrix}1&0\\(1-\mu)q&\mu\end{pmatrix}.
+\]
+All these changes of basis are nonsingular near each limit. The transformed entries need not be nonnegative. Write
+\[
+ U=\begin{pmatrix}u&-\mu L-\mu^2 C/v\\ C&d\end{pmatrix},
+ \qquad Q=\begin{pmatrix}-a_0&L\\L&-x\end{pmatrix},
+ \qquad d=\frac{\mu x}{1+\mu^2/v},\qquad u=t-d .
+\]
+The second column is forced by \eqref{ric} at zero. The two equations $G\e=0$ then give
+\[
+ q=\frac{1+\mu^2/v}{x(1-\mu)}\big((1+\mu/v)C+L\big),\qquad
+ a_0=ku+q(1-\mu)\big(L+(1+\mu)C/v\big).
+\]
+The number $x$ is strictly positive. Indeed $-Q$ in physical coordinates is a reversible graph energy plus killing by the counted departures. Every zero-count component has some killing by irreducibility and positive current. Hence $-Q$ is positive definite.
+
+\head{Identities at rank one.}
+At $\mu=0$ put
+\[
+ P_0=LC,\qquad W_0=L(C+L)/x .
+\]
+These same expressions will also be used nearby. At the limit,
+\begin{equation}
+ \lambda=tx+LC,\qquad m=x+(C/v+L)(C+L)/x .                       \label{pars}
+\end{equation}
+They follow from \eqref{det} and the trace of $G$. In particular
+\begin{equation}
+ m=x+a_\pm(\lambda-tx)/x+(L\mp p C)^2/x,
+ \qquad a_\pm=(1\pm p)^2.                                      \label{positive}
+\end{equation}
+If $C=L=0$, the two counted row sums are constant in physical coordinates. Conversely the two constant row sums at rank one imply $C=L=0$. Indeed $D\e\in\R\e$ forces $q=0$ since $D$ has only its first row and nonzero row-sum eigenvalue, and $U\e\in\R\e$ then gives $C=0$.
+
+\topic{sign}{5. Where physical nonnegativity enters}
+\head{Lemma 3.}
+At rank one, if $LC<0$, then $t>0$ and $m>\lambda/t$. In particular $mt\le\lambda$ implies $LC>0$ in the two-state setting of Theorem~1.
+
+\head{Proof.}
+Since $\lambda>0$ and $t\ge0$, the first statement about $t$ follows from \eqref{pars}. Divide rates by $t$ so that $t=1$ within the proof. Choose the second sign so $C>0$, $L<0$. In physical coordinates whiten the metric by $P^{1/2}$. The resulting $Q$ is real symmetric with nonnegative off-diagonal entries. Its top eigenvector can be chosen nonnegative. The first direction of Section~4 is nonnegative in these coordinates, being proportional to $P^{-1/2}\alpha^\top$. Its image under the whitened $U$ is also nonnegative.
+
+Returning to the basis of Section~4, the top eigenvector is proportional to $(1,-w)^\top$, $w>0$, since $L<0$. Its first component is nonzero by $L\ne0$ and has positive sign by the preceding pairing. Pairing with $(1,C)^\top$ gives $w\le1/C$. Its equation is
+\[
+ |L|w^2+(2x-k-m)w-|L|=0.
+\]
+Evaluate the polynomial at $1/C$. The result is nonnegative. With $b=|L|/C$, $\rho=x-\lambda=bC^2>0$, \eqref{pars} gives
+\[
+ m=x-\rho(k-b-p^2/b)/x,\qquad
+ \lambda(b+x-k)\ge\rho p^2/b>0 .
+\]
+Consequently $m-\lambda=\rho(b+x-k+p^2/b)/x>0$. Restoring the rate unit proves the assertion. If $LC=0$ then $\lambda=tx$ and $m>x$ unless $C=L=0$. \sq
+
+\head{A second consequence.}
+Throughout the proof set
+\[
+ \ca=1+p^2-2p^2/h,\qquad \cb=1+p^2/h,\qquad
+ \cc=(1-p^2)(1-p^2/h).
+\]
+Here $a_-<\ca<a_+$ and $\ca\cb-\cc=2p^2(1-p^2/h^2)>0$ since $p<h$. Convex combination of the two identities \eqref{positive} gives
+\begin{equation}
+               m\ge x+\ca(\lambda-tx)/x.                       \label{convex}
+\end{equation}
+The stronger sign information of Lemma~3 uses nonnegativity in the physical coordinates, which the balance equations in an arbitrary basis alone would not provide.
+
+\topic{correction}{6. An observable product and its first variation}
+\noindent Define $Z=A/(\tau+hA)$ on both branches. This transformation uses the model's own $\tau,h$. At rank one $Z=z$. For two period-one limits with a common rank-one law, \eqref{beta} and differentiation at fixed $A,r$ give
+\[
+ \Delta\log v=(v-1)\Delta\log\tau+O(\eta)+o(\|\Delta\theta\|),
+ \qquad \partial_{\log\tau} Z=-Z(1-Z).
+\]
+Coefficients in limiting comparisons are evaluated at the limit. Using $z+z^\star=vX_0+v+1$ yields
+\begin{equation}
+ \Delta\frac{Z_+ Z_-/v-1}{v_{\rm lim} X_0(s)}
+     =\Delta\log\tau+O_s(\eta)+o_s(\|\Delta\theta\|) .            \label{obs}
+\end{equation}
+The outside denominator is common and fixed at its limiting value. We work at each fixed $s>0$, so constants can depend on it.
+
+\head{The hidden contribution.}
+At a rank-one limit use right eigenvectors $(1,w)^\top,(b,1)^\top$ of the primary and secondary roots. Here $w=(C/z+L)/(s+x)$, $b=0$. Nearby
+\[
+ b=\mu Ls/(ts+\lambda)+O(\mu^2),\qquad
+ y=\mu\lambda/(ts+\lambda)+O(\mu^2).
+\]
+The second identity follows from Section~3. For the first, the upper pencil equation at $y$ has off-diagonal term $(y-\mu)(L+C(y+\mu)/v)$ before division by $y$. This proves the assertion for $t>0$. For $t=0$ use the lower equation, whose first entry tends to $C\ne0$. Its second entry has linear part $\mu x-(x+s)y$. Both computations give analytic formulas on neighborhoods.
+
+The coefficient of the primary projector in the scalar is $(1-bq)/(1-bw)$. Thus, for either choice of $z$,
+\begin{equation}
+ \frac{Z}{z}-1=\mu\frac{s(1-hz)}{(ts+\lambda)(s+x)}
+         \{P_0(1/z-1)-s W_0\}+O(\mu^2).                         \label{hidden}
+\end{equation}
+Indeed a projector weight $1+\xi$ changes $Z$ at first order by $\xi(z-y)(1-hz)/(1-hy)$. Here $\xi=b(w-q)/(1-bw)$. In \eqref{hidden} all inputs in the leading term may use their nearby values. The remainder divided by $\mu^2$ is locally analytic, as follows by Taylor expansion in the coordinates of Section~4.
+
+\topic{nonaffine}{7. The non-affine case}
+\noindent Assume $mt\ne\lambda$ at the common rank-one law. Both limits are rank one with the same $m,t,\lambda$. Introduce
+\[
+ \begin{aligned}
+ N_W&=s^2(s+m)+\ca s(ts+\lambda),\\
+ N_P&=\cb s(s+m)+\cc(ts+\lambda),\\
+ D_0&=(s+m)(ts+\lambda).
+ \end{aligned}
+\]
+Multiplying the two first-order expressions \eqref{hidden}, with $zz^\star=v$, gives
+\begin{equation}
+ \frac{Z_+Z_-/v-1}{v\,s(s+m)/(ts+\lambda)}
+ =h\mu\,\frac{W_0 N_W+P_0N_P}{(s+x)D_0}+O(\mu^2) .             \label{T}
+\end{equation}
+In this formula the outside denominator can use the indicated model-specific coefficients. Indeed $X(z)=s(s+m)/(ts+\lambda)+O(\mu)$ by \eqref{fold}.
+
+\head{Normalizing a possible discrepancy.}
+Let
+\[
+ E=\|\Delta\theta\|+\|\Delta(t,m,\lambda,\mu)\|
+             +|\mu_1|\,\|\Delta(x,C,L)\|.
+\]
+Align the two signs to minimize the last distance. Assume $\eta=o(\|\Delta\theta\|)$ and pass to limits of all normalized differences. Write $d_\tau=\lim\Delta\log\tau/E$ and
+\[
+ R_J(s)=\lim E^{-1}\Delta\frac{\mu J}{s+x},
+ \qquad J=P_0,W_0 .
+\]
+These rational functions have linear or constant numerators over $(s+x_1)(s+x_2)$ with limiting $x_i$. Take subsequences of the bounded numerator coefficients. Equations \eqref{obs} and \eqref{T} then give
+\begin{equation}
+              h(N_W R_{W_0}+N_P R_{P_0})=d_\tau D_0 .           \label{linear}
+\end{equation}
+
+To justify the normalization, differences of $t,m,\lambda,v,h$ cost $O(E)$. The product of such a difference with either $\mu_i$ is $o(E)$. Likewise the analytic remainder in \eqref{T} has difference $o(E)$ by the mean value theorem. When the hidden limits differ, $|\mu_1|+|\mu_2|=O(E)$ directly. When they agree, $\mu_1^2\|\Delta(x,C,L)\|=o(E)$ suffices. The same reasoning changes the outside denominator in \eqref{T} to the fixed denominator in \eqref{obs}.
+
+\topic{determinant}{8. A determinant and its possible zeros}
+\noindent The determinant of the coefficient columns in ascending powers $0,\ldots,4$ of
+\[
+ N_W,\ sN_W,\ N_P,\ sN_P,\ D_0(s+x_1)(s+x_2)
+\]
+is, by expansion,
+\begin{equation}
+ \lambda(\ca\cb-\cc)(\lambda-mt)\,\mathcal R,\qquad
+ \mathcal R=\ca\cc\lambda t+\cb m x_1 x_2-\cc\lambda(x_1+x_2).  \label{resultant}
+\end{equation}
+We show that \eqref{linear} cannot hold with $d_\tau\ne0$. In that case $\mathcal R=0$ is necessary.
+
+\head{If $mt\ge\lambda$.}
+We have
+\[
+        m\ge \ca\lambda\frac{x_1+x_2-\ca t}{x_1x_2}.
+\]
+Indeed if both $x_i$ are on the same side of $\ca t$, use $(x_1-\ca t)(x_2-\ca t)\ge0$ and $m\ge\lambda/t$. If they straddle that number, subtract the right side from the bound \eqref{convex} for $x=x_i$. The difference is
+$(x_i-\ca t)(1-\ca\lambda/(x_1x_2))$, nonnegative for at least one choice. Since $\ca\cb>\cc$, this gives $\mathcal R>0$.
+
+\head{If $mt<\lambda$.}
+By Lemma~3, $LC=\lambda-tx>0$ at both limits. In particular $x>a_+t$ by \eqref{positive}, since for $t>0$ otherwise $m\ge\lambda/t$. The assertion for $t=0$ is immediate. If a single simple pole at $-x$ suffices in \eqref{linear}, we would have
+\[
+       qN_W+bN_P=D_0(s+x)
+\]
+for constants $q,b$. Comparing high degrees gives $q=t$ and $\cb b=\lambda+tx-\ca t^2$. For $t>0$ evaluating at $-\lambda/t$ gives $\cb b=\lambda$, hence $x=\ca t$, impossible. At $t=0$, comparing the coefficients of $s$ gives $x=0$, also impossible.
+
+Thus with distinct $x_i$ both simple poles must contribute. At each the corresponding leading numerator must vanish. Direct substitution from \eqref{pars} gives
+\[
+ (W_0 N_W+P_0 N_P)(-x)
+      =L(C+hvL)(vL^2-C^2)/(h v^2).
+\]
+Since $LC>0$, it follows that $L=p C$ at both limits.
+
+\topic{finish}{8.1. Coalescing poles and the remaining variables}
+\noindent If $x_1=x_2=x$ in the limit, a double pole must contribute. Its coefficient vector is proportional to $(W_0,P_0)$ of the first limit, with factor $-\lim\mu_1\Delta x/E\ne0$. Hence the two limiting hidden triples coincide, since $|\mu_1|/E$ must diverge. The double coefficient in \eqref{linear} again gives $L=p C$. Take the difference of the plus identity in \eqref{positive}, multiply by $\mu_1/E$ and pass to the limit. This gives
+\[
+        (1-a_+\lambda/x^2)\lim\mu_1\Delta x/E=0 .
+\]
+For this argument the identities \eqref{pars} and \eqref{positive} off rank one have corrections of the form $\mu$ times smooth functions, by Section~4. Their weighted differences vanish. So do the weighted differences of $(L-p C)^2/x$ by $L=p C$ at the limit.
+
+Therefore, with or without coalescence, $x_1,x_2$ are the two roots counted with multiplicity of $x^2-(m+a_+t)x+a_+\lambda=0$. In \eqref{resultant} this yields
+\[
+ \mathcal R=\lambda\{(\cb a_+-\cc)m-\cc(a_+-\ca)t\}>0
+\]
+because $m\ge x_i>a_+t$ and $\ca\cb>\cc$. This proves $d_\tau=0$.
+
+\head{Zero right side.}
+The polynomials $N_W,N_P$ are coprime. A common root could not be zero, and the independent linear forms in $s(s+m)$ and $ts+\lambda$ would force $mt=\lambda$. Their degrees are three and two. Thus both $R_J$ in \eqref{linear} vanish by the numerator degree bound. The leading discrepancy in \eqref{hidden} vanishes too. Equation~\eqref{beta} gives $\Delta\theta=o(E)$, so $\Delta X(z)=o_s(E)$ at all positive $s$.
+
+Normalize the difference of \eqref{fold} by $E$ and let $\xi_\bullet$ denote the limiting normalized parameter differences. We get
+\[
+ \lambda\xi_\mu X_0^2-(s\xi_t+\xi_\lambda)X_0+s\xi_m=0.
+\]
+For $t>0$, $X_0$ has a simple pole. Its square forces $\xi_\mu=0$. For $t=0$ use degree four instead. The remaining coefficients vanish by $mt\ne\lambda$ and \eqref{X}.
+
+\topic{affine}{9. Affine rank-one limits}
+\head{End of the non-affine proof.}
+The zero numerators of $R_J$ imply $\mu_1\Delta P_0,\mu_1\Delta W_0=o(E)$. If $t>0$, the weighted difference of $\lambda=tx+P_0+O(\mu)$ gives $\mu_1\Delta x=o(E)$. If $t=0$, the constant numerator coefficient in $R_{P_0}$ gives the same because $P_0=\lambda>0$ at the limit. Now $xW_0=P_0+L^2$ and \eqref{pars} give $\mu_1\Delta(L^2),\mu_1\Delta(C^2)=o(E)$. These three quadratic products determine $(C,L)$ locally up to simultaneous sign with bounded inverse derivative away from $(0,0)$. With signs aligned, this contradicts the definition of $E$. The non-affine comparison is Lipschitz. \sq
+
+\head{The affine case.}
+Now $mt=\lambda$ and $t>0$ at the limit. Both rank-one limits have the same $t$ by \eqref{X}. Change the common time unit by this fixed value, so $t=1$ at the two limits. At either limit, Section~5 gives $LC>0$. Choose $C,L>0$. Put
+\[
+ c=\frac{xC}{C+L},\qquad l=\frac{xL}{C+L},\qquad
+ \kappa=\frac{(C+L)^2}{x^2}.
+\]
+Then $C=\sqrt\kappa\,c$, $L=\sqrt\kappa\,l$ and $x=c+l$. By \eqref{pars}, $l+c/v=lc$. Thus
+\begin{equation}
+ c>1,\qquad l=\frac{c}{v(c-1)},\qquad x=x(c)=c+l\ge a_+,\qquad
+ \omega=\lambda/t=x+\kappa lc>x .                               \label{fiber}
+\end{equation}
+We also have $W_0=\kappa l>0$ and $P_0=cW_0$.
+
+\head{Coordinates nearby.}
+Use the seven coordinates
+\[
+ t,v,\tau,\omega=\lambda/t,\quad
+ \nu=m-\omega,\quad c,\quad w=h\mu W_0 .
+\]
+These determine the model in our chosen basis analytically. Indeed at $\mu=0$ one has $\nu=\kappa(l+c/v-lc/t)$ and $\omega=x+\kappa lc/t$. At the limiting point the derivative of $\nu$ in $x$ is $\kappa(1-c)\ne0$ at fixed $c$, and its derivative in $\kappa$ vanishes. The derivative of $\omega$ in $\kappa$ is $lc>0$. The derivative of $w$ in $\mu$ is $hW_0>0$. This proves the claim by the implicit function theorem at fixed $r$.
+
+\topic{exceptional}{10. The exceptional pair of endpoints}
+\noindent For the normalized affine law define
+\[
+ G_c(s)=s^2+(\ca+\cb c)s+\cc c,\qquad
+ T_{c,\omega}(s)=\frac{G_c(s)}{(s+x(c))(s+\omega)} .
+\]
+The leading expression in \eqref{T} is now $w T_{c,\omega}$. Write $-\gamma_c,-\rho_c$ for the roots of $G_c$ with
+$0<\gamma_c<\ca<\rho_c$. Indeed $G_c(-\ca)=c(\cc-\ca\cb)<0$. The smaller number $\gamma_c$ determines $c$ uniquely since the coefficient of $c$ at this root cannot vanish. By substitution
+\begin{equation}
+ G_c(-x(c))=-\frac{c(c+h-1)\{v(c-1)^2-1\}}
+                         {h v^2(c-1)^2}.                         \label{atx}
+\end{equation}
+
+\head{Definition for Theorem 2.}
+An exceptional pair consists of two two-state rank-one points with the same affine scalar law at the same $r$, in the common units of Section~9, for which after relabeling
+\begin{equation}
+ c_1>1+p,\quad \omega_1=\rho_{c_1}>x(c_1),\qquad
+ c_2=1+p,\quad \omega_2=x(c_1)>x(c_2)=a_+.                     \label{pair}
+\end{equation}
+In the example of \cite{J} one has $v=9,h=1,c_1=2,c_2=4/3$. These give $\omega_1=(14+2\sqrt{17})/9$ and $\omega_2=20/9$.
+
+\head{Why this list is short.}
+For distinct pairs $(c_i,\omega_i)$ the functions $T_i$ are linearly independent because both tend to one at infinity and their only zero below $\ca$ in reflected coordinates is $\gamma_{c_i}$. If $1,T_1,T_2$ are dependent the two nonconstant terms must have identical poles. If both poles remain, the denominators agree with $x_i<\omega_i$. A representation of one by the two functions would then give a polynomial $G_{c'}$ with both roots reflected above $\ca$. This is impossible. Indeed comparison of constants gives $c'>0$, and $G_{c'}(-\ca)<0$.
+
+With one surviving pole, cancellation of $x$ forces $c=1+p$. Cancellation of $\omega$ forces $c>1+p$ by \eqref{atx}. Within each type the remaining pole determines the model, since $x(c)$ is strictly increasing for $c>1+p$. Hence the only distinct possibility is \eqref{pair}.
+
+For coincident surviving poles as in \eqref{pair} the converse holds at the level of products. Indeed both numerators then have leading coefficient one and different constant terms after cancelling the shared factors with their denominators. Sections~14.3--14.4 give a realization and show how to match both branches individually.
+
+\topic{affinescale}{11. First-order comparison on the affine law}
+\noindent When $(c_i,\omega_i)$ have different limits, normalize by
+\[
+ E=\|\Delta\theta\|+|\Delta t|+|\Delta\nu|+
+               |\nu_1\Delta\omega|+|w_1|+|w_2|.
+\]
+If the limiting pairs agree, replace the last two terms by
+$|\Delta w|+|w_1|(|\Delta c|+|\Delta\omega|)$.
+As before suppose $\eta=o(\|\Delta\theta\|)$ and extract limits of the normalized differences. Equations \eqref{obs} and \eqref{T} give
+\[
+        d_\tau=\lim \Delta(w T_{c,\omega})/E .
+\]
+In the equal-limit case the right side is the linear combination of $T,T_c,T_\omega$ with coefficients given by the normalized limits of $\Delta w,w_1\Delta c,w_1\Delta\omega$. Here subscripts $c,\omega$ on an unindexed $T$ denote derivatives.
+
+These formulas hold by analytic Taylor expansion about $w=0$. For different hidden limits the leading terms cost $O(E)$ separately. At a common limit changes of $\nu,t,v,\tau$ in the coefficient of $w$ cost $o(E)$ after differencing. The remaining derivative in $c$ includes the change of $x(c)$ at fixed $\omega$. The analytic term divisible by $w^2$ has difference $o(E)$ by the same estimates.
+
+\head{Coincident endpoints.}
+The four functions $1,T,T_c,T_\omega$ are independent. If $c\ne1+p$, the double pole at $-x$ occurs only in $T_c$, since $x'(c)\ne0$. The other two nonconstant functions vanish at $-\gamma_c$ and $T_\omega=-T/(s+\omega)$. If $c=1+p$, the double pole at $-\omega$ forces the coefficient of $T_\omega$ to vanish. The pole at $-x$ then occurs only in $T_c$ because $x'=0$ and $\cc-\cb x\ne0$.
+
+\head{Consequences.}
+Outside \eqref{pair} all normalized $w$ terms vanish by this independence and Section~10. The same holds in \eqref{pair} if $d_\tau=0$. In either case $\Delta\theta=o(E)$ by \eqref{beta}. By \eqref{hidden} and \eqref{fold} we can then set $w=0$ in both models in computing $\Delta X(z)$ up to $o_s(E)$. Indeed all corrections are $w$ times analytic functions of the Section~9 coordinates, and their normalized differences vanish.
+
+\topic{second}{12. A necessary second-order test}
+\noindent Since $\Delta Z=o_s(E)$, the preceding argument gives
+\[
+  \Delta\left\{\frac{s}{t}+\frac{\nu s}{t(s+\omega)}\right\}=o_s(E).
+\]
+Comparing the linear part at infinity, then the numerator over $(s+\omega_1)(s+\omega_2)$, gives $\Delta t,\Delta\nu,\nu_1\Delta\omega=o(E)$. This contradicts the normalization. Thus only \eqref{pair} remains, with $d_\tau\ne0$. There both $w_i/E$ have nonzero limits and $\nu_i=O(E)$ since the limiting $\omega_i$ differ. Also $\eta=o(E^2)$ under the hypothesis of contradiction for Theorem~1.
+
+\head{A moving expansion.}
+For each comparison choose a common affine base with $t,v,\tau$ from the second model and set $w_i,\nu_i$ to zero, keeping each $c_i,\omega_i$ fixed. At these bases the scalar germs agree exactly. All displacements in the two coordinate lists are $O(E)$. In each Taylor expansion use the same root variable $z$, so $s=t X(z)$ with the common base parameters. On an interval $0<z<1$, the measured scalar difference is $o(E^2)$ by propagation. This also holds after applying $A\mapsto A/(\tau+h A)$ with the same base parameters to both scalars.
+
+The first coefficients are rational functions of $z$ with denominators of bounded degree. To see the pole structure, one may diagonalize the perturbation of \eqref{fold} at $\delta=0$ for its finite root and use \eqref{hidden}. At the two preimages of $s=-\omega_1$ the first coefficient of the first model has at most a simple pole. All first coefficients of the second model are regular there. Indeed at the limits $\omega_1>x(c_1)=\omega_2>x(c_2)=a_+$, so the preimages are distinct negative numbers away from $-\sqrt v$ and from the other denominators. The second model's second coefficients are also regular there by the same local formulas.
+
+\head{What must vanish.}
+Pass to limits of the displacements divided by $E$. The difference of the limiting first coefficients vanishes identically. Also the limiting quadratic difference can have at most a simple pole at these two points. For the latter assertion, divide the Taylor difference by $E^2$. The two linear terms after division might be unbounded separately, but their difference converges on the positive interval to minus the limiting quadratic difference. Multiply by a common polynomial denominator of bounded degree with at most a simple zero at each of the two moving points. Polynomial interpolation on the interval gives coefficient convergence. This proves the pole restriction.
+
+\topic{schur}{13. A triangular calculation at the unmatched pole}
+\noindent Work at the limiting first model along the limiting first direction in Section~12. Use an analytic orthogonal change in the whitened metric to make $U$ lower triangular with its eigenvalue near one first. This is possible by the simple left eigenvector. Divide all rates by that eigenvalue, and scale the two basis columns so the all-ones vector has coordinates $(1,1)^\top$. Both components at the limit are nonzero by Section~9. We obtain
+\[
+ U=\begin{pmatrix}1&0\\c&d\end{pmatrix},\qquad
+ D=\frac1v\begin{pmatrix}1&\kappa c\\0&d\end{pmatrix},\qquad
+ Q=\begin{pmatrix}-k-\kappa(l+c/v)&\kappa l\\l&-kd-c-l\end{pmatrix}.
+\]
+At the limit $c,l,\kappa$ agree with Section~9. The small eigenvalue $d$ has nonzero derivative by \eqref{det} and $w_1/E\not\to0$. Use it as path variable. Changes of the second-order path jet add only first derivatives, which have at most simple poles.
+
+Use $s$ for frequency in these units. Put
+\[
+ x=c+l,\quad H=\kappa l,\quad M=\kappa(l+c/v),\quad
+ \Omega=x+H c,\quad \xi=M-H c .
+\]
+At the base $\Omega=\omega_1$, $\xi=0$. For primary root $z_d$ write $X_d=X(z_d)$, and let $y$ be the secondary root. The fold equation and the right eigenvectors $(1,w_d)^\top,(b,1)^\top$ now give
+\begin{align}
+ (s+\Omega)(X_d-s)&=\xi s+d X_d(X_d-s-M),\notag\\
+ X(y)&=(s+\Omega)/d+s+M-X_d,\notag\\
+ w_d&=\frac{c/z_d+l}{s+x-d X_d},\qquad
+ b=-\frac{\kappa(l+c y/v)}{X(y)-s-M}.                           \label{tri}
+\end{align}
+Write $b_0=b|_{s=0}$. The entrance row is $(1,-b_0)/(1-b_0)$. If the primary projector has scalar weight $1+\zeta$, then
+\begin{equation}
+ \zeta=\frac{(w_d-1)(b-b_0)}{(1-b_0)(1-bw_d)},\qquad
+ Z=z_d+\frac{\zeta(z_d-y)(1-hz_d)}{1-hy+h\zeta(z_d-y)}.          \label{weight}
+\end{equation}
+Here $Z$ uses the current model's own $\tau,h$, as in Section~6.
+
+\topic{double}{13.1. The two leading Laurent coefficients}
+\noindent Let $\epsilon=s+\Omega$ be a moving local coordinate at either point and write $q_d=d/\epsilon$. The points lie off the branch set since $\Omega>a_+$. We compute only terms of order $d/\epsilon$ and $d^2/\epsilon^2$. In the following expansions the symbol $\sim$ records the constant term at the base point and these two highest possible singular coefficients. Equivalently, first substitute $d=q_d\epsilon$ using $\epsilon$ as coordinate, then put $\epsilon=0$ and expand to degree two in $q_d$. The equations \eqref{tri} give analytic functions in this substitution, using $1/X(y)$ at zero.
+
+This procedure respects the test of Section~12. Indeed the zeroth-order scalar is regular and the first derivative has no pole there by the vanishing first difference. A moving change of frequency with nonzero limiting derivative therefore cannot create or remove a nonzero double coefficient. Also the change between the fixed and varying fractional transformations of $A$ is analytic and invertible at the limiting scalar values. Path rescaling by a nonzero first derivative preserves the same test.
+
+Write $z$ for either limiting preimage, $X'=1/v-1/z^2$, and
+$z_d\sim z+a q_d+b_2 q_d^2$. Then \eqref{tri} gives
+\begin{align*}
+ a X'&=s(\xi'(0)-H c),&
+ b_2&=a(s-Hc)-a^2/(z^3 X'),\\
+ y&\sim q_d-(Hc+k)q_d^2,&
+ b&\sim-H q_d-H(s+c-1)q_d^2.
+\end{align*}
+Here $s=-\Omega$, $M=H c$ and $c/(v l)=c-1$ in limiting coefficients. In the first line $\xi'(0)$ means differentiation along the path in $d$.
+
+At the base $s+x=-Hc$. Thus $w_d$ has constant term $w_0=-(1/z+l/c)/H$ and coefficient $a/(Hz^2)$ in $q_d$. The zero-frequency $b_0$ contributes no singular term. Set
+\[
+ \beta=-H(w_0-1)=1/z+D_*,\qquad D_*=H+l/c .
+\]
+From \eqref{weight} we obtain
+\[
+ \zeta\sim\beta q_d+
+      \{\beta(s+c-1+\beta-H)-a/z^2\}q_d^2 .
+\]
+The coefficient of $q_d$ in $Z$ must vanish, giving
+\begin{equation}
+           a=-\beta z(1-hz) .                                   \label{zero1}
+\end{equation}
+
+\topic{obstruction}{13.2. Why the second pole cannot disappear}
+\noindent Since $a X'$ is common to the two points and $zX'=(z-z^\star)/v$, the values of $a/z$ there sum to zero. By \eqref{zero1},
+\[
+ a/z=h-D_*-1/z+hD_* z
+     =\frac{\chi}{2}(z-z^\star),\qquad \chi=1/v+hD_*>0 .
+\]
+Indeed the first expression is affine in $z$ on the two points, with slope $\chi$ after substituting $1/z=s+k-z/v$. This proves $a\ne0$ at each point.
+
+\head{Second coefficient.}
+Put $g=1-hz$ and $b_\zeta=\beta(s+c-1+\beta-H)-a/z^2$. The coefficient of $q_d^2$ in $Z$ from \eqref{weight} is
+\begin{align*}
+ B(z)&= b_2+g\{b_\zeta z+\beta(a-1)\}
+                    -h\beta z a-h\beta z g(\beta z-1),\\
+ \frac{B(z)}a
+     &=-(c-1)(H+1)+\beta\frac{v-h z^3}{z^2-v}\\
+     &=-(c-1)(H+1)-\frac{\chi}{2}\frac{v-hz^3}{z(1-hz)} .
+\end{align*}
+The middle line follows by substituting $a=-\beta z g$ and the formula for $b_2$. The last line uses the preceding expression for $a/z$.
+
+The last rational function has distinct values at the two points. In fact
+\[
+ f(z)=\frac{v-hz^3}{z(1-hz)}=z+\frac{z^\star-z}{1-hz},\qquad
+ f(z)-f(z^\star)=
+ \frac{(z-z^\star)(h^2 v-1)}{(1-hz)(1-hz^\star)} .
+\]
+They are distinct negative real points and $h^2v>1$. Hence both values of $B$ cannot vanish. This contradicts the pole restriction in Section~12 and proves \eqref{goal} for two affine two-state rank-one limits. \sq
+
+\head{Why accelerations do not help.}
+The calculation allowed all first displacements compatible with the vanishing scalar difference, all second displacements and variation of the common rates on the limiting family. A second displacement contributes a linear derivative and cannot supply the missing double pole. This is the step needed to extend a calculation on two prescribed curves to nearby models with additional free parameters.
+
+\topic{mixed}{14. A rank-one limit against another size or rank}
+\noindent One limit has size two and rank one, the other has size one or full rank. By Section~3 the common folded root is affine. Use the normalization and notation of Section~9 for the first model. We prove the Lipschitz bound in these comparisons.
+
+\head{A scalar primary on the other side.}
+Suppose first that the second model has size one. Then $Z_+ Z_-/v=1$ exactly on that side. Equations \eqref{obs} and \eqref{T} give, for fixed generic frequencies,
+\[
+ \Delta\log\tau=w_1 T_{c_1,\omega_1}+O_s(\eta)
+                         +o_s(|w_1|+\|\Delta\theta\|).
+\]
+Here $T$ uses the limiting coefficients. Since it is nonconstant, division by $|w_1|+\|\Delta\theta\|$ and \eqref{beta} give a contradiction.
+
+For a full-rank period-one second limit the same argument applies if its two scalar branches agree with its primary eigenvalues to $O_s(\eta)$ at generic points. We recall the reason from \cite[Section~16.3]{S} and \cite[Section~10]{H}. At the second limit both counted row sums are constant. The primary and secondary reciprocal pairs have distinct endpoints at the rightmost edge, and a secondary endpoint outside the primary pair. Circuits can switch the primary choice or switch only the secondary one. A circuit around the latter returns the first model to its initial branch. This persists even when the first model changes rank. Indeed at its limit the primary root and the identically zero secondary root, with their directions, continue on the compact paths avoiding the finite exceptional set of \eqref{fold} and \eqref{hidden}. The two directions are independent generically, and analytic selections persist on these paths by perturbation.
+
+For completeness, use the entrance basis $(\e,f)$ with $\alpha f=0$ for the second candidate. Normalize the primary and secondary vectors as $(1,r_i)^\top,(b_j,1)^\top$, $i,j=1,2$. Both small entries tend to zero at generic frequencies. With $\rho_i,\sigma_j$ the corresponding eigenvalues of $H$, scalar values satisfy
+\[
+ A_{ij}-\rho_i=-r_i b_j\frac{\sigma_j-\rho_i}{1-r_i b_j},
+ \qquad A_{i1}-A_{i2}=O_s(\eta)
+\]
+by spectral decomposition and the two circuits.
+
+\topic{alt}{14.1. A comparison with alternation}
+\noindent By the bottom pencil row, either both $r_i$ vanish or each has size comparable to $\|(U_{21},D_{21})\|$ at each generic frequency after taking a subsequence. Indeed the numerator is $(1-z_i)(U_{21}-z_iD_{21})$ for primary root $z_i$. The denominator has a nonzero limit generically. Divide by the common size after taking a limiting direction. The two equations for $A_{i1}-A_{i2}$ after division by $r_i$ have coefficient determinant tending up to sign to $(\rho_1-\rho_2)(\sigma_1-\sigma_2)\ne0$. Thus $r_i b_j=O_s(\eta)$, which proves the required scalar estimates.
+
+\head{An alternating second limit.}
+The fixed edge loop switches both reciprocal pairs of the second model as in \cite[Section~9]{S}. Its limit has equal alternating rates. Use \cite[Sections~7--8]{H} with forward and backward rates $U_*,D_*$ in the first diagonal position of the entrance basis, and $V=U_*/D_*$. The scalar $Z$ of that model differs from the corresponding homogeneous root by
+\begin{align}
+ \mathcal Y(z)&=-\frac{z\Gamma(c'+y')}{V-z^2}
+ -\frac{z+hV}{(V-z^2)(1+hz)}\Gamma^2,\notag\\
+ \Gamma&=\frac{z(1-z)(c'-y'z)}{V+z^2},                          \label{Y}
+\end{align}
+up to $o(S)$ with $S=(c')^2+(y')^2$ and $c'=U_{21}/D_*$, $y'=D_{21}/D_*$. The second basis vector is normalized in the balance metric to have the same length as $\e$. At $S=0$ the error is exactly zero. The affinity factor is $v_2=V+O(S)$. Here the frequency equation for the homogeneous root is $s=U_*(z^{-1}+z/V-1-1/V)$, and $U_*\to1$, $V\to v$.
+
+Use the norm
+\[
+ E=\|\Delta\theta\|+|t_1-U_*|+|\nu_1|+|w_1|+S .
+\]
+Suppose $\eta=o(\|\Delta\theta\|)$. Choose limits of all differences divided by $E$, including that of $S/E$, and a limiting direction of $(c',y')$ if needed. Transform the two physical scalars by the common fractional transformation at the second model. Their normalized difference tends to zero.
+
+\topic{last}{14.2. An imaginary double pole}
+\noindent The limiting comparison on a positive interval is an identity of rational functions of $z$. To see this directly, subtract the homogeneous roots for the two models using their first derivatives in the rate and affinity parameters. By Section~3 a rank-one change of $\nu$ changes $X$ by $s/(t(s+\omega))$ per unit. The rank correction to the root is obtained by differentiating \eqref{fold}, and the scalar correction is \eqref{hidden}. The change of the fractional transformation contributes $-z(1-z)$ per unit change of $\log\tau$. Each is rational after the substitution $s=X(z)$ at the limit. The errors are $o(E)$ at each fixed positive frequency by analyticity. In particular differences between the two homogeneous baselines use bounded derivatives and displacements of order $E$, irrespective of how fast their common values converge.
+
+At $z=\ii\sqrt v$ one has $s=-k$. All the first-model terms are regular since $X'(z)\ne0$ and
+\[
+                  k<a_+\le x(c_1)<\omega_1 .
+\]
+The homogeneous derivatives are regular as well. If $S/E$ had a positive limit, \eqref{Y} would supply a double pole here since the limiting real unit direction cannot satisfy $c'-\ii\sqrt v\,y'=0$. This proves $S=o(E)$.
+
+\head{Reduction after the pole test.}
+The second scalar and both its branches now agree with the homogeneous comparison to $o_s(E)$. In particular this holds at zero on the return. Indeed the returning root there is $V$, with the secondary root near $-V$, so the returning expansion in \cite[Section~8]{H} remains regular. Thus the first estimate of \eqref{beta} holds with error $o(E)$ by comparison with $V=v_2+o(E)$. The physical mean estimate is unchanged. The proof of \eqref{obs} now applies with error $o_s(E)$ and gives
+\[
+       \Delta\log\tau=w_1 T_{c_1,\omega_1}(s)+o_s(E).
+\]
+Nonconstancy forces both terms to be $o(E)$. Consequently $\Delta\theta=o(E)$. The difference of folded roots at fixed positive $s$ reduces to
+\[
+              s/t_1-s/U_*+\nu_1 s/(t_1(s+\omega_1))=o_s(E).
+\]
+Again both coefficients must be $o(E)$, contradicting the definition of $E$. This finishes both theorems. \sq
+
+\topic{attain}{14.3. Can the exceptional geometry be realized?}
+\head{Proposition 4.}
+Every pair of scalar endpoint parameters in \eqref{pair} has realizations with strictly positive physical rates. In the open positive model at fixed $r$, the two points admit analytic perturbations having distinct $\tau$ derivatives and identical scalar derivatives for all $s>0$. Thus no estimate $\|\Delta\theta\|\le C\eta^a$ with $a>1/2$ holds in neighborhoods allowing those perturbations. For prescribed compact bounds this statement requires room for the perturbations.
+
+\head{Realization.}
+In Section~4 at either endpoint use $u=t=1$, $C=\sqrt\kappa\,c$, $L=\sqrt\kappa\,l$, $q=\sqrt\kappa$ from \eqref{fiber}. The rank-one matrix is the outer product $(1,C)^\top(1,0)$. A small positive rotation of coordinates sends both factors and $(1,q)^\top$ into the open positive quadrant. The symmetric zero-count matrix retains a positive off-diagonal entry since $L>0$. Divide coordinates by the two rotated components of the all-ones column, obtaining a diagonal physical metric proportional to the squares of these components. This gives strict positivity and preserves the generator identities.
+
+Section~9 coordinates give actual nearby networks by the same construction. The second-column and row-sum equations give a solution $K_0$ as in Section~4. It coincides with the physical one by the locally invertible derivative of \eqref{ric} and continuity. At a positive rank-one realization the entrance row stays a probability row for the same reason. All required changes of variables are analytic. At $r=0$, one can choose an envelope around the two points and allow sufficiently small $r>0$ by continuity.
+
+\head{Matching the product.}
+Use a dot to denote a derivative along a path, and $\Delta$ for subtraction of these derivatives between the two models. Prescribe
+\[
+ \Delta\dot{\log\tau}=1,\qquad \Delta\dot{\log v}=v-1 .
+\]
+The functions $T_i$ of Section~10 reduce to $(s+\gamma_{c_i})/(s+x(c_1))$. Since their zeros differ, there are unique nonzero signed coefficients $\dot w_i$ satisfying $\dot w_1 T_1-\dot w_2 T_2=1$. Keep $\omega_i,c_i$ fixed. The product identity alone gives a necessary condition for equality of scalar derivatives. We verify sufficiency here by solving for $t_i,\nu_i$ to first order.
+
+\topic{match}{14.4. Matching the individual branches}
+\noindent Write $H(z)$ for the difference of derivatives of $Z/z-1$ in \eqref{hidden} at the two points. Only $\dot w_i$ contribute. The product choice on the previous page gives
+\[
+             H(z)+H(z^\star)=v s .
+\]
+For equal derivatives of $A$ we require $\Delta\dot Z/z=-(1-z)$. This asks that the derivative difference of the folded coordinate $X$ be
+\begin{equation}
+ R(z)= zX'(z)\{z-1-H(z)\}+\frac{1-z}{v}(v-1) .                 \label{Rmatch}
+\end{equation}
+The second term includes the change of $v$. Using $z+z^\star=vs+v+1$, $zX'(z)=(z-z^\star)/v$ and the preceding sum for $H$ shows $R(z)=R(z^\star)$. Therefore it is rational in $s$.
+
+Its only possible finite poles are at $-\omega_1,-\omega_2,-x(c_2)$, from \eqref{hidden}. At the last point $s=-a_+$, $z=-\sqrt v$, the numerator
+\[
+           P_0(1/z-1)-sW_0=W_0\{(1+p)(-p-1)+a_+\}
+\]
+is zero since $c_2=1+p$. Also $zX'(z)$ has a simple zero there. Together they cancel both zeros of $s+x(c_2)$ as a function of $z$. The other two possible poles are simple, since the two denominator factors for each model are distinct.
+
+At $s=0$ use $z=1$ to see $R=0$. At positive infinity use $z\to0$ in \eqref{hidden} to see $H=O(1)$ and $R=O(s)$. Hence $R$ lies in the span of
+\[
+              s,\qquad s/(s+\omega_1),\qquad s/(s+\omega_2).
+\]
+In \eqref{fold} the derivative of the finite root for model $i$ equals
+\[
+    -s\dot t_i+\frac{s\dot\nu_i}{s+\omega_i}
+               +\frac{\omega_i s^2\dot\mu_i}{s+\omega_i}.
+\]
+The last term is already in this span. Choose $\Delta\dot t$ and both $\dot\nu_i$ to match \eqref{Rmatch}. This proves equality of the derivatives at every positive frequency. Affine paths in the seven coordinates are analytic in the original rates. Their fixed-node discrepancies are $O(\epsilon^2)$ at path parameter $\epsilon$ while their target distance is comparable to $|\epsilon|$. \sq
+
+\topic{risk}{15. Statistical conclusions and the remaining case}
+\noindent Use the empirical means of $r^{-1}\exp(-s_iY/r)$ over $n$ consecutive gaps, starting at any retained event. Their vector has mean squared error $O(1/(nr))$ about the stationary vector by \cite[Section~14]{S}. This uses a uniformly bounded Poisson inverse on columns of entrance mean zero and the conditional second moment at $2s_i$. Fit a closest population vector at the given $r$, or use a countable dense subset to within $n^{-1/2}$ of the minimum. Equation~\eqref{goal} and Cauchy--Schwarz give squared risk at most $C(nr)^{-1/2}$ for $\theta$. Theorem~2 improves this to $C/(nr)$ on its smaller classes.
+
+For consecutive gaps one may select the smaller deterministic bound between the first guarantee and $C/(nr^2)$ for the two-gap design of \cite[Theorem~2]{S}. Use boundedness for short records. This proves the front-page upper bound. The two curves of \cite{J} satisfy \eqref{fiber} at rank one with $LC>0$ and are full rank for positive curve parameter. Their lower bound therefore matches the combined rate on any family here containing those curves for every small $r$. The same transformation to $\log v$ and $j\log v$ preserves the upper bounds by compactness. The physical current is $j/r$ and errors must be rescaled accordingly.
+
+\head{Why a case remains.}
+A two-state limit satisfying \eqref{exclude} has $C=L=0$ and $x=\omega$ in Section~4. Then both coefficients in \eqref{hidden} vanish. In particular $w$ in Section~9 fails to be a local coordinate. Models at exact rank one are covered by \cite{H} when rank is locally constant. It is joint approach to this decoupled limit with changing rank that is left open here. The example of \cite{J} gives the general obstruction to a larger exponent. It does not decide whether $1/2$ suffices on every compact family.
+
+\head{Verification.}
+Run \texttt{python -I -B verify\_contact.py} with SymPy. Its 58 exact tests cover the coordinate changes, product, determinant, physical constraint, endpoint classification and second-order pole test. They include rational-function checks of the tangent construction at $h=1$ and $h=9999/10000$. These symbolic tests do not certify analytic continuation or the compactness argument. The pointwise meromorphic identities are used only after taking limits. The estimator itself evaluates at positive frequencies.
+
+\topic{guide}{16. Dependencies and review guide}
+\noindent This independent working note supplements three earlier calculations by the same author. The numbered references below identify the versions of the results needed in the proof.
+
+\head{Inputs from the underlying model.}
+Positive-drift passage kernels, local balance, the real edge and the classification of scalar germs at positive retention are used from \cite{Q}. Their extensions to the zero-retention face and the quantitative comparison on regular paths are taken from \cite{S}. The comparison through count-period changes when ranks persist is taken from \cite{H}.
+
+\head{New local steps.}
+For non-affine laws the delicate point is the sign in Lemma~3 when the two coordinates $C,L$ have opposite signs. Section~8 combines this sign with \eqref{resultant}. The coalescing-pole argument uses the square in \eqref{positive}. For affine laws Section~11 uses $\nu_1\Delta\omega$ to compare two nearly invisible frequencies. Sections~12--13 use a moving coordinate for the unmatched pole. Both preimages are necessary because one Laurent coefficient could vanish by itself. The off-axis test of Section~14 treats an alternating model even when the nearby candidate has period one.
+
+\head{Independent role of the lower bound.}
+The lower bound cited in Section~15 is a result for the probability law of the entire record, including its dependence. It uses the analytic density and likelihood estimates in \cite{J}. No such estimates are needed for the inverse inequalities of Theorems~1--2.
+
+\begingroup
+\begin{thebibliography}{9}
+\bibitem{Q} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{10.5281/zenodo.25628940}. Passage analysis and one-gap identification.
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Working supplement, 28 December 2026. Sections~1--4, 6, 8--10, 13--14 and 16.
+\bibitem{H} J. Qiu. \emph{Stable recovery through a change of count period}. Working supplement, 28 December 2026. Theorem on page~2 and Sections~7--10.
+\bibitem{J} J. Qiu. \emph{A rank change limits precision in sparse forward-passage records}. Working supplement, 28 December 2026. Theorem~1 and Sections~2--5 and 7--11.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -11,6 +11,7 @@
 | [Sparse-Two-State.pdf](two-state/Sparse-Two-State.pdf) · [源文](two-state/Sparse-Two-State.tex) · [两状态导读](two-state/README.md) | 至多两状态，精确计时，保留概率未知 | 15 个相邻双间隔测量给出 $C/(nr^2)$ 平方风险上界。正向矩阵秩和计数周期局部常值时，15 个单间隔测量给出 $C/(nr)$ |
 | [Sparse-Jumps.pdf](rank-change/Sparse-Jumps.pdf) · [源文](rank-change/Sparse-Jumps.tex) · [降秩例导读](rank-change/README.md) | 最优精度受什么限制 | 计数周期恒为一的严格正网络也会降秩。对含此例的两状态紧类，$n\ge r^{-3}$ 时平方风险最优阶是 $1/(nr^2)$ |
 | [Period-Change.pdf](period-change/Period-Change.pdf) · [源文](period-change/Period-Change.tex) · [周期变换导读](period-change/README.md) | 计数周期改变时的精度 | 对所述紧类，正向矩阵秩局部常值已足够。15 个代数独立的单间隔频率或 1 到 1025 的整数网格给出 $C/(nr)$ 平方风险上界 |
+| [Rank-Contact.pdf](rank-contact/Rank-Contact.pdf) · [源文](rank-contact/Rank-Contact.tex) · [导读与复算](rank-contact/README.md) | 允许秩与周期同时改变 | 排除双状态秩一且两种计数行和均与状态无关的极限后，单间隔反演有 $1/2$ 阶 Hölder 界。在含两条示例曲线的这类紧族上，连续间隔的最优平方风险阶为 $\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}$ |
 
 ## 同样的刻度，计时方式能改变样本量的数量级
 
