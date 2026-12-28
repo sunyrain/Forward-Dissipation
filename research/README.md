@@ -63,6 +63,10 @@ For the full compact two-state class, 4866 distinct positive frequencies of one 
 
 Near the two-state nilpotent point, put $\delta=\min(1,(Nr)^{-1/2})$. Without calibration the independent-draw risk is of order $\delta^2+\delta\sigma$ for known Gaussian scatter $\sigma$, and $\delta^2+\min(\delta,\delta^{2/3}\sigma^{4/3})$ for an unknown scatter bounded by $\sigma$. The full fixed-schedule rate includes consecutive readings, a single omission and both reference channels. Longer separations do not improve the order.
 
+**[Adaptive precision with a hard budget for pairs](2026-12-28/adaptive-precision/Adaptive-Precision.pdf)** · [中文导读与复算](2026-12-28/adaptive-precision/README.md)
+
+In the local two-state experiment, both scatter and the budget for adjacent readings may shrink relative to the available record. The minimax rate accounts for how a selected reading changes the distribution of its follower. For example, with $q=r$, $N\asymp r^{-13}$ and $A\asymp r^{-8}$ without calibration, adaptive and fixed squared risks have orders $r^9/\log^2(e/r)$ and $r^6/\log^2(e/r)$ respectively. The adaptive order also holds without external randomness or with only expected budgets. Independent mathematical review remains pending.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

@@ -1,0 +1,7 @@
+Exact algebraic identities: 12
+Direct physical first-variation comparisons: 15
+Exact dyadic scale and budget tests: 540
+Of these, L > 10 K: 40
+Separation and calibration tests when D_A < 1: 6012
+Pairs of labels with full binary rank: 2667
+PASS. The finite checks do not prove the analytic estimates.

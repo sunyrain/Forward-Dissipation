@@ -1,0 +1,1341 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Adaptive recording with a hard pair budget},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Adaptive recording with a hard pair budget}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.7em\hbox{$\square$}}
+\linespread{1.31}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\gset}{\mathcal G}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ddotw}{\widetilde w}
+\newcommand{\td}[1]{\widetilde{#1}}
+\begin{document}
+\fontsize{12.5}{16}\selectfont
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+
+
+\pdfbookmark[0]{Adaptive recording with a hard pair budget}{title}
+\noindent{\color{navy}\Large\bfseries Adaptive recording with a hard pair budget\par}
+\vspace{4pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Review pending. OpenAI Codex assisted with derivations, checks and typesetting.}
+
+\head{Question.}
+A counter makes forward and backward steps through two hidden states. A recorder may choose whether to log the next retained gap after seeing a noisy duration. How much information can it extract with a prescribed limit on the number of adjacent pairs, if the timing error can also shrink?
+
+\head{Result.}
+We give a uniform local minimax order around a specified family of balanced rates. Both budgets hold on every path. The result covers unknown retention, a common offset, known or unknown Gaussian scatter, and two kinds of calibration. It extends the fixed positive scatter calculation of \cite{H} and the fixed schedule calculation of \cite{V}. These working supplements supply analytic inputs identified below.
+
+\head{A limit on the value of a second precise duration.}
+Let $r$ denote the sparse scale, $q$ the standard deviation bound in base time and $n=Nr$, where $N$ is the number of available readings. With a budget of order $nq^2$ adjacent pairs, one might expect the second duration to contribute a factor $\log(e/q)$ to information. Its effective factor can be as small as $\log(e/r)$ even when the likelihood is evaluated on the entire adaptive record. For example, at
+\[
+     q=e^{-1/r},\qquad n\asymp q^{-8},\qquad A\asymp nq^2,
+\]
+the optimal squared error without references has order
+\[
+                         \frac{q^8}{r\log(e/r)} .
+\]
+
+\head{Method.}
+A preliminary fit localizes the direct passage coefficient. We then use either randomized sampling at geometric frequencies or a ratio after selecting negative readings. The lower bound requires pairs of physical models that approach one another along a second parameter. A comparison of the two conditional state probabilities in both ordinary and logarithmic coordinates controls arbitrary chains of adjacent readings.
+\clearpage
+\fontsize{12.5}{18}\selectfont
+\setlength{\parskip}{4pt plus .6pt minus 1pt}
+\setlength{\abovedisplayskip}{8.5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8.5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}
+
+\topic{model}{1. Local experiment}
+\noindent In two hidden states let $U,D,O$ be nonnegative matrices of rates for count increments $+1,-1,0$ with $O_{ii}=0$. Put $\ee=(1,1)^\top$ and
+\begin{align*}
+ Q&=O-\diag((U+D+O)\ee),& G&=U+Q+D,\\
+ \pi G&=0,& j&=\pi(U-D)\ee ,
+\end{align*}
+with $\pi$ an invariant probability. Take $v>1$, a positive diagonal $P$ of trace one and a retention factor $\tau>0$. Impose
+\[
+       PU=vD^\top P,\qquad PQ=Q^\top P ,
+\]
+with $G$ irreducible and $j>0$.
+
+\head{Center and neighborhood.}
+At the center put $p=v^{-1/2}\in(0,1)$ and take as the only positive rates
+\begin{equation}
+          U_{12}=O_{21}=u_0,\qquad D_{21}=O_{12}=p u_0,
+                     \qquad P_{11}/P_{22}=1/p                 \label{center}
+\end{equation}
+with $u_0>0$. Fix center values of $\tau$ and of a real offset $b_0$. Use a sufficiently small fixed compact relative neighborhood in $(U,D,O,P,v,\tau,b)$ containing a relative open neighborhood of this point. All the displayed constraints hold throughout. The center and neighborhood are the same as in \cite{V}.
+
+\head{Measurement.}
+Divide the base rates by a known $r>0$ in physical time and retain each successive integer high independently with probability $r\tau$. For the $i$th retained duration $Y_i$ the report is $r Z_i$, with
+\begin{equation}
+                      Z_i=Y_i/r+b+\sqrt{2w}\,\xi_i .          \label{clock}
+\end{equation}
+Retain the signs. The errors $\xi_i$ are independent standard normals independent of the counter. The entrance has the stationary law for successive passage states. No mean or physical rate is supplied. Throughout, $r$ is small enough that $h_0=1-r\tau>v^{-1/2}$ uniformly.
+
+\topic{data}{1.1. Data and hard budgets}
+\head{Scatter and references.}
+Take $0\le q\le1$, possibly shrinking. At unknown scatter the parameter satisfies $0\le 2w\le q^2$. At known scatter $2w=q^2$ is supplied. The standard deviation in physical time is $r\sqrt{2w}$.
+
+Two independent reference channels, independent of the record, are allowed. The first gives $M$ observations of $N(b,2w)$, the second $L_0$ observations of $N(0,2w)$, all in base time. The two counts can be zero. Write $M=\infty$ for a supplied offset, with no other data from that channel. Write $L_0=\infty$ for supplied variance. A normal law of zero variance is a point mass.
+
+\head{Recording.}
+An adaptive policy chooses strictly increasing positive indices of one retained record. Each choice uses only earlier logged readings, reference data, supplied parameters and independent randomness. It has no access to elapsed time, hidden states, unlogged durations or the value of the reading it is about to choose. It can stop early. Given integers $N\ge1$ and $0\le A<N$, on \emph{every} path the chosen indices must satisfy
+\[
+ i_1<\cdots<i_B,\quad B\le N,\qquad
+               \#\{j<B:i_{j+1}=i_j+1\}\le A .
+\]
+A run of three readings uses two pairs. The elapsed time and final retained index are unrestricted. Only the stated information is available for estimation.
+
+\head{Targets.}
+Write $\Theta=(v,\tau,j,b,w)$. For any target $T$ let $\calR_{\rm ad}(T)$ be the infimum over these policies and all estimators of the supremum of the expected squared Euclidean error over the class. We study $\Theta$ and each of
+\[
+                        v,\quad\log v,\quad \tau,\quad j,\quad j\log v
+\]
+separately. The clock coordinates are included in the vector risk. Their separate lower bounds lie outside the theorem.
+
+\topic{theorem}{2. The minimax order}
+\noindent Write $\log_+ x=\max(0,\log x)$, with natural logarithms, and set
+\begin{align}
+ n=Nr,\enspace \delta=\min(1,n^{-1/2}),\enspace a=\max(q,\delta),
+       \enspace L=\log(e/a),\enspace R=\log(e/r).                   \label{scale}
+\end{align}
+For $A>0$ define
+\begin{align}
+ h&=\min(1,\max(a,\sqrt{A/n})),&
+           J&=1+\log(h/a),\notag\\
+ U_0&=1+\log_+(na^2/A),&
+           K&=\min(L,R+J+U_0),                              \label{factors}\\
+ Q_A&=\min(n,A/a^2)\,J\,U_0,& D_A&=r Q_A K/n.               \notag
+\end{align}
+For $A=0$ set $D_A=Q_A=0$. A cost divided by zero means $+\infty$, including $0/0$. A cost divided by an infinite reference count means zero.
+
+\head{Theorem 1.}
+For all targets in Section~1.1 we have
+\begin{equation}
+ \boxed{\displaystyle
+ \calR_{\rm ad}(T)\asymp\delta^2+
+  \min\left\{\begin{array}{l}
+      \delta,\quad\delta^{2/3}q^{4/3},\\[2pt]
+      \delta q+q^2/\sqrt{L_0},\quad q^2/M,\\[2pt]
+      1/(nD_A),\quad 1/(\sqrt N\,r^2 L)
+             \end{array}\right\}.}                           \label{rate}
+\end{equation}
+Constants can depend on the fixed neighborhood, uniformly for all sufficiently small $r>0$ and all permitted sample sizes and scatter bounds.
+
+\head{Conventions at the endpoints.}
+For $q\le\delta$ or supplied offset the order is $\delta^2$. For $A=0$ a fixed schedule with one omitted gap between readings already attains the bound. For $A\ge n$ the adjacent cost is $1/(Nr^2L^2)$, the same cost as in a fully consecutive record with its unrestricted adjacency budget. The last cost comes from pairs separated by a single omitted gap. Section~15 shows the same order when external coins are disallowed or when only expected budgets are imposed.
+
+\topic{regimes}{2.1. What a budget buys}
+\noindent Suppose $q>\delta$ so $a=q$. The additional precision $nD_A$ provided by the option of logging adjacent pairs takes the form
+\[
+ nD_A=
+ \begin{cases}
+ 0,& A=0,\\[2pt]
+ r(A/q^2)U_0K,&0<A<nq^2,\\[2pt]
+ rnJK,&nq^2\le A<n,\\[2pt]
+ rnL^2,&A\ge n .
+ \end{cases}
+\]
+Here precision denotes an inverse squared error cost in \eqref{rate}. Other costs or the ordinary term $\delta^2$ can determine the final rate.
+
+\head{Moderate budgets.}
+When $nq^2\le A<n$, $J$ counts short-duration scales between $q$ and $\sqrt{A/n}$ up to constants. The second duration supplies $K$ scales. For $q$ a fixed power of $r$ one has $K\asymp L$, with constants allowed to depend on that power. A larger disparity between $q$ and $r$ can make the restriction $K\le R+J+1$ decisive.
+
+\head{Smaller budgets.}
+When $0<A<nq^2$ the recorder can focus on unusually low signed readings. This supplies $U_0$ in place of the first scale count, even at unknown variance. With $q$ bounded below, $J,K,L$ are bounded and
+\[
+           Q_A K\asymp\min\{n,A[1+\log_+(n/A)]\}.
+\]
+Thus \eqref{rate} recovers the positive scatter result in \cite{H}.
+
+\head{Prescribed indices.}
+For any fixed schedule of $N$ readings with exactly $A$ adjacent pairs, \cite[Theorem~1]{V} gives $Ar^2L^2$ in place of $nD_A$ and $\sqrt{N_2}r^2 L$ in place of $\sqrt N\,r^2 L$, where $N_2$ counts consecutive logged indices at distance two. Independent stationarily drawn gaps have neither source of information.
+
+\topic{examples}{2.2. Two comparisons}
+\noindent In the examples take $M=L_0=0$, so the true scatter may be anywhere from zero to $q$. Round the indicated sample sizes and budgets to integers and let $r\downarrow0$.
+
+\head{A restriction on the second duration.}
+Let $q=\exp(-1/r)$, $N\asymp q^{-8}/r$, $A\asymp nq^2$. Then $\delta\asymp q^4$, $J,U_0\asymp1$, $K\asymp R$ and $L\asymp1/r$. The costs from independent readings are of order $q^4$ after taking their minimum. The adaptive order is
+\[
+            q^8/(rR),
+\]
+while the best fixed order under these budgets is $q^6$ since $Ar^2L^2\asymp q^{-6}$. Indeed a schedule using a run of $A+1$ indices attains the adjacent cost. Even $N$ pairs at distance two would have a larger cost. Replacing $K$ by $L$ in the adaptive formula would incorrectly give $q^8$.
+
+\head{Selecting within a shrinking negative tail.}
+Let $q=r$, $N\asymp r^{-13}$ and $A\asymp r^{-8}$. Then $\delta\asymp r^6$, $U_0\asymp K\asymp R$, $J=1$. The adaptive and best fixed orders are respectively
+\[
+                       r^9/R^2,\qquad r^6/R^2 .
+\]
+The adaptive recorder realizes one logarithm by selection and the other by combining many frequencies in its next reading.
+
+\head{Proof structure.}
+Sections~3--7 construct the procedures, using earlier local inverse estimates. Sections~8--10 construct close physical alternatives and their measured kernels. Sections~11--14 bound information for arbitrary adaptive policies. The key issue for a converse is the posterior of the hidden state immediately after a selected observation. It can raise the density of a short second duration and reduce its contribution to discrimination.
+
+\topic{input}{3. Analytic inputs}
+\noindent Throughout an upper-bound comparison, a subscript $i=1,2$ on a parameter denotes a model. Write $\Delta f=f_1-f_2$ at common $r$. Let $K_s$ be the base-time first-passage matrix from count zero to one with Laplace parameter $s$. It solves
+\[
+              U+(Q-sI)K_s+DK_s^2=0,\qquad K_0\ee=\ee.
+\]
+Use the stationary row $\alpha$ of $K_0$, the projector $\Pi=\ee\alpha$ and the other eigenvalue $\mu$ of $K_0$. Put
+\begin{align*}
+   H_s&=\tau K_s(I-h_0K_s)^{-1},&
+   A(s)&=\alpha H_s\ee,\\
+   P_r&=r H_0=\Pi+\gamma(I-\Pi),&
+   \gamma&=r\tau\mu/(1-h_0\mu).
+\end{align*}
+Here $A(s)$ is a function, distinct from the integer budget $A$. For $s>0$ the scaled measured transform and a fixed-node discrepancy are
+\[
+ \wh A(s)=r^{-1}\EE e^{-s Z_i}=e^{-bs+ws^2} A(s),\qquad
+ \eta=\max_{s\in\gset}|\Delta\wh A(s)|
+\]
+for any fixed grid $\gset$ of 4866 distinct positive nodes.
+
+\head{Single readings.}
+The local inverse in \cite[Theorem~1]{H} gives
+\begin{equation}
+          \|\Delta\Theta\|\le C(\eta+|\Delta b|).              \label{offset}
+\end{equation}
+From \cite[Sections~3--3.1]{V}, uniformly at sufficiently large positive $s$,
+\begin{align}
+ A(s)&=s^{-2}(1+\rho s)B(1/s),\qquad
+       0\le\rho\asymp\alpha U\ee,\notag\\
+ B(1/s)&\asymp 1,\qquad |\Delta\log B(1/s)|\le C\eta .        \label{factor}
+\end{align}
+The function $B$ is analytic on a common disk in its argument. The bound $|\Delta\rho-\Delta b|\le C\eta$ follows by taking the linear Laurent coefficient of $\Delta\log\wh A$ on the fixed circle in the same proof.
+
+\topic{direction}{3.1. A direction and a pair identity}
+\noindent Put $c=1/v$, $m=-\tr G$, $T_*=\tr U$ and $\lambda=mj/(1-c)$. Take a $P$-orthogonal basis beginning along $P^{-1}\alpha^\top$, scaled to pair to one with $\alpha$. Choose the other vector of equal $P$-norm with $Q_{12}=L_*>0$ in this basis. Write $x_*'=-Q_{22}$ and $\ell=L_*^2/\lambda$ in that basis. Define
+\begin{equation}
+ E=\|\Delta\Theta\|+\|\Delta(m,T_*,\lambda,\mu)\|
+                     +|\mu_1|(|\Delta x_*'|+|\Delta\ell|).    \label{E}
+\end{equation}
+By \cite[Section~3.2]{V}, $|T_*|+|\mu|\le C\rho$. If $\max_i\rho_i\to0$, $E>0$ and $\eta=o(E)$, then after passing to subsequences $\Theta,m,\lambda$ have common limits and
+\begin{equation}
+                           \Delta\mu/E\to d_\mu\ne0 .           \label{direction}
+\end{equation}
+This statement includes sequences with distinct limiting hidden coordinates.
+
+\head{Pair coefficient.}
+For $s,t\ge2$ the exact identity of \cite[Sections~6--6.1]{V} is
+\begin{align}
+ C(s,t)&=s t\,\alpha H_s(I-\Pi)H_t\ee=\mu\,G_*(s,t),\notag\\
+       G_*(\infty,\infty)&=-\tau^2\lambda
+                               \qquad(T_*=\mu=0).              \label{pair}
+\end{align}
+The factor $G_*$ is smooth in the arguments of \eqref{E} with bounded derivatives through both infinite frequencies in reciprocal coordinates. In particular its derivatives in $x_*',\ell$ vanish at the limit in \eqref{pair}. The scaled physical joint transform at adjacent indices is
+\[
+              \alpha H_sH_t\ee=A(s)A(t)+C(s,t)/(s t).
+\]
+The measured transform includes both clock factors. These identities concern consecutive retained durations in a stationary record before the policy chooses its indices.
+
+\topic{marginal}{3.2. Earlier statistical bounds}
+\noindent The upper bound in \cite[Theorem~1]{V}, applied with $N$ readings at distance two, gives the desired upper bound apart from $1/(nD_A)$. For $N=1$ a bounded estimate suffices. For $q$ above a fixed small positive cutoff use also the uniform policy of \cite[Theorem~4]{H} on the bounded variance range, ignoring dispersion references. The comparison in Section~2.1 shows this suffices. Hence it remains to achieve
+\begin{equation}
+ \EE\|\wh\Theta-\Theta\|^2\le C(\delta^2+1/(nD_A))
+        \quad\text{for } A>0,\quad \delta<q,\quad q,r\text{ small}. \label{goal}
+\end{equation}
+Below, a statement proved along all sequences $q,r\to0$ by contradiction gives uniform constants after decreasing both cutoffs. We take $N$ as large as necessary for fixed fractions and integer roundings since $Nr>q^{-2}$.
+
+\head{A preliminary discrepancy.}
+Use the grid and the three high frequencies in
+\begin{equation}
+ e_0=\eta+q\max_{j=1,2,3}|\Delta\log\wh A(j/q)|.             \label{e0}
+\end{equation}
+On $B_0=\lfloor N/8\rfloor$ starts spaced by three, replace transforms by the empirical means of $r^{-1}e^{-s Z_i}$ and take logs after averaging. Fit by minimizing the corresponding discrepancy to the data, within $\delta$. Denote the fit by a tilde, including $\tilde\rho,\tilde b,\td\Theta$. From \cite[Lemma~3]{V} and the triangle inequality the discrepancy $e_{\rm pil}$ between fit and truth satisfies
+\begin{equation}
+                        \EE e_{\rm pil}^2\le C\delta^2.         \label{pilot}
+\end{equation}
+In that lemma the required effective sample bound is $B_0 r q^2\ge c_*>0$, valid here. Also each row of $P_r^k$ for $k\ge1$ is bounded entrywise by $(1+Cr)\alpha$ by \cite[Section~5]{V}. This bound holds even if some rates vanish.
+
+\topic{localize}{4. Localizing before spending the budget}
+\noindent Set
+\[
+           x_0=\min(1,D_A^{1/4}).
+\]
+Thus $\delta^2/x_0^4$ is comparable to the right side of \eqref{goal}. We use three deterministic implications. For all pairs,
+\begin{align}
+ \|\Delta\Theta\|&\le C(e_0+q^{2/3}e_0^{1/3}),\notag\\
+ \max_i\rho_i\ge q x_0\quad&\Longrightarrow\quad
+                  \|\Delta\Theta\|\le C e_0/x_0^2,             \label{pilotlarge}\\
+ \rho_2<q x_0,\quad e_0\le c_*q x_0^3\quad&\Longrightarrow\quad
+           \rho_1<2q x_0,\quad\|\Delta\Theta\|\le C_1 q x_0 .\notag
+\end{align}
+Here $c_*>0$ is small and $C_1$ sufficiently large.
+
+\head{Proof.}
+For $y=\rho/q$ put $f_j(y)=\log(1+jy)$. By \eqref{factor},
+\[
+          -j\Delta b/q+j^2\Delta w/q^2+\Delta f_j=O(e_0/q).
+\]
+Let $F=f_3-3f_2+3f_1$. Then $|\Delta F|\le C e_0/q$ and
+\[
+                 F'(y)=\frac{6y^2}{(1+y)(1+2y)(1+3y)} .
+\]
+Integration gives $|\Delta f_j|\le C(|\Delta F|+|\Delta F|^{1/3})$. If $\max y_i\ge x_0$, one also has $|\Delta f_j|\le C x_0^{-2}|\Delta F|$. Indeed compare derivatives above $x_0/2$ and pay any variation below that point by $F(x_0)-F(x_0/2)\gtrsim x_0^3$. Use the first two frequency equations to eliminate $\Delta w$, then \eqref{offset}. Finally $F(2x_0)-F(x_0)\gtrsim x_0^3$ gives the last implication. \sq
+
+\topic{fit}{4.1. A common fitting rule}
+\noindent If $\td\rho\ge q x_0$, use $\td\Theta$. Otherwise set $b_*=\td b$ and restrict the new fit to
+\begin{equation}
+             \rho\le 2q x_0,\qquad
+                     \|\Theta-\td\Theta\|\le C_1q x_0.        \label{restrict}
+\end{equation}
+For the deterministic arguments it suffices to impose $\rho\le2q x_0$ and $|b-b_*|\le C_1 q x_0$ on both models. By the first frequency equation and $|\Delta\rho|\le C(E+\eta)$,
+\begin{equation}
+                 |\Delta w|\le C q(E+e_0).                    \label{variance}
+\end{equation}
+This extra factor $q$ matters at frequencies of order $1/q$.
+
+\head{Refit.}
+We will construct a scalar statistic with population value $B_*$ and weight $d_*>0$ such that
+\begin{align}
+             E&\le C(e_0+d_*|\Delta B_*|),\notag\\
+ d_*^2\,\EE\big[|\wh B_*-B_*|^2\mid\text{pilot}\big]
+                &\le C/(nD_A)                                \label{refit}
+\end{align}
+whenever truth satisfies \eqref{restrict}. The population statistic uses the fixed pilot shift $b_*$. Refit using the original empirical discrepancy plus $d_*$ times the new absolute discrepancy, within $\delta$ of the infimum. All fits can use countable dense sets by continuity and compactness, using a separate set for each possible preliminary fit.
+
+When $e_{\rm pil}\le c_* q x_0^3$, truth belongs to the restricted class if a refit is used. The triangle inequality then gives \eqref{goal} by \eqref{pilot} and \eqref{refit}, using the empirical discrepancy at truth, also of second moment $O(\delta^2)$. On the exceptional event, \eqref{restrict} and the first bound of \eqref{pilotlarge} bound the error by
+\[
+        C(q x_0+e_{\rm pil}+q^{2/3}e_{\rm pil}^{1/3})
+                       \le C'e_{\rm pil}/x_0^2 .
+\]
+The option using $\td\Theta$ directly satisfies the same last bound everywhere.
+
+\topic{sampling}{4.2. Stationary blocks and frequency ranges}
+\noindent Leave at least one omitted duration before each new block and use starts spaced by three. A start can use its immediate follower. By Section~3.2, conditional on past blocks the law of any fixed subsequent block is dominated by a constant times its stationary law. This applies after a choice of length based on past data. Consider uncapped observations on the underlying record to bound errors due to stopping.
+
+\head{Variance rule.}
+For a stationary list of $B'$ such starts with independent coins, let $V_i$ be the same function of the one or two durations and the coin at each start. Then
+\begin{equation}
+        \Var\sum V_i\le C B'\EE V_i^2 .                        \label{var}
+\end{equation}
+Subtract the conditional means given the state at each start. The resulting martingale differences have total variance at most $B'\EE V_i^2$. The state means have second moment bounded by $\EE V_i^2$ and covariance at distance $k$ equal to $\gamma^k$ times their variance. Sum the geometric series and use the triangle inequality in mean square. The same argument handles centered functions with independent extra randomness.
+
+\head{The second duration.}
+In both regimes use
+\[
+     l=\max(1,\lfloor K/32\rfloor),\qquad
+     \mathcal T=\{2^k:1\le k\le l\},\qquad T=2^l,
+\]
+and the function
+\begin{equation}
+          \Psi_2(z)=\frac1{rl}\sum_{t\in\mathcal T}t e^{-t(z-b_*)}.
+                                                                  \label{second}
+\end{equation}
+One has $l\asymp K$, $l\to\infty$ and $q T\to0$ as $q,r\to0$ since $K\le L$. All estimates below on a subsequent block use a fixed $b_*$ satisfying \eqref{restrict}. Constants may depend on $C_1$.
+
+\topic{moderate}{5. A moderate or large budget}
+\noindent Suppose $A\ge nq^2$. Now $U_0=1$, $D_A=rJK$ and $A\ge n h^2$. Put
+\[
+ m_1=\max(1,\lfloor J/32\rfloor),\qquad
+ \mathcal S=\{2^j/h:1\le j\le m_1\},\qquad S=2^{m_1}/h ,
+\]
+and
+\[
+       \Psi_1(z)=\frac1{r m_1}\sum_{s\in\mathcal S}s e^{-s(z-b_*)}.
+\]
+We have
+\begin{equation}
+                 q S\le C,\qquad q x_0 S T\to0 .             \label{window}
+\end{equation}
+Indeed $q/h=e^{1-J}$, $K\le R+J+1$ and $x_0\le(rJK)^{1/4}$. The second product is bounded by
+\[
+           C(rJK)^{1/4}\exp\big[-J+(J+K)/32\big],
+\]
+which tends to zero uniformly by $r=e^{1-R}$. Restricting the second frequency range by $R+J+1$ ensures this even for bounded $J$.
+
+\head{Population statistic.}
+Take $d_*=1$ and
+\begin{align}
+ B_*&=\operatorname{Cov}(\Psi_1(Z_i),\Psi_2(Z_{i+1}))\notag\\
+    &=\frac1{m_1 l}\sum_{s\in\mathcal S,\,t\in\mathcal T}
+                W(s)W(t)\,\mu G_*(s,t),                       \label{moderate}
+\end{align}
+where $W(s)=\exp((b_*-b)s+ws^2)$. This is \eqref{pair} after measurement. All factors $W$ are bounded above and below by positive constants by \eqref{restrict} and \eqref{window}. We retain the actual clock factors in the average because $q S$ need not vanish.
+
+\topic{moderateinverse}{5.1. Separation by a covariance}
+\head{Lemma 2.}
+For the class in Section~4.1 with $A\ge nq^2$,
+\[
+                              E\le C(e_0+|\Delta B_*|).
+\]
+
+\head{Proof.}
+On a contradiction sequence $q,r\to0$, $E>0$, $e_0=o(E)$ and $|\Delta B_*|=o(E)$. Use Section~3.1. The fraction of pairs having either frequency below a fixed threshold tends to zero. For the first coordinate this follows from $m_1\to\infty$ if $J\to\infty$. On any subsequence of bounded $J$ all first frequencies diverge since $h\le Cq$.
+
+Denote the average in \eqref{moderate} with $\mu$ removed by $G_{\rm av}$. By \eqref{pair}, the bounded positive clock weights and the preceding fraction estimate,
+\[
+          G_{{\rm av},i}\le-c_*<0,\qquad
+                    |\mu_1|\,|\Delta G_{\rm av}|=o(E).
+\]
+For the second assertion, the average of the absolute derivatives of $G_*$ in the two hidden arguments $x_*',\ell$ is $o(1)$, since their values at the limiting pair of infinities vanish independently of these arguments. This holds uniformly on the interpolation between the two sets of arguments. The other derivatives are bounded. Their contribution after multiplication by $|\mu_1|$ is $O(q x_0 E)$. By \eqref{variance},
+\[
+    |\Delta(W(s)W(t))|\le C(s+t+q(s^2+t^2))E
+                          \le C'(S+T)E .
+\]
+The clock contribution multiplied by $|\mu_1|$ is $o(E)$ by \eqref{window}. These estimates use the hidden weight in \eqref{E} only once. Thus
+\[
+                \Delta B_*=G_{{\rm av},2}\,\Delta\mu+o(E),
+\]
+contradicting \eqref{direction}. \sq
+
+\topic{importance}{5.2. Selecting a second reading}
+\noindent Use $B'=\lfloor c_0 N\rfloor$ new starts with $c_0>0$ a sufficiently small constant below $1/8$. Log all their first readings. At each start use an independent coin with success probability
+\[
+                     p(z)=\exp[-(z-b_*)_+/h] .
+\]
+Log its follower upon success, stopping the followers after the first $A$ successes. The combined number of readings never exceeds $B_0+2B'\le N$. The success count, including uncapped coin tosses, is observed.
+
+For the analysis let $I_i$ be the success indicator and put
+\[
+        V_i=\frac{I_i}{p(Z_i)}\Psi_1(Z_i)\Psi_2(Z_{i+1}).
+\]
+The stationary expectation is the uncentered joint moment in \eqref{moderate}. If there are more than $A$ successes set $\wh B_*=0$. Otherwise take the empirical mean of $V_i$ minus the product of empirical means of $\Psi_1,\Psi_2$, both computed at the first readings and clipped to $[0,C_2 h/J]$, $[0,C_2/K]$ respectively for a large fixed $C_2$.
+
+\head{Moments at the selected frequencies.}
+For $2\le s\le2S$ and $2\le t\le2T$ one has uniformly
+\begin{align}
+  \EE e^{-s(Z_i-b_*)}&\le Cr/s^2,\notag\\
+  \EE e^{-s(Z_i-b_*)-t(Z_{i+1}-b_*)}&\le Cr^2/(s^2 t^2).
+                                                               \label{moments}
+\end{align}
+The single estimate holds also through $2T$. Use \eqref{factor} and compactness on bounded frequencies. In the pair formula of Section~3.1 use $|\mu|s t\le Cq x_0 S T\le C$. Hence the means used for centering are bounded by $Ch/J$ and $C/K$, so $C_2$ can be fixed uniformly.
+
+\topic{importance2}{5.3. Variance and the hard cap}
+\noindent In $\EE V_i^2$ integrating over the coin costs $1/p(Z_i)$. Use
+\[
+    1/p(z)\le1+e^{(z-b_*)/h},\qquad
+    s+s'-1/h\ge\tfrac34(s+s')\quad(s,s'\in\mathcal S).
+\]
+Thus \eqref{moments} applies to both resulting joint moments. For a geometric list of $j_0$ frequencies,
+\[
+             \sum_{s,s'}\frac{ss'}{(s+s')^2}
+                    \le\sum_{j,j'=1}^{j_0}2^{-|j-j'|}
+                    \le3j_0.
+\]
+Apply this in both coordinates. With $m_1\asymp J$ and $l\asymp K$,
+\[
+       \EE V_i^2\le\frac{C}{r^2JK},\qquad
+       \EE\Psi_1^2\le\frac{C}{rJ},\qquad
+       \EE\Psi_2^2\le\frac{C}{rK}.
+\]
+For the product of means use the two clipping ranges of Section~5.2. The variance rule \eqref{var} then bounds the squared error for the uncapped estimator by $C/(Nr^2JK)$, also conditionally on the pilot by domination.
+
+\head{Cap probability.}
+Using $p(z)\le e^{-(z-b_*)/h}$ and the same single estimate at $1/h\ge1$ gives $\EE I_i\le Crh^2$. Choose $c_0$ so the expected stationary count is at most $A/4$. By \eqref{var} the chance of exceeding $A$ is at most $C/A$, still valid conditionally. Since $|B_*|\le Cq x_0$, the added squared error is at most $Cq^2 x_0^2/A\le C/(nD_A)$ by
+\[
+       n q^2 D_A/A\le rJK e^{2-2J}\le C
+\]
+using $K\le R+J+1$. This proves \eqref{refit} in the moderate regime.
+
+\topic{rare}{6. A budget below the short-gap count}
+\noindent Suppose $0<A<nq^2$. Now $J=1$ and
+\[
+       D_A=r e^{1-U_0} U_0 K,\qquad K\le R+1+U_0 .
+\]
+Use the parameters and trigger
+\begin{equation}
+        l_0=4+\sqrt{U_0}/10,\qquad d=q/l_0,\qquad
+        \Phi(z)=\exp[-((z-b_*)/q+l_0)^2] .                   \label{trigger}
+\end{equation}
+By $T\le2e^{K/32}$ and $r=e^{1-R}$,
+\begin{equation}
+              x_0 l_0 T\to0,\qquad qT\to0 .                 \label{smallwindow}
+\end{equation}
+Indeed $x_0\le(r e^{1-U_0}U_0 K)^{1/4}$. In particular $\rho/d=O(x_0 l_0)=o(1)$.
+
+\head{Conditional contrast.}
+Put $p_\Phi=\EE\Phi(Z_i)$ and take $d_*=d$,
+\begin{equation}
+       B_*=\frac{\EE[\Phi(Z_i)\Psi_2(Z_{i+1})]}{p_\Phi}
+                            -\EE\Psi_2(Z_i) .                \label{ratio}
+\end{equation}
+All population expectations are stationary. Let $W_{\rm ph}(y)$ be the physical matrix density of $Y_i/r$ in base time, with Laplace transform $r H_s$, and define
+\begin{align*}
+        f(y)&=\alpha W_{\rm ph}(y)\ee/r,\\
+        g_t(y)&=t\alpha W_{\rm ph}(y)(I-\Pi)H_t\ee/r.
+\end{align*}
+The coefficient $t$ keeps the second transform sensitive as the second frequency increases. The subtraction in \eqref{ratio} corresponds exactly to $I-\Pi$.
+
+\topic{integrals}{6.1. Two integrals with a common weight}
+\noindent With $u'=(b-b_*)/q$, $\beta=1/(1+4w/q^2)\in[1/3,1]$, write
+\begin{align}
+ P_0(v')&=\exp[-2\beta(1+u'/l_0)v'-\beta(v')^2/l_0^2],\notag\\
+ I(f)&=\int_0^\infty f(d v')P_0(v')\dd v',&
+ M_j&=\int_0^\infty(v')^jP_0(v')\dd v'.                     \label{weight}
+\end{align}
+All fixed moments are bounded above and away from zero since $u'=O(x_0)=o(1)$. Conditional on base duration $y$, the expected trigger equals
+\[
+           \sqrt\beta\exp[-\beta(l_0+u'+y/q)^2].
+\]
+It follows by $y=d v'$ that
+\begin{align}
+ p_\Phi&=r d\sqrt\beta\, e^{-\beta(l_0+u')^2} I(f),\notag\\
+ B_*&=\frac{N_*}{I(f)},\qquad
+ N_*=\frac1l\sum_{t\in\mathcal T}W(t) I(g_t).                 \label{I}
+\end{align}
+This cancels the exponentially small common prefactor.
+
+\head{Short-duration estimates.}
+For $j=0,1,2$ and $t\ge2$, uniformly on $y\ge0$,
+\begin{align}
+ |f^{(j)}(y)|&\le C e^{Cy},&
+ |g_t^{(j)}(y)|&\le C|\mu| e^{Cy},\notag\\
+ |\Delta f^{(j)}(y)|+|\Delta g_t^{(j)}(y)|&\le C E e^{Cy}.    \label{short}
+\end{align}
+These are \cite[Section~9.1]{H} with $H_{s_0}$ replaced by $t H_t$. For clarity, on a fixed large physical circle the centered transform vanishes at $\mu=0$, while the single transform there is independent of the last two hidden coordinates at $\mu=0$ in the extension of \cite[Section~5]{H}. The factor $t H_t$ has uniformly bounded derivatives through infinity.
+
+\topic{jet}{6.2. Near the initial time}
+\noindent Expanding in inverse powers on this circle and summing the density coefficients with the factorial denominators gives \eqref{short}. More explicitly, $s^{-k-1}$ contributes $y^k/k!$, while coefficients have bounds $C S_0^{k+1}$ times the indicated factors for a fixed radius $S_0$. Their sums and derivatives have the required growth, and their Laplace transforms at large positive $s$ identify the densities.
+
+At $y=0$, in the limit $\rho\to0$ with converging parameters,
+\begin{align}
+ f(0)&=\tau\alpha U\ee=O(\rho),\notag\\
+ f'(0)&=\tau\alpha(Q+h_0U)U\ee\longrightarrow\tau\lambda,\notag\\
+ g_t(0)&=\mu\,G_*(\infty,t).                                  \label{jet}
+\end{align}
+These identities use the expansion through the first two powers of $1/s$ and \eqref{pair}. From \eqref{short}, \eqref{jet}, and $\rho=o(d)$ we obtain along every converging sequence
+\begin{equation}
+     I(f)=d(\tau\lambda M_1+o(1)),\qquad |N_*|\le C|\mu|.     \label{mass}
+\end{equation}
+Indeed the Taylor remainder for $f(d v')$ is $O(d^2 (v')^2 e^{Cd v'})$ integrable with the weight in \eqref{weight}.
+
+\head{Enough successes.}
+Equations \eqref{I} and \eqref{mass} imply
+\begin{equation}
+                   c_* A/N\le p_\Phi\le Cr d^2.              \label{prob}
+\end{equation}
+For the lower bound use $A/N=rq^2 e^{1-U_0}$, $\beta\le1$, $|u'|\le1$ and
+\[
+        l_0^{-2}\exp[-(l_0+1)^2]\ge c_* e^{1-U_0}.
+\]
+The ratio of the left side to $e^{1-U_0}$ has a positive infimum on $U_0\ge1$ since it is continuous and tends to infinity.
+
+\topic{rareinverse}{6.3. Separation by the conditional contrast}
+\head{Lemma 3.}
+On the class in Section~4.1 with $0<A<nq^2$,
+\[
+                         E\le C(e_0+d|\Delta B_*|).
+\]
+
+\head{Proof.}
+Take a contradiction sequence as in Section~5.1 with $e_0=o(E)$ and $d|\Delta B_*|=o(E)$. By \eqref{variance}, $|\Delta u'|+|\Delta\beta|\le C E/q$. Hence for $v'\ge0$,
+\[
+        |\Delta P_0(v')|\le C(E/q)(v'+(v')^2)e^{-c_* v'} .
+\]
+The change of this weight costs $O(E)$ in $I(f)$ because $f(0)=O(\rho)=o(d)$, $d\le q$ and \eqref{short} holds. Direct differences of $f$ cost $O(E)$ as well. Thus $|\Delta I(f)|\le C E$.
+
+In $I(g_t)$ the weight change costs $O(E|\mu_i|/q)=o(E)$ since $x_0\to0$. The remainder after replacing $\Delta g_t(d v')$ by $\Delta g_t(0)$ costs $O(d E)$ by \eqref{short}. Also $W(t)\to1$ uniformly and $|\Delta W(t)|\le C T E$ by \eqref{variance} and $qT\to0$. Therefore
+\[
+  \Delta N_*=\frac{M_{0,1}}{l}\sum_{t\in\mathcal T}\Delta g_t(0)+o(E)
+          =-M_{0,1}\tau^2\lambda\,\Delta\mu+o(E) .
+\]
+Here $M_{0,1}$ is the zeroth moment on model one. The last equality uses \eqref{pair} and the vanishing hidden derivatives at two infinities, averaged exactly as in Section~5.1.
+
+In $\Delta B_*$ the denominator change contributes $O(|\mu_2|E/d^2)=o(E/d)$ by \eqref{mass}. Thus $d|\Delta B_*|\gtrsim E$ by \eqref{direction}, the moment bounds and \eqref{mass}. This is the required contradiction. \sq
+
+\topic{follower}{7. Estimating the conditional contrast}
+\noindent At each start use an independent coin $I_i$ with probability $\Phi(Z_i)$. We first bound moments for the stationary record given a success. In physical coordinates
+\begin{equation}
+          (\alpha W_{\rm ph}(y))_1/r\le C\rho e^{Cy}.          \label{endone}
+\end{equation}
+Indeed $U_{11},U_{21},U_{22}=O(\rho)$ by the positivity argument in \cite[Section~4.1]{H}. Uniformize the counter at a fixed dominating rate in base time. To finish in state one, the last event must use $U_{11}$ or $U_{21}$ and a retention of probability $r\tau$. Sum over all earlier events, keeping only those with no previous retention. This even yields a bound $C\rho$ after division by $r$. Integrating with \eqref{weight} and dividing by \eqref{mass} now bounds the conditional probability of ending in state one by $C\rho/d\le Cx_0 l_0$.
+
+The first row of $H_t\ee$ is $O(1/t)$ and the second is $O(t^{-2}+\rho/t)$, uniformly for $t\ge2$. This follows from $H_t=\tau U/t+O(t^{-2})$ and compactness. By \eqref{smallwindow} and bounded clock factors, for $2\le t\le2T$ we have
+\[
+       \EE[e^{-t(Z_{i+1}-b_*)}\mid I_i=1]\le Cr/t^2 .
+\]
+Consequently
+\begin{equation}
+  \EE[\Psi_2(Z_{i+1})\mid I_i=1]\le C/K,\qquad
+  \EE[\Psi_2^2(Z_{i+1})\mid I_i=1]\le C/(rK).               \label{selmom}
+\end{equation}
+Use the geometric sums of Section~5.3. The same estimates apply to the unconditioned stationary second function by \eqref{factor}. In particular $|B_*|\le C/K$ even as the trigger becomes very rare.
+
+\topic{rarepolicy}{7.1. Learning a probability under both budgets}
+\noindent Use two new blocks, each with $B'=\lfloor N/8\rfloor$ possible starts spaced by three. In the first, take only first readings. Estimate $p_\Phi$ by the empirical mean $\widehat p$ of the coins. Estimate the ordinary mean of $\Psi_2$ by its empirical mean there, clipped to $[0,C_2/K]$. Conditional on the original preliminary block,
+\begin{align}
+ \PP\{\widehat p\notin[p_\Phi/2,3p_\Phi/2]\}&\le C/A,\notag\\
+ \EE|\widehat m_2-\EE_{\rm stat}\Psi_2|^2&\le C/(NrK) .      \label{pfit}
+\end{align}
+These follow from \eqref{prob}, \eqref{selmom}, block domination and \eqref{var}.
+
+In the second block take
+\[
+             B''=\left\lfloor\min\{B',A/(8\widehat p)\}\right\rfloor
+\]
+starts, interpreting division by zero as infinity. Log all their first readings and their immediate followers on success up to $A$ successes. The total number of readings is at most $B_0+B'+2 B'\le N$. Estimate the conditional mean in \eqref{ratio} by the average of $\Psi_2$ over the logged followers, clipped to $[0,C_2/K]$ and using zero when there are none. Subtract $\widehat m_2$ to obtain $\wh B_*$.
+
+\head{The random length.}
+On the good probability event in \eqref{pfit},
+\[
+                    c_* A\le B'' p_\Phi\le A/4 .
+\]
+Indeed $B'p_\Phi\gtrsim A$ by \eqref{prob}, and $p_\Phi\le Cr$ is uniformly small. This also controls integer rounding. Conditional on all preceding blocks the chosen length is now fixed. Domination by a constant times the stationary block law still applies because the blocks are separated by an omission.
+
+\topic{upper}{7.2. Completing the upper bound}
+\noindent Given the previous blocks and a good estimate of $p_\Phi$, the uncapped count in the last block lies in
+\[
+               [B''p_\Phi/2,2B''p_\Phi]
+\]
+except with conditional probability $C/A$ by \eqref{var}. On this event the cap cannot bind. Write $m_{\rm cond}$ for the stationary conditional mean in \eqref{selmom}. The squared error of the clipped ratio on the event is bounded by
+\[
+   \frac{4}{(B''p_\Phi)^2}
+            \left|\sum I_i(\Psi_2(Z_{i+1})-m_{\rm cond})\right|^2 .
+\]
+The stationary summands have mean zero and second moment at most $C p_\Phi/(rK)$. Domination and \eqref{var} bound the expectation by $C/(ArK)$. On either exceptional event clipping costs at most $C/(A K^2)$ in expectation. Combining with \eqref{pfit} gives
+\[
+            \EE[|\wh B_*-B_*|^2\mid\text{pilot}]
+                       \le \frac C{ArK}.
+\]
+Finally $d^2=q^2/l_0^2\asymp q^2/U_0$, hence
+\[
+                       \frac{d^2}{ArK}\asymp\frac1{nD_A}.
+\]
+Lemma~3 and these bounds prove \eqref{refit}. The fitting rule in Section~4.1 now establishes \eqref{goal}. Together with Section~3.2 this proves the upper bound of Theorem~1. \sq
+
+\head{Information used.}
+The policies use only signed first readings, independent coins and selected immediate followers. Despite the use of a conditional population statistic, neither the true noise coefficients nor the probability of a trigger is required. The offset in the frequency sums is a fitted quantity. Reference data are needed only for the separate calibration options.
+
+\topic{lower}{8. What the converse must control}
+\noindent The ordinary lower bound $c_*\delta^2$ uses \cite[Sections~12.2--13]{H}. Fix a common offset and common scatter. These records then have independent gaps, so $N$ independent readings suffice to simulate any policy. Both reference laws agree. This settles the cases $q\le\delta$, $M=\infty$ or $D_A\ge1$ for the lower bound.
+
+Henceforth take $q>\delta$, $M<\infty$ and $D_A<1$, allowing $A=0$. Write $t$ now for a small separation between physical targets, independent of any frequency. We construct alternatives with two scales
+\begin{equation}
+             0<t\le\epsilon\le c_0 q,\qquad \kappa=t/\epsilon,
+                                                                 \label{pathsizes}
+\end{equation}
+where $\epsilon$ is a background size for the direct coefficient. Choose $c_0>0$ sufficiently small throughout. A positive background will give uniform control of the likelihood even after histories that concentrate the next entrance on a fast state.
+
+\head{Why two scales?}
+A short reading can make the next gap far more likely to be short. At an observed duration of order $q$ the next entrance can have a fast component of order $\epsilon/q$. Then a conditional information integral of the form
+\[
+                   \int_0^1\frac{\dd y}{q+y+\epsilon/q}
+\]
+can be much smaller than $L$. Retaining only the worst-case denominator $q+y$ misses this effect. We will choose $\epsilon$ large enough for the improvement and small enough for two closely spaced models still to agree to high accuracy in every marginal.
+
+The construction modifies \cite[Section~8]{H} in two ways. Both forward diagonal rates become positive, and the two endpoint lists can now approach one another smoothly. We give the details to ensure all constants are uniform as $t/\epsilon\to0$.
+
+\topic{family}{8.1. An analytic family at the exchange}
+\noindent Let $z_0>0$ be small. Use a coordinate $z\in[-z_0,z_0]$, beginning at $\epsilon=0$ with $u=u_0+z,\ g=u_0-z$. Before a scale adjustment take
+\begin{align}
+ U&=\begin{pmatrix}\epsilon&u\\ e'&\epsilon\end{pmatrix},
+ &O&=\begin{pmatrix}0&pu\\g&0\end{pmatrix},\notag\\
+ P_{11}/P_{22}&=g/(pu),&D&=p^2 P^{-1}U^\top P .                \label{family}
+\end{align}
+At zero $e'=0$ and $p,\tau$ have the fixed center values. Use $v=p^{-2}$. Direct substitution gives
+\begin{align}
+ m&=(1+p)(u+g)+e'(1+p^3u/g),\notag\\
+ \lambda&=ug+ue'(2+p+2p^2)+\epsilon m,\qquad
+              \det U=\epsilon^2-ue' .                         \label{physical}
+\end{align}
+In particular the two diagonal additions leave $G$ unchanged at fixed $p,u,g,e'$. They add $\epsilon(1-c)$ to $j$.
+
+\head{Prescribed derivatives.}
+A dot denotes a derivative at $\epsilon=0$. Define $\nu=-(1+p)g$ and $B_0'=1+2c-p-h_0(1+p)$. Prescribe
+\begin{align}
+ \dot e'&=-g\nu,&\dot m&=0,\notag\\
+ \dot\tau/\tau&=(c-h_0p)\nu,&
+ \dot v/v&=(v-1)(c-h_0p)\nu,\notag\\
+ \dot\lambda&=-\lambda B_0'\nu+C_0(r),&
+ \dot T_*&=2 .                                                 \label{jets}
+\end{align}
+Here $C_0(r)$ is independent of $z$ and is chosen on the next page. The identity $\det U=\lambda\mu/[(1-\mu)(1-c\mu)]$ from \cite[Section~3.1]{H} gives $\dot\mu=\nu$.
+
+\topic{realization}{8.2. Removing a singularity in the rates}
+\noindent First set $\dot p=-p(\dot v/v)/2$. By \eqref{physical}, the two remaining equations in $\dot u,\dot g$ are
+\[
+    \begin{pmatrix}1+p&1+p\\g&u\end{pmatrix}
+    \binom{\dot u}{\dot g}=
+      \binom{F(z,r)}{H(z,r)+C_0(r)}
+\]
+where, at $\epsilon=0$,
+\begin{align*}
+ F&=-(u+g)\dot p-(1+p^3u/g)\dot e',\\
+ H&=-\lambda B_0'\nu-u\dot e'(2+p+2p^2)-m .
+\end{align*}
+Choose $C_0(r)=u_0 F(0,r)/(1+p)-H(0,r)$. Both Cramer numerators now vanish at $z=0$ for every $r$. The determinant $2(1+p)z$ has a simple zero, so the derivatives extend analytically in $(z,r)$ through zero. Linear paths in $p,u,g,e',\tau$ with these slopes realize the prescription, with $\dot e'$ uniformly positive. For sufficiently small $z_0,\epsilon$ they remain in the required relative neighborhood.
+
+\head{The pair.}
+Take $z=\pm z_0\kappa$, with the positive sign on model one. At $\epsilon=0$ both sides reset to state two and $m=(1+p)(u+g)$, $\lambda=ug$ are common. Write
+\[
+          x_1=(1+p)(u_0+z_0\kappa),\qquad
+          x_2=(1+p)(u_0-z_0\kappa).
+\]
+Then $\nu_1=-x_2,\ \nu_2=-x_1$, and $\Delta\nu=x_1-x_2\asymp\kappa$. Derivatives at zero always hold the selected $z$ fixed. Estimates for actual finite differences will be uniform in this choice. For example the difference of a smooth remainder $\epsilon^2 F_1(\epsilon,z,r)$ with bounded $z$-derivative is $O(\epsilon^2\kappa)=O(\epsilon t)$.
+
+\topic{cancel}{8.3. Preserving the cancellation}
+\noindent At the endpoints let $\dot b^{\,*}_i=-m\nu_i/((1+p)\lambda)$. For every fixed positive frequency $s$ the common scalar $A(s)$ satisfies
+\begin{equation}
+                  \Delta\dot A(s)=s A(s)\Delta\dot b^{\,*}.    \label{cancel}
+\end{equation}
+This is the derivative calculation in \cite[Section~8.1]{H}. We spell out why the two changes to the derivatives have no effect.
+
+Write $X=1/z'+cz'-1-c$ for the primary physical root $z'$. The characteristic equation is
+\[
+        (\det U)X^2-(T_*s+\lambda)X+s(s+m)=0 .
+\]
+At zero $X=s(s+m)/\lambda$ and the two $z'$ agree. Differentiating the equation gives $\Delta\dot X=\Delta\nu\,X(X+B_0')$ since $\dot T_*$ and $C_0(r)$ are common to both sides. Also $\Delta\dot c=-(1-c)(c-h_0p)\Delta\nu$. The correction to this primary root, in $Z'=A/(\tau+h_0 A)$, is by \cite[Section~5]{H}
+\[
+ \left(\log(Z'/z')\right)^{\displaystyle\cdot}_i
+       =s(1-h_0 z')\,\nu_i
+                     \frac{1/z'-1-s(1+p)/x_i}{s+x_i}.
+\]
+It uses the first derivative of $\mu$ alone because the correction is identically zero when $\mu=0$. These differences are precisely those in the cited calculation, giving \eqref{cancel}. In reducing the two fractions one uses
+\[
+          (s+x_1)(s+x_2)=\lambda(1+p z')^2/z' .
+\]
+No division by $x_1-x_2$ is needed for \eqref{cancel}. In particular its validity and the smooth remainder bounds extend to coincident endpoints.
+
+\topic{pole}{8.4. Aligning the pole and separating the targets}
+\noindent The simple slow pole $\Lambda_i(r,\epsilon,z)$ of $H_s$ near zero equals $-r\tau_i j_i+O(r^2)$. The quotient by $r$ has a nonvanishing analytic extension through $r=0$ by \cite[Section~8.2]{H}. At $\epsilon=0$ the poles agree on $z,-z$ and their first derivatives agree by the double Laurent coefficient in \eqref{cancel}. Multiply all rates on each side by
+\[
+                  \Lambda_i(r,0,z)/\Lambda_i(r,\epsilon,z)
+\]
+with that side's own coordinate. The scale is positive analytic, starts at one and has common first derivative at opposite coordinates. This fixes the common pole $\Lambda=\Lambda(r,0,z)$, $-\Lambda\asymp r$. It preserves \eqref{cancel}, since scaling rates replaces $s$ by $s$ divided by the scale. All derivatives and estimates below refer to this adjusted family.
+
+\head{Separation.}
+At $r=0$, the differences of logarithmic derivatives of $\tau,v,j,j\log v$ at $\epsilon=0$, divided by $\Delta\nu$, are respectively
+\[
+       c-p,\qquad (v-1)(c-p),\qquad p-c,\qquad
+                (p-c)\left(1-\frac{v-1}{\log v}\right).
+\]
+Use \eqref{jets} and $j=\lambda(1-c)/m$. These are nonzero and the same separations are uniform at small $r$ by smooth division in $z$. The $O(\epsilon t)$ remainder of Section~8.2 therefore gives target separations at least $c_* t$ for every physical scalar in Section~1.1. Moreover,
+\begin{equation}
+ \alpha_{i,1}\asymp|\mu_i|\asymp\rho_i\asymp\epsilon,\qquad
+      |\Delta\alpha_{1{\rm st}}|+|\Delta\mu|+|\Delta\rho|\le Ct. \label{size}
+\end{equation}
+Here $\alpha_{1{\rm st}}$ denotes the first component of $\alpha$. The orders follow by reset at zero, a forward step from state two to one, $\dot\mu=\nu$ and \eqref{factor}. The differences use vanishing at $\epsilon=0$ and the $z$ derivative.
+
+\topic{smooth}{9. Comparing the marginal densities}
+\noindent The following analytic estimates use \cite[Sections~11--11.1]{H} and \cite[Sections~8--9.2]{V}. We track the dependence on the second coordinate. Write $W_i(y)$ for the physical density matrix in base time. It has the expansion
+\begin{align}
+ W_i(y)/r&=\mathcal P_i e^{\Lambda y}+F_i(y),\qquad
+ \mathcal P_i|_{r=0}=(\tau_i j_i\ee\alpha_i)|_{r=0},\notag\\
+                 |F_i(y)|&\le C e^{-c_* y}\quad(y\ge0).       \label{expansion}
+\end{align}
+The same fast bound holds after any fixed finite number of parameter derivatives needed below and up to three duration derivatives. For a reminder, around the common reset center the unthinned transform has a uniform analytic strip by exponential moments. The only pole introduced near the closed right half-plane by $(I-h_0K_s)^{-1}$ is the simple slow pole. Away from zero on bounded imaginary intervals this follows from strict contraction at the center, also on a small complex neighborhood by compactness. At infinity use the analytic Riccati chart. These are the uniform strip arguments of \cite{H}. Subtract the pole and rational terms with poles beyond the strip matching through $s^{-4}$. Invert the remaining $O(|s|^{-5})$ on a fixed negative line. Differentiation in either parameter is allowed by the same uniform bound on a smaller complex neighborhood.
+
+\head{Regularization.}
+Set
+\[
+                     G_i^0(s)=A_i(s)/(1+\rho_i s).
+\]
+It has the same strip after removing the apparent singularity by \eqref{factor}, starting at $s^{-2}$ at infinity. At $\epsilon=0$, $\Delta\dot\rho=\Delta\dot b^{\,*}$ by \eqref{cancel} and the bounded derivative of $\log B(1/s)$ there. Consequently $G_i^0$ and their first derivatives in $\epsilon$ agree at opposite endpoints.
+
+\topic{smooth2}{9.1. A regular part and two clock choices}
+\noindent For the inverse transform $g_i$ of $G_i^0$, use the same strip argument to write
+\begin{align}
+         g_i(y)&=a_i e^{\Lambda y}+f_i(y),\qquad g_i(0)=0,\notag\\
+ |\partial_y^j f_i(y)|&\le C e^{-c_* y},\qquad
+ |\partial_y^j\Delta f(y)|\le C\epsilon t e^{-c_*y}
+                                   \quad(0\le j\le3),\notag\\
+             |a_i|&\le C,\qquad |\Delta a|\le Cr\epsilon t .  \label{smooth}
+\end{align}
+The missing $1/s$ term gives $g_i(0)=0$. For the differences, the residues and fast parts agree through first order by regularization and uniqueness. The remainder has a uniformly bounded $z$ derivative with the same exponential decay for the fast terms, giving $\epsilon^2\kappa=\epsilon t$. Since $G_i^0(0)=1/r$, the difference integrates to zero, giving the extra $r$ on the residue difference.
+
+\head{Measurement on the two paths.}
+Choose a row of the following table. Write $\sigma_i=\sqrt{2w_i}$.
+\begin{equation}
+ \begin{array}{c|ccc}
+     k & q_* & b_i & \sigma_i^2\\ \hline
+     2 & q & b_0+\rho_i & q_*^2\\
+     3 & q/2 & b_0+\rho_i & q_*^2+\rho_i^2
+ \end{array}                                                  \label{noise}
+\end{equation}
+The assumptions \eqref{pathsizes} and \eqref{size} allow $\rho_i\le q_*/10$ and ensure both paths stay inside the class. Only $k=2$ is used at supplied variance. In both cases
+\begin{equation}
+          |\Delta b|\le Ct,\qquad
+          |\Delta\sigma|\le C\epsilon t/q\le Ct .            \label{noisediff}
+\end{equation}
+We write $x=Z-b_0$ for the reading with the common center offset removed.
+
+\topic{marginalcost}{9.2. Cost of a single reading}
+\noindent Let $V_i(x)$ be the measured matrix density of $x$ under model $i$ and $h_i(x)=\alpha_i V_i(x)\ee$. Put
+\[
+ b_q(x)=\begin{cases}
+             \min(1,x+q)e^{\Lambda x},&x\ge0,\\
+             q e^{-(2/3)(x/q_*)^2},&x<0,
+         \end{cases}
+ \quad \|f\|_{q}^2=\int_{\R}|f(x)|^2/b_q(x)\dd x.
+\]
+Then
+\begin{equation}
+      \|(h_1-h_2)/r\|_q\le
+                Ct\{\epsilon+(\epsilon/q)^{k-1}\}.             \label{marginal}
+\end{equation}
+
+\head{Proof.}
+Extend $g_i$ by zero on the negative axis. For $D_x=\partial_x$, let $S_\rho$ denote translation by $\rho$ and convolution by the centered Gaussian of variance $q_*^2+(k-2)\rho^2$. Since $g_i(0)=0$,
+\[
+        h_i/r=S_{\rho_i}(1+\rho_i D_x)g_i .
+\]
+The exact identity of \cite[Section~9]{V} is
+\[
+ \partial_\rho S_\rho(1+\rho D_x)g=
+ S_\rho[(k-3)\rho D_x^2+(k-2)\rho^2 D_x^3]g ,
+\]
+where the derivative acts on the whole expression on the left. Uniformly for $0\le\rho\le q_*/10$, \cite[Section~9.2]{V} gives
+\[
+      \|S_\rho D_x^j g_i\|_q\le C q^{1-j}\quad(j=2,3).
+\]
+The same estimates applied to $\Delta g$ gain a factor $\epsilon t$ by \eqref{smooth}. Indeed these bounds include the boundary masses in $D_x^2g$ and the masses and first delta derivatives in $D_x^3g$, with coefficients bounded by the first two ordinary derivatives at zero.
+
+\topic{marginalcost2}{9.3. Comparing nearby positive backgrounds}
+\noindent Also $\|S_0\Delta g\|_q\le C\epsilon t$ by \eqref{smooth} and $\Delta g(0)=0$, using the convolution estimate of \cite[Section~9.2]{V}. The factor $\min(1,y)$ gained from vanishing at zero makes this last bound independent of the logarithm. Integrate the derivative on the preceding page first on $\Delta g$ from zero to $\rho_1$ and then on $g_2$ from $\rho_2$ to $\rho_1$. The costs are
+\[
+          C\epsilon t(\epsilon/q)^{k-1}
+              +C|\Delta\rho|(\epsilon/q)^{k-1}.
+\]
+Use \eqref{size} and $\epsilon/q\le c_0$ to obtain \eqref{marginal}. \sq
+
+\head{A row contrast.}
+Let
+\[
+ d_i(x)=(1,-1)V_i(x)\ee/r,\quad
+ R_q(x)=
+ \begin{cases}
+    r e^{\Lambda x}+e^{-c_1 x},&x\ge0,\\
+    e^{-.48(x/q_*)^2},&x<0 .
+ \end{cases}
+\]
+Take $c_1>0$ sufficiently small with $|\Lambda|\le c_1/2$. Then
+\begin{equation}
+                |d_i|\le C R_q,\qquad |\Delta d|\le C\kappa R_q .
+                                                                   \label{row}
+\end{equation}
+The unmeasured row difference in \eqref{expansion} has a slow residue $O(r)$ and the same bound on its $z$ derivative. The pole is identical at opposite coordinates, so both terms before measurement have differences gaining $\kappa$. Convolution gives the stated envelopes as in \cite[Section~9.1]{V}. Changing the Gaussian costs $O(\kappa)$ times the same envelopes by \eqref{noisediff} and $t/q\le C\kappa$. Indeed Gaussian location and scale derivatives cost $C/q$ times a quadratic polynomial in standardized distance, absorbed at exponent $.48$ since $\sigma_i^2\le1.01q_*^2$. For positive $x$ integrate the enlarged Gaussian against the two exponentials.
+
+\topic{kernel}{10. A normalized measured kernel}
+\noindent Filtering is invariant under scalar multiplication of a measured kernel at each reading. For $x\le1$ put
+\[
+ y(x)=
+ \begin{cases}
+        q+x,&0\le x\le1,\\
+        q/(1+|x|/q),&x<0 .
+ \end{cases}
+\]
+Define $K_i'(x)=V_i(x)/(r b_i'(x))$, with
+\[
+ b_i'(x)=
+ \begin{cases}
+    1,&0\le x\le1,\\
+    y(x)\phi_{\sigma_i}(x-\rho_i),&x<0,\\
+    e^{\Lambda x},&x>1 ,
+ \end{cases}
+\]
+where $\phi_\sigma$ denotes a centered normal density. Use also the weight
+\begin{equation}
+ \omega(x)=\begin{cases}
+       1/(\epsilon+y(x)),&x\le1,\\
+       r+e^{-c_2 x},&x>1,
+       \end{cases}                                            \label{omega}
+\end{equation}
+with $c_2>0$ sufficiently small, $|\Lambda|\le c_2/2$.
+
+\head{Lemma 4.}
+Uniformly at $x\le1$, entrywise,
+\begin{equation}
+ K_i'\asymp
+ \begin{pmatrix}\epsilon&1\\\epsilon&\epsilon+y(x)\end{pmatrix},
+       \qquad |\Delta K'|\le C\kappa K_2' .                   \label{shortK}
+\end{equation}
+For $x>1$ we have instead both rows comparable to $(\epsilon,1)$, the same difference estimate, and
+\begin{equation}
+       K_i'=\chi_i\Pi_i+F_i',\qquad
+       |F_{i,a1}'|\le C\epsilon\omega,\quad
+       |F_{i,a2}'|\le C\omega,\quad \Pi_i=\ee\alpha_i .        \label{longK}
+\end{equation}
+Here $a$ is either row, $\chi_i\asymp1$, $|\Delta\chi|\le C\kappa$. Both bounds on $F_i'$ gain a factor $\kappa$ for differences.
+
+\topic{rawkernel}{10.1. Before and after convolution}
+\head{Physical matrix.}
+For base duration $s'\ge0$,
+\begin{equation}
+ \frac{W_i(s')}{r e^{\Lambda s'}}\asymp
+       \begin{pmatrix}\epsilon&1\\
+                 \epsilon&\epsilon+\min(s',1)\end{pmatrix}. \label{physicalK}
+\end{equation}
+The difference is bounded by $C\kappa$ times the right side. Indeed the first column vanishes at $\epsilon=0$, so its upper bounds and differences follow from \eqref{expansion}, smooth division by $\epsilon$ and equal poles. For the bottom right entry use its value $O(\epsilon)$ at zero and the bounded duration derivative, including a $z$ derivative. On bounded intervals the lower bounds follow from direct forward events in \eqref{family} and the uncounted $2\to1$ then forward $1\to2$ path. For large durations use \eqref{expansion}. The residue has first column comparable to $\epsilon$ and second comparable to one, by \eqref{size} at $r=0$, continuity and the vanishing first column for $\epsilon=0$. The fast first column is $O(\epsilon e^{-c_*s'})$.
+
+\head{Nonnegative short readings.}
+For $0\le x\le1$ integrate \eqref{physicalK} against $\phi_{\sigma_i}(x-\rho_i-s')$. On $[x+q,x+2q]$ the Gaussian is at least $c_*/q$, giving the lower bound in \eqref{shortK}. The upper bound uses the Gaussian first absolute moment. For differences the physical terms use the factor $\kappa$ already established. Varying the Gaussian costs $C\kappa$ times the same estimates by \eqref{noisediff}, since $t/q\le C\kappa$. The two extra polynomial powers of standardized distance have bounded moments. This gives the entire bound for $0\le x\le1$.
+
+\topic{negative}{10.2. Negative and long readings}
+\head{Negative readings.}
+Set $s'=y(x) v'$ in the convolution at $x<0$. After dividing by $b_i'(x)$, the remaining Gaussian factor is
+\[
+    \exp\left[-\frac{(|x|+\rho_i)y(x)v'+y(x)^2(v')^2/2}
+                       {\sigma_i^2}\right].
+\]
+Both coefficients of $v',(v')^2$ are bounded above, at least one is bounded below by a positive constant, and their differences are $O(\kappa)$ by \eqref{noisediff}. Thus all fixed moments on the positive half-line are bounded, differences cost $O(\kappa)$ in those moments, and the factor is bounded below for $1\le v'\le2$. Integrating \eqref{physicalK} proves \eqref{shortK}. Removing the scalar first is essential for uniform differences in this tail.
+
+\head{Long readings.}
+For $x>1$, integrate \eqref{physicalK} as in Section~10.1 and divide by $e^{\Lambda x}$. Use the same short interval for the lower bound. For the refinement, $\mathcal P_i-\tau_i j_i\Pi_i$ in \eqref{expansion} is $O(r)$ in column two and $O(r\epsilon)$ in column one by smooth vanishing. Differences gain $\kappa$. Extending the slow exponential to the whole real line before convolution gives the main scalar
+\[
+          \chi_i=\tau_i j_i
+            \exp(-\Lambda\rho_i+\Lambda^2\sigma_i^2/2).
+\]
+The removed negative-duration portion contributes $O(e^{-c_2 x})$ in column two and $O(\epsilon e^{-c_2 x})$ in column one, even after division by $e^{\Lambda x}$. The fast terms give the same bounds by \eqref{expansion} and the first-column vanishing. All error terms gain $\kappa$ in differences by \eqref{noisediff} and the coefficient bounds, since the pole is common. This proves \eqref{longK}. \sq
+
+\topic{rows}{10.3. Incoming rows and a logarithm}
+\noindent Let $a_i$ be the first-state probability in an incoming row and set
+\[
+      p_i(x)=(a_i,1-a_i)V_i(x)\ee,\qquad
+                 \bar a_i=\alpha_{i,1},\qquad u_i=a_i-\bar a_i .
+\]
+Then $p_i=h_i+r u_i d_i$. We use the error measure
+\[
+             B^-=|u_1-u_2|+\kappa(|u_1|+|u_2|).
+\]
+For any two incoming probabilities define $\mathcal L_q(a)=\log(e/(q+a))$. This is at least $1-\log2>0$ and at most $L$.
+
+\head{Conditional information.}
+At every history the conditional chi-square cost is bounded by
+\begin{equation}
+ \int_\R\frac{(p_1-p_2)^2}{p_2}\dd x
+ \le Cr\left\{t^2[\epsilon^2+(\epsilon/q)^{2k-2}]
+                    +(B^-)^2\mathcal L_q(a_2)\right\}.        \label{chi}
+\end{equation}
+Indeed the lower bound from \eqref{physicalK} gives
+\[
+ p_i(x)\ge c_* r
+ \begin{cases}
+  (\min(1,q+x)+a_i)e^{\Lambda x},&x\ge0,\\
+  (q+a_i)e^{-(2/3)(x/q_*)^2},&x<0 .
+ \end{cases}
+\]
+For $x<0$ integrate over $[q,2q]$ and absorb the fixed standardized shift into the exponent. Thus $p_2\ge c_*r b_q$. Apply \eqref{marginal} to the stationary part. The row contribution is pointwise at most $Cr B^- R_q$ by \eqref{row}. Integration against the reciprocal lower bound gives \eqref{chi}. Only $0\le x\le1$ gives a logarithm, from integrating $(q+x+a_2)^{-1}$. On the negative side $.96>2/3$, and the long side uses $-\Lambda\asymp r$.
+
+\topic{posterior}{11. Tracking the two filters}
+\noindent Number the logged readings by slots $j=1,\ldots,N$, leaving slots empty after stopping. All filter comparisons are at the \emph{same} history, including the independent coins and reference values. Conditional on these and previous data the decision to take a slot and the distance to it are known. For an occupied slot write $a_i$ for its prior first-state probability as in Section~10.3, and
+\[
+        a_i^+=F_{i,x}(a_i),\qquad
+ F_{i,x}(a)=
+        \frac{(a,1-a)K_i'(x)e_1}{(a,1-a)K_i'(x)\ee}
+\]
+for its posterior, with $e_1=(1,0)^\top$. Write $B^+$ for the error in Section~10.3 using $u_i^+=a_i^+-\bar a_i$.
+
+\head{One update.}
+Define
+\[
+ b(x)=
+ \begin{cases}
+   \epsilon/[(\epsilon+y(x)+a_1)(\epsilon+y(x)+a_2)],&x\le1,\\
+   \epsilon\,\omega(x),&x>1.
+ \end{cases}
+\]
+We claim
+\begin{align}
+ |u_i^+|&\le C\epsilon\omega(x),\notag\\
+ B^+&\le C t\omega(x)+C b(x)B^- .                             \label{update}
+\end{align}
+For $x\le1$, Lemma~4 gives
+\begin{equation}
+ F_{i,x}(a)\asymp\epsilon/(\epsilon+y(x)+a),\qquad
+ |\Delta F_x(a)|\le C\kappa F_{2,x}(a)                         \label{smallposterior}
+\end{equation}
+at any fixed $a$. Indeed the row sum at that prior is comparable to $\epsilon+y(x)+a$ and both numerator and denominator have relative differences $O(\kappa)$. For $x>1$, \eqref{longK} gives the first line of \eqref{update} and
+$|\Delta(F_x(a)-\bar a)|\le Ct\omega(x)$.
+
+\topic{update}{11.1. Sensitivity and an omitted duration}
+\noindent For the last assertion, after subtracting $\bar a_i$ the numerator becomes $(a,1-a)F_i'(e_1-\ee\bar a_i)$. Its size is $O(\epsilon\omega)$ and its difference is $O(t\omega)$ by \eqref{size} and \eqref{longK}. The denominator is comparable to one with difference $O(\kappa)$.
+
+For either model, changing the prior from $a_1$ to $a_2$ changes $F_{i,x}$ by at most $Cb(x)|a_1-a_2|$. The exact difference uses the determinant of $K_i'$ divided by the product of the two denominators. This determinant is $O(\epsilon)$ for $x\le1$ and $O(\epsilon\omega)$ for $x>1$ by the rank-one main term of \eqref{longK}. Since $|a_1-a_2|\le B^-+Ct$ and $b(x)\le C\omega(x)$, this proves \eqref{update}.
+
+\head{Conditional square estimate.}
+Uniformly at any incoming priors under model one,
+\begin{equation}
+                \EE_1[b(x)^2\mid\text{past}]
+                              \le Cr(\epsilon/q)^2 .          \label{b2}
+\end{equation}
+For $x\le1$ the density is at most
+\[
+       Cr(\epsilon+y(x)+a_1)
+           \begin{cases}1,&x\ge0,\\ e^{-c_*(x/q)^2},&x<0.\end{cases}
+\]
+One denominator cancels. The remaining integral of $y(x)^{-3}$ with these weights is $O(q^{-2})$. For $x>1$ use the density bound $Cr e^{\Lambda x}$ and $\int_1^\infty\omega^2 e^{\Lambda x}\dd x\le C$.
+
+\head{Transfer.}
+If $k'\ge1$ gaps are omitted before the next reading,
+\[
+ u_{i,\rm next}=\gamma_i^{k'}u_i^+,\qquad
+                       B^-_{\rm next}\le Cr\epsilon B^+.       \tag{*}
+\]
+Use $|\gamma_i|\le Cr\epsilon$, $|\Delta(\gamma^{k'})|\le Crt$ uniformly in $k'$ by \eqref{size}. Without omission $B^-_{\rm next}=B^+$.
+
+\topic{slot}{11.2. Averaging despite selection}
+\noindent Use unconditional expectations under model one, with a slot variable understood to be zero when the slot is empty. For each slot $j$,
+\begin{equation}
+       \EE_1[\ind_{\{j\ {\rm occupied}\}} a_{1,j}]
+                              \le C\epsilon .                 \label{prioravg}
+\end{equation}
+At the first slot use stationarity. If there is an omission, use the uniform comparison of $P_r^{k'}$ to $\Pi$ from Section~3.2. For adjacent selection the prior is the preceding posterior. Dropping the indicator of selecting adjacency increases the expectation of this nonnegative quantity. Conditional on the previous slot being taken and on the history \emph{before} its reading, the posterior averages to the first coordinate after a complete transition $P_r$, at most $C\epsilon$ for every incoming row. This proves \eqref{prioravg} without stationarity of the adaptive record.
+
+\head{Consequent envelopes.}
+By Lemma~4 and \eqref{prioravg}, the unconditional subprobability density at slot $j$ is bounded by
+\begin{equation}
+        Cr\begin{cases}
+              q e^{-c_*(x/q)^2},&x<0,\\
+              q+x,&0\le x\le1,\\
+              e^{\Lambda x},&x>1 .
+             \end{cases}                                     \label{slotdensity}
+\end{equation}
+The same bound holds conditionally whenever $a_1\le C\epsilon$. Hence, for $\omega_j=\omega(x_j)$,
+\begin{equation}
+  \sum_{j=1}^N\EE_1\omega_j^2\le C n L,\qquad
+  \EE_1[\omega_j^2\mid\text{past}]
+       \le\begin{cases}Cr L,&a_{1,j}\le C\epsilon,\\
+                        Cr/q,&\text{arbitrary priors}.
+         \end{cases}                                         \label{omega2}
+\end{equation}
+Integrate \eqref{omega} directly. For the arbitrary-prior version replace $q+x$ by a constant on the positive unit interval and remove the prefactor $q$ on the negative side.
+
+\topic{selection}{11.3. Cost of selecting predecessors}
+\noindent Let $\mathcal A$ be any random subset of at most $A$ occupied slots. Its choice may use the readings themselves. We have
+\begin{equation}
+                      \EE_1\sum_{j\in\mathcal A}\omega_j^2
+                                      \le C Q_A .             \label{selection}
+\end{equation}
+Only $A>0$ needs proof. For $x>1$ the contribution is bounded by $C\min(A,n)$ using \eqref{slotdensity} and bounded $\omega$.
+
+\head{At least $nq^2$ pairs.}
+For $0\le x\le h$ sum all slots using \eqref{slotdensity} and $\omega\le1/(q+x)$. The result is at most
+\[
+                  C n\int_0^h\frac{\dd x}{q+x}\le C n J.
+\]
+If $h<1$, the positive interval from $h$ to one costs at most $A/h^2=n$. Negative readings cost at most $Cn$ even summed over all slots since $\omega\le(1+|x|/q)/q$. Here $Q_A=nJ$.
+
+\head{Below $nq^2$ pairs.}
+For nonnegative $x\le1$ the contribution is bounded by $A/q^2$. For $x<0$ split at $|x|/q=C_3\sqrt{U_0}$. Up to this threshold the contribution is at most $C A U_0/q^2$. Above it, sum \eqref{slotdensity} over all slots, obtaining at most
+\[
+              C n\int_{C_3\sqrt{U_0}}^\infty
+                       (1+v')^2e^{-c_*(v')^2}\dd v'
+                   \le C n e^{-U_0}\le C A/q^2
+\]
+for a sufficiently large fixed $C_3$. Now $Q_A=A U_0/q^2$. This completes \eqref{selection}.
+
+\topic{broad}{12. A first entropy bound}
+\noindent Use $\mathcal A$ now for the slots whose immediate successor is also logged. Let
+\[
+    T_0=\sum_j\EE_1(B_j^+)^2,\qquad
+    S_0=\EE_1\sum_{j\in\mathcal A}(B_j^+)^2.
+\]
+Subscripts here refer to slots. By the transfer in Section~11.1 and the stationary first entrance,
+\begin{equation}
+               \sum_j\EE_1(B_j^-)^2\le S_0+C r^2\epsilon^2 T_0 .
+                                                               \label{transfer}
+\end{equation}
+Squaring \eqref{update}, using \eqref{b2} conditionally and \eqref{omega2}, yields
+\[
+          T_0\le Cn L t^2+Cr(S_0+C r^2\epsilon^2 T_0).
+\]
+Since $S_0\le T_0$, absorb the second term for small $r$ to give $T_0\le C n L t^2$. For the selected sum use \eqref{selection} for the first term of \eqref{update}. Drop the selection indicator from the second before applying \eqref{b2}. Thus
+\[
+ S_0\le C Q_A t^2+Cr(S_0+C r^2\epsilon^2 T_0)
+      \le C' Q_A t^2+C'r^3\epsilon^2 T_0+Cr S_0 .
+\]
+
+\head{Chain rule.}
+Write $\mathcal I_{\rm rec}$ for the sum of expected conditional relative entropies of all readings under law one relative to two. Decisions are common functions of the same history. One can include all independent randomization initially and pad unused slots with a fixed symbol. By \eqref{chi}, \eqref{transfer} and absorption,
+\begin{equation}
+ \mathcal I_{\rm rec}\le C t^2\left\{
+ n[\epsilon^2+(\epsilon/q)^{2k-2}]+n r^3\epsilon^2 L^2+
+ r Q_A L \right\}.                                           \label{broad}
+\end{equation}
+Here we used $\mathcal L_q\le L$ everywhere. This suffices if $A=0$ or $L\le10K$. The remaining case requires a stronger estimate for adjacent readings.
+
+\topic{cap}{12.1. When the second logarithm is restricted}
+\noindent For $A>0$ and $L>10K$ we have
+\[
+          K=R+J+U_0,\qquad J,U_0,R<L/10 .
+\]
+In particular $A<n$ since $A\ge n$ would give $J=L$. We will take
+\begin{equation}
+           \epsilon=t+c_4 q D_A,\qquad c_4>0                 \label{amplitude}
+\end{equation}
+for a sufficiently small fixed $c_4$ and choose $t$ to satisfy \eqref{pathsizes}. In this regime
+\begin{align}
+     \log(e q/\epsilon)&\le C K,\notag\\
+     A L/q+A L^2&\le C Q_A K.                                \label{slack}
+\end{align}
+For the first bound, $D_A$ is either $rJK$ or $r e^{1-U_0}U_0 K$, hence $\log(e q/\epsilon)\le C+R+U_0$. For the second, if $A<nq^2$ then $A/Q_A\le q^2$. Otherwise $A/Q_A\le q^2 e^{2(J-1)}$. Both bounds suffice since $q=e^{1-L}$ and $2J<L/5$.
+
+\head{The required improvement.}
+The contribution of slots after an omission in \eqref{chi} is already controlled by $C n r^3\epsilon^2 L^2 t^2$ via \eqref{transfer} and the bound for $T_0$. To replace $L$ by $K$ in the last term of \eqref{broad} it remains to show
+\begin{equation}
+     \EE_1\sum_{j\in\mathcal A}
+            (B_j^+)^2\mathcal L_q(a_{2,j}^+)
+                                 \le C t^2 Q_A K .             \label{needed}
+\end{equation}
+The posterior in this logarithm is exactly the prior at the following slot. A difficulty is that the selected predecessors can themselves be followers of previous selections. We handle these chains separately.
+
+\topic{logit}{13. Measuring relative changes in the state}
+\noindent All filter probabilities are strictly between zero and one on our alternatives by Lemma~4 and \eqref{size}. For $\ell_0(a)=\log(a/(1-a))$ define
+\[
+     Z^-_{\rm rel}=|\ell_0(a_1)-\ell_0(a_2)|,\qquad
+     Z^+_{\rm rel}=|\ell_0(a_1^+)-\ell_0(a_2^+)|.
+\]
+These are filter distances, distinct from the recorded $Z_i$.
+
+\head{Update.}
+For a function $\lambda_0(x)\in[0,1]$,
+\begin{align}
+ Z^+_{\rm rel}&\le C\kappa+\lambda_0(x)Z^-_{\rm rel},\notag\\
+ \EE_1[\lambda_0(x)^2\mid\text{past}]&\le Cr,\notag\\
+ B^+&\le C\epsilon\omega(x)(\kappa+Z^-_{\rm rel}).             \label{relative}
+\end{align}
+Indeed at fixed prior the changes in the logs of both column mixtures are $O(\kappa)$ by Lemma~4. For fixed kernel let $u=\ell_0(a)$. The updated log odds are
+\[
+        \log(e^u K_{11}'+K_{21}')-\log(e^u K_{12}'+K_{22}').
+\]
+The derivative is the difference of two numbers in $[0,1]$. For $x>1$ each is within $C\omega$ of $a$, by \eqref{longK} and the lower bounds on each column. Use $\lambda_0=1$ for $x\le1$ and $\min(1,C\omega)$ for $x>1$. The second bound follows from the conditional envelopes in Section~11.1.
+
+To prove the last line of \eqref{relative}, differentiation of the posterior probability with respect to $u$ costs at most $F_{i,x}(a)(1-F_{i,x}(a))\lambda_0(x)\le C\epsilon\omega(x)$. Use \eqref{smallposterior} for $x\le1$ and both parts of Lemma~4 for $x>1$. At fixed prior use the centered difference bound of Section~11.
+
+\topic{chains}{13.1. Accumulation along chains}
+\noindent If at least one duration is omitted, the next prior is $\bar a_i+\gamma_i^{k'}(a_i^+-\bar a_i)$ with $k'\ge1$. It lies between $c_*\epsilon$ and $C\epsilon$ uniformly in $a_i^+$. Its change at common posterior is $O(t)$, and the derivative of its log odds with respect to the posterior log odds is $O(r)$ by $|\gamma_i|\le Cr\epsilon$. Hence
+\begin{equation}
+             Z^-_{{\rm rel},\rm next}
+                       \le C\kappa+Cr Z^+_{\rm rel}.          \label{reltransfer}
+\end{equation}
+The initial distance is $O(\kappa)$. On adjacency the posterior distance transfers unchanged.
+
+Let $D_j$ be the indicator that slot $j$ immediately follows a logged reading. This is determined before seeing $x_j$ and $\sum D_j\le A$. For a large fixed $C_5$ write
+\[
+        \mathcal E_j=(Z^+_{{\rm rel},j}-C_5\kappa)_+,\qquad \mathcal E_0=0
+\]
+using $\mathcal E_0$ as the initial excess at the first step and zero excess in empty slots. From \eqref{relative} and \eqref{reltransfer},
+\[
+  \mathcal E_j\le C\kappa D_j+
+        \lambda_0(x_j)[D_j+Cr(1-D_j)]\,\mathcal E_{j-1}.
+\]
+Indeed after an omission the constant contribution before subtracting $C_5\kappa$ is at most $(C+Cr C_5)\kappa$, absorbed by first fixing $C_5$ large and then $r$ small. Square and take conditional expectations, using \eqref{relative}. Summation gives
+\begin{equation}
+        \sum_j\EE_1 \mathcal E_j^2
+                \le C A\kappa^2+Cr\sum_j\EE_1 \mathcal E_j^2
+                \le C' A\kappa^2                              \label{excess}
+\end{equation}
+after absorption. Thus the excess cost is charged to actual adjacent pairs, even in a long chain selected by past events.
+
+\topic{separate}{13.2. Fresh and chained predecessors}
+\noindent Split the selected sum in \eqref{needed} according to $D_j$. First take all occupied slots with $D_j=1$, dropping their membership in $\mathcal A$. Using \eqref{relative} and the arbitrary-prior estimate of \eqref{omega2},
+\begin{align*}
+ \sum_j\EE_1[D_j(B_j^+)^2]
+       &\le \frac{Cr\epsilon^2}{q}\sum_j
+                    \EE_1[D_j(\kappa^2+\mathcal E_{j-1}^2)]\\
+       &\le C A r t^2/q .
+\end{align*}
+The indicator and preceding excess are known before the slot. Multiplication by $L$ still gives a bound $C Q_A K t^2$ by \eqref{slack}. This includes every selected predecessor that itself follows another reading immediately.
+
+\head{Fresh slots.}
+For $D_j=0$ the incoming probabilities are at most $C\epsilon$, and the prior log odds distance is at most $C\kappa+Cr \mathcal E_{j-1}$. Hence
+\[
+             (B_j^+)^2\le C t^2\omega_j^2+
+                     C r^2\epsilon^2\omega_j^2 \mathcal E_{j-1}^2 .
+\]
+Multiply the second term by $L$, drop membership in $\mathcal A$, and sum using the first conditional case in \eqref{omega2} and \eqref{excess}. Its contribution is at most
+\[
+                  C A r^3 L^2 t^2\le C Q_A K t^2
+\]
+by \eqref{slack}. It remains to control the first term, keeping both the selection restriction and the actual posterior logarithm. Specifically it suffices to prove
+\begin{equation}
+        \EE_1\sum_{j\in\mathcal A}
+               \omega_j^2\mathcal L_q(a_{2,j}^+)\le C Q_A K.   \label{selectedlog}
+\end{equation}
+This last display includes chained slots as well. Their part is at most $C A r L/q$ by \eqref{omega2} and predictability of $D_j$, hence is admissible by \eqref{slack}.
+
+\topic{finishcap}{13.3. The second logarithm}
+\noindent At a fresh slot $a_{2,j}\le C\epsilon$, so by \eqref{smallposterior} for $x=x_j\le1$,
+\[
+        a_{2,j}^+\ge c_*\,\frac{\epsilon}{\epsilon+y(x)} .
+\]
+Consequently by \eqref{slack}
+\begin{equation}
+    \mathcal L_q(a_{2,j}^+)\le C
+    \begin{cases}
+       K,&x<0,\\
+       K+\log(1+x/q),&0\le x\le1 .
+    \end{cases}                                               \label{logpost}
+\end{equation}
+For $x>1$ bounded $\omega$ and the cap on selected slots give a contribution at most $C A L\le C Q_A K$. For negative readings use \eqref{selection} directly with \eqref{logpost}.
+
+\head{Nonnegative readings.}
+When $A<nq^2$, the weighted integrand for $0\le x\le1$ is bounded by
+\[
+               C\frac{K+\log(1+x/q)}{(q+x)^2}\le C' K/q^2.
+\]
+Summing over at most $A$ slots suffices. When $A\ge nq^2$, use \eqref{slotdensity} on $0\le x\le h$ to get the bound
+\[
+        C n\int_0^h\frac{K+\log(1+x/q)}{q+x}\dd x
+                     \le C' n(KJ+J^2)\le C'' nJK .
+\]
+Here $J\le K$. For $h<x\le1$ the same pointwise integrand as above is at most $C K/h^2$ since it decreases and $\log(1+h/q)\le C J$. Summation over $A$ slots costs at most $C nK$ as $h^2=A/n$ in this regime. This proves \eqref{selectedlog}, hence \eqref{needed}. \sq
+
+\topic{entropy}{14. The full adaptive likelihood}
+\noindent Use \eqref{amplitude} in all regimes with $D_A<1$, including $A=0$. Combining \eqref{broad} and \eqref{needed} gives the bound
+\begin{equation}
+ \boxed{\displaystyle
+ \mathcal I_{\rm rec}\le C t^2
+ \left\{n[\epsilon^2+(\epsilon/q)^{2k-2}]
+               +n r^3\epsilon^2 L^2+nD_A\right\}.}            \label{entropy}
+\end{equation}
+For $L\le10K$ only \eqref{broad} is needed. For $A=0$ its last term vanishes. In the remaining case use Section~12.1 for the contribution of omitted gaps and \eqref{needed} for the adjacent ones, with the outer factor $r$ from \eqref{chi}. The proof permits any stopping and choice of increasing indices allowed in Section~1.1. In particular a run of several adjacent readings is covered by the log odds estimate in Section~13.1.
+
+\head{Reference cost.}
+The entropy of the entire data, including references and policy randomness, is bounded by \eqref{entropy} plus
+\begin{equation}
+       C\left(Mt^2/q^2+
+          \ind_{\{k=3\}} L_0\,\epsilon^2t^2/q^4\right).       \label{refs}
+\end{equation}
+The last term is omitted for $k=2$, including supplied variance. Indeed by \eqref{noise} and \eqref{size} the mean difference is $O(t)$ and the fractional variance difference is $O(\epsilon t/q^2)$ for $k=3$, zero for $k=2$. Use the Gaussian relative entropy formula. For the first channel $\epsilon\le c_0 q$ absorbs its variance cost into the mean bound. Conditioning on the references before any scheduling decision leaves all record estimates valid.
+
+\head{Size of the alternatives.}
+All comparison constants are independent of $t/\epsilon$ in $(0,1]$. This uniformity allows the $(\epsilon/q)^{2k-2}$ term and the positive background needed for \eqref{logpost} to be controlled simultaneously.
+
+\topic{testing}{14.1. Choosing the separation}
+\noindent Let $B_1'$ denote the minimum in \eqref{rate} with $\delta q+q^2/\sqrt{L_0}$ replaced by $\max(\delta q,q^2/\sqrt{L_0})$. It is comparable to the stated minimum. Take
+\begin{equation}
+           t^2=c_6 B_1',\qquad \epsilon=t+c_4 qD_A .           \label{choose}
+\end{equation}
+Since $\delta<q$, $B_1'\le\delta^{2/3}q^{4/3}\le q^2$. First choose $c_4$ and then $c_6$ small enough for \eqref{pathsizes}. The constants in \eqref{entropy} may depend on $c_4$.
+
+\head{Terms from $t$ alone.}
+If $L_0\ge nq^2$ use $k=2$. Then $n t^4/q^2\le c_6^2$. Otherwise use $k=3$ and obtain $n t^6/q^4\le c_6^3$, $L_0 t^4/q^4\le c_6^2$. In both cases
+\[
+     n t^4\le c_6^2,\qquad n r^3 L^2 t^4\le c_6^2,\qquad
+               nD_A t^2+M t^2/q^2\le 2c_6.
+\]
+For the second bound use $n r^3=Nr^4$ and the last cost in \eqref{rate}.
+
+\head{Terms from the background.}
+Use $D_A<1$ and $n D_A t^2\le c_6$. The additional cost from $\epsilon-t=c_4 qD_A$ in \eqref{entropy} is bounded by
+\[
+      Cn t^2\{q^2 D_A^2+D_A^{2k-2}
+                       +r^3 q^2 L^2 D_A^2\}\le C' c_6
+\]
+since $q^2 L^2$ stays bounded. In \eqref{refs} with $k=3$ the extra cost is at most $C L_0 t^2 D_A^2/q^2\le C c_6$.
+
+Thus total variation is at most $1/2$ by Pinsker's inequality for small fixed $c_6$. Testing the closer target gives risk at least $c_* t^2$ for each target by Section~8.4. Combine with the ordinary lower bound of Section~8 to prove Theorem~1. \sq
+
+\topic{deterministic}{15. Removing external randomization}
+\head{Corollary 5.}
+The order in Theorem~1 is unchanged if the policy and estimator must be deterministic functions of the available readings and supplied information. They can also be required to have no run of three consecutive logged gaps. In the deterministic construction a single extra reading provides the randomness, using only $O(\log(N+1))$ binary digits of its fractional part in base time. This last statement concerns the extra reading alone. The other signed measurements are still real valued.
+
+\head{Organization of the proof.}
+The lower bound applies to the restricted policies. For the upper bound we first economize on the number of random bits. Use pairwise independent uniforms within each block, independently between blocks and independently of the record. Here a block consists of a fixed list of possible starts. The actual length used may depend on earlier blocks.
+
+The fixed-schedule option in Section~3.2 takes every other index and needs no coins. Sections~5--7 use at most two blocks of randomized triggers. In each block the uncapped single-start statistics have exactly their original means, variances and pairwise covariances if the original independent uniforms are replaced by pairwise independent uniforms. Indeed any two of the uncapped statistics have their original joint law. Thus all estimates from \eqref{var} and Chebyshev's inequality remain valid. The event of exceeding a cap is also estimated from the uncapped count by these bounds. The first-reading fits use only the record and each new coin block is independent of all earlier data.
+
+The length of each block is chosen before it begins. All planned first readings are logged. Only immediate followers are suppressed when the pair budget is reached. Bounds on the uncapped sequence therefore require no independence of future coins conditional on earlier coins from the same block.
+
+\topic{bits}{15.1. A finite source for all trigger decisions}
+\head{Scatter bounded below.}
+For completeness, the policy invoked from \cite[Section~10]{H} also needs at most two randomized blocks. Its rare-trigger proof uses only second moments of uncapped sums for a fixed pilot and a bounded list of candidate lengths. The other case uses the weighted pair design of \cite[Sections~9--9.1]{E}. In that case the exponential estimate for exceeding the budget can be replaced by Chebyshev's inequality. With $B'$ eligible starts and internal cap $a'\ge1$, the success probability is at most $Cr$ and $rB'\le c_* a'$ for a small constant. The count has variance at most $Cr B'$ by \eqref{var}. Its mean is at most $a'/2$ by the choice of constant. The cap then costs $O(1/a')$ in squared risk by bounded output, absorbed by $1/(B'r^2)$. All these designs space starts by three.
+
+\head{Finite uniforms.}
+Let $m'=\lceil\log_2(N+1)\rceil$, $k'=3m'$. For each of two blocks independently, take $m'+2k'-1$ independent fair bits, comprising $T_0,\ldots,T_{m'+k'-2}$ and a $k'$-bit vector $V$. For each possible start use a distinct $m'$-bit label $j$ and form
+\[
+      W_{j,a}=V_a+\sum_{b=0}^{m'-1}T_{a+b}j_b\pmod{2},
+                     \qquad 0\le a<k'.
+\]
+Each vector $W_j$ is uniform and any two are independent. For distinct labels the difference is uniform because, using the largest differing bit $b_*$, row $a$ introduces a fresh bit $T_{a+b_*}$ as $a$ increases. Conditional on the $T$ bits, $V$ makes $W_j$ uniform, hence independent of the difference.
+
+Use $W_j$ as the integer numerator of a grid uniform with denominator $2^{k'}$. Adding independent uniform jitter within each grid cell for analysis would give pairwise independent continuous uniforms.
+
+\topic{extract}{15.2. Obtaining the bits from one gap}
+\noindent Couple the grid decisions to the continuous ones by this jitter. Conditional on previous blocks and the underlying record, each candidate trigger threshold is fixed. Compare the two decisions in the first block where they can disagree. The chance for any fixed candidate is at most $2^{-k'}$ since only one cell can contain its threshold. A union bound over both lists gives $O(N2^{-k'})=O(N^{-2})$. Thus bounded outputs cost only $O(N^{-2})$ extra risk. The actual rule uses the grid without jitter.
+
+\head{A reserve reading.}
+When $N\ge4$, reserve index one and start the rest of the policy at index three with budgets $N-1,\min(A,N-2)$. This leaves the stationary record law on the later indices and changes \eqref{rate} by at most a fixed factor. Indeed the positive budgets and $n$ change by bounded factors, $\delta,a,h$ likewise, and the logarithms defining $J,U_0,K,L$ change by bounded additive amounts. The case $A=0$ stays unchanged. Bounded $N$ admits a bounded estimate.
+
+Uniformize the base counter at a fixed rate $\lambda_0$ larger than all exit totals. The first base holding time $E_0$ in this representation has the exponential law of rate $\lambda_0$ and is independent of the embedded event chain, all later holding times and all clock errors. Thus $Z_1=E_0+V_0$ with $E_0$ independent of $V_0$, all later gaps and the references. For $\Delta_0=2^{-2m'}$ the fractional part of $E_0/\Delta_0$ has density
+\[
+          \frac{\lambda_0\Delta_0 e^{-\lambda_0\Delta_0 x}}
+                     {1-e^{-\lambda_0\Delta_0}}=1+O(\Delta_0),
+                     \qquad 0\le x<1 .
+\]
+Conditional on $V_0$ and the later data, replacing $E_0$ by $Z_1$ rotates this law on the circle. The first $2(m'+2k'-1)$ binary digits of that fractional part therefore have joint law with the later data within $O(N^{-2})$ in total variation of the ideal independent bits law. Use these digits, taking the terminating form at dyadic values, and discard the rest of the reserve reading. The added error is absorbed by $\delta^2$. All caps still hold on every path. \sq
+
+\topic{expected}{15.3. Relaxing the budgets to expectations}
+\head{Corollary 6.}
+Keep the information available to a policy unchanged. Suppose only that the expected number of readings is at most $N$ and the expected number of adjacent pairs at most $A$ under every model. Allow arbitrary stopping, including paths exceeding either budget. The same order \eqref{rate} holds.
+
+\head{Proof.}
+The upper bound already satisfies the stronger pathwise requirements. For the converse truncate the policy after any fixed $B'$ slots. Write $I_j$ for occupancy in this prefix, with $I_0=0$. Under model one,
+\[
+           \sum_{j=1}^{B'}\EE_1 I_j\le N,\qquad
+                     \sum_{j=1}^{B'}\EE_1 D_j\le A
+\]
+where $D_j$ is as in Section~13.1. For the alternatives of Section~8 the argument for \eqref{prioravg} actually gives
+\[
+       \EE_1[I_j a_{1,j}]
+          \le C\epsilon(\EE_1 I_j+\EE_1 I_{j-1}).
+\]
+The fresh part uses its own occupancy. The adjacent part drops the decision to take the next slot after the preceding reading. Thus the \emph{sum} of slot densities satisfies \eqref{slotdensity} with $Cr$ replaced by $Cn$. This is the only unconditional density estimate needed in \eqref{omega2}, \eqref{selection} and Section~13.3.
+
+Every use of the size of the selected set in Sections~11--13 bounds the expectation of a sum of nonnegative terms. Where each term has a fixed upper bound, multiply by the expected count. For predictable $D_j$ use the same conditional estimates before taking expectations. Hence \eqref{entropy} remains uniform in $B'$. The ordinary reset bound works as well, since each reading costs at most $Cr\delta^2$ times a small fixed factor in relative entropy by \cite[Sections~12.2--13]{H}.
+
+Any full-record test can be used on the prefix, with an arbitrary decision if the record continues. The error under either law changes by at most $N/B'$ by Markov's inequality. Let $B'\to\infty$ in the two-point testing lower bounds. \sq
+
+\topic{checks}{16. Scope and reproducible checks}
+\fontsize{12}{15.4}\selectfont
+\noindent This local result uses a stationary entrance and independent errors on signed real durations. Timing by differencing noisy timestamps, rounding, censoring, imperfect knowledge of $r$ and access to elapsed time each change the experiment. Theorem~1 concerns statistical order. Its constants may be large and the conditioning of the 4866-node inverse is unquantified.
+
+\head{Review guide.}
+The single-gap inverse, direction at vanishing direct coefficient and the fixed-schedule upper bounds are inputs from \cite{H,V}. For the adaptive claim, check the frequency cutoff \eqref{window}, the ratio estimates \eqref{mass}--\eqref{prob}, and the two-parameter realization in Sections~8.1--8.4. Sections~12.1--13.3 use both uniform incoming-row estimates and the subprobability estimate \eqref{slotdensity}. External mathematical review is pending. OpenAI Codex assisted with the derivations, code and typesetting.
+
+\head{Exact checks.}
+With Python 3.10 or newer and SymPy run
+\begin{center}
+             \texttt{python -I -B verify\_precision.py}
+\end{center}
+Expected output is in \texttt{verification.txt}. The script checks twelve algebraic identities and fifteen direct comparisons of physical matrix derivatives, including nearly coincident endpoints. It tests 540 dyadic budget choices, including 40 in the restricted range $L>10K$, and 6012 separation and calibration cases with $D_A<1$. These finite scale tests use $1+\log_2$ for the logarithmic weights. The binary construction is checked on 2667 label pairs. All checks use exact arithmetic. The analytic estimates and minimax arguments require separate review.
+
+\begingroup
+\renewcommand\refname{Working supplements used here}
+\small
+\begin{thebibliography}{9}\raggedright
+\bibitem{H} J. Qiu. \emph{A hidden time offset at a nilpotent forward rate}. Independent research supplement, 28 December 2026. Sections~1--13.
+\bibitem{V} J. Qiu. \emph{Vanishing clock scatter in sparse forward passages}. Independent research supplement, 28 December 2026. Sections~1--9.
+\bibitem{E} J. Qiu. \emph{Hidden periods and selective recording of sparse forward passages}. Research supplement, 28 December 2026. Sections~9--9.1.
+\end{thebibliography}
+\endgroup
+\end{document}
