@@ -35,6 +35,10 @@ This adds the previously excluded two-state limits. On the full envelope of Theo
 
 The two specified neighborhoods each have a Lipschitz one-gap inverse. Their union has optimal exponent $2/3$. With exact timing the corresponding squared risks on the union have orders $\min\{1,(nr)^{-2/3},(nr^2)^{-1}\}$ for a consecutive record and $\min\{1,(nr)^{-2/3}\}$ for independent stationary draws. The working draft includes explicit paths and full-record comparisons.
 
+**[Short blocks for a finite hidden counter](research/2026-12-28/cycles/Period-Blocks.pdf)** · [中文导读及复算](research/2026-12-28/cycles/README.md)
+
+For arbitrary hidden size, the count periods can control the required block length. Periods bounded by $D$ including limits give a sufficient length $2D$ with unknown retention and $2D-1$ with calibration. A fixed period $d$ gives $d+1$ and $d$ respectively, or $d$ for both if the forward matrix has rank $d$. The proof also treats families with several locally constant periods and gives finite designs and risk bounds.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.

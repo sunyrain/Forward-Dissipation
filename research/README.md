@@ -28,6 +28,10 @@ This adds the previously excluded two-state limits. On the full envelope of Theo
 
 The two specified neighborhoods each have a Lipschitz one-gap inverse. Their union has optimal exponent $2/3$. With exact timing the corresponding squared risks on the union have orders $\min\{1,(nr)^{-2/3},(nr^2)^{-1}\}$ for a consecutive record and $\min\{1,(nr)^{-2/3}\}$ for independent stationary draws. The working draft includes explicit paths and full-record comparisons.
 
+**[Short blocks for a finite hidden counter](2026-12-28/cycles/Period-Blocks.pdf)** · [中文导读及复算](2026-12-28/cycles/README.md)
+
+For arbitrary hidden size, the count periods can control the required block length. Periods bounded by $D$ including limits give a sufficient length $2D$ with unknown retention and $2D-1$ with calibration. A fixed period $d$ gives $d+1$ and $d$ respectively, or $d$ for both if the forward matrix has rank $d$. The proof also treats families with several locally constant periods and gives finite designs and risk bounds.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

@@ -1,0 +1,567 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=29mm,top=23mm,bottom=23mm,headheight=16pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14344E}
+\definecolor{sea}{HTML}{106451}
+\definecolor{muted}{HTML}{526777}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={Short blocks for a finite hidden counter},pdfauthor={Jiangjie Qiu},pdfsubject={Observation lengths from count periods and stable phase subspaces},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Short blocks for a finite hidden counter}
+\fancyhead[R]{\small\color{muted}Forward dissipation}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.3pt plus .4pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=2
+\raggedbottom\linespread{1.23}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\phantomsection\label{pg:#1}\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.65em\hbox{$\square$}\parfillskip=0pt\par\parfillskip=0pt plus 1fil}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathbf 1}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 1pt}
+\setlength{\belowdisplayskip}{9pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{The length of a block}{front}
+{\LARGE\bfseries\color{navy}Short blocks for a finite hidden counter\par}
+\vspace{5pt}
+{\large\color{sea}Recovering affinity, retention and current from count periods\par}
+\vspace{5pt}
+{\small Jiangjie Qiu\quad\textbar\quad 28 December 2026\quad\textbar\quad Working supplement\par}
+
+\head{Question}
+When successive integer highs are independently missed, how many consecutive recorded gaps must enter a stable measurement? A general construction uses $2M-1$ gaps for at most $M$ hidden states. A large network can have a much shorter count period, the greatest common divisor of the nonzero counts on closed walks.
+
+\head{Results}
+On the compact single-affinity classes below, let $D$ bound all count periods including those of limiting networks. We give these sufficient lengths for a Lipschitz inverse at finitely many fixed Laplace measurements.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+\toprule
+Period assumption & Unknown retention & Calibrated\\
+\midrule
+Arbitrary changes & $2D$ & $2D-1$\\
+One fixed period $d$ & $d+1$ & $d$\\
+Stable list $\D$ & $N(\D)+1$ & $N(\D)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $N(\D)=\max_{a,b\in\D}(a+b-\gcd(a,b))$. Stability means local constancy on the family. A divisibility chain gives $N(\D)=D$. One may always cap the lengths at $2M-1$. If $\rank U=d$ throughout a stable list, length $N(\D)$ suffices even with unknown retention.
+
+\head{Why the length matters}
+With $n$ exact consecutive observations, retention $r\tau$ and base rates sped up by $1/r$, length $L$ gives squared risk at most
+\[
+                   C\min\{1,(nr^L)^{-1}\}.
+\]
+We give upper bounds. The shortest possible block and a matching worst-case risk can depend on further structure. The result includes rank changes, missing transitions and transient entrance states.
+
+\vfill
+{\footnotesize\color{muted}Independent research supplement to the Forward Dissipation project. OpenAI Codex assisted with derivations, verification code and typesetting. Mathematical review pending. The reference assumptions and previous sharper two-state conclusions are identified at the end.\par}
+\topic{model}{1. Model and normalization}
+Let $m\le M$ and take three nonnegative rate matrices $U,D_-,O$ for count changes $1,-1,0$, with $O_{ii}=0$. We reserve $D$ without subscript for a period bound. Counted self events are allowed. For the all-ones column $\e$, set
+\[
+ Q=O-\diag((U+D_-+O)\e),\qquad G=U+Q+D_- .
+\]
+Assume the internal generator $G$ is irreducible and let $\pi$ be its stationary probability. Suppose a diagonal probability matrix $P$ and a scalar $v>1$ satisfy
+\[
+             PU=vD_-^\top P,\qquad PQ=Q^\top P .
+\]
+The affinity is $\log v$ and the base current is $j=\pi(U-D_-)\e$.
+
+Use the envelope of [S]. For fixed $0<\eps<1<R$ the individual rates are at most $R$, the outgoing sum on every proper nonempty cut is at least $\eps$, and
+\[
+ P_{ii},j\ge\eps,\qquad 1+\eps\le v\le R,\qquad
+ \eps\le\tau\le R,\qquad 0\le r\le\frac{\eps}{2R(1+\eps)} .
+\]
+In particular $h=1-r\tau$ has $h\sqrt v>1$ uniformly. A compact class may impose further restrictions. Sizes use the disjoint union topology.
+
+For $r>0$ divide rates by $r$. At every first passage to a successive integer high retain the event independently with probability $r\tau$. Denote gaps between retained events by $Y_i$. Retention is calibrated if $\tau$ is supplied. The scale $r$ is always known and common to both candidate models.
+
+\head{Stationary transform}
+Let $K_s$ be the base-time first-passage matrix from count zero to one, transformed at $s\ge0$. It is the unique substochastic solution of
+\[
+           U+(Q-sI)K_s+D_-K_s^2=0 .
+\]
+Write $\alpha$ for the unique stationary probability of $K_0$ and $H_s=\tau K_s(I-hK_s)^{-1}$. With stationary initialization and positive frequencies,
+\begin{equation}\label{block}
+ C_L(\mathbf s)=\alpha H_{s_1}\cdots H_{s_L}\e
+       =r^{-L}\EE\exp\{-\textstyle\sum_i s_iY_i/r\}.
+\end{equation}
+At $r=0$ use the matrix expression only. This boundary is part of the uniform inverse problem.
+\topic{theorems}{2. A finite experiment}
+The count period $d$ is the gcd of the absolute nonzero closed-walk counts using edges of positive rate. There is such a walk by the drift assumption. Every state has a phase in $\mathbb Z/d\mathbb Z$, defined by the count along a path from a reference state. Appending a common return proves path independence. The phase changes by the count of a transition, and all phases occur. In particular $1\le d\le m$.
+
+\head{Theorem 1}
+Let $\theta=(v,\tau,j)$ and let $\mathfrak C$ be any compact class in Section 1. Use one of the lengths in the table on page one, or its stated cap, with the corresponding period condition. In the calibrated case compare only candidates of equal $\tau$. For
+\[
+               J=2M^2+2M+3
+\]
+take $J$ positive $L$-tuples $\mathbf s_i$ with all $JL$ components algebraically independent over $\Q$. Then
+\begin{equation}\label{recovery}
+      \|\theta_1-\theta_2\|
+          \le C \max_{1\le i\le J}|C_{L,1}(\mathbf s_i)-C_{L,2}(\mathbf s_i)|.
+\end{equation}
+Any $L$ at least a sufficient length works. One alternative is the full Cartesian grid on $1+4M\,2^{4M^2}$ distinct positive rational frequencies. No rate-dependent frequencies are needed. Constants may depend on the class and the design. The stable list and rank conclusions on page one apply to the set of periods on any class where the period is locally constant, including comparisons between its different components.
+
+\head{Theorem 2}
+For any such design and $r>0$, one record of $n$ consecutive exact gaps gives an estimator with
+\begin{equation}\label{risk}
+     \sup_{\mathfrak C}\EE\|\widehat\theta-\theta\|^2
+                     \le C\min\{1,(nr^L)^{-1}\}.
+\end{equation}
+This bound allows an arbitrary entrance row at the first retained event. It also controls $\log v$ and $j\log v$. For physical current or physical dissipation the squared error bound is multiplied by $r^{-2}$.
+
+Theorem 1 is about scaled population transforms. Theorem 2 explains the cost of obtaining them. No inverse for the entire hidden rate array is claimed.
+\topic{branch}{3. The physical and returning branches}
+We give the inputs from the passage analysis [P, pp.~6--9] and [S, Sections 3 and 8]. Let $\psi(g)$ be the principal eigenvalue of $e^{-g}U+Q+e^g D_-$, with a positive right vector $f_g$. Put $a_0=\log v$. Then
+\[
+ \psi(g)=\psi(a_0-g),\quad\psi''>0,\quad
+ \psi(0)=0,\quad\psi'(0)=-j,\qquad s_*=\psi(a_0/2)<0 .
+\]
+For $s>s_*$ let $g<a_0/2$ solve $\psi(g)=s$. Put $z=e^g$ and $z_+=z$, $z_-=v/z$. In particular $0<z<1$ when $s>0$.
+
+The physical $K_+(s)=K_s$ has simple outer roots $z\omega$ for $\omega^d=1$. Its remaining generalized space $\mathcal I_s$ has dimension $m-d$, with spectral radii there strictly below $z$. The quotient by $\mathcal I_s$ has the same action as the restriction to the span of the $d$ phase restrictions of $f_g$. The assertion follows by tilting the passage matrix to a stochastic matrix of period $d$. It includes transient entrance states. A small circuit around $s_*$ switches every $z\omega$ to $(v/z)\omega$ and leaves the interior action unchanged. The new directions are the phase restrictions of $f_{a_0-g}$.
+
+\head{An algebraic identity}
+At a physical point, including the edge, let
+\[
+        L_s=sI-Q-D_-K_s,\qquad
+        M_s(x)=U+(Q-sI)x+D_- x^2 .
+\]
+Then $L_s$ is invertible and
+\begin{align}
+ M_s(x)&=-(L_s-xD_-)(xI-K_s),\notag\\
+ L_s^{-1}D_-&=v^{-1}(P L_s)^{-1}K_s^\top (P L_s).
+ \label{factor}
+\end{align}
+In particular the roots interior to $|x|=\sqrt v$ are separated from their reciprocal partners up to the edge, except for the stated peripheral collisions. At the edge the $d$ collision points are distinct. This factorization and the simple quadratic minimum are the inputs for the continuation around a possibly changing period.
+\topic{quotient}{4. The phase quotient}
+Work first at a single model of period $d$, at a real $s\ge0$. Let $V$ have columns given by the phase restrictions of $f_{a_0-g}$ normalized to Euclidean length one. Put $w_i=\|(f_{a_0-g})_i\|_2$ before normalization. Let $W_0$ have rows given by the phase restrictions of a nonnegative left Perron vector of $K_s$, and set
+\[
+           W=(W_0 V)^{-1}W_0,\qquad WV=I .
+\]
+The normalization matrix is positive diagonal. The rows span the physical left peripheral space, so $\ker W=\mathcal I_s$. By the passage equations, writing $S$ for the cyclic shift $(Sx)_i=x_{i+1}$,
+\begin{align}
+ K_-(s)V&=V B,\qquad
+ B=z_-\diag(w_i)S\diag(w_i)^{-1},\notag\\
+ W K_+(s)&=A W,\qquad A\ge0,\quad A^d=z^d I .                \label{phase}
+\end{align}
+In fact the unnormalized returning columns intertwine $z_- S$. In the physical formula each phase row is sent to a positive multiple of the next one. Thus $B^d=z_-^d I$ and $B^{-1}\ge0$ entrywise.
+
+Put $H_\pm=\tau K_\pm(I-hK_\pm)^{-1}$ and on the quotient write
+\[
+       X=\tau A(I-hA)^{-1},\qquad Y=-\tau B(I-hB)^{-1}.
+\]
+For $s>0$, $X\ge0$ and
+\[
+                 Y=\frac{\tau}{h}(I-B^{-1}/h)^{-1}\ge0
+\]
+by the converging series, since $h z_->1$. The returned $H_-$ has no pole at or to the right of zero. Its interior agrees with the physical action on $\mathcal I_s$, with the finite restriction taken at $s=0$ if needed.
+
+\head{A positive difference}
+For $s>0$,
+\begin{equation}\label{positive}
+    H_+-H_-=(H_+V+VY)W\ge0 .
+\end{equation}
+Both sides kill $\mathcal I_s$ and agree on $V$. Hence the row $\ell=\alpha(H_+-H_-)$ factors as $\ell_* W$ with $\ell_*=\alpha(H_+V+VY)\ge0$. The row is nonzero because $\alpha V$ is positive on every phase and $Y$ has positive diagonal.
+\topic{observable}{The observed branch point and its residue}
+Write $A_\pm(s)=\alpha H_\pm(s)\e$ and $a_+=1/A_+$. The physical eigenvalue $\rho_+=\tau z/(1-hz)$ has left and right directions $\alpha,\e$ at zero. The spectral projector coefficient of $\alpha H_+\e$ there is one with vanishing first derivative, by differentiating the projector identity. The complementary contribution vanishes to second order by inserting the two complementary projectors. Thus
+\begin{equation}\label{plus}
+           a_+(0)=r,\qquad a_+'(0)=1/(\tau j).
+\end{equation}
+These formulas hold also for $r=0$, when the pole cancels in the reciprocal. On the returning branch $\alpha$ kills the interior at $s=0$ since $\alpha K_0=\alpha$. Consequently
+\[
+           A_-(0)=-\alpha VY W\e<0 .
+\]
+The physical scalar first fails to be meromorphic on the real leftward continuation at $s_*$. Indeed there are only isolated poles before this edge. A meromorphic scalar at the edge would be unchanged by the circuit and have the same value, or pole, on return to zero. The two zero-frequency behaviors exclude this. Equal physical germs therefore have the same edge.
+
+\head{The root that matters}
+At zero the returning quotient has eigenvalues
+\[
+       \frac{\tau v\omega}{1-hv\omega}\qquad(\omega^d=1).
+\]
+The one with $\omega=1$, denoted $\rho_-(0)$, is the smallest real eigenvalue. Any other real quotient eigenvalue is strictly above $-\tau/h$. The same is true of the real eigenvalues from the unchanged interior. Let $\Pi_-$ be the full projector at this simple eigenvalue. Then
+\begin{equation}\label{visible}
+     \alpha\Pi_-\e=\alpha V\diag(w_i)
+                \frac{\e\e^\top}{d}\diag(w_i)^{-1}W\e>0 ,
+\end{equation}
+with the middle ones columns of dimension $d$.
+
+Near zero this root is $\rho_-(s)=\tau(v/z)/(1-hv/z)$ and
+\begin{equation}\label{minus}
+  a_-(s):=1/\rho_-(s),\qquad
+  a_-(0)=r-(1-1/v)/\tau,\qquad a_-'(0)=-1/(v\tau j).
+\end{equation}
+Here $a_-$ is generally different from the reciprocal of the returned scalar average.
+\topic{far}{5. A high-frequency bound without a rank condition}
+For large positive $s$ we prove a componentwise estimate
+\begin{equation}\label{high}
+                    B W\e\ \ge\ c s\,W\e .
+\end{equation}
+No inverse of the full forward rate matrix will be used. In particular no lower bound on the Perron root of $U$ is needed.
+
+The positive returning vector satisfies
+\[
+       s f_{a_0-g}=\big\{(z/v)U+Q+(v/z)D_-\big\}f_{a_0-g}.
+\]
+By phases, after absorbing the bounded $Q$ term,
+\[
+            s w_i\le C z w_{i+1}+C z^{-1} w_{i-1}.
+\]
+Let $b_*=\max_i z w_i/w_{i-1}$. A convenient way to see the bound is by propagation. If $z w_i/w_{i-1}>2C/s$, then $z w_{i+1}/w_i\ge s/(2C)>2C/s$. Iterate cyclically. All these ratios would be at least $s/(2C)$ although their product is $z^d\le1$. Thus
+\begin{equation}\label{phasegrowth}
+                         b_*\le 2C/s .
+\end{equation}
+
+To bound $W\e$ use the row
+\[
+             f_{a_0-g}^{\top}P (L_s-z D_-) .
+\]
+It is a left eigenrow of $K_s$ at $z$ by transposition of the tilted equation and \eqref{factor}. On phase $i$ this row equals $s(f_{a_0-g})_i^\top P_i+O(w_i)$ in Euclidean norm. Indeed $Q$ and $D_-K_s$ preserve the phases, the physical kernel is bounded, and the last term costs $O(z w_{i+1})=O(w_i/s)$. Here $P_i$ is the diagonal restriction of $P$ to the phase. Its pairing with the $i$th normalized column of $V$ is therefore comparable to $s w_i$, as is its pairing with the ones on that phase. It is a positive multiple of the chosen nonnegative Perron row. Hence
+\[
+                      c\le (W\e)_i\le C.
+\]
+The only nonzero coefficient in row $i$ of $B$ is $v w_i/(z w_{i+1})\gtrsim s$, proving \eqref{high}. The constants use only the envelope.
+\topic{valence}{6. Propagating a grid discrepancy}
+Use the full rational grid first. Denote its maximum length-$L$ discrepancy by $e$. All subsequent $O(e)$ estimates may be taken along an arbitrary sequence of pairs converging in the compact family at fixed respective sizes. Constants may depend on the limiting pair. If \eqref{recovery} fails, there is such a sequence with nonzero target differences and
+\[
+                       e=o(\|\Delta\theta\|).
+\]
+Here $\Delta$ takes model one minus model two. It suffices to derive an $O(e)$ target bound along every such sequence.
+
+\head{One coordinate at a time}
+Fix regular values of the other coordinates, possibly complex. As in [S, Section 6], each resulting scalar is rational of numerator and denominator degree at most $M$ in the entries of the single variable $K_s$. A nonconstant sum of $k$ such terms has at most $V_k=kM\,2^{kM^2}$ preimages of a value on one common regular coordinate domain, counted with multiplicity. Indeed clear denominators and use one equation of degree at most $kM$, together with at most $kM^2$ quadratic passage equations. The matrix Jacobian is nonsingular on the physical positive axis by \eqref{factor} and remains so off isolated points on each continuation. At a generic level all counted solutions are isolated and simple. The polynomial degree bound for isolated solutions and then Rouch\'e's theorem give the stated valence bound, including exceptional levels.
+
+For such holomorphic functions a bound on $V_k+1$ distinct nodes propagates with a fixed multiplicative constant through any fixed common chain of regular disks from the physical domain. We recall the argument of [S]. With $M_f(t)$ the disk maximum, Jensen on $f-z$ from radius $t$ to $3t$ averaged over $|z|=M_f(t)$, then the Poisson inequality at $2t$, gives
+\[
+                   M_f(2t)\le 3^{5V_k}M_f(t).
+\]
+This also holds for constants. If the first disk maximum were unbounded relative to the nodes, divide by it. Normal families and the growth bound give a nonzero holomorphic limit on the initial domain, zero at all the nodes, contrary to the same valence bound by Rouch\'e. Successive disks give the claim, also for derivatives by Cauchy's estimate. The initial positive neighborhood has one frequency variable. On continued paths only the local disk bounds are needed.
+\topic{trim}{Recovering every shorter block}
+Apply Section 6 successively to the $L$ separate frequencies with $k=2$. The disk constants are independent of the other arguments, so the discrepancy is $O(e)$ on any fixed product of regular compact targets. This applies to derivatives as well.
+
+If the limiting $r$ is positive, set any trailing arguments to zero using the physical branch. Since $H_+(0)\e=r^{-1}\e$, shorter blocks then have $O(e)$ discrepancy on the grid. When the limiting $r$ is zero, continue first to a fixed small circle about zero. In a disk around zero the only physical pole is simple at
+\[
+               p=\psi(-\log h)=-r\tau j+O(r^2)
+\]
+from $z=1/h$. Indeed the other passage roots are separated from one, and \eqref{factor} gives regularity of $K_s$ there. The product
+\[
+       g(\mathbf s)=C_L(\mathbf s)\prod_{i=1}^L(s_i-p)
+\]
+is analytic on that polydisk. At the limiting model it equals $(\tau j)^L$ at the origin by the primary projector. Choose the disk small enough that $g$ is bounded away from zero for both sequences. For positive $r$, $g(0)=(-p/r)^L$, which extends with $-p/r=\tau j$ at zero.
+
+The boundary product controls $\Delta(1/C_L)$ there, hence on the polydisk by the maximum principle. Evaluate with the first frequency at $p_1$ and the others on the circle. Since the second reciprocal is $\prod(s_i-p_2)/g_2$, this gives $|\Delta p|=O(e)$. Thus $\Delta g=O(e)$ on the boundary product and inside. Taking the positive $L$th root at the origin gives $\Delta(-p/r)=O(e)$ with the preceding convention.
+
+Now keep any $\ell$ leading frequencies at positive nodes. Multiply by the pole factors in the trailing coordinates, and use their boundary circles once more. Setting these last coordinates to zero gives $(-p/r)^{L-\ell} C_\ell$ by the entrance column identity or by the residue at $r=0$. This proves the shorter-block estimate. In particular $A_+$ agrees in the limit on the positive domain, giving a common edge $s_*$. The physical reciprocal and its derivative at zero have discrepancies $O(e)$ by pole cancellation and the same disk argument.
+\topic{circuit}{7. A common path even when the period changes}
+Fix one limiting model of size $m$ and period $d$. Choose a small circle about the common edge and go to that circle and back from the right, making small detours at any poles. We use the same circle for the two limits, allowing distinct $d$. The following property is essential.
+
+\head{Local continuation}
+For all sufficiently near models the circuit produces two branches $K_+,K_-$ near zero with an invariant subspace $\mathcal I_s$ of dimension $m-d$ on which their actions agree. Here $d$ is the \emph{limiting} period. On the quotient the returned eigenvalues at the limit are $v\omega$ at zero. The simple root near the primary one continues to $v/z$ with the perturbed $v,z$.
+
+To prove this, along the physical segment and near its end separate the limiting interior roots by a contour inside the peripheral ones. Around any reference point on the segment, including the edge, integrate
+\[
+      -\frac1{2\pi i}\int x^k M_s(x)^{-1}
+                   (L_{\rm ref}-xD_{-,{\rm ref}})\dd x,\qquad k=0,1
+\]
+over the contour, using reference matrices held fixed. At the reference the first integral is the interior projection by \eqref{factor}, and the second its product with $K_+$. Take independent columns of the first and the matching columns of the second. In a neighborhood they are analytic basis and image columns. Indeed on the physical sheet \eqref{factor} leaves an analytic factor on the right of $(xI-K_+)^{-1}$ inside the contour. This proves the assertion there and continues the columns through the small circle without changing them. Contours may be chosen locally along the segment.
+
+The other directions are obtained from the $d$ distinct peripheral points. Near each collision at the limit, the two roots resolve analytically in $\sqrt{s-s_*}$, and the kernel directions are analytic in that coordinate by phase rotation of the simple tilted direction. Along a sufficiently small fixed circle the roots are simple and the selected columns together with the interior columns are independent by continuity from the edge. Their return stays complementary on the real segment by $WV=I$ in Section 4. The same reasoning there uses the tilted Perron rows at $s_*<s<0$, where the physical $K_s$ is still nonnegative by tilting.
+\topic{germs}{Regular disks and the effective moments}
+A finite chain of regular charts on the circuit and the return therefore persists for nearby matrices. On each chart use the simple exchanged roots and any independent set of the interior columns with their images. The resulting matrix is the common analytic continuation by uniqueness on overlaps. Around the primary pair the switched value is still $v/z$ by transposition and isolation. Around the other pairs no formula for the switched values is needed. Meromorphic poles of $H$ along the limit path are isolated because each branch is regular somewhere, and the detours can be chosen uniformly before perturbing. This proves the local continuation assertion for both models, even if their exact periods along the sequence are smaller.
+
+The limiting returned $H_-$ is regular at zero. On a fixed small zero disk the physical products $a_+H_+$ are regular by cancellation at the moving pole. The circle argument of Section 6 gives differences $O(e)$ for the normalized moments
+\begin{equation}\label{reduced}
+ m_k(s)=a_+(s)\,\alpha(H_+(s)-H_-(s))H_-(s)^k\e,
+                       \qquad 0\le k<L .
+\end{equation}
+Use independent continuation of the $k+1$ arguments and set them equal only after choosing their sheets. At a limiting zero retention use the boundary of the small disk followed by the maximum principle. The same discrepancy bound holds for the pure returned moments $\alpha H_-^k\e$, $0\le k\le L$, with constant zeroth moment. None of these continuations is required in the estimator.
+
+\head{Why the dimension drops}
+The row in \eqref{reduced} annihilates the common interior by Section 7, including at the removable pole. Thus it acts on a $d$-dimensional quotient invariant under $H_-$. At the limit and at zero this row equals $\alpha(I-r H_-)$ by \eqref{plus}. Its residue on the desired eigenvalue when paired with $\e$ is
+\[
+                     (1-r\rho_-(0))\,\alpha\Pi_-\e>0.
+\]
+For the pure returned moments at zero, $\alpha$ itself kills $\mathcal I_0$ on every nearby model. Indeed $\mathcal I_0$ is invariant for the physical matrix $K_0$ with one excluded from its spectrum, and $\alpha K_0=\alpha$. This last simplification concerns values at zero only.
+\topic{moments}{8. Isolating the returning root}
+A scalar sequence $m_k=\ell T^k b$ in dimension $d$ has generating function at infinity
+\[
+         F(x)=\ell(xI-T)^{-1}b=\sum_{k\ge0}m_k x^{-k-1}.
+\]
+For dimensions $d_1,d_2$ take monic characteristic denominators $P_1,P_2$. Then $P_1P_2(F_1-F_2)$ is the polynomial part of $P_1P_2$ times the difference of the first $d_1+d_2$ terms of these series. The coefficients of $P_i$ stay bounded on regular compact charts. Thus differences $O(e)$ in the stated moments give a numerator of size $O(e)$, without inverting a Hankel matrix or bounding any weak residue away from zero.
+
+\head{Changing periods}
+Take $L\ge d_1+d_2$ for the two limiting periods. Apply this observation to \eqref{reduced} on the common zero disk. At zero the two limiting rational functions agree, so their smallest real pole agrees by Section 4 and the positivity just proved. Choose a small fixed circle around this one simple eigenvalue, containing no other eigenvalues at either limit. Reduce the zero disk if necessary. On the circle both denominators stay away from zero and hence $\Delta F(x)=O(e)$ uniformly there.
+
+Integrate $F(x)$ and $xF(x)$ on that circle. Their integrals divided by $2\pi i$ give the residue and its product with $\rho_-(s)$. The former stays separated from zero on the small disk. Division and Cauchy's estimate therefore control $a_-(0)$ and $a_-'(0)$ to $O(e)$. By \eqref{plus} and \eqref{minus},
+\[
+       v=-\frac{a_+'(0)}{a_-'(0)},\qquad
+       \tau=\frac{1-1/v}{r-a_-(0)},\qquad
+       j=\frac1{\tau a_+'(0)} .
+\]
+All operations are uniformly regular near the limits.
+
+If $\tau$ is supplied, only $a_-(0)$ is needed. Use the pure returned moments at zero, in dimension $d_i$ including the known zeroth moment, so $L\ge d_1+d_2-1$ suffices. Finally one may always use pure returned moments on the disk in the full dimensions $m_i$ by \eqref{visible}, requiring only $m_1+m_2-1$ gaps. This also proves the stated cap.\sq
+\topic{cycle}{9. A comparison for two stable periods}
+Suppose the period is locally constant on the chosen compact family. After passing to a tail along two convergent sequences, the periods $a$ and $b$ are their own limiting periods. The continuation then switches precisely the peripheral roots on each model. Indeed all positive transitions at the limit persist. Paths of the limit fix the phases up to a translation, so the phase construction persists too. The edge circuit can be completed along any fixed positive segment on the return.
+
+Set
+\[
+             g_0=\gcd(a,b),\qquad N=a+b-g_0.
+\]
+The multiples of $g_0$ from $0$ through $N$ form one cycle under addition of $b$ modulo $a+b$. The step is $+b$ if $k<a$ and $-a$ otherwise. There are $a/g_0$ forward steps and $b/g_0$ backward steps. The following elementary argument is useful even when the two periods are unrelated.
+
+\head{Cycle comparison}
+Let $F_{i,k}>0$ for $0\le k\le N$, $i=1,2$. Assume
+\begin{align*}
+ |\log F_{1,k}-\log F_{2,k}|&\le E,\\
+ \log(F_{1,k+a}/F_{1,k})&\le -a\,p_1,\\
+ \log(F_{2,k+b}/F_{2,k})&\ge -b\,p_2+q
+\end{align*}
+at all indices for which the indicated entries are defined. Summing log increments of $F_1$ around the cycle gives
+\begin{equation}\label{cyc}
+                       b(p_1-p_2)+q\le 2E .
+\end{equation}
+Indeed each backward step gives at least $a\,p_1$ and each forward step at least $-b\,p_2+q-2E$. If both ratio bounds are equalities and $q=0$, the reverse bound follows as well.
+
+A longer list of observed frequencies is harmless by Section 6. Throughout Sections 9--10 we use the first $N$ or $N+1$ slots as needed. We write a subscript $i$ for the candidate network and order the pair so that $\tau_1\le\tau_2$.
+\topic{cyczero}{The cycle at zero frequency}
+At $s=0$ set
+\begin{equation}\label{binzero}
+ F_{i,k}=(-1)^N\alpha_i H_{i,-}^{N-k}
+                 [\tau_i I+h_i H_{i,-}]^k\e,\qquad 0\le k\le N .
+\end{equation}
+The polynomial uses the candidate's own $\tau_i$. This choice is possible in a comparison proof, where the target parameters may be unknown. All terms are pure returned moments of length at most $N$, multiplied by bounded coefficients that are Lipschitz in $\tau_i$ at common $r$. Thus
+\[
+                         |\Delta F_k|\le C(e+|\Delta\tau|).
+\]
+
+Since $\alpha_i$ kills the interior at zero, \eqref{phase} gives
+\[
+              F_{i,k}=\alpha_i V_i Y_i^N B_i^{-k} W_i\e .
+\]
+Indeed the quotient identity is $\tau_i I-h_iY_i=-Y_i B_i^{-1}$. The expression is strictly positive by Section 4. All the factors are continuous along the fixed-phase sequences including their limits. The positive lower bound for these finitely many entries gives
+\[
+                 |\Delta\log F_k|\le C_0(e+|\Delta\tau|).
+\]
+For $d_1=a,d_2=b$, we have $B_i^{d_i}=v_i^{d_i} I$ at zero, hence
+\[
+                  F_{i,k+d_i}/F_{i,k}=v_i^{-d_i}.
+\]
+The two-sided version of \eqref{cyc} gives
+\begin{equation}\label{zerogain}
+           |\log v_1-\log v_2|\le 2 C_0(e+|\Delta\tau|).
+\end{equation}
+When retention is calibrated this proves the claimed bound for $v$, and \eqref{plus} recovers $j$ at the same rate. Length $N$ suffices in this case.
+
+For unknown retention we keep \eqref{zerogain} in this form. Its constant is independent of any additional large frequency at which the two models will be compared. This independence will allow the cost of using the candidate's own retention in \eqref{binzero} to be absorbed.
+\topic{farcycle}{10. The cycle at a high frequency}
+Choose a fixed large $s>0$ and use both branches there. Put $t_i=\tau_1/\tau_i$, so $t_1=1$ and $t_2=t\in[\eps/R,1]$. Use the \emph{same} polynomial coefficients for both candidates. With $\epsilon_+=1,\epsilon_-=-1$ define
+\begin{equation}\label{binc}
+ F_{i,\pm,k}=\epsilon_\pm^N\alpha_i(H_{i,+}-H_{i,-}) H_{i,\pm}^{N-k}
+            [\tau_1 I+h_1 H_{i,\pm}]^k\e .
+\end{equation}
+For $k\le N$ these are linear combinations of words of lengths at most $N+1$. The continued differences are $O_s(e)$ by Section 6. On the quotient set
+\[
+             T_{i,+}=A_i,\qquad T_{i,-}=B_i,\qquad
+             Z_{i,+}=X_i,\qquad Z_{i,-}=Y_i .
+\]
+With $\ell_{i,*}$ from \eqref{positive} we obtain the exact identity
+\begin{equation}\label{common}
+ F_{i,\pm,k}=\ell_{i,*} Z_{i,\pm}^N
+           \big[(1-t_i)I+t_iT_{i,\pm}^{-1}\big]^k W_i\e .
+\end{equation}
+This uses $\tau_1(\epsilon_\pm Z_{i,\pm})^{-1}+h_1 I=(1-t_i)I+t_i T_{i,\pm}^{-1}$. The inverses enter only on the quotient. All the expressions in \eqref{common} are positive, also at the limiting models, because the matrices in brackets have nonnegative entries with no zero row, and the same holds for $Z_{i,\pm}$. Thus for
+\[
+                        F_{i,k}=F_{i,+,k}F_{i,-,k}
+\]
+the log differences are $O_s(e)$.
+
+\head{First candidate}
+The shift by $a$ multiplies the two separate entries by $z_{1,\pm}^{-a}$ since $t_1=1$. On multiplication the two factors of the physical root cancel,
+\[
+                         F_{1,k+a}/F_{1,k}=v_1^{-a}.
+\]
+\topic{absorb}{Absorbing the unknown retention}
+\head{Second candidate}
+Write $T=T_{2,\pm}$ and $z_\pm=z_{2,\pm}$. All powers of $T^{-1}$ are entrywise nonnegative. The last two terms of the binomial expansion give
+\[
+  [(1-t)I+tT^{-1}]^b\ \ge\
+           z_\pm^{-b}\big[t^b I+b(1-t)t^{b-1}T\big]
+\]
+entrywise, since $T^b=z_\pm^b I$. Apply the bound to $W_2\e$ in \eqref{common}. Keep the first term for the physical factor and both terms for the returning factor, where \eqref{high} applies. Consequently
+\begin{equation}\label{gain}
+       \frac{F_{2,k+b}}{F_{2,k}}\ \ge\
+       v_2^{-b}t^{2b}\left(1+c b s\,\frac{1-t}{t}\right).
+\end{equation}
+
+The cycle comparison \eqref{cyc} now gives
+\[
+ b\log(v_1/v_2)+2b\log t+
+         \log\left(1+c b s\,\frac{1-t}{t}\right)\le O_s(e).
+\]
+By \eqref{zerogain}, $|\Delta\tau|\le R(1-t)$ and the uniform lower bound on $t$,
+\[
+        (1-t)\log(1+c b s)
+         \le\log\left(1+c b s\,\frac{1-t}{t}\right)
+         \le C_1(1-t)+O_s(e) .
+\]
+The first inequality uses concavity of $\log(1+u)$ on $u\ge0$. The constant $C_1$ is independent of $s$. Fix $s$ so large that the coefficient on the left exceeds $C_1+1$. This gives $|\Delta\tau|=O_s(e)$, and \eqref{zerogain} and \eqref{plus} control $v,j$. The required contradiction follows for length $N+1$.\sq
+
+\head{Uniformity}
+The large frequency is only a proof device on each convergent subsequence. Neither its value nor a path around an edge is part of the observation design. If the period can change at a limit, the common circuit may switch more roots than the perturbed period. The exact powers in the cycle argument then need not hold. Section 8 covers this case separately.
+\topic{compress}{11. Replacing the grid by ordinary blocks}
+We give the argument for all $L$ to specify how many independent scalar evaluations are needed. As in [S, Sections 5 and 13], consider unscaled functions $b$ from \eqref{block}, with factors $\eta K_s(I-(1-\eta)K_s)^{-1}$ instead of $H_s$. Allow all irreducible models of size at most $M$ with the symmetry, positive current and $0<\eta\le1$. On the full rational grid $\mathcal G$ of Theorem 1 form the nonzero normalized differences
+\[
+         f=\frac{b-b'}{\|(b-b')|_{\mathcal G}\|_\infty}.
+\]
+A zero grid denominator forces equality on the whole positive domain by Section 6. The closure of the restrictions of $f$ to $\mathcal G$ is a compact semialgebraic set $S$ over $\Q$. Indeed all physical passage matrices at nonnegative real frequencies are specified by the polynomial equation and the unique substochastic choice.
+
+\head{Parameter count}
+Put $p_M=M^2+M+1$. Conjugate by $P^{1/2}$ and orthogonally diagonalize the transformed $Q$. The matrices become $A_0,\Lambda,A_0^\top/v$. The relation
+\[
+                    \det(v A_0+v\Lambda+A_0^\top)=0
+\]
+is nontrivial. Thus $A_0$, the diagonal, $v$ and $\eta$ generate a field of transcendence degree at most $p_M$. The transformed $\e$ is a unit vector in a simple kernel. The entries of the transformed $K_s$ at any rational frequency are algebraic over this field. With variable $x=1/s$, its equation
+\[
+             T=x(A_0+\Lambda T+v^{-1}A_0^\top T^2)
+\]
+has a unique small solution near $x=0$, semialgebraic by elimination. The polynomial identities of its entries continue along $s>0$. Remove common factors of $s-s_0$ before specialization at any rational $s_0\ge0$. This also handles the entrance row by simplicity. Hence the grid arrays of individual models have dimension at most $p_M$, since a higher-dimensional projection would contain an open set. Pairing, normalizing and taking closure give $\dim S\le 2p_M$.
+\topic{points}{Choosing the observations}
+On the product of positive complex half-planes the physical transforms are holomorphic, by domination at the real parts. On any fixed compact subrectangle $K$, Section 6 for $k=4$ gives
+\[
+                \sup_K|f-f'|\le C_K\|(f-f')|_{\mathcal G}\|_\infty .
+\]
+This estimate requires no compactness of the rates since the physical domain is common. Thus every $u\in S$ determines a unique holomorphic function $f_u$ by limits, with grid norm one. Evaluation is jointly continuous. Its graph on the open set of positive real coordinates is semialgebraic over $\Q$ by closing the original evaluation graph within this open frequency domain.
+
+The zero set of each $f_u$ in that real domain has dimension at most $L-1$, since it has no interior. The set of $J$ tuples at which a common such function vanishes is semialgebraic over $\Q$ of dimension at most
+\[
+                         2p_M+J(L-1)<JL .
+\]
+A nonzero rational polynomial vanishes on this set. The specified algebraic independence excludes membership. Compactness then gives a strictly positive minimum of $\max_i |f_u(\mathbf s_i)|$ over $S$. This bounds the grid norm by a constant times the observed norm, uniformly in the rates and retention.
+
+For common positive $r$ divide by $r^L$ since $b=r^L C_L$ with $\eta=r\tau$. Keep the two base models and $\tau$ values fixed and let $r$ tend to zero to get the same norm comparison there. The grid bounds already proved on the compact family now yield Theorem 1.\sq
+
+\head{An explicit choice}
+Fill the $JL$ slots in order with $\exp(1/\sqrt{p_i})/3$ for successive primes $p_i$. The independent sign changes in the multiquadratic field imply rational linear independence of the exponents. Distinct monomials have distinct algebraic exponents, so the Lindemann--Weierstrass theorem gives the claim. The strict minimum above persists in a neighborhood of this choice. We have no certified rounding radius.
+\topic{risk}{12. A single consecutive record}
+For each observed tuple average the windows
+\[
+                  V_i=r^{-L}\exp\!\left(-\sum_{k=1}^L s_kY_{i+k}/r\right),
+                           \quad 0\le i\le n-L .
+\]
+Given the history through the entrance state $I_i$ at the $i$th retained event, their conditional means are $a(I_i)$ with $a=H_{s_1}\cdots H_{s_L}\e$. Waiting at least for the first event gives $\|K_s\|_\infty\le C/(C+s)$ for $s>0$ in the envelope. Hence $a$ is bounded and applying the same estimate at doubled frequencies gives conditional second moments at most $C r^{-L}$. Grouping the centered windows by $i\bmod L$ gives martingale differences within each group.
+
+\head{Removing the entrance bias}
+The retained entrance transition is $P_r=r\tau K_0(I-hK_0)^{-1}$. On columns of $\alpha$-mean zero,
+\[
+             (I-P_r)^{-1}=(I-hK_0)(I-K_0+\e\alpha)^{-1}.
+\]
+The bound is uniform by simplicity and compactness. Solve $(I-P_r)b=a-(\alpha a)\e$ with bounded $b$. Summing the centered conditional means gives a bounded endpoint difference plus a sum of bounded martingale differences $b(I_{i+1})-(P_rb)(I_i)$. For $n\ge2L$ the window average has squared error at most $C/(nr^L)$ about $\alpha a$, uniformly in the initial history.
+
+\head{Fitting}
+At known $r$ fit the closest vector of population values in maximum norm on the compact family, restricting also to the given $\tau$ in the calibrated case. A measurable approximation to within $n^{-1/2}$ is obtained by a countable dense subset at the given calibration and scale. The triangle inequality, the finite number of measurements and Theorem 1 give \eqref{risk}. Bounded targets cover shorter records and give the constant cap.\sq
+
+This proof allows overlap and periodic entrance limits. No mixing-time estimate in physical time enters the bound.
+\topic{timing}{Accuracy and calibrated timing noise}
+\head{Confidence bound}
+Compute the same transform averages inside $q$ consecutive disjoint chunks of $m\ge2L$ gaps. Take the median on each coordinate before fitting. The conditional probability of failure of a chunk on a fixed coordinate at radius $C/\sqrt{mr^L}$ is at most $1/8$. For $N_f$ failed chunks on that coordinate, conditioning gives
+\[
+                 \EE\,4^{N_f}\le(11/8)^q,\qquad
+                 \PP(N_f\ge q/2)\le(11/16)^q .
+\]
+Thus error at most $\xi$ with probability at least $1-\delta$ follows for
+\[
+             n\ge C r^{-L}\xi^{-2}\log(2J/\delta),
+                            \qquad 0<\xi,\delta<1 ,
+\]
+using the $J$-tuple design. This applies to the exact record.
+
+\head{An extension of Theorem 2}
+Suppose instead that each recorded duration is
+\[
+                     Y_i+r(\zeta_i+\epsilon_i-\epsilon_{i-1}).
+\]
+The two noise sequences are independent of each other and of the record, each with independent identically distributed entries. Their laws are known. This model includes a separate error at each timestamp and an independent interval error. No independence between adjacent observed duration errors is assumed.
+
+In a window let $B_i$ be the factor multiplying $V_i$ after this replacement, namely
+\[
+           B_i=\exp\!\left\{-\sum_{k=1}^L s_k
+                    (\zeta_{i+k}+\epsilon_{i+k}-\epsilon_{i+k-1})\right\}.
+\]
+If the known means are finite and $\EE B_i^2/(\EE B_i)^2$ is uniformly bounded for the chosen tuples, divide each observed exponential by $\EE B_i$. Conditional means and the second moment bound of Section 12 hold given the hidden history through $I_i$ and noise strictly before the left timestamp. Use the groups $i\bmod(L+1)$ so that the previous window's noise is in that history. The entrance calculation is unchanged. This proves the same squared risk bound without assuming a continuous noise density. Quantization with a common fixed clock generally requires a different argument.
+\topic{entrance}{13. Saving one more gap}
+A stable list sometimes gives the calibrated length even when retention must be inferred. Here is a sufficient condition that can be checked on the base rates.
+
+\head{Corollary}
+In the stable-list case of Theorem 1 assume at every model that $\rank U=d$. Then Theorems 1 and 2 hold with $L=N(\D)$ for unknown retention as well. More generally it suffices that
+\[
+                  \alpha K_s^d=z^d\alpha
+                          \qquad\text{for every }s>0
+\]
+throughout the family.
+
+\head{Proof}
+The condition on the row is equivalent to its annihilation of the interior $\mathcal I_s$. The peripheral eigenvalues are simple and all other ones have strictly smaller modulus. To deduce the condition from the rank hypothesis, observe that $\ker K_s=\ker U$ by \eqref{factor} and invertibility of $L_s$. This kernel is then all of $\mathcal I_s$ by dimension. It is independent of $s$ and annihilated by $\alpha$ since $\alpha K_0=\alpha$.
+
+The proof at zero in Section 9 already uses just $N$ slots. At the chosen large frequency replace the row $\alpha_i(H_{i,+}-H_{i,-})$ in \eqref{binc} by $\alpha_i$. The new polynomial is observed in at most $N$ slots, with constant term known. In \eqref{common} the new row is $\alpha_i V_i$ since $\alpha_i=\alpha_i V_i W_i$. This row is positive, including at the limit, because the stationary entrance law has mass $1/d_i$ on each phase. The binomial inequality \eqref{gain} is unchanged. This proves the claim.\sq
+
+The rank hypothesis includes each model with $m=d$, since the passage matrix already has $d$ nonzero eigenvalues. It also permits hidden states beyond the count period. For example arbitrary finite phase populations can be reset independently at each forward crossing, with reverse channels defined by transposition and the specified affinity. Each rectangular forward block has rank one when the reset law is independent of the departing state and the block is nonzero.
+\topic{checks}{14. Exact finite illustrations}
+The script \texttt{check\_periods.py} tests the cycle and the two-frequency comparison using rational arithmetic. For all ordered $a,b$ between 1 and 48 it checks the orbit, both jump counts and the maximal index. The 2,304 cycles give 83,010 steps.
+
+\head{Nonconstant phase rates}
+For $1\le d\le8$ prescribe $s=11$, $v=3$, $z=1/11$ and a positive column $w$ with
+\[
+                  w_i=1+\frac{(3i+i^2)\bmod 11}{12},
+                         \qquad 0\le i<d.
+\]
+Take $U=\diag(u_i)S$, $D_-=U^\top/v$ and $Q=-\diag((U+D_-)\e)$. Solve the \emph{linear} system
+\[
+       (z w_{i+1}/v-w_i)u_i
+           +(w_{i-1}/z-w_i/v)u_{i-1}=s w_i .
+\]
+The computed rates are positive and below three. The vector $w$ is the right direction on the returning branch. The physical direction is obtained from the transposed tilted equation. At zero use $\e$ and the stationary column of the transposed generator. With a single state in each phase both passage matrices are weighted cyclic shifts. The script checks the two matrix quadratics, the physical row bounds and the power identities. It checks $B\e\ge(s/2)\e$ at the chosen positive frequency.
+
+\head{Rank loss}
+Duplicate every state, resetting the auxiliary binary mark uniformly after a transition of either sign. In the lifted system $m=2d$, $\rank U=d$. Both passage matrices kill the antisymmetric mark subspace. The script checks the lifted equations and the returned transform. In phase coordinates it checks 192 ratios in total, using $r=0,1/50$, $\tau=5/4$ and $t=1,3/4,2/9$ in the high-frequency comparison.
+
+These are checks on the identities and signs. They do not certify continuation along arbitrary paths, rule out a shorter block, or provide numerical constants for the uniform inverse.
+\topic{scope}{15. Scope and previous results}
+\head{Reading the lengths}
+For a family of size at most $20$ with all periods at most three, the table gives six gaps for unknown retention, or five with calibration. If the periods are locally constant and belong to $\{1,2,3\}$, then $N=4$ and the lengths drop to five and four. For the stable list $\{1,3\}$ they drop to four and three, and with $\rank U=d$ they both become three.
+
+The period has to be controlled at the limits, even when all networks used in an application have period one. Small positive channels can disappear and increase the period. A family consisting only of the perturbed networks might have no compactness within its own period class.
+
+\head{Relation to earlier work}
+The general $2M-1$ bound and the continuation method have antecedents in [F,L,S]. For at most two hidden states, [S] already proves Lipschitz recovery with two gaps for arbitrary period changes. Separate work on the one-gap problem [D] proves a sharp square-root inverse on the full two-state envelope under the stated margins. The present result uses the phase quotient in general dimensions. None of the longer sufficient lengths supersedes a shorter bound available under the same assumptions.
+
+\head{Sources}
+All project supplements below are independent working drafts by J.~Qiu. The dated studies are available in the \href{https://github.com/sunyrain/Forward-Dissipation/tree/4977935e3e7df8f402147720bd6bc1d067ae108e/research/2026-12-28}{28 December 2026 project collection}.
+
+\begingroup\small
+[P]\quad \emph{What one forward turn can identify}. Version 3, 25 December 2026, pp.~6--9. \href{https://doi.org/10.5281/zenodo.25628940}{doi:10.5281/zenodo.25628940}.
+
+[F]\quad \emph{Finite measurements and uniform stability for forward passages}. Sections 1--5 on algebraic sampling.
+
+[L]\quad \emph{Lipschitz recovery from finitely many forward-passage transforms}.
+
+[S]\quad \emph{Sparse forward passages with two hidden states}. Sections 3, 5--8 and 13--14 on the passage sheets, field count, valence and experimental design.
+
+[D]\quad \emph{Uniform recovery at a decoupled two-state limit}, the two-state study in the \texttt{decoupled} directory, Theorems 1--3.
+\endgroup
+\end{document}
