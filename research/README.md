@@ -59,6 +59,10 @@ Independent Gaussian duration errors with unknown offset and variance admit a ca
 
 For the full compact two-state class, 4866 distinct positive frequencies of one measured gap yield a uniform half-Hölder inverse, including zero direct first-passage coefficient. Near a balanced nilpotent point an unknown offset cancels a physical first variation. With signed Gaussian readings at fixed positive scaled variance, the local adaptive information from $A$ adjacent pairs among $N$ readings has order $r\min\{Nr,A[1+\log_+(Nr/A)]\}$ for $A>0$. The matching lower bound includes optional offset calibration. When the variance is fixed at zero the endpoint changes the rate.
 
+**[Vanishing timing scatter on a fixed schedule](2026-12-28/vanishing-scatter/Vanishing-Scatter.pdf)** · [中文导读与复算](2026-12-28/vanishing-scatter/README.md)
+
+Near the two-state nilpotent point, put $\delta=\min(1,(Nr)^{-1/2})$. Without calibration the independent-draw risk is of order $\delta^2+\delta\sigma$ for known Gaussian scatter $\sigma$, and $\delta^2+\min(\delta,\delta^{2/3}\sigma^{4/3})$ for an unknown scatter bounded by $\sigma$. The full fixed-schedule rate includes consecutive readings, a single omission and both reference channels. Longer separations do not improve the order.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

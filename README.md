@@ -66,6 +66,10 @@ Independent Gaussian duration errors with unknown offset and variance admit a ca
 
 For the full compact two-state class, 4866 distinct positive frequencies of one measured gap yield a uniform half-Hölder inverse, including zero direct first-passage coefficient. Near a balanced nilpotent point an unknown offset cancels a physical first variation. With signed Gaussian readings at fixed positive scaled variance, the local adaptive information from $A$ adjacent pairs among $N$ readings has order $r\min\{Nr,A[1+\log_+(Nr/A)]\}$ for $A>0$. The matching lower bound includes optional offset calibration. When the variance is fixed at zero the endpoint changes the rate.
 
+**[Vanishing timing scatter on a fixed schedule](research/2026-12-28/vanishing-scatter/Vanishing-Scatter.pdf)** · [中文导读与复算](research/2026-12-28/vanishing-scatter/README.md)
+
+Near the two-state nilpotent point, put $\delta=\min(1,(Nr)^{-1/2})$. Without calibration the independent-draw risk is of order $\delta^2+\delta\sigma$ for known Gaussian scatter $\sigma$, and $\delta^2+\min(\delta,\delta^{2/3}\sigma^{4/3})$ for an unknown scatter bounded by $\sigma$. The full fixed-schedule rate includes consecutive readings, a single omission and both reference channels. Longer separations do not improve the order.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.

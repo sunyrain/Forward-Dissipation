@@ -1,0 +1,4 @@
+Exact symbolic identities: 9
+Exact dyadic comparisons through J=80: 3160
+Schedule and calibration cost tests: 24120
+PASS. No statistical simulation or uniform-estimate verification.
