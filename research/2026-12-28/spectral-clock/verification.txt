@@ -1,0 +1,6 @@
+Reflected tangent rank checks: 3
+Bivariate determinant degree pairs: 5
+Positive interval-moment determinants: 27
+Nondirect period lifts for d = 1,...,8, quotient moments: 72
+Generating-function comparisons: 4
+PASS. Exact algebraic tests on finite examples only.

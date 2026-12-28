@@ -1,0 +1,585 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Self-calibration by spectral reflection in finite forward counters},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Spectral reflection and clock errors}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sq}{\hfill$\square$}
+\linespread{1.31}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calK}{\mathcal K}
+\begin{document}
+\fontsize{12.5}{16}\selectfont
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Self-calibration by spectral reflection in finite forward counters}{title}
+\noindent{\color{navy}\Large\bfseries Self-calibration by spectral reflection\\in finite forward counters\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Review pending. OpenAI Codex assisted with derivations, checks and typesetting.}
+
+
+
+
+\head{Problem.}
+A counter retains a small unknown proportion of forward passages. Each measured duration has an independent Gaussian error with unknown bias and variance. Can a fixed finite experiment separate the two clock coefficients from the physical parameters, uniformly through changes of support, rank and period?
+
+\head{Results.}
+For finite single-affinity counters of size at most $M$ we give two affirmative answers. The first uses at most $2M-1$ consecutive durations and a polynomial number of scalar frequencies. If $r$ is the known sparsity scale, $r\le\sigma\le1$ is the error scale and $\beta=r/\sigma$, one resulting squared-error bound is
+\[
+  C\min\left\{1,\;
+    \frac{\beta^{-2(D-1)}}{n\sigma^{2M-1}}\right\},
+                  \qquad D=4M^2(4M+1).
+\]
+The second separates the clock coefficients with at most $\max(1,2\lfloor M/2\rfloor)$ gaps. It transfers earlier short-block estimates to the unknown clock. For two hidden states, two gaps suffice even if the next forward passage can never occur on the first event.
+
+\head{Reason.}
+The two slopes of the tilted spectrum determine the physical targets. Its reflection symmetry also excludes perturbations of the inverse curve by a linear or quadratic term in its logarithm. This remains true for limits of normalized differences. The clock estimate for short records additionally uses the absence of singleton phases at a model with no direct passage.
+
+\head{Scope.}
+The bounds are sufficient, with no optimality claim for the exponents. They extend earlier exact and calibrated measurements \cite{S,L,P,G}. Sharper matching scalar rates appear separately in \cite{A}.
+
+\topic{model}{1. Counter and measurement}
+\noindent In $m\le M$ states let $U,D_-,O$ be nonnegative base rates for count changes $+1,-1,0$. Counted self events are allowed, $O_{ii}=0$ and $\ee$ denotes the ones column. Set
+\[
+   Q=O-\diag((U+D_-+O)\ee),\quad G=U+Q+D_-,\quad
+   \pi G=0,\quad j=\pi(U-D_-)\ee .
+\]
+Require irreducible $G$ with stationary probability $\pi$. There is a positive diagonal probability matrix $P$ satisfying
+\[
+                PU=vD_-^\top P,\qquad PQ=Q^\top P .
+\]
+Use the envelope of \cite{S}. For fixed $0<\eps<1<R$, rates are at most $R$, and the sum of rates across any proper nonempty directed cut is at least $\eps$. Require $P_{ii},j\ge\eps$, $1+\eps\le v\le R$, $\eps\le\tau\le R$ and $0<r\le r_*\le\eps/(2R(1+\eps))$. Thus $h=1-r\tau$ has $h\sqrt v>1$ uniformly. We may decrease $r_*$ when needed.
+
+\head{Passages.}
+Divide all rates by $r$ and retain successive first passages to new integer highs independently with probability $r\tau$. In base time let $K_s$ be the transform matrix of the passage from level zero to one. For $s\ge0$ it is the unique substochastic solution of
+\[
+      U+(Q-sI)K_s+D_- K_s^2=0.
+\]
+The stochastic $K_0$ has simple eigenvalue one with stationary probability $\alpha$. Use the regular physical branch and set
+\[
+          H_s=\tau K_s(I-hK_s)^{-1},\qquad
+          C_k(\mathbf s)=\alpha H_{s_1}\cdots H_{s_k}\ee .
+\]
+The transform $C_k$ at positive base frequencies is $r^{-k}$ times the joint transform of $k$ consecutive retained gaps $Y_i$ at frequencies $s_i/r$ in stationarity. We use the matrix expressions also at $r=0$ in limiting arguments. See \cite[Sections~1, 3]{S} for the passage facts.
+
+\topic{noise}{1.1. Unknown Gaussian clock coefficients}
+\noindent The reported durations are
+\[
+           Z_i=Y_i+\sigma(b+\sqrt{2w}\,\xi_i),\qquad
+           r\le\sigma\le1,\quad \beta=r/\sigma.
+\]
+Here $\xi_i$ are independent standard normals, independent of the process. The coefficients $|b|\le B$ and $0\le w\le W$ can both be unknown. The scales $r,\sigma$ are common and known. Signed durations are retained. The experiment treats separate duration readings, with no timestamp differencing or quantization. Errors smaller than $r$ can be included by choosing $\sigma=r$ and rescaling the coefficients.
+
+\head{Statistics.}
+For positive $\mathbf t=(t_1,\ldots,t_k)$ write
+\begin{align}
+ T_k(\mathbf t)&=\sigma^{-k}\EE\exp\{-\textstyle\sum_i t_iZ_i/\sigma\}
+       \notag\\
+ &=\beta^k\exp\{\textstyle\sum_i(-b t_i+w t_i^2)\}
+                         C_k(\beta\mathbf t).
+                         \label{meas}
+\end{align}
+For every fixed finite design these quantities are uniformly positive and bounded on the compact closure. A proof appears in Section~4. Write $E$ for the largest absolute discrepancy of the stated statistics between two candidates at the same $r,\sigma$. Put
+\[
+       \theta=(v,\tau,j),\quad
+       p=\frac{\Delta b}{\beta},\quad q=-\frac{\Delta w}{\beta^2},
+       \qquad P_0(s)=p s+q s^2 ,
+\]
+where differences take candidate one minus candidate two. Thus for real positive arguments the log discrepancy is
+\begin{equation}
+   \Delta\log T_k(\mathbf t)=
+       \Delta\log C_k(\beta\mathbf t)-\sum_i P_0(\beta t_i).
+       \label{log}
+\end{equation}
+The change of scale in $p,q$ is part of the stability estimate. A common unknown multiplicative gain can instead be absorbed by dividing all base rates by the gain. This replaces $j$ by the current in the indicated clock unit.
+
+\topic{statements}{2. Two finite designs}
+\head{Theorem 1.}
+Set $D=4M^2(4M+1)$. Choose any $D+2$ distinct positive numbers $t$. At each one measure $T_k(t,\ldots,t)$ for $1\le k\le 2M-1$. Then
+\begin{equation}
+             \|\Delta\theta\|+|p|+|q|
+                            \le C\beta^{1-D} E.             \label{long}
+\end{equation}
+This result requires no direct passage assumption and no prior bound on the count period beyond $M$. It uses the same repeated-frequency spectral extraction as \cite[Sections~5--6]{L}. The new issues are the unknown exponential factor, sampling near zero and the separation of the clock from the inverse spectral curve.
+
+\head{A different design with shorter blocks.}
+On a compact family $\calK$ let $d$ denote the count period, the gcd of nonzero closed-walk counts. Define
+\[
+      d_0=\max\{d:\text{a model in $\calK$ has }\alpha U\ee=0\},
+      \qquad L_0=\max\{1,2d_0\},
+\]
+with the empty maximum zero. Use the compact family of base models including all limiting values. Any upper bound on $d_0$ can be used. Section~8 proves $d_0\le\lfloor M/2\rfloor$.
+
+\head{Theorem 2.}
+Set $V=(4M+2M^2+3)2^{2M^2}$. Choose any $V+2$ distinct positive numbers and use their full Cartesian grids for $T_k$, $1\le k\le L$. If $L\ge L_0$, then
+\begin{equation}
+            |p|+|q|\le C\beta^{-L(V-1)} E.              \label{clock}
+\end{equation}
+If the family also admits a finite exact-time Lipschitz design for $\theta$ of length at most $L$, then \eqref{clock} holds with $\|\Delta\theta\|$ added on the left. The term exact-time here refers to the normalized physical functions $C_k$, as specified on the next page.
+
+\topic{applications}{2.1. The transfer to earlier short designs}
+\noindent A finite exact-time design of length at most $L$ means finitely many fixed tuples $\mathbf s$ of positive frequencies, each of size $k\le L$, such that on $\calK$
+\begin{equation}
+       \|\Delta\theta\|\le C\max_{(k,\mathbf s)}
+                              |\Delta C_k(\mathbf s)|
+                              \label{exact}
+\end{equation}
+uniformly at common $r$. The chosen tuples need not be members of the grid for Theorem~2. Under this hypothesis the following examples use that theorem at $\sigma=r$ or at larger $\sigma$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Family & Sufficient length $L$\\
+\midrule
+At most two states \cite{S} & 2\\
+Count period at most $d_{\max}$ \cite{P} & $2d_{\max}$\\
+Nonsingular $U$ throughout the compact family \cite{G} & $M$\\
+Arbitrary ranks and periods, $M\ge4$ \cite{G} & $2M-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Other bounds from earlier exact-time results can be used by taking the maximum with $L_0$. If $\alpha U\ee>0$ throughout, the clock alone needs only a single duration. Theorem~2 uses a much larger grid than Theorem~1. Its main advantage is the smaller power of the sparse scale when $\sigma$ is comparable to $r$.
+
+\head{A statistical consequence.}
+For a design with maximum length $L$ and estimate $C\beta^{-\gamma}E$ including $\theta$, one consecutive record of length $n$ gives a squared-error upper bound
+\begin{equation}
+              C\min\{1,\beta^{-2\gamma}/(n\sigma^L)\}
+              \label{risk}
+\end{equation}
+for $(\theta,b,w)$. Section~11 proves it also with an arbitrary entrance state. Theorem~2 for two states thus gives order at most $\min\{1,(nr^2)^{-1}\}$ when $\sigma\asymp r$, without any assumption on the forward rank, period or ability to pass in one step.
+
+\topic{curve}{3. The inverse spectral curve}
+\noindent Let $\psi(g)$ be the simple leading eigenvalue of
+\[
+                 e^{-g}U+Q+e^gD_- ,\qquad g\in\R .
+\]
+It is real analytic by irreducibility and convex as the large-time limit of the normalized log moment generating function of the negative count. From the balance equations and eigenvalue differentiation,
+\[
+      \psi(g)=\psi(\log v-g),\qquad
+      \psi(0)=0,\qquad \psi'(0)=-j .
+\]
+Define the real analytic curve and its reflection by
+\begin{align}
+    F(u)&=\psi(-\log(1+\tau u)),\qquad u>-1/\tau,\notag\\
+    R_0(u)&=\frac{1/(v(1+\tau u))-1}{\tau},\qquad
+    F(R_0(u))=F(u).                              \label{reflect}
+\end{align}
+The only zeros of $F$ are $0$ and $-a$ for $a=(1-1/v)/\tau$ by convexity, the endpoint slopes and symmetry of $\psi$. In particular
+\begin{equation}
+         F'(0)=\tau j,\qquad F'(-a)=-v\tau j .      \label{slopes}
+\end{equation}
+If two such germs agree on the positive axis, so do the targets. Indeed the zero with smaller $a$ belongs to both domains. The slopes give $v$ and then the zero and initial derivative give $\tau,j$.
+
+\head{Positive inverse.}
+For $u\ge0$, $F'(u)\ge \tau j/(1+\tau u)$. Write $\zeta$ for the inverse on $[0,\infty)$ and put $x(s)=r+\zeta(s)$. On every compact positive interval including zero, $\zeta$ is regular, with uniform holomorphic extensions by compactness and simplicity. In particular
+\[
+                  c(r+s)\le x(s)\le C(r+s).
+\]
+Analogous common extensions hold for $F$ on compact real segments strictly inside its limiting domain. We use these properties along convergent parameter sequences as in \cite[Section~2]{L}.
+
+\topic{eigen}{4. Reading the positive eigenvalue}
+\noindent At a node $t$ of Theorem~1 set $s=\beta t$ and
+\[
+       \calH=\beta e^{-bt+w t^2}H_s,\qquad
+       \rho=e^{-bt+w t^2}\frac{\beta}{x(s)} .
+\]
+The positive leading eigenvalue of $\calH$ is $\rho$, algebraically simple. To see this, put $g=-\log(1+\tau\zeta(s))$. With a positive right eigenvector of the tilted matrix at $g$, the stopped passage identity gives $K_s f_g=e^g f_g$. The function $(e^g)^{1-\ell} f_g$ is bounded at levels $\ell\le1$ and solves the discounted equation. Every eigenvector at this root belongs to the same simple tilted eigenspace by the matrix quadratic. Diagonal similarity of $e^{-g}K_s$ to a stochastic matrix precludes a nontrivial Jordan block there.
+
+The fractional linear map defining $\calH$ preserves this simplicity and spectral domination. In particular $\rho$ stays bounded above and below by positive constants. At $\beta=0$ the matrix extends to
+\[
+         e^{-bt+w t^2}
+           \big(\sigma+t/(\tau j)\big)^{-1}\ee\alpha .
+\]
+Indeed the leading projector tends to $\ee\alpha$ and the prefactor $\beta$ kills the bounded complementary resolvent. This proves uniform simplicity including the limiting parameters. It also proves compact positivity of the statistics in \eqref{meas} for any fixed positive list, since each matrix at positive $\beta$ has strictly positive row sums. Limits with $\sigma=0$ and positive $\beta$ use $r=0$ only in the base formulas.
+
+\head{Scalar extraction.}
+For one frequency the generating function of $T_k(t,\ldots,t)=\alpha\calH^k\ee$, with value one at length zero, has denominator $D_0(z)=\det(I-z\calH)$ and numerator $N_0(z)=\alpha\operatorname{adj}(I-z\calH)\ee$. The numerator of the difference with the product denominator has degree at most $2M-1$. Its coefficients are $O(E)$ by multiplying the first $2M$ Taylor coefficients by the two bounded denominators.
+
+\topic{valence}{4.1. Extracting a logarithm and propagating bounds}
+\noindent Write $D_0(z)=(1-\rho z)D_*(z)$. The factor $D_*$ is uniformly separated from zero on $0\le z\le1/\rho$ by simplicity, domination and compactness. Likewise $N_0(1/\rho)=D_*(1/\rho)\alpha\calP_\rho\ee$ is uniformly nonzero by positivity of the leading right vector and a nonnegative left vector, with $\calP_\rho$ the leading projector. Evaluate the difference numerator at the reciprocal of the larger of the two leading eigenvalues. This gives $|\Delta\rho|\le C E$ as in \cite[Section~6]{L}. Taking logs yields
+\begin{equation}
+        |F_0(\beta t)|\le C E,\qquad
+        F_0(s)=\log(x_1(s)/x_2(s))+P_0(s).
+        \label{eiglog}
+\end{equation}
+
+\head{Valence convention.}
+We recall a tool from \cite{S,L}. A holomorphic function on a connected chart is of bounded valence $d$ here if it is constant or takes every complex value at most $d$ times. For its maximum modulus $N(t)$ on a closed disk of radius $t$, whenever the concentric disk of radius $4t$ lies in the chart,
+\begin{equation}
+                   N(2t)\le 3^{5d}N(t).                   \label{growth}
+\end{equation}
+For $N(t)>0$, average Jensen's formula between radii $t$ and $3t$ for the function minus a constant over all constants of modulus $N(t)$. The resulting circle mean of $\log^+(|f|/N(t))$ at $3t$ is at most $d\log3$. Its subharmonic Poisson bound at $2t$ costs at most five times this amount.
+
+Thus normalization by a nonzero maximum on one fixed disk gives local boundedness and normality on connected chains of regular charts. The limit is nonzero as a function since its maximum there is one. A nonzero limit has at most $d$ zeros counting multiplicities in the initial chart, by Rouch\'e's theorem and perturbation to regular levels. This argument also transfers a bound on any real interval of positive length to compact subsets in the chain, by contradiction using a normalized sequence.
+
+\topic{reflection}{5. Stability under an unknown clock polynomial}
+\head{Lemma 3.}
+On any fixed closed interval $I\subset(0,\infty)$ of positive length, for arbitrary real $p,q$,
+\begin{equation}
+       \|\Delta\theta\|+|p|+|q|
+                   \le C \sup_{s\in I}|F_0(s)|.
+                   \label{clockinverse}
+\end{equation}
+Here $F_0$ is defined in \eqref{eiglog}, and the models have a common $r$ in the compact closure.
+
+\head{Exact equality.}
+For each model, $\log x(s)=O(\log s)$ as $s\to\infty$. Indeed there is a closed walk of positive count $k$ and length $\ell$. If all closed counts vanished, edge counts would be potential differences and $j$ would vanish. Reversal gives the positive sign. For $u\ge0$, add a large diagonal constant to the tilted generator at $g=-\log(1+\tau u)$ to make the matrix nonnegative. Its $\ell$th power has a diagonal entry at least $c(1+\tau u)^k$. The spectral radius bound gives $F(u)+C\ge c'(1+\tau u)^{k/\ell}$. This proves the claim about $x$. Thus if $F_0$ vanishes on $I$, analytic continuation along the positive axis forces $p=q=0$. Section~3 now gives equality of the physical targets.
+
+\head{Normalization.}
+If \eqref{clockinverse} failed, pass to convergent model pairs with
+\[
+         t=\|\Delta\theta\|+|p|+|q|>0,\qquad \sup_I|F_0|=o(t).
+\]
+The coefficients $p,q$ stay bounded by norm equivalence on $I$ and boundedness of the logarithms there. The equality argument gives $t\to0$. Write $r_\circ,\theta_\circ$ for the common limiting scale and target, and $F,\zeta,R_0$ for the common curves. Pass to limits
+\[
+          \Delta\theta/t\longrightarrow\Theta,\qquad
+          P_0(s)/t\longrightarrow P_*(s).
+\]
+The sum of the norm of $\Theta$ and the absolute values of the two coefficients of $P_*$ equals one.
+
+\topic{reflectionproof}{5.1. Reflecting a normalized discrepancy}
+\noindent At positive $s$ in the interior of $I$, \eqref{eiglog} gives
+\[
+            \Delta\zeta(s)/t\longrightarrow
+                        -(r_\circ+\zeta(s))P_*(s).
+\]
+The convergence is uniform on compact subintervals. Inverting on their interiors gives
+\begin{equation}
+       \Delta F(u)/t\longrightarrow
+            Q_*(u)=F'(u)(r_\circ+u)P_*(F(u)).
+            \label{tangent}
+\end{equation}
+For instance evaluate the discrepancy of $\zeta$ at $s=F_2(u)$ and use the derivative of $F_1$ on the short interval between the two inverse values.
+
+\head{Continuation through real $u$.}
+On any fixed compact segment inside $(-1/\tau_\circ,\infty)$ containing the original interval in $u$, the limit \eqref{tangent} continues locally uniformly with derivatives. Indeed $\Delta F$ has bounded valence on a common tube. For each model
+\[
+    A(u,s)=\det\big((1+\tau u)^2 U+
+                  (1+\tau u)(Q-sI)+D_-\big)
+\]
+has degree at most $2M$ and vanishes at $s=F(u)$. To count a generic value $c$ of the difference, solve $A_1(u,s)=A_2(u,s-c)=0$. Near the two simple eigenvalues the solutions on the graph are isolated for a nonconstant difference. B\'ezout gives valence at most $4M^2$, extended to all levels by Rouch\'e. Section~4.1 now proves the continuation, since the expression for $Q_*$ is itself analytic there.
+
+\head{Reflection.}
+Apply \eqref{reflect} to both models, subtract and divide by $t$. For $u>0$ this gives
+\[
+    Q_*(u)=Q_*(R_0(u))+F'(R_0(u))\,\dot R_0(u),
+\]
+where $\dot R_0$ denotes the derivative of the reflection in direction $\Theta$. Since $F'(R_0(u))\ne0$, we obtain
+\begin{equation}
+ \dot R_0(u)=\big[(r_\circ+u)R_0'(u)-r_\circ-R_0(u)\big]P_*(F(u)).
+ \label{refeq}
+\end{equation}
+
+\topic{sample}{6. Sampling a logarithm at shrinking arguments}
+\noindent In \eqref{refeq}, $\dot R_0$ stays bounded at positive infinity and the bracket tends to $1/\tau_\circ-r_\circ>0$. Since $F(u)\to\infty$, the polynomial $P_*$ without constant term must vanish. The limit of $\dot R_0$ then gives $\Theta_\tau=0$, and the nonzero derivative in $v$ gives $\Theta_v=0$. Finally $Q_*'(0)=0$ gives $\Theta_j=0$ by \eqref{slopes}. This contradicts the normalization and proves Lemma~3. \sq
+
+\head{Lemma 4.}
+Fix $d\ge2$, $d+2$ distinct positive nodes $\xi_1<\dots<\xi_{d+2}$ and $S>\xi_{d+2}$. Let $f$ be real differentiable on $(0,S]$. For $i=1,2$ let $z_i$ be positive on $(0,S]$ with
+\[
+             c s\le z_i(s)\le C(s+\beta),\qquad 0<\beta\le1.
+\]
+Suppose $g=z_1 z_2 f'$ extends holomorphically with valence at most $d$ to a common complex neighborhood of $[0,S]$. If $E_0=\max_i|f(\beta\xi_i)|$, then on every closed $I\subset(0,S]$,
+\begin{equation}
+                   \sup_I |f|\le C_I\beta^{1-d} E_0 .
+                   \label{sampling}
+\end{equation}
+We assume the $z_i$ continuous. The constants can depend on the chart, bounds and nodes.
+
+\head{Proof.}
+Let $N$ be a maximum of $|g|$ on one fixed closed disk centered at zero in the chart. We first show $N\lesssim\beta^{1-d}E_0$. If this fails, pass to a normalized sequence $g/N$ as in Section~4.1. If $\beta$ stays bounded away from zero, the nonzero limit must have a zero inside each of the $d+1$ consecutive limiting node intervals. Indeed otherwise it has a constant strict sign on an open interval between two consecutive nodes, contradicting the vanishing changes of $f/N$ by integration against $1/(z_1z_2)$. The weights are uniformly positive and bounded there, including endpoints. This contradicts the valence bound.
+
+\topic{sampleproof}{6.1. An integral Vandermonde matrix}
+\noindent Suppose $\beta\to0$. Write $g(s)=\sum_{k=0}^d a_k s^k+O(N s^{d+1})$ near zero by Cauchy's bound. Put
+\[
+              W_\beta(t)=\frac{\beta^2}{z_1(\beta t)z_2(\beta t)} .
+\]
+This is bounded above and away from zero on the node interval. Integration between consecutive nodes gives
+\begin{align*}
+  \beta\{f(\beta\xi_{j+1})-f(\beta\xi_j)\}
+       &=\int_{\xi_j}^{\xi_{j+1}}g(\beta t)W_\beta(t)\dd t\\
+       &=\sum_{k=0}^d a_k\beta^k
+                 \int_{\xi_j}^{\xi_{j+1}}t^k W_\beta(t)\dd t
+                 +O(N\beta^{d+1}).
+\end{align*}
+The square matrix of integrals has uniformly bounded inverse. Its determinant is the integral of the positive Vandermonde product $\prod_{i<j}(t_j-t_i)$ on the ordered product of node intervals against the product of the weights. The weight lower bound gives a fixed positive lower bound on that integral. Hence
+\begin{equation}
+        |a_k|\beta^k\le C(\beta E_0+N\beta^{d+1}).
+        \label{vandermonde}
+\end{equation}
+Under the asserted failure all coefficients through order $d$ of $g/N$ vanish in the limit, again impossible. This proves $N\lesssim\beta^{1-d} E_0$.
+
+\head{Integrating back.}
+For small $\beta$, \eqref{vandermonde} now gives
+\[
+           |g(s)|\le C E_0\beta^{1-d}s^d,
+                   \qquad \beta\xi_1\le s\le S.
+\]
+Near zero this follows by summing the Taylor polynomial and its remainder using $s/\beta\ge\xi_1$. Away from zero use \eqref{growth}. Dividing by $z_1z_2\ge c^2s^2$ and integrating from $\beta\xi_1$ costs a bounded integral since $d\ge2$. For $\beta$ bounded away from zero integrate directly on a compact positive interval containing $I$ and the nodes. This proves Lemma~4. \sq
+
+\topic{mainproof}{7. Proof of Theorem 1}
+\noindent To apply Lemma~4 with $f=F_0$ and $z_i=x_i$, define
+\[
+             g=x_1' x_2-x_2' x_1+(p+2qs)x_1 x_2 .
+\]
+This is holomorphic on a common tube about the fixed nonnegative real segment, by Section~3. For each model put
+\[
+         A_i(x,s)=\det\big((h_i+\tau_i x)^2U_i+
+               (h_i+\tau_i x)(Q_i-sI)+D_{-,i}\big).
+\]
+Then $A_i(x_i(s),s)=0$. The polynomial has total degree at most $2m_i$. Its partial derivative in $x$ does not vanish along the physical graph on a sufficiently thin common tube. Indeed the leading eigenvalue is simple and $F_i'$ is bounded away from zero there.
+
+\head{Counting a level of $g$.}
+Write $A_{ix},A_{is}$ for the two partial derivatives evaluated at $(x_i,s)$. The equation $g=c$ becomes
+\begin{align*}
+ 0={}&-A_{1s}A_{2x}x_2+A_{2s}A_{1x}x_1\\
+     &+\big\{(p+2qs)x_1 x_2-c\big\}A_{1x}A_{2x}.
+\end{align*}
+Its total degree is at most $2m_1+2m_2+1$. Together with $A_i=0$ in the three variables $x_1,x_2,s$, this gives valence at most
+\[
+                  (2m_1)(2m_2)(2m_1+2m_2+1)\le D .
+\]
+As before, for a nonconstant $g$ the regular graph ensures isolation in the polynomial system, and one counts only on a common chart.
+
+Lemma~4 and \eqref{eiglog} control $F_0$ on a fixed positive interval by $C\beta^{1-D}E$. Lemma~3 gives exactly \eqref{long}. \sq
+
+\head{Comparison.}
+For calibrated errors one can remove the exponential factor directly and use the sharper exponent $3M^2-1$ in \cite{L}. The exponent here allows both clock coefficients to be unknown without requiring a reference sample.
+
+\topic{direct}{8. Direct passages and the count period}
+\noindent We begin the proof of Theorem~2. Rank changes can destroy the first nonzero coefficient of a marginal transform at high frequency. We will use a phase comparison only when this coefficient vanishes at the limiting models.
+
+\head{Leading term.}
+As $s\to+\infty$, the physical Riccati equation gives
+\begin{equation}
+     K_s=U/s+O(s^{-2}),\qquad
+     C_1(s)=\tau\alpha U\ee/s+O(s^{-2}).
+     \label{direct}
+\end{equation}
+Both expansions are regular in $1/s$ at zero. Indeed the equation there is $K=(U+QK+D_-K^2)/s$, with an invertible derivative in the implicit form at $K=0$. The physical branch tends to zero by first-event conditioning. We call the model direct when $\alpha U\ee>0$. At a model without this property the marginal still has finite order of decay at infinity, since it is analytic in $1/s$ and positive for $s>0$.
+
+\head{Phase count.}
+For period $d$, path counts from a fixed state define phases modulo $d$. Path independence follows by appending a return path. All phases occur along any walk with positive closed count. The passage from zero to one advances the phase by one, so $\alpha$ assigns mass $1/d$ to each phase. Each phase has a forward edge leaving some state in that phase, again by a walk of positive closed count. A singleton phase would therefore imply $\alpha U\ee>0$. At a nondirect model every phase has at least two states and $d\le\lfloor m/2\rfloor$.
+
+\head{Attainment of this size relation.}
+Take two states with rates $U_{12}=2$, $(D_-)_{21}=1$, $O_{12}=O_{21}=1$ and all other rates zero. This gives $P=I/2$, $v=2$, $\pi=(2/5,3/5)$ and $j=1/5$. Every forward passage ends at state two, where $U$ has zero row. The cyclic lift in \cite[Section~3]{E} on $d$ copies has $m=2d$ and still no direct passage. Indeed one can move forward by one phase and return to the same internal state via an uncounted edge, giving irreducibility and period exactly $d$.
+
+\topic{short}{8.1. Propagating logarithms of ordinary words}
+\noindent On the product of arbitrary fixed positive compact intervals we claim that for $1\le k\le L$,
+\begin{equation}
+    \left|\Delta\log C_k(\mathbf s)-\sum_i P_0(s_i)\right|
+                   \le C E_*,
+        \qquad E_*=\beta^{-L(V-1)}E.                     \label{transferred}
+\end{equation}
+It suffices to work along sequences converging within the compact closure. Apply Lemma~4 successively in each variable, initially with all coordinates on the grid scaled by $\beta$. Equation~\eqref{log} and compact positivity of $T_k$ give an initial bound $C E$. We verify the required common charts and valence.
+
+\head{Physical regularization.}
+At $r\to0$, the physical $H_s$ has a simple pole near zero at
+\[
+           a_0=\psi(-\log h)=-r\tau j+O(r^2)
+\]
+by the simple passage root, as in \cite[Section~6]{P}. The product $(s-a_0)H_s$ extends holomorphically to a common tube about a fixed compact nonnegative real segment and tends at the limiting origin to $\tau j\,\ee\alpha$. These facts follow also by separating the leading projector of $K_s$ and using $x(s)=r+\zeta(s)$ in Section~4. For a positive limiting $r$ one may instead multiply $H_s$ by $s+r$ and take a thin common tube.
+
+Denote the two candidate factors by $z_i(s)$. They satisfy $c s\le z_i(s)\le C(s+\beta)$ on the segment because $r\le\beta$. After multiplying each letter by its factor, every scalar word stays strictly positive on the closed real cube, including the limiting points with some frequencies zero. Each regularized letter there is nonnegative with strictly positive row sums. Thus the regularized words stay away from zero on a common thinner complex neighborhood. In a single coordinate, for $f$ the log discrepancy of \eqref{transferred}, the product $g=z_1z_2 f'$ is holomorphic there.
+
+\topic{degree}{8.2. A degree bound and the limiting pair}
+\head{Single-coordinate valence.}
+Fix the other positive arguments. For a single model the word is a rational function of $K_s$ of numerator and denominator degrees at most $m$ by the adjugate formula. Write it as $a(K_s)/b(K_s)$ locally. The derivative of the matrix quadratic in the entries of $K$ is a matrix $J$ of size $m^2$ with entries linear in $s,K$. Differentiating the equation gives $J\,{\rm vec}(K')={\rm vec}(K)$. Thus the logarithmic derivative has denominator $ab\det J$ of degree at most $2m+m^2$, and numerator degree at most $2m+m^2-1$. This calculation is the one used in \cite[Section~7]{E}.
+
+Clearing both denominators in $z_1z_2 f'=c$ costs total degree at most $4M+2M^2+3$, including the two affine factors and the clock derivative. There are at most $2M^2$ quadratic equations in the two matrices. The same isolated-graph argument as in Section~7 gives valence $V$. For generic levels we can avoid the isolated points from cancellation of a pole or a vanishing denominator. The physical matrix derivatives are regular along the positive axis \cite[Section~3]{S}. This proves \eqref{transferred} by Lemma~4.
+
+\head{Consequence for limits.}
+To prove \eqref{clock}, consider any violating sequence with $E_*=o(|p|+|q|)$. The case $k=1$ of \eqref{transferred} gives $|p|+|q|\le C(1+E_*)$ on a fixed positive interval since the physical logarithms are bounded there. Thus $p,q$ stay bounded and $E_*\to0$. Taking limits gives equality of the limiting physical marginals up to the exponential of the limiting polynomial. By \eqref{direct} and finite order at infinity this polynomial must vanish, so $p,q\to0$. The limiting physical one-gap functions agree. They either both have a direct passage or both lack it.
+
+\topic{directproof}{9. Two direct limits}
+\noindent Suppose both limiting models have $\alpha U\ee>0$. The claim follows from the clock separation in \cite[Section~7]{E}. We give a short argument for the scaled coefficients used here.
+
+Put $y=1/s$ and $B_i(y)=C_{1,i}(1/y)/y$ in each model. By \eqref{direct}, $B_i$ stays bounded away from zero on a common complex neighborhood of an initial real segment from $y=0$. Write $f=\Delta\log C_1-P_0$. Then
+\begin{equation}
+         y f'(1/y)=-2q-p y-y^3\Delta(B_i'(y)/B_i(y)).
+         \label{atlarge}
+\end{equation}
+The left side is holomorphic on that neighborhood. Its valence is bounded by $V$ since a level equation off zero is $f'(s)=c s$, with the same degree count as in Section~8.2.
+
+On any fixed positive subinterval in $y$, \eqref{transferred} bounds $f(1/y)$ by $C E_*$. The function in \eqref{atlarge} is $O(E_*)$ near zero by Section~4.1 and integration. In detail, if a disk maximum were larger by an unbounded factor, normalize the left side by that maximum. A nonzero analytic limit would have zero integral after division by $y^3$ on every closed positive subinterval, since $(f(1/y))'=-f'(1/y)/y^2$. This is impossible. The constant and linear terms at zero in \eqref{atlarge} now give $|p|+|q|=O(E_*)$, as desired. \sq
+
+\head{Why a second argument is needed.}
+At a nondirect limit, $B_i(0)$ can tend to zero. The logarithmic derivatives can acquire poles approaching $y=0$, and the common chart just used need not persist. In that case the phase count in Section~8 permits a different measurement. We continue one argument around the leading spectral edge and compare the remaining arguments on the physical sheet.
+
+\topic{quotient}{9.1. Phase information at two nondirect limits}
+\noindent Let $d_1,d_2$ be the limiting periods. They satisfy $d_1+d_2\le2d_0\le L$. We use the following inputs from \cite[Sections~3--4 and 7]{P}. These address continuations through nearby changes of period and are the only phase-continuation inputs here.
+
+\begin{enumerate}
+\item Equal limiting physical one-gap germs have the same real edge $s_*=\psi(\tfrac12\log v)<0$. At each limit, a small circuit around that edge exchanges the two peripheral choices of the passage matrix, while the interior action stays fixed.
+\item For both sequences one common chain of regular charts from a small positive frequency around this edge and back can be chosen, with detours at isolated singularities. Denote the two resulting letters by $H_+(s)$ on the physical branch and $H_-(s)$ on the returned branch. Near a fixed small positive frequency, for each nearby model the two letters agree on a common invariant interior of dimension $m_i-d_i$. The dimension uses the limiting period. The primary physical eigenvalue $1/x_i(s)$ lies on the quotient by this interior and remains simple.
+\item At the limits for real positive $s$, $H_+-H_-$ is nonnegative with $\alpha(H_+-H_-)$ nonzero. In particular, with the strictly positive leading right vector of $H_+$, the latter row does not annihilate that vector.
+\end{enumerate}
+
+\head{Relevance to the clock.}
+Multiply both branches in the first candidate by $e^{-P_0(s)}$, leaving those in the second unchanged. Denote the resulting matrices by $B_{i,+},B_{i,-}$. This is just a relative rescaling. It removes the common clock factor in the observation comparison without amplifying it along complex paths, since $p,q\to0$. The physical leading eigenvalues after the rescaling are
+\[
+            \rho_1(s)=e^{-P_0(s)}/x_1(s),\qquad
+            \rho_2(s)=1/x_2(s).
+\]
+We will obtain a linear bound on their difference on a fixed positive interval.
+
+\topic{cont}{9.2. Continuing only the first argument}
+\noindent For $0\le k<d_1+d_2$ consider
+\[
+   A_{i,k}^{\pm}(s,t)=
+           \alpha_i B_{i,\pm}(s) B_{i,+}(t)^k\ee .
+\]
+The physical log discrepancies are $O(E_*)$ on compact positive rectangles by \eqref{transferred}. We claim that on some fixed positive interval in $t$,
+\begin{equation}
+      |A_{1,k}^{\pm}(t,t)-A_{2,k}^{\pm}(t,t)|\le C E_* .
+      \label{continued}
+\end{equation}
+
+\head{Avoiding zeros.}
+Fix a small positive $t_0$ as in Section~9.1. At this fixed second argument neither limiting word as a function of its first argument vanishes identically on any continuation chart, by positivity on the physical sheet. Choose a small circle about $t_0$ in the terminal first-argument chart on which every returned word is nonzero. Detour at isolated zeros along the continuation chain and avoid poles and exceptional points of the matrix derivatives as in \cite[Sections~6--7]{P}. Such detours do not change the germs. The chain to the circle can start on a compact positive interval. By shrinking the length of the real interval about $t_0$ for the second argument, the chosen nonvanishing neighborhoods work uniformly there and on the two sequences.
+
+\head{Using the degree bound.}
+The derivative in $s$ of the log ratio of the two words has the bounded valence from Section~8.2 on each regular disk. The repeated $t$ arguments give fixed matrix coefficients. On the initial positive interval this derivative is $O(E_*)$ on a smaller disk by the same normalization and integration argument as in Section~9. The disk growth bound \eqref{growth} propagates the derivative bound along the chain to the terminal circle. Integrating from its initial value gives the same bound on a continued log ratio there, hence an $O(E_*)$ bound on the difference of the bounded words.
+
+The words themselves are holomorphic inside that circle. The maximum principle gives \eqref{continued}, even if one of the returned diagonal values vanishes. Use a common smaller interval for the finitely many $k$.
+
+\topic{moments}{10. A physical eigenvalue on the quotient}
+\noindent At a common real $s$ in the interval from Section~9.2 define the moments
+\[
+      m_{i,k}=\alpha_i(B_{i,+}-B_{i,-})B_{i,+}^k\ee ,
+                  \qquad 0\le k<d_1+d_2 .
+\]
+Differences of the moments are $O(E_*)$ by \eqref{continued}. The initial row kills the common interior. Thus each sequence is represented on a quotient of dimension $d_i$. The leading eigenvalue $\rho_i$ has a residue bounded away from zero there. At the limit it is the product of the nonzero nonnegative row in Section~9.1 with the positive right eigenvector, and of a nonzero nonnegative left eigenvector with $\ee$, using dual normalization. Positivity of the limiting residue persists by continuity on a smaller fixed interval.
+
+\head{Extraction.}
+The generating function of the moments is rational with denominator $\det(I-z B_{i,+}^{\rm quot})$ of degree at most $d_i$ and numerator of degree at most $d_i-1$. The quotient denominators have uniformly bounded coefficients. The numerator of their difference with the product denominator has degree at most $d_1+d_2-1$ and coefficients $O(E_*)$. The same evaluation as in Section~4.1 at the reciprocal of the larger physical leading eigenvalue yields
+\[
+                     |\rho_1(s)-\rho_2(s)|\le C E_* .
+\]
+Indeed each quotient spectrum lies in the physical spectrum, with the simple leading eigenvalue retained. The factored denominators are separated from zero on the necessary positive intervals by compactness and simplicity.
+
+The negative logarithm of $\rho_1/\rho_2$ is exactly $F_0(s)$ from \eqref{eiglog}. Lemma~3 gives
+\[
+              \|\Delta\theta\|+|p|+|q|\le C E_*
+\]
+along the nondirect-limit sequences. This contradicts the assumed failure and, together with Section~9, proves \eqref{clock}. In the argument the first continued argument is multiplied by the difference of the two branch choices, while the remaining arguments stay physical.
+
+\topic{transfer}{10.1. Completing the short-block transfer}
+\noindent Suppose now \eqref{exact} holds. By \eqref{clock} and \eqref{transferred}, all physical log discrepancies on the fixed finite design in \eqref{exact} are bounded by $C E_*$. The physical transforms there are bounded above, so the same holds for their ordinary differences. Equation~\eqref{exact} gives the additional bound for $\|\Delta\theta\|$. This finishes Theorem~2. \sq
+
+\head{A smaller design for the clock alone.}
+For $L_0=1$ the single-coordinate grid suffices. If $L_0\ge2$, the calibration proof uses only $C_1(s)$ and $C_{k+1}(s,t,\ldots,t)$, $1\le k<L_0$. Thus one can also use a bivariate grid for \eqref{clock}, with adjusted size. Put
+\[
+             V_k=(4kM+2M^2+3)2^{2M^2}.
+\]
+Use $V_1+2$ fixed positive nodes in the first argument and $V_k+2$ in the repeated argument. The measured quantities are the corresponding $T_1$ and $T_{k+1}$, with the same node conventions as in Theorem~2. Then
+\[
+              |p|+|q|\le C\beta^{-(V_1+V_{L_0-1}-2)}E.
+\]
+Indeed with $k$ copies of one argument the word has numerator and denominator degree at most $km$ in that single passage matrix. The same calculation as Section~8.2 gives valence $V_k$. Apply Lemma~4 first in one variable, then in the other. The continuation needed only the first argument.
+
+If all models have period at most $d_*$, use that bivariate design through length $2d_*$ instead. The same estimate with $V_{2d_*-1}$ in the exponent includes $\|\Delta\theta\|$. To see this, the equality of limiting one-gap germs still holds along a violating sequence by Section~8.2, using bounded targets in the normalization. Sections~9.1--10 apply for every such pair, regardless of direct passage, because the two limiting periods sum to at most $2d_*$.
+
+\topic{risk}{11. Sampling one dependent record}
+\noindent Fix a statistic of length $k$ in a finite design and average
+\[
+         V_i=\sigma^{-k}
+           \exp\left\{-\sum_{\ell=1}^k t_\ell Z_{i+\ell-1}/\sigma\right\}
+\]
+over all available windows. Let $I_i$ be the hidden state just before the first gap in that window. By the matrix bound in Section~4, conditional on the past through $I_i$, the mean is a uniformly bounded $a(I_i)$. The second moment is at most $C\sigma^{-k}$ by using doubled frequencies and the same matrix bound. These assertions include the unknown independent signed measurement errors.
+
+\head{Variance.}
+Splitting window starts into residue classes modulo $k$ gives disjoint windows within each class, so $V_i-a(I_i)$ form martingale differences there. The sum over all starts has second moment at most $Cn\sigma^{-k}$. The entrance transition is
+\[
+                  P_r=r\tau K_0(I-hK_0)^{-1}.
+\]
+The centered restriction of $I-K_0$ has a uniformly bounded inverse by compactness and simplicity at one. Hence $\|P_r-\ee\alpha\|\le Cr$ for small $r$ and $\|P_r^j-\ee\alpha\|\le(Cr)^j$ for $j\ge1$. Conditioning on the earlier state bounds every cross moment of $a(I_i)-\alpha a$ at distance $j$ by $C'(Cr)^j$. This gives second moment $O(n)$ for their sum under any initial distribution.
+
+\head{Fitting.}
+For $n\ge2L$ the largest empirical discrepancy from the true stationary vector has mean square at most $C/(n\sigma^L)$ by finiteness of the design. Fit the unknown physical and clock coefficients over the compact family at the given scales. A countable dense search in measurement space to within $n^{-1/2}$ of the minimum distance suffices, using fixed candidate representatives. The triangle inequality and the deterministic estimates give \eqref{risk}. Bounded targets cover shorter records and the constant part of the minimum. The same argument gives the clock-only bound when only \eqref{clock} is assumed.
+
+\topic{compression}{11.1. Reporting fewer linear measurements}
+\noindent When the chosen nodes are rational, both designs admit a compression to
+\[
+                       J=2M^2+2M+7
+\]
+real linear outputs, using the full measurements internally. If the original list is shorter, keep it. The argument below is the projection of \cite[Sections~9--10]{L}, with two extra coordinates per model.
+
+\head{Dimension.}
+Take the raw array of the expectations before division by $\sigma^k$. The common frequency scale can be absorbed into the rates. By the dimension calculation in \cite[Section~9]{L}, the set of such arrays without noise, allowing arbitrary positive scales and retention, has a semialgebraic enlargement of dimension at most $M^2+M+1$. This count applies also to mixed words. After conjugation by $P^{1/2}$ and diagonalization of the symmetric zero-count part, the coordinates are a general matrix, a diagonal matrix, $v$ and retention, with one nontrivial determinant equation. The remaining normalized column, stationary row and passage entries at rational frequencies are algebraic over this field. Finite products add no transcendence degree.
+
+Choose a common denominator $N$ of all nodes. Each Gaussian multiplier is a monomial in $e^{-b/N}$ and $e^{w/N^2}$. Allowing arbitrary positive values of these two numbers gives a semialgebraic enlargement $X$ of dimension at most $d=M^2+M+3$.
+
+\head{Projection.}
+Let $D_\ell$ multiply entries of length $k$ by $\ell^{-k}$. The set
+\[
+  \{(\ell,D_\ell(x-y)/\|D_\ell(x-y)\|):
+       x,y\in X,\ x\ne y,\ 0<\ell\le1\}
+\]
+has dimension at most $2d+1$. Its limiting directions at $\ell=0$ form a compact set of dimension at most $2d$ by the semialgebraic frontier bound. A generic linear map to $\R^{2d+1}$ has kernel avoiding this set, by counting the $2d+1$ independent constraints imposed by each unit direction. By compactness it then controls the norm of every $D_\ell(x-y)$ from below up to a constant, for $0<\ell\le\ell_0$ with some fixed $\ell_0>0$. Use $\ell=\min(\sigma,\ell_0)$. The ratios to $D_\sigma$ lie between one and $\ell_0^{-L}$, so stability and risk orders persist.
+
+\topic{checks}{12. Reproduction and scope}
+\head{Examples.}
+Run \texttt{python -I -B verify\_reflection.py} with SymPy installed. The script checks the reciprocal symmetry and derivatives, three exact tangent ranks, five determinant degree pairs, 27 positive interval-moment determinants and four comparisons of generating functions. It also checks 72 quotient moments on eight physical lifts.
+
+For the latter test take $U_{12}=4$, $(D_-)_{21}=2$ and $O_{12}=O_{21}=7$. At $s=1$ the two scalar primary roots are $1/2,4$. For $r=1/100$ and $\tau=2$, the physical and returning passage matrices before retention are
+\[
+      K_+=\begin{pmatrix}0&5/8\\0&1/2\end{pmatrix},
+      \qquad K_-=\begin{pmatrix}0&8/3\\0&4\end{pmatrix}.
+\]
+They solve the same matrix quadratic, and $K_+$ is substochastic. On the $d$-phase lift tensor each matrix on the left by the cyclic shift. The difference $H_+-H_-$ is nonnegative of rank $d$ in the examples. With $\alpha$ uniform across the copies of state two the checked identities are
+\[
+    \alpha(H_+-H_-)H_+^k\ee=(\rho_+-\rho_-)\rho_+^k,
+    \quad
+    \rho_+=\frac{100}{51},\quad \rho_-=-\frac{200}{73}.
+\]
+These equalities are specific to the lifts. The proof allows several visible quotient roots and does not assume that the first moment sequence is geometric.
+
+\head{Limits.}
+Neither the finite checks nor the degree counts establish sharp statistical exponents. Theoretical constants and grid sizes can be large. The clock noise must be independent of the passages and have the specified common coefficients. The reflection uses the single-affinity symmetry, strictly positive current and the bound $1/\tau-r>0$ away from zero. We make no claim for multiple affinities, arbitrary clock drift or an independent error on each timestamp shared by its two neighboring intervals.
+
+\topic{refs}{Review guide and related work}
+\head{Dependence of the results.}
+The repeated-frequency design in Theorem~1 uses the positive spectral branch of \cite{L} and the passage equation of \cite{S}. Its clock comparison and sampling arguments appear in Sections~5--7 above. Theorem~2 also uses the phase continuation and positivity supplied by \cite{P}, identified in Section~9.1. Each transfer to a shorter physical design depends on the corresponding noiseless inverse estimate. Section~11.1 uses the earlier algebraic dimension bound for the unscaled transform arrays. The new arguments and the working supplements cited here await independent review.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026. Sections~1, 3, 6--14.
+\bibitem{L} J. Qiu. \emph{Lipschitz recovery from finitely many forward-passage transforms}. Research supplement, 28 December 2026. Sections~2--6, 9--10.
+\bibitem{P} J. Qiu. \emph{Short blocks for a finite hidden counter}. Research supplement, 28 December 2026. Sections~3--4, 6--8.
+\bibitem{G} J. Qiu. \emph{Shortening forward-passage measurements by matrix reachability}. Independent research supplement, 28 December 2026. Theorem~1.
+\bibitem{E} J. Qiu. \emph{Hidden periods and selective recording of sparse forward passages}. Independent research supplement, 28 December 2026. Sections~3 and 7.
+\bibitem{A} J. Qiu. \emph{The cost of calibrating a coarse clock for sparse forward passages}. Independent research supplement, 28 December 2026. Matching scalar rates and finite reference samples.
+\end{thebibliography}
+\endgroup
+\end{document}

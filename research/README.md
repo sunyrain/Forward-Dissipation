@@ -51,6 +51,10 @@ For the critical family with at most $N$ readings and $A$ adjacent pairs, the sq
 
 For one physical state with independent Gaussian duration errors of fixed positive scale, unknown bias and variance, unknown mean and retention, and no calibration sample, order $r^{-8}$ readings are needed for a small fixed affinity error. Knowing the true mean reduces this to $r^{-6}$. The paper also treats finite reference samples and hard calibration budgets. The results concern individual durations and allow negative readings. Independent mathematical review is pending.
 
+**[Spectral reflection with an unknown Gaussian clock](2026-12-28/spectral-clock/Clock-Reflection.pdf)** · [中文导读与复算](2026-12-28/spectral-clock/README.md)
+
+Independent Gaussian duration errors with unknown offset and variance admit a calibration-free design using blocks through length $2M-1$. The paper gives a polynomial upper bound in the ratio of clock width to $r$. At width comparable to $r$, two consecutive durations in the full two-state class give squared risk at most $C\min\{1,(nr^2)^{-1}\}$. The assumptions include one affinity, compact rate, drift and cut bounds, and signed readings. The general powers are sufficient bounds.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

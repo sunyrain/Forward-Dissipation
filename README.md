@@ -58,6 +58,10 @@ For the critical family with at most $N$ readings and $A$ adjacent pairs, the sq
 
 For one physical state with independent Gaussian duration errors of fixed positive scale, unknown bias and variance, unknown mean and retention, and no calibration sample, order $r^{-8}$ readings are needed for a small fixed affinity error. Knowing the true mean reduces this to $r^{-6}$. The paper also treats finite reference samples and hard calibration budgets. The results concern individual durations and allow negative readings. Independent mathematical review is pending.
 
+**[Spectral reflection with an unknown Gaussian clock](research/2026-12-28/spectral-clock/Clock-Reflection.pdf)** · [中文导读与复算](research/2026-12-28/spectral-clock/README.md)
+
+Independent Gaussian duration errors with unknown offset and variance admit a calibration-free design using blocks through length $2M-1$. The paper gives a polynomial upper bound in the ratio of clock width to $r$. At width comparable to $r$, two consecutive durations in the full two-state class give squared risk at most $C\min\{1,(nr^2)^{-1}\}$. The assumptions include one affinity, compact rate, drift and cut bounds, and signed readings. The general powers are sufficient bounds.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.
