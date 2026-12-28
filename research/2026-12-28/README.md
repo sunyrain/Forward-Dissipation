@@ -20,6 +20,8 @@
 | [Three-Gaps.pdf](three-gaps/Three-Gaps.pdf) · [源文](three-gaps/Three-Gaps.tex) · [中文导读与复算](three-gaps/README.md) | 秩与周期可同时跳变 | 两侧张成条件下三间隔足够。含至少一条正向边，且正向边与零计数边组成强连通图时，条件在固定支撑上泛型成立 |
 | [Phase-Localization.pdf](localization/Phase-Localization.pdf) · [源文](localization/Phase-Localization.tex) · [中文导读与复算](localization/README.md) | 少数相位含多个状态 | 至少有一个单状态相位，有相内速率总量差异，额外 $q$ 个状态集中在 $b$ 个连续相位时，$L=2q+10b+11$ 足够。正向块均秩一时降至 $2q+2b+13$ |
 | [Phase-Windows.pdf](phase-windows/Phase-Windows.pdf) · [源文](phase-windows/Phase-Windows.tex) · [中文导读与复算](phase-windows/README.md) | 相内总量一致的可聚合基准 | 相位速率表最小周期为 $d$，局部标记种数固定时 $L=O(q+\log d)$。速率表有更短周期时另有公式 |
+| [相邻间隔与自适应记录](embedding/README.md) | 两状态临界族与精确嵌入，$N$ 次读数、$A$ 对相邻 | 固定日程的风险项 $(Ar^2)^{-1}$ 自适应时改为 $[r\min\{A,Nr\}]^{-1}$，与单间隔界和常数界取小 |
+| [未知粗时钟的校准](calibration/README.md) | 单状态、各间隔独立高斯误差、有限参考样本 | 固定正误差宽度且无参考样本时，均值、保留参数、偏置和方差均未知需要 $r^{-8}$ 阶读数，给定真均值为 $r^{-6}$ 阶 |
 
 ## 同样的刻度，计时方式能改变样本量的数量级
 

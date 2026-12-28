@@ -1,0 +1,6 @@
+Embedding checks: 12 exact cases on (d,k) = [(2, 2), (3, 2), (4, 3), (7, 3), (9, 4)]
+Algebraic cyclic lifts: retained words = 93 phase factorizations = 903
+Clock check: example top/bottom degrees = 6 8 universal M=2 node bound = 4354
+Reset kernel: fixed schedules = 256 outcome words = 4374
+Reset kernel: adaptive histories = 1790 including caps, centering and inverse weights
+PASS. Finite examples only. The reset test is a synthetic kernel.

@@ -43,6 +43,14 @@ With unknown retention, a block of $M$ consecutive gaps suffices on compact fami
 
 Each folder contains the source, a Chinese guide and a reproducible check. The lengths are sufficient bounds. Independent mathematical review is pending.
 
+**[Adaptive records and critical two-state laws](2026-12-28/embedding/Critical-Embedding.pdf)** · [中文导读与复算](2026-12-28/embedding/README.md)
+
+For the critical family with at most $N$ readings and $A$ adjacent pairs, the squared minimax risk has order $\min\{1,(Nr)^{-1/2},(Ar^2)^{-1}\}$ for a fixed schedule. Adaptive placement replaces the last term by $[r\min\{A,Nr\}]^{-1}$. Exact embeddings transfer the lower bounds to larger neighborhoods. Matching upper bounds apply to the stated small family and its images.
+
+**[An unknown coarse clock](2026-12-28/calibration/Unknown-Clock.pdf)** · [中文导读与复算](2026-12-28/calibration/README.md)
+
+For one physical state with independent Gaussian duration errors of fixed positive scale, unknown bias and variance, unknown mean and retention, and no calibration sample, order $r^{-8}$ readings are needed for a small fixed affinity error. Knowing the true mean reduces this to $r^{-6}$. The paper also treats finite reference samples and hard calibration budgets. The results concern individual durations and allow negative readings. Independent mathematical review is pending.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

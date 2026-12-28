@@ -1,0 +1,571 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype,tikz}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={The cost of calibrating a coarse clock for sparse forward passages},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Sparse passages and clock calibration}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sq}{\hfill$\square$}
+\linespread{1.31}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\bmax}{\bar\delta}
+\begin{document}
+\fontsize{12.5}{16}\selectfont
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{The cost of calibrating a coarse clock for sparse forward passages}{title}
+\noindent{\color{navy}\Large\bfseries The cost of calibrating a coarse clock\\for sparse forward passages\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Review pending. OpenAI Codex assisted with derivations, checks and typesetting.}
+
+
+
+
+\head{Question.}
+How many observations of a sparsely retained counter are needed to resolve its affinity when the instrument has both an unknown offset and an unknown Gaussian variance? We give matching bounds for one physical state. They include a separate calibration sample of arbitrary size and distinguish a known true mean from an unknown one.
+
+\head{Main effect.}
+Let $r$ be the known sparsity scale, $\delta$ the scale of the independent duration errors and $n$ the number of readings. Set
+\[
+       T_0=\max\{r,\delta\},\quad \rho=r/T_0,\qquad
+       S_j=T_0\rho^{2j}=\frac{r}{\max\{1,\delta/r\}^{2j-1}}.
+\]
+For an unknown true mean and unknown retention, the minimax squared affinity error is of order $\min\{1,(nS_4)^{-1}\}$ when both clock coefficients are unknown and no reference readings are supplied. With a calibrated clock the corresponding factor is $S_2$. For a fixed positive $\delta$, the sample sizes for a fixed small error therefore scale as $r^{-8}$ and $r^{-4}$ respectively.
+
+\head{Partial calibration.}
+In the coarse regime, a reference sample of order $n\delta$ recovers the fully calibrated rate. A smaller sample can leave an interval of calibration budgets with the same minimax order. The full rule in Section~2 takes the largest or second largest of four explicit quantities.
+
+\head{Method.}
+Factoring out the slow exponential pole leaves a signed measure on the fast scale. Its first four logarithmic coefficients have uniformly independent pairs of gradients. The instrument can cancel changes in the first two coefficients. A Gaussian derivative calculation shows that the same cancellations also bound the information of the full continuous record.
+
+\topic{model}{1. One physical state}
+\noindent We use the scalar family of \cite{T}. Two Poisson event streams change an integer count by $+1$ and $-1$ at physical rates
+\[
+       u=\frac{1}{\mu r\tau(1-q)},\qquad d=q u,\qquad 0<q<1.
+\]
+Starting at a recorded high, retain each first passage to a successive integer high independently with probability $r\tau$. The count keeps running at missed highs. The retained durations $Y_i$ are independent and identically distributed by the strong Markov property. Their mean is $\mu$. The basic targets are
+\[
+      A=\log(u/d)=-\log q,\qquad j=r(u-d)=1/(\mu\tau),
+      \qquad \theta=(A,\tau,j).
+\]
+Thus $jA$ is the entropy production rate in base time, in units of Boltzmann's constant. Its physical rate is $jA/r$.
+
+\head{Compact family.}
+The scale $r>0$ is known and sufficiently small. With $h=1-r\tau$, write
+\begin{equation}
+       B=1+r a h,\qquad
+       q=\frac{a h^2}{\tau+a h},\qquad
+       \mu=\frac{1}{\kappa B}.
+       \label{family}
+\end{equation}
+Use fixed nondegenerate compact positive intervals for $a,\tau,\kappa$. In the experiment with known retention, fix $\tau$ at an arbitrary point of its interval. With unknown retention allow its full interval. With unknown true mean the three coordinates form a product subject to that choice. With known true mean set $\mu=1$, equivalently $\kappa=1/B$, using an enlarged ambient interval of $\kappa$ around one if needed.
+
+For all sufficiently small $r$ these coordinates keep $q$ away from zero and one. They allow a fixed comparison across sparsity levels while the long-time decay rate $\kappa$ can stay constant. For given $\tau$ the inverse is $a=q\tau/[h(h-q)]$. The time unit is fixed across candidates. When the mean is given, the known value concerns the true durations before the measurement errors.
+
+\topic{clock}{1.1. Measurement and reference samples}
+\noindent For a specified $0\le\delta\le\bmax\le1$ observe $n\ge1$ noisy durations
+\begin{equation}
+           Z_i=Y_i+\delta(b+\sqrt{2w}\,\xi_i),
+           \qquad 1\le i\le n .
+           \label{noise}
+\end{equation}
+The $\xi_i$ are independent standard normals independent of the counter. Signed readings are retained, including negative values. The bias coefficient $b$ and the variance coefficient $w$ are each either known or unknown. Their ranges are a fixed nondegenerate compact real interval for $b$ and a fixed nondegenerate compact interval in $(0,\infty)$ for $w$. A known coefficient is fixed anywhere in its range.
+
+\head{Optional reference readings.}
+In addition one can have $m\ge0$ independent readings of a reference interval whose true duration is known. Subtracting that duration leaves
+\[
+                 V_i=\delta(b+\sqrt{2w}\,\xi_i'),\qquad
+                 1\le i\le m ,
+\]
+with independent standard normals, independent also of \eqref{noise}. The clock coefficients are exactly the same in both samples. The case $m=0$ uses only the counter data. With $\delta=0$ all clock terms disappear.
+
+\head{Risk.}
+Use the infimum over all estimators of the largest expected squared error on the stated family. The clock coefficients that are unknown enter the supremum along with the physical parameters. Constants in the bounds below are uniform for $n,m$, for sufficiently small $r$ and all $\delta$ in the stated range. They may depend on the fixed parameter intervals. The same notation for order applies to sequences where the collection of known coefficients varies, since the list of such choices is finite.
+
+\head{Scope.}
+This experiment concerns separately measured gaps. Gaussian errors on shared timestamps can induce correlations, and rounded or censored readings have different laws. No information from skipped highs, physical channel rates or the total measurement time is added. Time here is expressed in the fixed units of Section~1.
+
+\topic{theorem}{2. The four information scales}
+\noindent Use $T_0,\rho,S_j$ from the first page. Set
+\[
+                   \lambda=\min\{1,m/(nT_0)\}.
+\]
+Define per-reading quantities $I_1,\ldots,I_4$ as follows.
+\[
+\begin{array}{lll}
+ I_1=S_1 &\text{if $b$ is known},\\
+ I_1=\lambda S_1 &\text{if $b,\mu$ are unknown},\\
+ I_1=\max\{\lambda S_1,r^2\}&\text{if $b$ is unknown and $\mu$ known},\\[3pt]
+ I_2=S_2 &\text{if $w$ is known},\\
+ I_2=\lambda S_2 &\text{if $w$ is unknown},\\[3pt]
+ I_3=S_3,\qquad I_4=S_4.&
+\end{array}
+\]
+These are rate scales. They do not assert equality with individual Fisher information entries.
+
+\head{Theorem 1.}
+Let $\calI$ be the largest of these four numbers for known retention and the second largest for unknown retention, counting ties. Then the minimax squared-error risk for $\theta$ satisfies
+\begin{equation}
+            c\min\{1,(n\calI)^{-1}\}
+            \le\calR_{n,m}\le C\min\{1,(n\calI)^{-1}\}.
+            \label{main}
+\end{equation}
+The same conclusion holds for $A$, for $jA$ and, with unknown retention, for $\tau$ separately. The bound for $jA$ is also its relative squared-error order since it stays in a fixed positive compact interval.
+
+\head{Why four?}
+After removal of the exponential tail, two independent shape coordinates suffice when retention is unknown and one suffices when it is known. An additive shift and an unknown Gaussian variance can respectively cancel the linear and quadratic terms of a logarithmic transform. The next two terms still separate the two shape coordinates. With a supplied true mean, the tail itself also measures the first coordinate at scale $r^2$. Sections~3--8 prove all of these assertions.
+
+\topic{tables}{2.1. Consequences for calibration}
+\head{No reference sample.}
+With $m=0$, the following table gives $\calI$. Write
+\[
+       L_j=\max\{r^2,S_j\},\qquad
+       H_j=\max\{S_{j+1},\min(r^2,S_j)\}.
+\]
+\begin{center}\small
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ &\multicolumn{2}{c}{Unknown $\mu$}&\multicolumn{2}{c}{Known $\mu$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Unknown errors & Known $\tau$ & Free $\tau$ & Known $\tau$ & Free $\tau$\\
+\midrule
+Neither & $S_1$ & $S_2$ & $S_1$ & $S_2$\\
+Bias only & $S_2$ & $S_3$ & $L_2$ & $H_2$\\
+Variance only & $S_1$ & $S_3$ & $S_1$ & $S_3$\\
+Both & $S_3$ & $S_4$ & $L_3$ & $H_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row recovers the Gaussian duration result of \cite{T}. At fixed $\delta>0$ with both clock coefficients and retention unknown, learning the true mean changes the small-$r$ exponent in the required sample size from eight to six. With $\delta\lesssim r$ every entry has order $r$.
+
+\head{A range of reference budgets with the same order.}
+Suppose $\mu,\tau,b,w$ are all unknown. Then
+\[
+ \calI=
+ \begin{cases}
+ S_4 & 0\le\lambda\le\rho^6,\\
+ \lambda S_1 & \rho^6\le\lambda\le\rho^4,\\
+ S_3 & \rho^4\le\lambda\le\rho^2,\\
+ \lambda S_2 & \rho^2\le\lambda\le1 .
+ \end{cases}
+\]
+For $\rho\ll1$, extra reference readings between $nT_0\rho^4$ and $nT_0\rho^2$ make the first coefficient increasingly accurate, while the third still supplies the weaker direction. To attain the fully calibrated information order $S_2$ in that regime requires a reference sample of order at least $nT_0$. This comparison refers to the information scales even when risks are bounded by the constant part of \eqref{main}.
+
+\topic{budget}{2.2. Choosing a calibration budget}
+\noindent Take $\delta\ge r$ and all of $\mu,\tau,b,w$ unknown. The information scale has two increasing regions as a function of the reference fraction, separated by a flat region.
+\begin{center}
+\begin{tikzpicture}[xscale=1.48,yscale=1.04]
+\draw[muted,->](-.70,-.24)--(6.65,-.24) node[right]{$\lambda$};
+\draw[muted,->](-.70,-.24)--(-.70,4.60) node[above]{$\mathcal I$};
+\foreach \xx/\tt in {0/{\rho^6},2/{\rho^4},4/{\rho^2},6/{1}}{
+  \draw[muted](\xx,-.31)--(\xx,-.17);
+  \node[below] at (\xx,-.31){$\tt$};}
+\foreach \yy/\tt in {0/{S_4},2/{S_3},4/{S_2}}{
+  \draw[muted!40,dashed](-.70,\yy)--(6.27,\yy);
+  \node[left] at (-.70,\yy){$\tt$};}
+\draw[muted!40,dashed](2,-.24)--(2,2) (4,-.24)--(4,2) (6,-.24)--(6,4);
+\draw[sea,very thick](-.60,0)--(0,0)--(2,2)--(4,2)--(6,4);
+\foreach \xx/\yy in {0/0,2/2,4/2,6/4}{\fill[sea](\xx,\yy)circle[radius=1.7pt];}
+\node[navy] at (3,2.45){\small Third coefficient};
+\node[navy,rotate=35] at (.75,1.43){\small $\lambda S_1$};
+\node[navy,rotate=35] at (4.76,3.41){\small $\lambda S_2$};
+\end{tikzpicture}
+
+{\small\color{muted}Both axes are logarithmic, with $0<\rho<1$.}
+\end{center}
+\head{Corollary.}
+Give each counter interval unit cost and each reference reading cost $c>0$. Under a hard budget $B_0\ge1$, the optimal squared risk is of order
+\[
+  \min\left\{1,\left[B_0
+    \max\left\{S_4,\frac{S_3}{1+c\delta\rho^4},
+                       \frac{S_2}{1+c\delta}\right\}\right]^{-1}\right\}.
+\]
+This includes sequential choices of sample type using only earlier readings and independent randomness. The constants are uniform in $c$.
+
+\head{Proof.}
+For continuous allocations, extra references beyond $n\delta$ are unnecessary. Maximize $B_0\calI/(1+c\delta\lambda)$. Each flat part of Section~2.1 favors its left endpoint and each rising part its right endpoint. This leaves $\lambda=0,\rho^4,1$, giving the displayed maximum. If the best total information is at least four, each nonzero ideal sample size is at least four since $n\ge n\calI$ and $n\delta\lambda\ge n\calI$ at the two positive candidates. Rounding down both counts loses at most a fixed factor. Smaller information needs only a bounded estimate.
+
+Every sequential policy can be simulated from independent samples of sizes $\lfloor B_0\rfloor,\lfloor B_0/c\rfloor$. These jointly cost at most $2 B_0$. The lower bound in Theorem~1 for this larger experiment gives the same order. \sq
+
+\topic{slow}{3. Removing the exponential tail}
+\noindent Let $K(s)$ denote the transform of one unthinned first passage at physical rates. By first-event conditioning and positive drift,
+\[
+           (s+u+d)K=u+dK^2,\qquad K(0)=1.
+\]
+A down-step requires two new passages. The physical retained transform is the geometric sum
+\begin{equation}
+     \calH(s)=\EE e^{-sY}=\frac{r\tau K(s)}{1-hK(s)}
+                          =\frac{r}{r+y},\qquad
+             y=\frac{1/K(s)-1}{\tau}.                         \label{passage}
+\end{equation}
+Differentiation at zero gives $\EE Y=\mu$. Put $x=rs$. By \eqref{family} and the quadratic,
+\[
+              x=\kappa y\left[1+\frac{a h(r+y)}{1+\tau y}\right].
+\]
+Consequently we have the exact factorization
+\begin{equation}
+ \calH(s)=\frac{\kappa}{\kappa+s}H(rs),\qquad
+ H(x)=1+z,\qquad z=\frac{a h y}{1+\tau y}.
+ \label{factor}
+\end{equation}
+Because $y=(x/\kappa-rz)/(1+z)$, the last expression is determined by
+\begin{equation}
+      z(B+h z)=(a h-\tau z)x/\kappa,\qquad z(0)=0 .
+      \label{quad}
+\end{equation}
+Use the nonnegative solution for $x\ge0$.
+
+\head{Logarithmic coefficients.}
+For sufficiently small complex $x$ write
+\begin{equation}
+               \log H(x)=\sum_{\ell\ge1}(-1)^{\ell-1}d_\ell x^\ell.
+               \label{series}
+\end{equation}
+All series and their parameter derivatives are regular in a common disk for the compact family, including $r=0$. This follows from $B\ge1$ at the root and compactness. The first term is
+\[
+        d_1=\frac{a h}{\kappa B}=\mu a h,\qquad
+        \frac1\kappa=\mu+r d_1 .
+\]
+The exact last identity supplies an additional observation when $\mu$ is known.
+
+\topic{shape}{3.1. Uniform separation by any two coefficients}
+\noindent At $r=0$ the polynomials $P_\ell(a,\tau)=\kappa^\ell d_\ell$ for the first four coefficients are
+\begin{align*}
+ P_1&=a,\qquad P_2=\tfrac32 a^2+a\tau,\\
+ P_3&=\tfrac{10}3 a^3+4a^2\tau+a\tau^2,\\
+ P_4&=\tfrac{35}4 a^4+15a^3\tau+\tfrac{15}2a^2\tau^2+a\tau^3 .
+\end{align*}
+Substitute a power series in \eqref{quad}, then expand $\log(1+z)$. All $\partial_a P_\ell$ are strictly positive. For $J_{ij}=\partial_a P_i\,\partial_\tau P_j-\partial_\tau P_i\,\partial_a P_j$, calculation gives
+\begin{align*}
+ J_{12}/a&=1,\qquad J_{13}/a=2(2a+\tau),\\
+ J_{14}/a&=3(5a^2+5a\tau+\tau^2),\\
+ J_{23}/a&=2a^2+2a\tau+\tau^2,\\
+ J_{24}/a&=(2a+\tau)(5a^2+5a\tau+2\tau^2),\\
+ J_{34}/a&=10a^4+20a^3\tau+15a^2\tau^2+5a\tau^3+\tau^4 .
+\end{align*}
+
+\head{Lemma 2.}
+Put $D=|\Delta a|+|\Delta\tau|+|\Delta\kappa|$. For any $i<j$ among $1,\ldots,4$,
+\begin{equation}
+       D\le C(|\Delta\kappa|+|\Delta d_i|+|\Delta d_j|).
+       \label{shape}
+\end{equation}
+At fixed $\tau$ any one coefficient and $\kappa$ suffice.
+
+\head{Proof.}
+At zero and fixed $\kappa$, on each level of $P_i$ there is a unique positive $a$ for every $\tau>0$. Along it $P_j$ increases strictly with derivative $J_{ij}/\partial_a P_i$. Thus the map including $\kappa$ is injective with nonsingular derivative. It is uniformly inverse Lipschitz on the compact box by compactness away from the diagonal and Taylor expansion near it. Small $r$ preserves the estimate by uniform $C^1$ convergence on the convex box. For fixed $\tau$ use $\partial_a P_i>0$. \sq
+
+\topic{signed}{4. A signed measure on the fast scale}
+\noindent For the lower bound it is useful to express \eqref{factor} in time. The fast factor $H$ is the Laplace transform of a signed measure $\nu$ on $[0,\infty)$ of total mass one,
+\begin{align}
+ \nu&=(1+a h/\tau)\,\delta_0-g(y)\dd y,\notag\\
+ g(y)&=\frac{\tau}{2\pi h\kappa}
+   \int_{\lambda_-}^{\lambda_+}
+       \sqrt{(\lambda-\lambda_-)(\lambda_+-\lambda)}\,e^{-\lambda y}\dd\lambda,
+       \label{signed}\\
+ \lambda_\pm&=\frac{\kappa}{\tau^2}
+                   \big(\sqrt{\tau B+a h^2}\ \pm h\sqrt a\big)^2 . \notag
+\end{align}
+Here $\delta_0$ is a unit mass at zero. The endpoints stay separated from zero and each other. Substituting a fixed integration interval shows that $g$ and its first parameter derivatives are bounded by $Ce^{-cy}$.
+
+\head{Proof.}
+The discriminant in \eqref{quad} is
+\[
+             (B+\tau x/\kappa)^2+4a h^2 x/\kappa
+                =(\tau/\kappa)^2(x+\lambda_-)(x+\lambda_+).
+\]
+For $0<L<U$ the elementary identity
+\[
+  \frac1\pi\int_L^U\frac{\sqrt{(\lambda-L)(U-\lambda)}}{x+\lambda}
+       \dd\lambda
+      = x+\frac{L+U}{2}-\sqrt{(x+L)(x+U)}
+\]
+follows on substituting $\lambda=(L+U)/2+\frac12(U-L)\cos t$. Indeed for $c>d>0$ one uses $\int_0^\pi(c+d\cos t)^{-1}\dd t=\pi/\sqrt{c^2-d^2}$ by the half-angle substitution, after dividing $d^2\sin^2 t$ by $c+d\cos t$. The positive root in \eqref{quad} now gives \eqref{signed} by integrating $e^{-(x+\lambda)y}$. Since $H(0)=1$, $\int g=a h/\tau$. \sq
+
+Convolving the image of $\nu$ under multiplication by $r$ with the exponential density of rate $\kappa$ gives the true density by uniqueness of the Laplace transform.
+
+\topic{density}{4.1. Uniform density and derivative estimates}
+\noindent In particular, for $y\ge0$ the true density is
+\begin{equation}
+ f(y)=\kappa e^{-\kappa y}
+       \left[1+a h/\tau-\int_0^{y/r}e^{\kappa r x}g(x)\dd x\right].
+       \label{density}
+\end{equation}
+The bracket is uniformly bounded above. Since $\int g=a h/\tau$ and $\int(e^{\kappa r x}-1)g(x)\dd x=O(r)$, it is at least $1-Cr$. Hence
+\begin{equation}
+              c e^{-\kappa y}\le f(y)\le C e^{-\kappa y}.
+              \label{basebound}
+\end{equation}
+These estimates hold for small $r$ on the full box.
+
+\head{Differentiating the fast part.}
+Use dots for any derivative along a smooth parameter curve with $|\dot a|+|\dot\tau|+|\dot\kappa|\le C$. The derivative of the bracket in \eqref{density} is bounded in modulus by
+\[
+                      C(e^{-cy/r}+r).
+\]
+Indeed differentiate the identity for $\int g$ to cancel the integral of $\dot g$ with unit weight. The tail starting at $y/r$ is exponentially small, and the remaining terms have a factor $e^{\kappa r x}-1$ or $r x$ multiplying a uniformly integrable exponential bound. Thus for $|\dot\kappa|\le Cr$,
+\begin{equation}
+       |\dot f(y)|\le C e^{-\kappa y}\{e^{-cy/r}+r(1+y)\},
+       \qquad
+       \int_0^\infty\frac{\dot f(y)^2}{f(y)}\dd y\le Cr.
+       \label{exact}
+\end{equation}
+
+\head{Use of the expansion.}
+The upper bound below needs only \eqref{series} with a uniform derivative remainder and the density bounds. In the lower bound the signed measure makes exact moment cancellations available even when the Gaussian coefficients must vary with the alternative. A transform cancellation without a density estimate would not alone bound the distinguishability of the full sample.
+
+\topic{short}{5. Six measurements for the upper bound}
+\noindent Fix five distinct positive numbers $z_i$, for instance $i/6$, $i=1,\ldots,5$. Take a large fixed $L$ and put
+\[
+                  T=\max\{\delta,Lr\},\qquad \beta=r/T .
+\]
+Thus $\beta\le1/L$, and $T\le1$ for sufficiently small $r$. We use the five short-time and one long-time measurements
+\[
+          M_i=T^{-1}\EE e^{-z_i Z/T},\qquad M_0=\EE e^{-Z}.
+\]
+They are bounded above and away from zero uniformly in $T$, by \eqref{basebound} and the Gaussian factor since $\delta/T\le1$. Define
+\[
+ \Gamma_1=\beta d_1-(\delta/T)b,\quad
+ \Gamma_2=-\beta^2d_2+(\delta/T)^2w,\quad
+ \Gamma_3=\beta^3d_3,\quad \Gamma_4=-\beta^4d_4 .
+\]
+Taking logs in \eqref{factor} gives
+\begin{align}
+ \log M_i&=\log\frac{\kappa}{z_i+T\kappa}
+                    +\sum_{\ell=1}^4\Gamma_\ell z_i^\ell+O(\beta^5),\notag\\
+ \log M_0&=\log\frac{\kappa}{1+\kappa}
+                    +\sum_{\ell=1}^4\Gamma_\ell T^\ell+O(r^5).
+                    \label{observe}
+\end{align}
+The remainders depend on the physical parameters only. Their differences are bounded by $C\beta^5 D$ and $Cr^5 D$, respectively, with $D$ from Lemma~2. Take $L$ large enough for the uniform series.
+
+\head{Uniform linear separation.}
+In differencing the first term in $\log M_i$, the coefficient of $\Delta\kappa$ is the average of $z_i/[\kappa(z_i+T\kappa)]$ along the segment between the two values of $\kappa$. This column together with $z_i,z_i^2,z_i^3,z_i^4$ is uniformly invertible. Indeed divide each row by $z_i$. The first column as a function of $z>0$ has strictly positive fourth derivative. It cannot agree with a cubic at five distinct points by Rolle's theorem. Compactness applies also at $T=0$.
+
+\topic{weighted}{5.1. Combining counter and reference information}
+\noindent For $\delta>0$ define
+\[
+ E=|\Delta M_0|+\sqrt T\max_{1\le i\le5}|\Delta M_i|
+                    +\sqrt{m/n}(|\Delta b|+|\Delta w|).
+\]
+At $\delta=0$ omit the last term and treat the clock factors as known zeros in this proof. The short equations in \eqref{observe} imply
+\[
+  \sqrt T\left(|\Delta\kappa|+\sum_\ell|\Delta\Gamma_\ell|\right)
+                   \le C(E+\sqrt T\beta^5 D).
+\]
+The long equation has a coefficient of $\Delta\kappa$ bounded away from zero, and $T^\ell\le\sqrt T$ for $\ell\ge1$. Since $r^5\le\sqrt T\beta^5$,
+\begin{equation}
+   |\Delta\kappa|+\sqrt T\sum_\ell|\Delta\Gamma_\ell|
+                 \le C(E+\sqrt T\beta^5 D)=:E_* .             \label{combined}
+\end{equation}
+
+Let $\widetilde I_j,\widetilde{\calI}$ use $T,\beta$ in place of $T_0,\rho$ in Section~2. For each coefficient,
+\begin{equation}
+                \sqrt{\widetilde I_j}|\Delta d_j|\le C E_* .
+                \label{coeff}
+\end{equation}
+This follows immediately for $j=3,4$ and for any known clock coefficient. For an unknown coefficient first multiply its bound in \eqref{combined} by $\sqrt{\min(1,m/(nT))}$. Its contribution is controlled by $E$, since $\delta/T\le1$. If $\mu$ is given, the identity $r d_1=1/\kappa-\mu$ also controls $r|\Delta d_1|$. This proves \eqref{coeff}.
+
+Take the best one or two distinct coefficients as required and apply Lemma~2, using $\widetilde{\calI}\le1$. Then
+\[
+      \sqrt{\widetilde{\calI}}D\le C(E+\sqrt T\beta^5 D).
+\]
+Always $\sqrt{\widetilde{\calI}}\ge\sqrt T\beta^4$. The constants so far are independent of large $L$. Increase $L$ to absorb the last term. For this fixed $L$, $T_0\le T\le L T_0$ gives $\widetilde{\calI}\asymp\calI$, also when $\delta=0$ since then $\calI=r$.
+
+\topic{est}{5.2. An estimator using only empirical averages}
+\noindent The deterministic conclusion is
+\begin{equation}
+             \sqrt{\calI}\,\|\Delta\theta\|\le C E.             \label{inverse}
+\end{equation}
+Indeed the target coordinates are smooth on the physical box, so their differences are bounded by $C D$. The same holds for $jA$.
+
+\head{Empirical statistics.}
+Take the sample averages corresponding to $M_0,M_i$. The scaling by $T^{-1}$ in $M_i$ is deterministic. At twice the frequency the unscaled expectation is $O(T)$ by the density upper bound and $\delta/T\le1$. Thus the variance of each short empirical measurement is at most $C/(nT)$. The long measurement has variance at most $C/n$.
+
+When $m\ge1$ and $\delta>0$ use the first two empirical moments of $V_i/\delta$, whose expectations are $b,b^2+2w$. Both have variance at most $C/m$. On the compact box the distance between these two expectations across candidates is uniformly equivalent to $|\Delta b|+|\Delta w|$. The factor $\sqrt{m/n}$ in $E$ therefore gives a squared statistical error of order at most $1/n$.
+
+\head{Fitting.}
+Minimize the distance corresponding to $E$ from the empirical vector over the admissible class, using these two moments for the reference part when available. A countable dense search within $1/\sqrt n$ of the minimum gives a measurable estimate. By the triangle inequality its distance from the true population vector has expected square at most $C/n$. Equation~\eqref{inverse} now gives the upper bound in \eqref{main}, with the constant bound following from compactness.
+
+\head{When the reference sample is small.}
+The variance bounds apply also at $m=1$. The reference moments receive weight $\sqrt{m/n}$, so a low-precision estimate of a clock coordinate suffices when there are few reference readings. If $m=0$ the two reference coordinates are simply absent. The procedure still fits all unknown clock parameters when $\delta>0$, even when the last two physical coefficients alone give the asserted rate.
+
+\topic{kernel}{6. An estimate for the noisy density}
+\noindent Assume $\delta\ge r$. Let $K_y(z)$ be the Gaussian density of variance $2w\delta^2$ and mean $y+\delta b$. Put
+\[
+  L_y(z)=\int_0^\infty\kappa e^{-\kappa t}K_{y+t}(z)\dd t,\qquad
+  p(z)=\int_0^\infty f(y)K_y(z)\dd y .
+\]
+Using \eqref{signed}, $p=\int L_{r x}\dd\nu(x)$. Write $\|g\|_p^2=\int_\R |g|^2/p$ for the weighted norm at the current parameter. The following inequalities hold for $y\ge0$ and $1\le\ell\le4$.
+\begin{align}
+   \|L_y\|_p+\|\partial_\kappa L_y\|_p&\le C e^{\kappa y/2}, \notag\\
+            \|\partial_y^\ell L_y\|_p
+        &\le C e^{\kappa y/2}\delta^{1/2-\ell}.                \label{kernel}
+\end{align}
+
+\head{Proof.}
+The density lower bound gives $p\ge c e^{-\kappa y}L_y$ by restricting to true durations at least $y$. For the $\kappa$ derivative insert $1/\kappa-t$ into the integral defining $L_y$, apply Cauchy--Schwarz with its probability weight, then integrate in $z$. This proves the first line.
+
+For $0\le k\le3$,
+\[
+             \|\partial_y^k K_y\|_p^2
+                    \le C e^{\kappa y}\delta^{-1-2k}.
+\]
+Indeed restrict the true duration to $[y,y+\delta]$ and use Jensen's inequality on the reciprocal of the average of $K_x$ there. The integrals of $|\partial_y^k K_y|^2/K_x$ are at most $C\delta^{-2k}$ for $|x-y|\le\delta$ by changing variables to $(z-y-\delta b)/\delta$ and completing the square. Since $\partial_y L_y=\kappa(L_y-K_y)$ by integration by parts, successive differentiation proves \eqref{kernel}. \sq
+
+\topic{cancellation}{6.1. Cancellation of low moments}
+\head{Lemma 3.}
+Along a differentiable curve at fixed $r,\delta$ suppose the physical velocities are bounded, and let $J\in\{1,2,3,4\}$. Write
+\[
+           c_1=\delta\dot b/r,\qquad c_2=\delta^2\dot w/r^2.
+\]
+Assume both are bounded, $c_i=0$ for $i\ge J$, and at $x=0$,
+\begin{equation}
+           \partial_t \log H(x)-c_1 x+c_2 x^2=O(x^J).
+           \label{cancel}
+\end{equation}
+Then for one noisy counter reading
+\begin{equation}
+           \int\frac{|\dot p|^2}{p}
+               \le C\big(|\dot\kappa|^2+r^{2J}\delta^{1-2J}\big).
+           \label{info}
+\end{equation}
+
+\head{Proof.}
+In the integral of $L_{r x}$ against $\nu$, the term with $\dot\kappa\,\partial_\kappa L_{r x}$ costs at most $C|\dot\kappa|$ in the norm \eqref{kernel}, by uniform exponential decay in \eqref{signed}. The remaining derivative equals the functional
+\[
+  \mathcal D F=
+   \int F(rx)\dd\dot\nu(x)
+   +\sum_{i=1}^2 c_i r^i \int F^{(i)}(rx)\dd\nu(x)
+\]
+applied to $F(y)=L_y$. Indeed $\partial_b L_y=\delta\partial_y L_y$ and $\partial_w L_y=\delta^2\partial_y^2 L_y$ by the Gaussian heat equation. All differentiations are justified by the exponential and Gaussian bounds.
+
+Applying $\mathcal D$ to $F(y)=e^{-s y}$ gives
+\[
+         H(rs)\{\partial_t\log H(rs)-c_1 rs+c_2(rs)^2\}.
+\]
+Thus \eqref{cancel} implies that $\mathcal D$ annihilates polynomials of degree less than $J$, by differentiating in $s$ at zero.
+
+\topic{cost}{6.2. Remainders and calibration cost}
+\noindent Subtract the Taylor polynomial of $L_y$ at $y=0$ through degree $J-1$. If $E(y)$ is the remainder, Taylor's integral formula and \eqref{kernel} give
+\[
+     \|E^{(i)}(rx)\|_p\le
+         C(rx)^{J-i}e^{\kappa r x/2}\delta^{1/2-J},\qquad 0\le i<J.
+\]
+One may first use the pointwise formula in the density variable and then the integral triangle inequality. Multiplication by $r^i$ and integration against the variation of $\nu$ or $\dot\nu$ cost at most $C r^J\delta^{1/2-J}$. The needed moments with weight $e^{\kappa r x/2}$ are uniformly bounded for small $r$ by \eqref{signed}. This proves \eqref{info}. \sq
+
+\head{Cost of the reference sample.}
+For one reference reading the Fisher integral along a curve is
+\[
+             \frac{\dot b^2}{2w}+\frac{\dot w^2}{2w^2}.
+\]
+This follows by integrating the squared derivative of the log density of $V/\delta$. The location and variance scores are orthogonal by symmetry. Thus a change used to cancel the coefficient of degree $i$ costs at most $C(r/\delta)^{2i}$ per reference reading when $c_i$ is bounded. We use a coefficient of the clock only when the reference sample makes this cancellation inexpensive.
+
+\head{Independence and testing.}
+The squared distance between square roots of two densities on a path of length $t$ in its parameter is at most $t^2/4$ times the supremum Fisher integral along the path. This follows by integrating the square-root derivative and applying Cauchy--Schwarz. For products the squared distance is at most the sum of the individual squared distances by multiplication of the affinities $\int\sqrt{p q}$. Total variation is bounded by the square-root distance. Thus it suffices below to exhibit paths with combined Fisher integral at most $Cn\calI$ and target separation at least a constant times $|t|$.
+
+\topic{paths}{7. Choosing the physical paths}
+\noindent Use interior values for the free coordinates and choose $0\le t\le t_*$, for a sufficiently small constant $t_*>0$. If the mean is unknown, keep $\kappa$ fixed. Otherwise impose $\kappa=1/B$, so $|\dot\kappa|\le Cr$ for bounded physical velocities.
+
+\head{Known retention.}
+Vary $a=a_0+t$ at the given $\tau$. At $r=0$, $A=\log(1+\tau/a)$ has derivative bounded away from zero in absolute value along this path. The same holds for $jA=\kappa A/\tau$ at zero. By continuity both remain separated at speed bounded below for small $r$.
+
+\head{Unknown retention.}
+Choose an index $i_*$ attaining the largest $I_i$. Vary $\tau=\tau_0+t$ and keep $d_{i_*}$ fixed exactly. At $r=0$ we have $\partial_a P_{i_*}>0$. The implicit function theorem, also when substituting $\kappa=1/B$, gives smooth curves with uniformly bounded velocities and a common small interval. At zero,
+\[
+        \dot a=-\partial_\tau P_{i_*}/\partial_a P_{i_*}\le0,\qquad
+        \dot A=\frac{a-\tau\dot a}{a(a+\tau)}>0.
+\]
+Hence the target separation for $A$ and $\tau$ is uniform. If $i_*=1$ then $\kappa$ stays fixed even when $\mu$ is given, by Section~3.
+
+\head{The dissipation target.}
+At zero the derivative of $jA$ along the latter path is $\kappa(\tau\dot A-A)/\tau^2$. The function $\tau\dot A$ is rational in $\tau/a$ by homogeneity of $P_{i_*}$. It cannot equal $\log(1+\tau/a)$ on any interval. Indeed the rational function is regular on the positive axis and its growth at infinity cannot be logarithmic. Choose the starting point in the interior away from the zeros of the finitely many differences. Shrinking the common interval and $r$ if needed, $jA$ also has separation at least $c t$.
+
+\topic{pathproof}{7.1. Spending the reference budget}
+\head{Case $\delta\ge r$.}
+Here $T_0=\delta$. Call a degree $i\in\{1,2\}$ adjustable if its clock coefficient is unknown and $m<n\delta$. In the unknown-retention experiment one physical coefficient $d_{i_*}$ is fixed along the path. With known retention no physical coefficient has to be fixed. Let $J$ be the first index in $\{1,2,3,4\}$ that is neither adjustable nor fixed. Such an index always exists.
+
+If a degree is adjustable and less than $J$, choose its clock velocity to give
+\[
+                    c_i=\dot d_i .
+\]
+All other clock velocities vanish. These choices mean, for instance, that an adjustable bias used in the comparison is $b(t)=b(0)+(r/\delta)(d_1(t)-d_1(0))$. Similarly the variance coefficient changes by $(r/\delta)^2$ times the change in $d_2$. They stay in the allowed intervals on a common short path, starting at interior points. With the alternating signs in \eqref{series}, condition \eqref{cancel} follows. A fixed coefficient has zero derivative even if it is also adjustable.
+
+\head{Bounding each contribution.}
+All indices except the designated maximum when retention is unknown have $I_i\le\calI$. This includes $J$, and every adjustable index used with nonzero velocity. Hence
+\[
+    r^{2J}\delta^{1-2J}=S_J\le I_J\le\calI,\qquad
+    (m/n)(r/\delta)^{2i}=\lambda S_i\le I_i\le\calI
+\]
+for each nonzero adjustment $i$. The second relation uses $m<n\delta$. If $\dot\kappa$ can be nonzero, the mean is known and index one was not fixed. Then $r^2\le I_1\le\calI$, including the case of a known bias since $\delta\le1$.
+
+Lemma~3 and Section~6.2 therefore give the required bound $Cn\calI$ for all counter and reference readings together. This argument also covers $m=0$, ties in the four scales and zero velocities of any adjustable coefficient.
+
+\topic{finish}{8. Completing the minimax comparison}
+\head{Case $\delta<r$.}
+Now $S_1=\cdots=S_4=r$, and $\calI=r$ regardless of the clock calibration. Use the physical paths in Section~7 but leave all noise coefficients constant. The reference readings provide no information about the path. The exact-duration Fisher integral is bounded by $Cr$ by \eqref{exact}. Adding the same independent error to both alternatives cannot increase their total variation distance. This covers also $\delta=0$.
+
+\head{Testing bound.}
+In both cases use the two endpoints of a curve segment of length
+\[
+                   t=c_*\min\{1,(n\calI)^{-1/2}\}.
+\]
+Choose $c_*$ sufficiently small uniformly over the finitely many path types, staying inside the prescribed compact intervals. The square-root bound of Section~6.2, or its exact-duration version for $\delta<r$, gives total variation at most $1/2$. By the separation proved in Section~7, testing by the nearer of the two targets yields a lower bound $c t^2$ for the maximum squared risk. This proves Theorem~1. \sq
+
+\head{Physical interpretation.}
+The retention probability is $r\tau$. Its squared risk is $r^2$ times that for the unknown $\tau$. The physical dissipation rate has squared risk $r^{-2}$ times that for $jA$. The rates in this paper refer to the stated physical clock with known error scale $\delta$, with the coefficients $b,w$ either supplied or in the fitting class. An independently calibrated gain or choice of physical time unit remains part of the experiment.
+
+\head{Larger models.}
+All lower bounds hold in any larger class with the same observation channel that contains the family in Section~1, including a homogeneous hidden counter with those constant forward and reverse totals. The matching upper bounds here use the scalar shape equation \eqref{quad}. They do not establish the same rates for general hidden networks.
+
+\topic{audit}{9. Reproduction and relation to earlier work}
+\head{Exact checks.}
+With Python and SymPy installed, run
+\begin{quote}\ttfamily
+python -I -B verify\_clock.py
+\end{quote}
+The script checks the folded passage equation and the factor after removal of the slow pole, the discriminant and constant term of the signed measure, the first four logarithmic coefficients and their six positive Jacobians. It tests 40 polynomial cancellations for the signed functional in Section~6.1 and nine five-node determinants.
+
+The second part uses rational scales and budgets. It checks 2832 combinations of known parameters and error sizes, 2286 lower-bound path choices including ties, and 612 cost-adjusted allocation comparisons. These finite verifications complement the proofs. They do not establish uniform constants or the bounds on Gaussian convolutions.
+
+\head{Relation to the earlier model.}
+The physical passage equation and thinning convention are those of \cite{F}. The compact scalar parametrization, calibrated Gaussian benchmark and a direct density decomposition appear in \cite{T}. In particular the no-error and fully calibrated clock orders are previous results. Sections~3--4 here provide a separate factorization suited to unknown Gaussian coefficients. The argument for the four scales and the allocation result is given in full above.
+
+\head{Limits.}
+The noise shape is Gaussian with variance coefficient bounded away from zero whenever $\delta>0$. No clipping or selection on the reading is allowed. A reference reading has the same error law as the counter reading, with the true duration supplied separately. The estimates are rate statements with constants depending on the specified compact families.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{F} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{doi.org/10.5281/zenodo.25628940}.
+\bibitem{T} J. Qiu. \emph{Timing resolution and sparse observation of forward passages}. Working supplement, 28 December 2026. Sections~1--5.
+\end{thebibliography}
+\endgroup
+\end{document}

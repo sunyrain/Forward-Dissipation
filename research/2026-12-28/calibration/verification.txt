@@ -1,0 +1,8 @@
+Passage factor, discriminant and signed mass: PASS
+Log coefficients = 4 positive Jacobians = 6
+Vanishing-moment identities = 40
+Five-node determinant checks = 9
+Exact rate scenarios = 2832
+Coarse lower-bound path choices including ties = 2286
+Cost-adjusted calibration comparisons = 612
+PASS. Symbolic identities and finite rational cases only.

@@ -1,0 +1,779 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Hidden periods and selective recording of sparse forward passages},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Selective recording of forward passages}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\sq}{\hfill$\square$}
+\linespread{1.31}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\gset}{\mathcal G}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\bc}{\circ}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calX}{\mathcal X}
+\begin{document}
+\fontsize{12.5}{16}\selectfont
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Hidden periods and selective recording of sparse forward passages}{title}
+\noindent{\color{navy}\Large\bfseries Hidden periods and selective recording\\of sparse forward passages\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Review pending. OpenAI Codex assisted with derivations, checks and typesetting.}
+
+
+
+\head{How much does adjacency matter?}
+A sparse counter produces successive waiting times. Only some durations are logged. We find sharp squared-error rates for the two-state critical family of \cite{D} and for larger networks reproducing its law. For $N$ readings and $A$ adjacent pairs, the minimax order on a fixed schedule is
+\[
+          \min\{1,(Nr)^{-1/2},(Ar^2)^{-1}\}.
+\]
+If readings are chosen sequentially with the same two budgets, the optimal order becomes
+\[
+          \min\{1,(Nr)^{-1/2},[r\min\{A,Nr\}]^{-1}\}.
+\]
+Here $r$ is the known sparsity scale. The improvement comes from triggering a second reading more often after a short gap. Both bounds allow independent Gaussian duration errors with unknown bias and standard deviation of order at most $r$.
+
+\head{Which networks carry the lower bounds?}
+At a homogeneous center of count period $d$ we can split just one phase and embed a whole neighborhood of the critical two-state family. The larger network has $d+1$ states and its period can change nearby. If the period must stay $d$, exact replication of a mixing process of observable rank $k$ requires at least $dk$ states. A cyclic lift attains this bound for the critical two-state comparison.
+
+\head{Scope.}
+The lower bounds pass to every fixed neighborhood of the constructed centers. Matching upper bounds are proved on the embedded families and on two-state networks. The proofs use previously derived transform estimates and two-state critical curves, identified in Sections~5 and 7.
+
+\topic{model}{1. Base rates and the two observation steps}
+\noindent Use the finite counter of \cite{F,S}. In $m\le M$ states write $U,D,O$ for nonnegative matrices of base rates of events with count changes $+1,-1,0$. Counted self events are allowed and $O_{ii}=0$. With $\ee$ the ones column set
+\[
+ Q=O-\diag((U+D+O)\ee),\quad G=U+Q+D,\quad
+ \pi G=0,\quad j=\pi(U-D)\ee .
+\]
+Here $G$ is irreducible, $\pi$ is its invariant probability, and a positive diagonal $P$ of trace one satisfies the single-affinity relations
+\[
+                   PU=vD^\top P,\qquad PQ=Q^\top P.
+\]
+Work on compact families. Base rates are bounded above by $R$. Each nonempty proper directed cut has outgoing rate at least $\eps$. Require $P_{ii},j\ge\eps$, $1+\eps\le v\le R$, $\eps\le\tau\le R$, with $0<\eps<1<R$. Choose $r>0$ sufficiently small, in particular $r\le\eps/(2R(1+\eps))$. We may enlarge the envelope and decrease the upper bound on $r$ by fixed amounts.
+
+\head{Physical retention.}
+Divide base rates by $r$ and keep each successive integer high independently with probability $r\tau$. Let $K_s$ be the base-time transform matrix for passage from level zero to one. Its unique stationary entrance law at zero is $\alpha$. Writing $h=1-r\tau$, we have
+\[
+ U+(Q-sI)K_s+DK_s^2=0,\quad
+ \alpha K_0=\alpha,\qquad H_s=\tau K_s(I-hK_s)^{-1}.
+\]
+Use the unique substochastic solution for $s\ge0$ \cite[Sections~1, 3]{S}. In stationarity the consecutive retained gaps $Y_i$ have joint transforms
+\begin{equation}
+ C_\ell(s_1,\ldots,s_\ell)=\alpha H_{s_1}\cdots H_{s_\ell}\ee
+       =r^{-\ell}\EE\exp\{-\textstyle\sum_{i=1}^\ell s_iY_i/r\}.
+ \label{words}
+\end{equation}
+
+\head{Logging.}
+A further decision records or omits each individual $Y_i$. The retained indices are available. Omitting a duration gives no value, elapsed time or sum across it. Section~6 specifies the noise and the admissible decisions. The basic target is $\theta=(v,\tau,j)$ with $r$ known.
+
+\topic{embed}{2. Adding a period at a homogeneous center}
+\noindent The count period is the gcd of the nonzero closed-walk counts. Positive drift ensures their existence. If the period is $d$, all states have phases modulo $d$ with $U,D,O$ advancing by $1,-1,0$, respectively. Use the count of a path from a fixed state, well defined modulo $d$ by reversibility. All phases occur along a walk of nonzero closed count.
+
+\head{Theorem 1.}
+Fix $k\ge2$, $d\ge2$, a positive probability row $\sigma$, $\Sigma=\diag(\sigma)$, $u>0$, $v_*>1$ and $\tau_*>0$. Use a $k$-state center
+\[
+       U_*=u\ee\sigma,\quad D_*=U_*/v_*,\quad P_*=\Sigma
+\]
+with arbitrary strictly positive off-diagonal uncounted rates reversible for $\Sigma$. There is a continuous realization of all sufficiently close admissible $k$-state models in $m=d+k-1$ states. It preserves $v,\tau,j$ and every stationary transform \eqref{words}. At the center the larger model has count period $d$, rank $d$ for $U$, and the forward and backward rate sums $u,u/v_*$ are constant on all states. Away from the center it can be chosen to have period one and rank $d-1+\rk U$ for the larger forward matrix, using $U$ on the small model.
+
+\head{The larger center.}
+Take one phase of $k$ states, called the cluster, and $d-1$ singleton phases. Give each phase mass $1/d$ in $P$, distributing the cluster mass according to $\sigma$. Let $U^\bc$ move to the next phase at rate $u$, choosing the cluster state with probabilities $\sigma$ upon entry. Set $D^\bc=P^{-1}(U^\bc)^\top P/v_*$. Copy $O_*$ inside the cluster and set all other uncounted rates to zero.
+
+These rates have the claimed sums and satisfy balance. Each phase passes forward, so the graph is connected. Closed counts are multiples of $d$ and there is a forward cycle of length $d$. At the center the scalar count itself has constant rates, giving a homogeneous aggregate of primitive rate period one.
+
+\topic{construction}{2.1. Keeping all rates admissible}
+\noindent A hat denotes conjugation by the square root of the corresponding metric, as in $\wh U=P^{1/2}UP^{-1/2}$. Put $a=\Sigma^{1/2}\ee$ and $e=P^{1/2}\ee$, both unit columns. The isometry $J$ sends $a$ to $e$ and sends $a^\perp$ into the cluster by copying its coordinates. The projection $B=I-JJ^\top$ has range the phase-constant subspace orthogonal to $e$ in these coordinates. In the cluster, phase-constant means a multiple of $a$.
+
+The three larger center matrices preserve the range of $J$ and its orthogonal complement. Their restrictions via $J$ equal the corresponding small matrices after conjugation. Indeed $\wh U^\bc$ is $u$ times a cyclic shift on normalized phase columns and kills all cluster contrasts, as does its transpose. The conjugated uncounted generator acts on the contrasts as in the small model and kills the phase columns. In particular,
+\[
+                 B\wh U^\bc B=\wh U^\bc-u ee^\top .
+\]
+
+\head{The perturbation.}
+For a small model $X$ close to $X_*$, including its metric $P_X$, choose an orthogonal $V$ close to $I$ sending $P_X^{1/2}\ee$ to $a$. This choice can be smooth using local orthonormal frames. Put $T=JV$ and $\delta=C\|X-X_*\|$ in the physical parameters. Define the larger conjugated rates by
+\begin{align}
+ \wh U_L&=T\wh U_X T^\top+(1-\delta)B\wh U^\bc B,\notag\\
+ \wh D_L&=\wh U_L^\top/v_X,\qquad
+ \wh Q_L=T\wh Q_X T^\top+B\wh Q^\bc B-u\delta B .
+ \label{embed}
+\end{align}
+Undo conjugation using the fixed $P$. The balance equations hold. As $T P_X^{1/2}\ee=e$, the new generator kills $\ee$. Thus the diagonal of $Q_L$ is the required negative total rate once the sign checks are made.
+
+Every initially zero entry of $\wh U^\bc$ receives the positive increment $\delta u e_i e_j$ from the second term, against a first-term change of size $O(\|X-X_*\|)$. For off-diagonals outside the cluster square, $B_{ij}=-e_i e_j$ gives the same gain in $\wh Q_L$.
+
+\topic{laws}{2.2. Equality of every stationary record law}
+\noindent Choose $C$ large once, then decrease the neighborhood so that $\delta<1$ and all originally positive rates stay positive. This proves the sign claims. Nonzero perturbations have positive counted self rates and hence period one. The rank formula follows from the two orthogonal blocks in \eqref{embed}, the second of rank $d-1$. The construction also works for $d=2$, where forward and backward moves connect the same phases with different count labels.
+
+\head{Intertwining.}
+Each of $\wh U_L,\wh D_L,\wh Q_L$ intertwines with the corresponding small matrix via $T$, for example $\wh U_L T=T\wh U_X$. This passes to the first-passage matrix
+\[
+                     \wh K_{L,s}T=T\wh K_{X,s}.
+\]
+To see this, uniformize both chains at a common base rate $\Lambda$ exceeding all exit rates. The three step matrices are $U/\Lambda$, $D/\Lambda$ and $I+Q/\Lambda$. Sum their products over all words first hitting level one at the last step, with factor $(\Lambda/(\Lambda+s))^\ell$ for a word of length $\ell$. The series converges entrywise in physical coordinates, also at zero. Every summand intertwines. The same identity for $\wh H_s$ follows by inversion for $r>0$.
+
+\head{Entrance law and current.}
+The signed row $\alpha_L P^{-1/2} T P_X^{1/2}$ is stationary for $K_{X,0}$ and has sum one. Simplicity at eigenvalue one makes it $\alpha_X$ even without a positivity assertion about $T$. Substitution into \eqref{words} gives equality for every ordered list, so uniqueness of the Laplace transform gives equality of all finite record laws. The identical argument at eigenvalue zero for $G$ gives $\pi_L P^{-1/2} T P_X^{1/2}=\pi_X$ and hence $j_L=j_X$. This finishes Theorem~1. \sq
+
+\head{Consequence.}
+Any subsequent measurement channel or logging rule using only these durations, their indices and independent randomness produces identical data on the small and large realizations. No hidden state can be used by the logger.
+
+\topic{exact}{2.3. A full law fixes the retention factor}
+\noindent We recall the exact version of the spectral recovery argument of \cite{F,L} so that the size bound below can allow unknown $\tau$.
+
+Write $\psi(g)$ for the leading eigenvalue of $e^{-g}U+Q+e^gD$ at real $g$. Irreducibility gives a simple eigenvalue and a positive right eigenvector throughout. The function is real analytic and convex. Indeed it is the large-time limit of the log moment generating function of the negative count divided by time, by the finite matrix exponential and the Perron eigenvalue. Hölder's inequality gives convexity. By balance and transposition,
+\[
+ \psi(g)=\psi(\log v-g),\qquad \psi(0)=0,\qquad \psi'(0)=-j.
+\]
+The last identity follows by differentiating the simple eigenvalue. These facts imply that $0,\log v$ are the only zeros, and for each $s>0$ there is a unique $g<0$ with $\psi(g)=s$.
+
+Put $z=e^g$ and let $w>0$ denote the corresponding eigenvector. The function $z^{1-\ell}w$ at levels $\ell\le1$ solves the discounted passage equation with terminal column $w$. Bounded stopping gives $K_s w=z w$. Comparing $\ee$ to positive multiples of $w$ gives
+\[
+ \lambda(s)=\lim_{n\to\infty} C_n(s,\ldots,s)^{1/n}
+            =\frac{\tau z}{1-hz}.
+\]
+Set $y=1/\lambda(s)-r$. The common inverse curve of the record for $y>0$ is
+\[
+       s=F(y)=\psi(-\log(1+\tau y)).
+\]
+This extends real analytically to $y>-1/\tau$. Its nonzero root is $-a=-(1-1/v)/\tau$, with $F'(0)=\tau j$ and $F'(-a)=-\tau vj$. For two candidates the root with smaller $a$ lies in both domains. Equality on $y>0$ forces equality of those roots and slopes, determining $v$, then $\tau$ and $j$. Thus equality of all record laws at common $r$ suffices.
+
+\topic{rank}{3. A necessary size when the period is fixed}
+\noindent Let $u,w$ now denote finite words of positive frequencies, allowing the empty word. Write $K_u$ for their ordered matrix product. The observable rank is the rank of the infinite Hankel matrix
+\[
+                      \calH_{u,w}=\alpha K_u K_w\ee,
+\]
+the supremum of finite submatrix ranks. This is at most the state count.
+
+\head{Theorem 2.}
+Suppose a small model has primitive $K_0$ and observable rank $k$. If a model of count period $d$ has exactly the same stationary retained record laws at common $r>0$, every phase of that model has at least $k$ states. In particular its size is at least $dk$. Equality of transforms up to length $m_1+m_2-1$ for all positive frequencies already suffices, where $m_1,m_2$ are the two sizes.
+
+\head{First reduction.}
+In the direct sum of the two retained representations, start with the stacked ones column and take spans of images under words of length at most $\ell$. Once two successive spans agree they are invariant under every letter $H_s$. Starting from dimension one, stabilization occurs by length $m_1+m_2-1$. Equality up to that length means the difference row annihilates the whole span, giving equality at all lengths.
+
+\head{Undoing retention.}
+By Section~2.3 both values of $\tau$ agree. At every $s>0$,
+\[
+                   K_s=H_s(\tau I+h H_s)^{-1}.
+\]
+The denominator equals $\tau(I-hK_s)^{-1}$. Cayley--Hamilton on the direct sum realizes each $K_s$ by a single polynomial in $H_s$ valid on both models. Thus all stationary unthinned transforms coincide, including the empty word of value one. Using the opposite formula in Section~1 shows as well that the Hankel ranks computed using $K$ or $H$ agree within each model. Indeed each type of word is a finite linear combination of the other type. These algebraic steps require exact equalities. They supply no uniform bound for inversion of a noisy full law.
+
+\topic{rankproof}{3.1. Factoring the law through each phase}
+\noindent In the period-$d$ model each unthinned passage advances the phase by one. In its stationary entrance chain every phase therefore has probability $1/d$. Conditional on the initial phase $i$, the unthinned gap sequence is stationary under a shift by $d$ gaps, since the stationary row restricted and normalized on $i$ is invariant for $K_0^d$.
+
+Fix one finite unthinned word and average its bounded exponential observable over the first $n$ shifts by $d$. In the small model these averages converge in mean square to the stationary transform. Indeed disjoint copies with $b$ intervening gaps have covariance bounded by a constant times $\|K_0^b-\ee\alpha\|$, geometrically small by primitivity. Only a fixed number of neighbors overlap. Equality of the unthinned laws gives the same convergence in the larger model. Conditioning on any initial phase multiplies the squared bound by at most $d$. By conditional stationarity the expectation on each phase must therefore be the same stationary transform.
+
+Let $\alpha_i$ be the normalized restriction of the large stationary row to phase $i$, and $E_i$ the coordinate inclusion of that phase. For any prescribed boundary phase $i$ the common Hankel matrix factors as
+\[
+          \calH_{u,w}=(\alpha_{i-|u|}K_u E_i)(E_i^\top K_w\ee)
+\]
+using phases modulo $d$ and the large matrices. The first factor ends in phase $i$ with certainty in the unthinned process. This proves the size bound. \sq
+
+\head{Attainment.}
+For a $k$-state model with positive counted entries and period one let $S$ be the cyclic shift on $d$ phases. Take
+\[
+ U_L=S\otimes U,\quad D_L=S^\top\otimes D,\quad
+ O_L=I_d\otimes O,\qquad P_L=d^{-1}I_d\otimes P .
+\]
+Irreducibility follows from the positive forward rates. The period is exactly $d$, using positive forward self events of the small model to close a cycle. Balance, the projected process and the current are preserved. This cyclic lift attains $dk$ whenever the small observable rank is $k$. Its support admits a single common period throughout the positive neighborhood.
+
+\topic{fullrank}{4. Full observable rank near every reset center}
+\head{Proposition 3.}
+For each $k$-state center of Theorem~1 there are arbitrarily close positive models with primitive $K_0$ and observable rank $k$. Thus the fixed-period size bound can be attained for all $k$, even near these centers.
+
+\head{Proof.}
+Keep $\Sigma,v_*,\tau_*$ fixed. Choose distinct numbers $u_i>0$. For $\eta>0$ set
+\[
+ U=\diag(u_i)+\eta\ee\sigma,\qquad D=U/v_*,
+ \qquad O_{ij}=\eta\sigma_j\quad(i\ne j),\quad O_{ii}=0 .
+\]
+The rates satisfy the balance equations and the state chain is irreducible. The positive forward entries give positive $K_0$. As $\eta$ tends to zero, $(K_0)_{ij}\ge c\eta$ for $i\ne j$ by direct forward passage, while $1-(K_0)_{ii}\le C\eta$. Indeed until the first state change the probability of a change at an event is $O(\eta)$. The expected number of events until passage stays bounded. At counted events the forward probability is $v_* /(1+v_*)>1/2$, and the conditional probability of a counted event is bounded below. The biased walk has finite expected time to level one by optional stopping at the hit or a deterministic cutoff. Stationarity now gives $\alpha_i\ge c'>0$.
+
+At fixed $s>0$, $K_s$ converges to a diagonal matrix whose entries are distinct. They are transforms of a common positive passage duration divided by the different $u_i$. This follows by conditioning on the first state change, or by rescaling time at $\eta=0$. Hence
+\[
+              \det[\alpha K_s^{i+j}\ee]_{0\le i,j<k}\ne0
+\]
+for small $\eta$, since every limit is the square of a nonzero Vandermonde determinant times the product of the limiting entrance probabilities.
+
+Interpolate linearly in the rates from the specified center to one such model. Positivity, reversibility of $U$ for $\Sigma$, $D=U/v_*$ and positive drift persist. The determinant is real analytic along the segment by the regular passage equations and simplicity at one \cite[Sections~1, 3]{S}. It cannot vanish on a whole interval next to the center. \sq
+
+\topic{critical}{5. The critical two-state family}
+\noindent For $k=2$ specialize the small center of Theorem~1 to
+\begin{equation}
+          (O_*)_{ij}=\frac{2u}{\sqrt{v_*}}\sigma_j\quad(i\ne j).
+          \label{critical}
+\end{equation}
+Assume strict margins so that perturbations are allowed, with $\tau$ and the rates unknown. Let $\calX$ be a sufficiently small fixed closed neighborhood in the admissible parameters. The metric can be held fixed. The following inputs from \cite{S,D} are used throughout.
+
+\head{Positive-frequency inversion.}
+On two-state families, write $C_1$ for the marginal and $C_2$ for the adjacent transform of \eqref{words}. Comparing at the same $r$, one has
+\begin{equation}
+ \|\Delta\theta\|^2\le C\max_{s\in\gset}|\Delta C_1(s)|,\qquad
+ \|\Delta\theta\|\le C\max_{s,t\in\gset}|\Delta C_2(s,t)| .
+ \label{older}
+\end{equation}
+Here $\gset$ can consist of any 1025 distinct positive rational frequencies by \cite[Theorem~1]{D} and \cite[Theorem~2]{S}. The estimates are uniform for small $r$ on fixed compact envelopes.
+
+\head{Critical comparison.}
+Sections~18--19 of \cite{D} construct two alternatives $X_i(r,t)$ in $\calX$ for $0<r\le r_*$ and $0\le t\le t_*$. They have common fixed $\tau_i j_i$. At $t=0$ their retained processes are identical in law, each with independent gaps by a rank-one reset. Their marginal transforms match through the first derivative in $t$ at zero for each $r$. In particular on every fixed finite positive grid,
+\[
+       \max_s|\Delta C_1(s)|\le Ct^2,\qquad
+       |\Delta\gamma|\ge c t\quad
+       (\gamma=v,\log v,\tau,j,j\log v).
+\]
+The paths need not coincide in physical coordinates at $t=0$. Their endpoints and directions may depend on $r$. The stronger density and filtering estimates used for the statistical lower bound are stated in Section~10.
+
+\topic{impact}{5.1. What a single gap cannot do}
+\head{Corollary 4.}
+At each fixed sufficiently small $r>0$, every neighborhood of the $d+1$ state center obtained from \eqref{critical} by Theorem~1 contains pairs for which no one-gap inverse estimate with exponent greater than $1/2$ holds. This includes estimates from the whole stationary one-gap law in total variation. The same assertion holds at the $2d$ state cyclic lift in Section~3, with both models having period $d$.
+
+\head{Proof.}
+By continuity choose the small neighborhood $\calX$ so its entire image lies inside the prescribed neighborhood. All laws and targets on the comparison curves are preserved. The marginal chi-square estimate \eqref{marginal} below gives total variation at most $C\sqrt r\,t^2$. This and the target separation prove the assertion. The projected two-gap estimate in \eqref{older} is Lipschitz on either image. \sq
+
+\head{A fixed-period cost.}
+For every sufficiently small $t>0$ at least one of the two alternatives has observable rank two. If both ranks were one, both two-gap transforms would be products of their one-gap transforms, using the empty word entry and the equality of the two ranks in Section~3. By boundedness on the grid this gives $\max|\Delta C_2|=O(t^2)$, contradicting \eqref{older} and separation. The small chains have primitive $K_0$ by positivity. Consequently reproducing both record laws exactly with fixed period $d$ requires a maximum size at least $2d$. The cyclic lift meets it.
+
+\head{Limits of the size conclusion.}
+This is a minimal size for replicating the given exact laws. It does not preclude other difficult pairs at smaller size. The $d+1$ construction uses period changes in a neighborhood of its center. At the center alone the scalar one-gap law is homogeneous, and the bounds below are neighborhood statements. Shrinking the neighborhood with $r$ or sample size may change the constants.
+
+\topic{experiment}{6. Recording decisions and sharp risk}
+\head{Measurement channel.}
+At each logged index $i$ the actual duration reading is $rZ_i$, where
+\begin{equation}
+       Z_i=Y_i/r+b+\sqrt{2\omega}\,\xi_i,\quad
+       |b|\le B_0,\quad 0\le\omega\le W_0 .
+       \label{channel}
+\end{equation}
+The $\xi_i$ are independent standard normals, independent also of the counter. Both $b$ and $\omega$ may be unknown. Negative readings are kept. Exact durations correspond to $B_0=W_0=0$. The bounds refer to separate duration errors. Differencing noisy timestamps gives a different channel.
+
+\head{Decisions.}
+The record is stationary. A fixed schedule is any finite set of distinct positive indices. Denote its size by $N$ and its number of adjacent pairs by $A$, counting overlaps. An adaptive policy chooses increasing indices in sequence, using only previously logged readings and independent randomization. It can stop early. It is constrained pathwise to at most $N$ readings and $A$ adjacent pairs, where $N\ge1$ and $0\le A<N$. In particular a gap cannot be selected using its own duration. Only the gap indices, logged readings and policy randomization are available.
+
+\head{Minimax risk.}
+Take the infimum over all estimators of the largest expected squared Euclidean error on the class, including the allowed errors in \eqref{channel}. In the adaptive experiment take the infimum also over the admissible policies. Constants can depend on the fixed families, noise bounds and nodes, uniformly over $N,A$ and sufficiently small $r$. Interpret $1/0=+\infty$.
+
+\head{Theorem 5.}
+On $\calX$ in Section~5, or either of its two larger realizations, the minimax risks for $\theta$ satisfy
+\begin{align}
+ \calR_{\rm fixed}&\asymp \min\{1,(Nr)^{-1/2},(A r^2)^{-1}\},\notag\\
+ \calR_{\rm adaptive}&\asymp \min\{1,(Nr)^{-1/2},
+                             [r\min\{A,Nr\}]^{-1}\}.
+ \label{risk}
+\end{align}
+The same orders hold for each of $v,\log v,\tau,j,j\log v$ separately.
+
+\topic{implications}{6.1. Interpreting the two budgets}
+\head{Which families are covered?}
+Both lower bounds apply to any fixed family containing the respective critical comparisons of Section~5. This includes every fixed neighborhood of the larger centers with sufficient margins, allowing period changes for the $d+1$ state construction. The matching upper bounds on larger models are for the embedded families. They also hold on any two-state compact family on which $\alpha U\ee$ stays bounded away from zero. The latter condition is only used to separate unknown clock errors here. With exact readings, the upper bounds apply throughout the two-state envelope.
+
+\head{Fixed schedules.}
+Logging every other gap leaves $A=0$, so the order is $\min\{1,(Nr)^{-1/2}\}$ even though the recorded durations are generally dependent. Taking the same number of consecutive readings yields $A=N-1$ and recovers the contiguous rate in \cite{D}. A single omitted duration can suppress the first-order dependence signal on the critical comparison. Section~10 quantifies this through the unobserved transition.
+
+\head{Adaptive schedules.}
+An order of $Nr$ consecutive pairs suffices to attain the rate of a full consecutive record, if their placement can be chosen using previous durations. The construction in Section~9 needs at most $3N$ available retained positions. No constraint on the number of skipped positions is used in the lower bound.
+
+For instance, take $N=\lceil r^{-5}\rceil$, $A=\lceil r^{-4}\rceil$ at small $r$. The fixed minimax squared risk is of order $r^2$ and the optimal adaptive risk is of order $r^3$. Both schedules can obey the same hard budgets. With only a total reading budget, contiguous logging is already order optimal.
+
+\head{Mean information.}
+The lower bounds still hold with the common mean $\EE Y_i=1/(\tau j)$ supplied. The upper bounds require no such input. Section~12 addresses a common unknown time gain. In a calibrated clock the physical current is $j/r$, so its squared risk in \eqref{risk} acquires a factor $r^{-2}$.
+
+\topic{calibration}{7. Uniform separation of two clock errors}
+\noindent Denote the normalized transforms based on $Z$ by $\widehat C_\ell$ in this section, with the hat now referring to the measurement channel. Independence in \eqref{channel} gives
+\begin{equation}
+ \widehat C_\ell(\mathbf s)=r^{-\ell}\EE e^{-\sum s_i Z_i}
+       =\exp\big\{\textstyle\sum_i(-b s_i+\omega s_i^2)\big\}
+         C_\ell(\mathbf s).
+ \label{gauss}
+\end{equation}
+
+\head{Lemma 6.}
+On any compact envelope of size at most $M$ with $\alpha U\ee\ge c_0>0$, set
+\[
+          D_*=(1+4M+2M^2)\,2^{2M^2}.
+\]
+Fix any $D_*+2$ distinct positive frequencies $\gset_*$. Then
+\begin{equation}
+ |\Delta b|+|\Delta\omega|
+      \le C\max_{s\in\gset_*}|\Delta\widehat C_1(s)| .
+ \label{nuis}
+\end{equation}
+In particular for $M=2$ one may take $4354$ arbitrary distinct positive frequencies. The constants have no asserted numerical conditioning.
+
+\head{Consequences.}
+For two states take these frequencies rational and include the 1025 nodes of \eqref{older} among them. Write $E_1$ for the maximum on the right in \eqref{nuis} without $C$, and $E_2$ for the largest discrepancy in $\widehat C_2$ on the smaller square grid. Then
+\begin{equation}
+  \|\Delta\theta\|^2\le C E_1,\qquad
+  \|\Delta\theta\|\le C(E_1+E_2).                     \label{use}
+\end{equation}
+Indeed the factors in \eqref{gauss} and their reciprocals have bounded derivatives there. At positive frequencies $s$, the row sums of $H_s$ are uniformly bounded since $\|K_s\|_\infty\le 3MR/(3MR+s)$ by first-event conditioning. Use \eqref{older}. An embedded family inherits \eqref{use} from its smaller realization. If $b,\omega$ are known, use \eqref{gauss} directly without the direct-passage condition.
+
+\topic{calproof}{7.1. The logarithmic derivative at infinity}
+\head{Proof of Lemma 6.}
+Let $F(s)=\Delta\log\widehat C_1(s)$, and put $x=1/s$. The comparison is at the same $r$. Write $L(x)=C_1(1/x)/x$ in each model. The Riccati equation
+\[
+               K=x(U+QK+DK^2)
+\]
+is regular at $x=0$, with $K=xU+O(x^2)$. Thus $L$ is analytic there and $L(0)=\tau\alpha U\ee$ stays positive. In a common complex neighborhood of the real segment $0\le x\le 1/\min\gset_*$, define
+\begin{equation}
+ G_*(x)=x F'(1/x)
+       = 2\Delta\omega-x\Delta b-x^3\Delta(L'(x)/L(x)).
+ \label{clock}
+\end{equation}
+Common regular charts follow from compactness, positivity on the real segment and the invertible passage derivative at positive $s$ \cite[Section~3]{S}. These charts include limits at $r=0$. We can choose the neighborhood connected.
+
+\head{Degree bound.}
+At fixed size $m$ write $C_1=f(K)/g(K)$ by the adjugate formula, with both degrees at most $m$. The derivative of the original Riccati equation in Section~1 with respect to the $m^2$ entries of $K$ is a matrix $J$ of linear polynomials in $s,K$. Differentiating in $s$ gives $J\,{\rm vec}(K')={\rm vec}(K)$. Hence $K'$ has denominator $\det J$ and numerators of degree at most $m^2$. It follows that $(\log C_1)'$ has denominator $fg\det J$ of degree at most $2m+m^2$ and numerator of degree at most $2m+m^2-1$.
+
+For $x\ne0$ the level equation $G_*(x)=z$ is $F'(s)=zs$. Clearing both denominators yields degree at most $1+4M+2M^2$. Together with at most $2M^2$ quadratic equations, B\'ezout bounds the number of isolated complex solutions by $D_*$. Every preimage of a nonconstant $G_*$ in the regular chart is isolated on the graph and hence in this system. For generic $z$ the point $x=0$ contributes none.
+
+\topic{calnormal}{7.2. Turning the degree bound into stability}
+\noindent The same valence bound, meaning at most $D_*$ preimages, holds for every level of a nonconstant $G_*$ by small changes of the level and Rouch\'e's theorem. Different preimages in the single chart have distinct $s$ coordinates away from zero. We do not sum counts from overlapping continuation charts.
+
+\head{Normality.}
+For clarity, let $g$ be holomorphic of this valence and let $M(a)$ denote its maximum modulus on a closed disk of radius $a$. If a concentric disk of radius $4a$ lies in the chart then
+\[
+                     M(2a)\le 3^{5D_*} M(a).
+\]
+For $M(a)>0$ average Jensen's formula for $g-w$ between radii $a$ and $3a$ over $|w|=M(a)$. The circle average over $w$ of $\log|g-w|$ is $\log\max\{|g|,M(a)\}$. Thus the mean of $\log^+(|g|/M(a))$ at radius $3a$ is at most $D_*\log 3$. Its subharmonic Poisson bound at radius $2a$ costs at most five times this amount. Constant functions satisfy the displayed bound directly. This is the bounded-valence argument used in \cite[Section~6]{S}.
+
+\head{Application.}
+Fix a closed disk inside the chart with nonempty interior. Let $B$ be the maximum modulus of $G_*$ on it. We claim $B\le C E_1$. Otherwise along a sequence with $E_1/B\to0$, the functions $G_*/B$ have a locally uniformly convergent subsequence by the disk bound and connectedness. The limit is nonzero by the normalization on that disk and has at most $D_*$ zeros by Rouch\'e, allowing also a nonzero constant.
+
+At each grid node $|F|\le C E_1$ by compact positivity. Along the positive interval joining the nodes, $F/B$ converges by integration from its first node, with derivative converging to $s$ times the limiting function at $1/s$. Its limit vanishes at all $D_*+2$ nodes. Rolle's theorem forces at least $D_*+1$ distinct zeros of the limiting function, a contradiction. The disk bound now gives $G_*=O(E_1)$ near zero. Its value and derivative there in \eqref{clock} prove \eqref{nuis}. \sq
+
+\topic{variance}{8. Arbitrary sets of observation windows}
+\noindent Let $I_i$ be the state immediately before retained gap $i$. Its transition matrix and stationary projection are
+\[
+           P_r=r\tau K_0(I-hK_0)^{-1},\qquad \Pi=\ee\alpha .
+\]
+On the centered subspace $I-K_0$ is invertible by simplicity at one. Thus compactness gives $\|P_r-\Pi\|\le Cr$, including at periodic limits. Since $P_r\Pi=\Pi P_r=\Pi$, for sufficiently small $r$
+\[
+                   \|P_r^n-\Pi\|\le (Cr)^n\quad(n\ge1)
+\]
+in a fixed submultiplicative norm. This estimate uses the physical retention before any logging decision.
+
+\head{A variance bound.}
+Consider a fixed list of $L$ distinct starts $i$. Use a statistic $V_i$ depending on the next $k$ gaps starting at $i$, with $k=1$ or $2$, and possibly independent auxiliary randomization. Use the same statistic at each start, with conditional first moment bounded and conditional second moment at most $Cr^{-k}$ given the initial state and preceding history. Then
+\begin{equation}
+       \EE\left|L^{-1}\sum_i (V_i-\EE V_i)\right|^2
+                 \le C/(L r^k) .                             \label{variance}
+\end{equation}
+Here $\EE V_i$ inside the sum denotes the common stationary expectation. To prove it, subtract the conditional mean $a(I_i)$, splitting starts into residue classes modulo $k$. Disjoint windows within each class give orthogonal martingale differences, with total second moment at most $CL r^{-k}$. The sum of $a(I_i)-\alpha a$ has second moment at most $CL$. For any initial distribution the cross moment at starts $i<j$ is bounded by $C(Cr)^{j-i}$, by conditioning on $I_i$ and using the geometric bound. Thus the comparison to the stationary mean works even with an arbitrary initial state. Combine by the triangle inequality in mean square.
+
+\head{Ordinary windows.}
+For $V_i=r^{-k}\exp(-\sum_{\ell=1}^k s_\ell Z_{i+\ell-1})$, the moment hypotheses hold by \eqref{gauss} conditional on $I_i$, the row bound in Section~7 and the same estimate at doubled frequencies. This proves \eqref{variance} on arbitrary observed singletons or observed adjacent pairs, even with overlaps.
+
+\topic{fixed}{8.1. Fitting stationary transforms}
+\noindent Minimize the maximum discrepancy from a finite list of empirical statistics over the compact family at the given $r$, including $b,\omega$ in the fit. A countable dense search to within $N^{-1/2}$ of the infimum suffices for measurability. By the triangle inequality the population discrepancy between the fit and the truth is at most twice the empirical error at the truth plus this tolerance.
+
+\head{Single gaps.}
+Use all $N$ observed indices in a fixed schedule. By \eqref{variance} and finiteness of the grid the largest error of the empirical single-gap transforms has second moment at most $C/(Nr)$. Thus \eqref{use} gives
+\[
+         \EE\|\widehat\theta-\theta\|^2\le C(Nr)^{-1/2}.
+\]
+For the same fit \eqref{nuis} gives squared error at most $C/(Nr)$ in expectation for the two clock coefficients.
+
+\head{Pairs.}
+When $A\ge1$, use all $A$ starts with the next gap also recorded. Fit both these pair transforms and the preceding marginal statistics. Equations \eqref{variance} and \eqref{use} yield
+\[
+         \EE\|\widehat\theta-\theta\|^2
+                \le C[(Nr)^{-1}+(A r^2)^{-1}]
+                \le 2C/(A r^2).
+\]
+The nuisance estimates may instead be computed from the single-gap fit regardless of which estimate of $\theta$ is used.
+
+Choose the smaller deterministic rate, allowing a bounded constant estimate for the constant part of the minimum. This proves the fixed upper bound and also the single-gap part of the adaptive upper bound. Smooth scalar targets listed in Theorem~5 inherit the same bounds on the compact range.
+
+\head{Unknown calibration.}
+The proof uses expectations of the actual signed noisy readings under the fitted model. It requires no estimate of $(b,\omega)$ obtained from a separate calibration sample. The noise is independent of the gap and the hidden state, and the two noise coefficients are shared across readings.
+
+\topic{trigger}{9. A triggered pair with a bounded second moment}
+\noindent Suppose $N\ge2$ and $A\ge1$. Record $B=\lfloor N/2\rfloor$ starts at indices $1,4,7,\dots,3B-2$. Let $a=\min\{A,N-B\}$ and choose
+\[
+       L=\min\{B,\lfloor c_1 a/r\rfloor\},
+       \qquad 0<c_1<1 .
+\]
+For sufficiently small $r$ this is positive and $L\asymp\min\{N,A/r\}$. The constant $c_1$ will be fixed below. Only the first $L$ starts can trigger a second reading. Choose a fixed $0<\sigma_0\le\min s$, over all first coordinates $s$ of the pair design. Given the logged first reading $Z_i$, use an independent coin $J_i$ with probability
+\[
+                   p(Z_i)=\exp\{-\sigma_0\max(Z_i,0)\}.
+\]
+On success log the next gap. First analyze the rule without stopping at the budget. For each $(s,t)$ in the design put
+\[
+          V_i=r^{-2}\frac{J_i}{p(Z_i)}e^{-sZ_i-tZ_{i+1}},
+\]
+taking zero on failure. The rule uses only the first reading and independent randomization, so the statistic is unbiased for $\widehat C_2(s,t)$.
+
+\head{Variance.}
+Condition on the past through the initial state. The mean of
+$e^{-2sZ_i-2tZ_{i+1}}/p(Z_i)$
+is at most the sum of the corresponding two expectations without the denominator and with first frequencies $2s$ and $2s-\sigma_0$. Both are $O(r^2)$, including negative readings, by \eqref{gauss}. Integrating over $J_i$ therefore gives $\EE_i V_i^2\le Cr^{-2}$. The conditional first moment is bounded as well.
+
+Equation \eqref{variance} applies to these disjoint windows. Fit their pair statistics and the singletons at the $B$ starts. The joint squared-error bound is
+\[
+         C[(Br)^{-1}+(L r^2)^{-1}]
+                   \le C'[r\min\{A,Nr\}]^{-1}.
+\]
+
+\topic{budget}{9.1. Respecting both budgets on every record}
+\noindent By the moment bound at $\sigma_0$, each conditional trigger probability before seeing the first reading is at most
+\[
+                   \EE_i p(Z_i)\le\EE_i e^{-\sigma_0 Z_i}\le C_0 r .
+\]
+This holds given the history up to the start, with or without the initial hidden state. Conditioning in succession yields
+\[
+          \EE\exp\{\textstyle\sum_{i}J_i\}
+                \le (1+(e-1)C_0 r)^L
+                \le\exp\{(e-1)C_0 rL\},
+\]
+where $e$ in this display is the exponential constant and the sum is over the $L$ eligible starts. Choose $c_1$ so that $(e-1)C_0 c_1\le1/2$. Then
+\[
+                  \PP\{\textstyle\sum_i J_i>a\}\le e^{-a/2}.
+\]
+
+\head{Capped rule.}
+After $a$ triggered successes, stop taking second readings. Continue taking the planned first readings. This logs at most $B+a\le N$ durations, and the spacing of three ensures that the only adjacent pairs are the triggered ones, at most $a\le A$. Use zero contributions for suppressed second readings. Couple to the uncapped rule on a common full duration sequence and coins. The two procedures agree unless the uncapped rule exceeds the budget. The fitted estimates are uniformly bounded, so the additional squared risk is at most
+\[
+                 C e^{-a/2}\le C'/(L r^2)
+\]
+by $L r^2\le c_1 a r$. This proves the remaining upper bound in \eqref{risk}.
+
+\head{What is adaptive?}
+The measurement frequencies and eligible starts are fixed before data collection. The probability of a consecutive reading is higher after a short measured duration. In particular, both the calibration argument and the improvement in \eqref{risk} allow signed errors. Truncating the measured durations or discarding negative readings changes the transform and would require a separate analysis.
+
+\topic{filter}{10. Lower bounds with missing durations}
+\noindent Work on the two curves from Section~5 and with exact observations. For lower bounds even a specified noise channel can be simulated by adding independent errors to the exact readings before every decision. The simulation uses the same budgets. In the larger models first project onto the small record laws by Sections~2--3.
+
+Let $W_i(x)$ be the matrix density of the next retained gap in base units $x=Y/r$ in alternative $i=1,2$. Set $q_i(x)=\alpha_i W_i(x)\ee$. The following uniform estimates are from \cite[Sections~19.2--19.4]{D}. For small $r,t$, all probability rows $\zeta$, and some $\sigma>0$,
+\begin{align}
+  \zeta W_i(x)\ee&\le C r,\label{density}\\
+  \left\|\frac{\zeta W_i(x)}{\zeta W_i(x)\ee}-\alpha_i\right\|
+       &\le C t (r+e^{-\sigma x}),                              \label{posterior}\\
+  \int_0^\infty\frac{(q_1-q_2)^2}{\zeta W_2\ee}\dd x
+       &\le C r t^4.                                            \label{marginal}
+\end{align}
+For arbitrary two entrance rows $\zeta_i$, the next conditional densities $p_i=\zeta_i W_i\ee$ obey
+\begin{equation}
+       \int_0^\infty \frac{(p_1-p_2)^2}{p_2}\dd x
+        \le C r\left(t^4+
+                    \sum_{i=1}^2\|\zeta_i-\alpha_i\|^2\right).
+        \label{conditional}
+\end{equation}
+These inputs use a first-order cancellation at each $r$ and the common mean constraint. Their uniformity for arbitrary entrance rows includes evaluating the second filter on the first model's realized observations.
+
+\head{One omitted gap.}
+Write $P_i=\int W_i(x)\dd x$. For a row $\zeta$, average \eqref{posterior} under the density $\zeta W_i(x)\ee$. Equation \eqref{density} gives
+\begin{equation}
+                      \|\zeta P_i-\alpha_i\|\le C r t.
+                      \label{onestep}
+\end{equation}
+
+\topic{unobserved}{10.1. One missing gap removes a first-order term}
+\noindent Taking coordinate rows in \eqref{onestep} gives $\|P_i-\ee\alpha_i\|\le Crt$. Thus if $k\ge1$ retained gaps intervene before the next reading, for any posterior row $\eta$,
+\[
+       \|\eta P_i^k-\alpha_i\|
+         \le (Crt)^k\|\eta-\alpha_i\|.
+\]
+This follows by subtracting the stationary row before multiplying, since $\alpha_i P_i=\alpha_i$. A posterior row immediately after an observed duration satisfies $\|\eta-\alpha_i\|\le Ct$ pathwise by \eqref{posterior}. Thus before the next logged gap the error is at most $Crt^2$ whenever even one duration has been omitted. In \eqref{conditional} this costs at most $Cr t^4$, including the marginal term. The first scheduled duration starts in stationarity for each filter.
+
+\head{Adjacent readings.}
+When no gap intervenes, let $x$ be the preceding observed base duration. Then \eqref{posterior} and \eqref{conditional} bound the conditional divergence by
+\[
+             Cr t^4 + C r t^2\,w(x),\qquad
+             w(x)=(r+e^{-\sigma x})^2 .
+\]
+Here and below the divergence from model one to model two can be taken as relative entropy, bounded by the displayed chi-square estimates. In particular $w\le C$, and before observing any selected duration under model one,
+\begin{equation}
+                \EE_1[w(x)\mid\text{available past}]\le Cr,
+                \label{weight}
+\end{equation}
+by \eqref{density}. Selection of that duration must precede its observation. The decision to log the following duration can use $x$.
+
+\head{Conditioning.}
+Given the same past and policy randomization, the number of intervening gaps is prescribed. Their durations supply no data and their transition matrices are integrated out. The next entrance row for each filter is therefore the corresponding posterior multiplied by $P_i^k$, including $k=0$. This justifies the conditional use of \eqref{conditional} for both schedule types.
+
+\topic{kl}{10.2. Entropy under a budget and a testing bound}
+\noindent Denote by $P^{\rm log}_i$ the complete logged experiment under model $i$, including randomization and the selected indices. The entropy chain rule sums the conditional contributions from the readings. The decisions use the same mechanism given the available past and hence incur no additional conditional divergence. Equivalently, include an independent random seed initially and pad the stopped record with a fixed symbol out to $N$ slots.
+
+\head{Fixed schedule.}
+The selected adjacent predecessors are specified in advance, so \eqref{weight} gives total expected weight at most $C A r$. Consequently,
+\[
+ \KL(P^{\rm log}_1\,\|\,P^{\rm log}_2)
+                     \le C(Nr t^4+A r^2 t^2).
+\]
+
+\head{Adaptive policy.}
+For any admissible policy the total weight of the predecessors of adjacent readings is at most $CA$ on every path. It is also bounded by the sum of the weights of all logged readings, with expectation at most $CNr$ by \eqref{weight} at each occupied slot. The event that the slot will be used is known before seeing its duration. Therefore,
+\[
+ \KL(P^{\rm log}_1\,\|\,P^{\rm log}_2)
+                     \le C(Nr t^4+r\min\{A,Nr\}t^2).
+\]
+
+\head{Testing.}
+Put $D=A r^2$ in the first case and $D=r\min\{A,Nr\}$ in the second. Choose
+\[
+             t=c_2\min\{1,(Nr)^{-1/4},D^{-1/2}\}.
+\]
+Take $c_2$ small enough to stay on the common curve domain and make the total variation at most $1/2$ by Pinsker's inequality. Each target in Section~5 has separation at least $ct$. Testing by the nearer of the two targets therefore gives a lower bound of order $t^2$ for the larger squared risk. The constants are independent of the adaptive policy. This proves both lower bounds of Theorem~5. \sq
+
+\topic{clockcost}{11. The cost of calibrating the errors}
+\head{Proposition 7.}
+Allow $\omega$ to vary over a fixed nondegenerate interval with positive interior. Its minimax squared-error order on the critical family or either image is $\min\{1,(Nr)^{-1}\}$ in both experiments. The same holds for $b$ if it varies over a nondegenerate interval and some fixed positive value of $\omega$ is allowed.
+
+\head{Upper bound.}
+Section~8 supplies the rate with $N$ fixed readings, or with the $B$ first readings of the adaptive construction for $N\ge2$.
+
+\head{A homogeneous lower bound.}
+At the center the retained gaps are independent and identically distributed. In base units their common density, extended by zero on $x<0$, has for $x\ge0$ the form
+\[
+       q(x)=r(a e^{\lambda x}+f(x)),\qquad
+       q(x)\ge c r e^{\lambda x},\qquad q(x)\le C r ,
+\]
+where $|a|\le C$, $-Cr\le\lambda\le-cr$ and $|f(x)|\le Ce^{-c x}$. This is the scalar case of the pole and fast remainder bounds in \cite[Section~19.2]{D}. The same argument applies directly at the homogeneous center, which has strictly positive rates and a common fixed mean.
+
+For $\omega$ in a compact interval inside $(0,\infty)$ let $\phi_\omega$ denote the centered Gaussian density of variance $2\omega$. Write $p=q*\phi_\omega$ before translation by $b$. Derivatives in $b,\omega$ of the translated density are the translates of $-p'$ and $p''$, respectively. We claim, for $\ell=1,2$,
+\begin{equation}
+                 \int_\R \frac{|p^{(\ell)}(z)|^2}{p(z)}\dd z
+                          \le Cr .                          \label{fisher}
+\end{equation}
+
+For $z<0$, Cauchy--Schwarz bounds the integrand by the convolution of $q$ with $|\phi_\omega^{(\ell)}|^2/\phi_\omega$. Integrating and using $q\le Cr$ gives $Cr$ times at most the first absolute moment of this last Gaussian times polynomial, uniformly finite.
+
+\topic{clockproof}{11.1. The positive tail and repeated readings}
+\noindent For $z\ge0$, integration over $z\le x\le z+1$ gives $p(z)\ge cr e^{\lambda z}$. The derivatives of the fast convolution are $O(r e^{-c' z})$ for some $c'>0$ by exponential decay and Gaussian tails. For the slow term use
+\[
+   (\ind_{[0,\infty)}e^{\lambda\,\cdot}*\phi_\omega)(z)
+                =e^{\lambda z}\int_{-\infty}^z e^{-\lambda y}\phi_\omega(y)\dd y .
+\]
+The first derivative equals $\lambda$ times this expression plus $\phi_\omega(z)$, and the second follows by one more differentiation. Hence
+\[
+         |p^{(\ell)}(z)|\le Cr\{r e^{\lambda z}+e^{-c' z}\}
+                         \quad(\ell=1,2).
+\]
+Squaring and dividing by the lower bound for $p$ proves the remaining part of \eqref{fisher}, decreasing the upper bound on $r$ as needed.
+
+\head{Two nearby values.}
+For either coordinate take two values a distance $\Delta$ apart inside the chosen interval, leaving the other coordinate fixed. The squared $L^2$ distance between square roots of the one-reading densities is at most $Cr\Delta^2$. Indeed integrate the square-root derivative along the segment and use Cauchy--Schwarz with \eqref{fisher}. For $N$ independent readings the same distance is at most $CNr\Delta^2$ by multiplication of the square-root affinities.
+
+At this center, any adaptive log with at most $N$ entries can be generated from $N$ independent readings and policy randomness. At each selection simply use the next fresh sample, since no skipped duration was revealed. Choose $\Delta=c_3\min\{1,(Nr)^{-1/2}\}$ with $c_3$ sufficiently small to keep the total variation below $1/2$ even before applying the policy. Testing gives the stated lower bounds. \sq
+
+The rates in this section are for the coefficients in base units. For example the actual additive bias is $rb$, with squared risk smaller by $r^2$. We make no matching lower claim for estimating a shift when the errors have exactly zero variance.
+
+\topic{gain}{12. A clock with unknown gain}
+\noindent Suppose the logger reads
+\[
+                 rZ_i=g Y_i+r(b+\sqrt{2\omega}\,\xi_i)
+\]
+in its own units, with a fixed unknown $g$ in a known compact positive interval. The noise bounds refer to those units. The equivalent model replaces $(U,D,O)$ by $(U,D,O)/g$ and leaves $P,v,\tau,r$ unchanged. The current in the resulting base units is $j/g$. All required compact bounds and the positive direct-passage margin persist after an enlargement of the envelope. The larger realization need only induce the scaled small record law.
+
+Thus Theorem~5 holds for $(v,\tau,j/g)$ and its corresponding scalar targets. The lower bound already holds with $g$ fixed. Without an external scale the original $j$ is in general unidentifiable. Inside the small neighborhood multiply all three rate matrices and $g$ by the same constant close to one, holding $v,\tau,b,\omega$ fixed. Every data law is unchanged, including the policy's decisions, while $j$ is multiplied by that constant. The exact same ambiguity passes to the embedded families by realizing the two small models. This uses a gain interval with interior and a family allowing such changes of speed.
+
+\head{What the sparsity scale means.}
+We assume a specified common $r$. If instead only a comparable nominal value $r_0$ is available, the replacement
+\[
+    r\longmapsto r_0,\qquad
+    (U,D,O)\longmapsto(r_0/r)(U,D,O),\qquad
+    \tau\longmapsto (r/r_0)\tau
+\]
+leaves physical rates and retention unchanged. The clock errors in \eqref{channel} are preserved by taking the new bias coefficient $(r/r_0)b$ and the new variance coefficient $(r/r_0)^2\omega$. With comparability bounds this is again a compact model. The identified retention is the product $r\tau$, or its rescaling by the nominal $r_0$. In families allowing this transformation there is no separate identification of the original $r$ and $\tau$. The gain ambiguity concerns physical units independently of this choice of parameterization.
+
+\topic{normalized}{12.1. Reporting only ratios of observed durations}
+\head{Proposition 8.}
+Suppose all logged duration readings are supplied only up to a common positive multiplier. The orders in \eqref{risk} still hold for $v,\log v,\tau$. The adaptive construction can also make its decisions using only ratios of the readings already taken. The same conclusion allows the bounded gain in Section~12.
+
+\head{Proof.}
+Absorb any gain into the rates. Use the mean of the actual logged readings $rZ_i$ on the fixed schedule, or on a fixed pilot set of order $N$ in the adaptive construction. Denote this empirical mean by $\widehat\mu$ in original units and its expectation by
+\[
+          \mu=1/(\tau j)+rb,\qquad 0<c\le\mu\le C.
+\]
+The procedure can form $Z_i/\widehat\mu$ from the reported ratios and $r$. If the normalizer is nonpositive, use a bounded default estimate.
+
+The squared mean error is $O(1/N)$ for these starts. To check the required uniform second moment, for the count $X_t$ in base time before retention,
+\[
+ \PP_i(T_1>t)\le\PP_i(X_t\le0)\le\EE_i e^{-\gamma X_t}
+                              \le C e^{-c' t}
+\]
+at fixed sufficiently small $\gamma>0$, where $T_1$ is the passage time to one. Use $\psi'(0)=-j$ in Section~2.3 and compactness, bounding the ones column by a multiple of the positive tilted eigenvector. The number of unthinned passages in one retained gap is independent geometric with second moment $O(r^{-2})$. Conditional on this number, Cauchy--Schwarz and the uniform passage bound give $\EE_i Y^2\le C$ after scaling by $r$. Noise preserves the bound. The argument of Section~8 now gives the asserted squared mean error.
+
+Ideally one would use $Z_i/\mu$. This corresponds to multiplying all rates by $\mu$ and dividing $b,\sqrt{\omega}$ by $\mu$. These effective parameters still lie in a compact envelope and $v,\tau$ are unchanged. The probability of $|\widehat\mu-\mu|>\mu/2$ is $O(1/N)$.
+
+\topic{normalproof}{12.2. Fitting without a known unit}
+\head{Fixed schedules.}
+On $|\widehat\mu-\mu|\le\mu/2$ the change in each raw exponential on replacing $\mu$ by $\widehat\mu$ is at most
+\[
+ C|\widehat\mu-\mu|\big(e^{-a z}+e^{-A_0 z}\big),
+ \qquad z=\textstyle\sum s_i Z_i ,
+\]
+for fixed $0<a<A_0$. Indeed take $a$ smaller and $A_0$ larger than all possible reciprocal means along this segment and differentiate $e^{-z/x}$ in $x$. The estimate holds for signed $z$.
+
+For $L$ observed windows of length $k=1,2$, each average of the two control exponentials divided by $r^k$ has bounded mean and variance $O(1/(Lr^k))$ by Section~8. Outside an event of probability $O(1/(Lr^k))$ both are bounded by a fixed constant. On the good event the squared change in the empirical transform has expectation at most $C/N$. On the exceptional event use boundedness of the fitted targets. Taking the finite union over design nodes and using the original estimation argument proves the fixed upper bound. In the single-gap fit the exponent $1/2$ in the inverse is applied as in Section~8.1.
+
+\head{Adaptive schedules.}
+For $N\ge3$ use $N_0=\lfloor N/3\rfloor$ pilot observations at $1,3,\ldots,2N_0-1$. Start afresh at $2N_0+1$ with budgets $N'=N-N_0$ and $A'=\min(A,N'-1)$. No extra adjacency is created. Conditional on a good pilot, divide future readings by $\widehat\mu$ throughout, including inside the trigger probabilities. This produces a fixed effective scale in a compact interval, with a possibly nonstationary entrance law. Sections~8--9 are uniform for such starts. All weights and triggers can now be computed from ratios to the pilot mean. The loss on the bad pilot event costs $O(1/N)$ by boundedness, and $N',A'$ preserve the claimed orders. Small $N$ uses a constant estimate.
+
+The lower bounds continue to hold by restriction of the observation and decision rules. This finishes Proposition~8. \sq
+
+\topic{score}{13. An exact local information identity}
+\noindent The preceding minimax bounds involve both first-order dependence and a second-order marginal discrepancy. The first-order term alone has a precise description. Fix $r$ and the two curves of Section~5, and keep the same clock coefficients in both models. At $t=0$ all logged durations prior to selection have the same independent law on both curves. Write $Q_0$ for the common law of a single reading, exact or with the channel \eqref{channel}. Denote the difference of the two log-likelihood derivatives at zero by $S$. Derivatives are taken along the respective smooth curves. This is a comparison of two directions from a common data law.
+
+\head{Theorem 9.}
+There is a function $J_r$ of two readings such that each of its conditional means given a single argument is zero under $Q_0\otimes Q_0$. On any logged history,
+\begin{equation}
+          S=\sum_{i:\ i,i+1\ {\rm logged}}J_r(Z_i,Z_{i+1}).
+          \label{score}
+\end{equation}
+The identity holds almost surely, also for adaptive policies including their random seed. Writing
+\[
+  I_r(z)=\int J_r(z,y)^2\dd Q_0(y),\qquad
+  I_r=\int I_r(z)\dd Q_0(z),
+\]
+one has $c r^2\le I_r\le C r^2$ and $I_r(z)\le Cr$ almost surely. Thus on every fixed schedule
+\[
+                          \EE_0 S^2=A I_r
+\]
+exactly. Among the adaptive policies of Section~6 the largest possible order of $\EE_0 S^2$ is $r\min\{A,Nr\}$, attained up to constants by the rule of Section~9.
+
+In particular, without adjacent readings the entire first-order score difference vanishes. The comparison still has a separated target to first order. The second-order term in the minimax argument is essential in this case.
+
+\topic{scoreproof}{13.1. A derivative at a reset law}
+\head{Proof.}
+First use exact observations $x=Y/r$. In the notation of Section~10 write $q$ for the common density at $t=0$. Since the last forward transition resets the state in each model,
+\[
+             W_i(x;0)=w_i(x)\alpha_i(0),\qquad
+             w_i(x)=W_i(x;0)\ee .
+\]
+The matrix update divided by its row sum is thus independent of the input row at zero. Set
+\[
+      b_i(x)=\left.\partial_t
+        \left(\frac{\alpha_i(t)W_i(x;t)}{q_i(x;t)}
+                         -\alpha_i(t)\right)\right|_{t=0}.
+\]
+This derivative is unchanged if the input row in the normalized update is any differentiable entrance row equal to $\alpha_i(0)$ at zero. Its input derivative is multiplied by the zero derivative of the constant update map. We have $b_i(x)\ee=0$ and $\int b_i(x)q(x)\dd x=0$ by stationarity. Integrations of the derivatives here are justified for fixed $r>0$ by the differentiable pole and fast part bounds in \cite[Section~19.2]{D}.
+
+After a missing duration the derivative of the posterior displacement vanishes because $P_i(0)=\ee\alpha_i(0)$ kills centered rows on multiplication from the right. With consecutive observations the derivative of the second conditional density is $\dot q_i(y)+b_i(x)w_i(y)$. The two marginal derivatives agree. The conditional score difference is therefore zero after an omission and otherwise equals
+\[
+                  J_r(x,y)=
+             \frac{b_1(x)w_1(y)-b_2(x)w_2(y)}{q(y)} .
+\]
+Both conditional means vanish, since $\int w_i(y)\dd y=\ee$. Summing the conditional scores gives \eqref{score}. Equations \eqref{posterior} and \eqref{conditional}, divided at the appropriate orders by $t$ and $t^2$, give by Fatou's lemma
+\begin{equation}
+                     I_r(x)\le Cr(r+e^{-\sigma x})^2.
+                     \label{localI}
+\end{equation}
+Together with \eqref{density} this gives the upper bounds for exact readings.
+
+\topic{scorechannel}{13.2. Passing the score through the clock}
+\noindent For a fixed schedule with independent measurement errors the observed score difference is the conditional expectation of its exact counterpart given the noisy readings. This follows by differentiating the integrated joint density at zero. In the common reset law the latent durations conditional on all readings are independent and each depends only on its own reading. Thus replace the exact $J_r$ by
+\[
+        J_r^{\,Z}(z,w)=
+          \EE_0[J_r(X,Y)\mid Z=z,Z'=w]
+\]
+where $X,Y$ in this display are independent base durations with density $q$ and $Z,Z'$ their measurements. This new kernel is still centered in each argument. Conditional Jensen gives
+\[
+        I_r^{\,Z}(z)\le\EE_0[I_r(X)\mid Z=z].
+\]
+The calculation includes deterministic shifts. For an adaptive history the likelihood at the actual indices is the fixed-index likelihood multiplied by the common rule for choosing and stopping at those indices. With the seed given, each finite history belongs to a fixed selection region independent of the model. There are countably many finite index lists. This proves the same identity almost surely for adaptive observations.
+
+\head{A uniform lower bound.}
+On at least one of the fixed pair nodes $(s,u)$ of Section~5,
+$|\Delta\dot C_2(s,u)|\ge c>0$ for each $r$, by dividing \eqref{older} by $t$ and using separation. The node can depend on $r$. For the noisy transform the derivative is multiplied by a factor bounded away from zero in \eqref{gauss}. Hence
+\[
+ c r^2
+ \le \left|\EE_0[e^{-sZ-uZ'}J_r^{\,Z}(Z,Z')]\right|
+ \le C r\sqrt{I_r^{\,Z}}.
+\]
+The last bound uses the second moment at doubled frequencies. Thus $I_r^{\,Z}\ge c' r^2$, also for exact readings. Conditional Jensen and \eqref{localI} give the matching upper bound. The constants can depend on the fixed critical comparison but are uniform in the allowed clock coefficients.
+
+\topic{scoretrigger}{13.3. Where the local information is concentrated}
+\noindent Drop superscripts on the observed kernel. At the common law, each newly selected reading has law $Q_0$ independently of the past. Since each pair term is centered in its second argument, the nonzero summands of \eqref{score} are martingale differences in reading order. Consequently
+\[
+           \EE_0 S^2=
+        \EE_0\sum_{i:\ i,i+1\ {\rm logged}} I_r(Z_i) .
+\]
+This gives $A I_r$ for a fixed schedule. For adaptive policies, bounding each term by $Cr$ or summing over all logged readings gives the upper bound $C\min\{Ar,Nr^2\}$.
+
+\head{Triggering captures a fixed fraction.}
+There is $K>0$ independent of $r$ with
+\[
+               \EE_0[\ind_{\{Z\le K\}} I_r(Z)]\ge c r^2 .
+\]
+Indeed by conditional Jensen and \eqref{localI}, the contribution on $Z>K$ is bounded by
+\[
+ Cr^3+Cr^2
+       \left(e^{-\sigma K}+
+              \PP\{b+\sqrt{2\omega}\xi>K/2\}\right).
+\]
+Split the base duration at $K/2$, use \eqref{density} in integrating the exponential, and use independence of the error. Choose $K$ large uniformly in the clock bounds and then take $r$ small. The lower bound on the total $I_r$ proves the claim.
+
+For each eligible start of Section~9, its reading is independent of the event that the second-reading budget is still available. That event has probability at least $1/2$, since the expected number of earlier uncapped triggers is at most $C_0rL\le a/2$. On $\{Z\le K\}$ the trigger probability is at least $e^{-\sigma_0 K}$. Thus the contribution of each eligible start is at least $c' r^2$, giving a total of order $Lr^2\asymp r\min\{A,Nr\}$. If $A=0$ the sum vanishes identically. This proves Theorem~9. \sq
+
+\topic{audit}{14. Reproduction and limits}
+\head{Checks.}
+With Python and SymPy installed, run
+\begin{quote}\ttfamily
+python -I -B verify\_embedding.py
+\end{quote}
+The script uses exact arithmetic. It checks the balances, signs, intertwiners and ranks of 12 realizations at $(d,k)=(2,2),(3,2),(4,3),(7,3),(9,4)$, including changes of the small metric in the two-state cases. It tests 93 words on rational cyclic lifts and 903 factorizations through prescribed phases. It checks an implicit derivative, degrees in the logarithmic derivative calculation and the clock coefficients at infinity.
+
+\head{A separate finite test of the scores.}
+For a two-outcome matrix kernel take $\alpha=(1/2,1/2)$, $\Pi=\ee\alpha$, $c=(1/2,3/2)^\top$ and
+\[
+ P(t)=\Pi+rt(I-\Pi),\qquad
+ W_S(t)=r(1+t^2)c\,(1+t,1-t)/2,\qquad W_L=P-W_S.
+\]
+Here $S,L$ are the short and long outcomes. Compare the varying kernel with its value at zero. The marginal derivative vanishes and direct differentiation gives $J(x,y)=-h(x)h(y)/2$, $h(S)=1$, $h(L)=-r/(1-r)$. For each of $r=1/7,1/31$, test every mask over seven positions, and test capped four-start rules with trigger probabilities $1,r$ respectively on $S,L$. Altogether the script checks 256 masks, 4374 fixed-schedule outcome words and 1790 adaptive histories. It differentiates matrix products independently of the proposed pair score.
+
+This kernel tests the reset algebra. No physical realization is assumed for the finite score test or for the rational letters in the cyclic factorization test. The statistical conclusions use the physical curves of Section~5. The script cannot establish the infinite-family inverse estimates, the uniform asymptotics or their constants.
+
+\head{Open question.}
+The matching rates on the images leave open the sharp upper bounds for unrestricted neighborhoods of the larger centers. The size bound in Theorem~2 concerns exact replication and supplies no growing lower bound on the required length of a transform word.
+
+\topic{refs}{Dependencies and review status}
+\head{Inputs.}
+The counter convention, analytic passage equations and spectral comparison follow \cite{F,S,L}. For the two-state upper bounds, Section~5 invokes the two-gap Lipschitz estimate of \cite{S} and the one-gap square-root estimate of \cite{D}. The critical curves and their density estimates are taken from \cite[Sections~18--19]{D}. These recent working results and the present supplement await independent mathematical review.
+
+\head{Contributions here.}
+Sections~2--4 give the realization and size comparison. Section~7 treats uncalibrated Gaussian duration errors. Sections~8--10 compare arbitrary deterministic schedules to sequential choices under hard budgets. Sections~11--12 examine the clock coefficients and loss of a time unit. Section~13 gives a direct first-order comparison of the two likelihoods. The argument requires the stated independent retention and the separate logging of individual durations.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{F} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{doi.org/10.5281/zenodo.25628940}.
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026. Sections~1, 3, 6--14.
+\bibitem{L} J. Qiu. \emph{Lipschitz recovery from finitely many forward-passage transforms}. Research supplement, 28 December 2026. Spectral inversion and the two real zeros.
+\bibitem{D} J. Qiu. \emph{Uniform recovery at a decoupled two-state limit}. Research supplement, 28 December 2026. Theorems~1--3 and Sections~18--19.
+\end{thebibliography}
+\endgroup
+\end{document}
