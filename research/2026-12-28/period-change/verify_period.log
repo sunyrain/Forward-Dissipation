@@ -1,0 +1,19 @@
+Period-Change exact checks 1.0
+Riccati rows, trace, poles and scalar                  PASS
+Physical and downward coefficients                  PASS
+Equal-rate jets, imaginary/real poles and product   PASS
+Exact independent rows (0 = entrance, k = s^(-k) coefficient)
+  proportional     h=1      (0, 1, 2, 3, 4, 5, 6)
+  proportional     h=9/10   (0, 1, 2, 3, 4, 5, 6)
+  equal holding    h=1      (0, 1, 2, 3, 4, 5, 6)
+  equal holding    h=9/10   (0, 1, 2, 3, 4, 5, 6)
+  equal drift      h=1      (0, 1, 2, 3, 4, 5, 6)
+  equal drift      h=9/10   (0, 1, 2, 3, 4, 5, 6)
+  generic          h=1      (0, 1, 2, 3, 4, 5, 6)
+  generic          h=9/10   (0, 1, 2, 3, 4, 5, 6)
+  up constant      h=1      (0, 1, 2, 3, 4, 5, 6)
+  up constant      h=9/10   (0, 1, 2, 3, 4, 5, 6)
+  down constant    h=1      (0, 1, 2, 3, 4, 5, 6)
+  down constant    h=9/10   (0, 1, 2, 3, 4, 5, 6)
+Total exact checks: 235
+All passed. These computations do not prove the uniform inverse.

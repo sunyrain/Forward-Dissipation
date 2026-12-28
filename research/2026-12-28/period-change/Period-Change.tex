@@ -1,0 +1,451 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Stable recovery through a change of count period},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape A change of count period}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.17}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\e}{\mathbf1}
+\newcommand{\MR}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\trans}{^{\!\top}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\sg}{\varsigma}
+\newcommand{\B}{\mathcal B}
+\newcommand{\pol}{\mathcal L}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{A change of count period}{title}
+\noindent{\color{navy}\LARGE\bfseries Stable recovery through a change\\of count period\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+\head{Question.}
+A counter independently keeps each new integer high of a continuous-time Markov process with small unknown probability. Can a change of the count period obstruct recovery of affinity and current from the distribution of one exact waiting time?
+
+\head{Result.}
+For at most two hidden states, the Lipschitz estimate of \cite[Theorem~3]{S} survives arbitrary changes of count period. We retain its local constancy of the forward rate matrix rank. In particular the estimate holds on every compact family of full-rank models satisfying the bounds on page~2. Fifteen fixed Laplace values suffice. With $n$ consecutive observed gaps, known time scale $r$ and retention $r\tau$, the squared risk for the three base parameters $(v,\tau,j)$ is at most
+\[
+ \boxed{\displaystyle C\min\{1,(nr)^{-1}\}.}
+\]
+The affinity is $\log v$. The physical current is $j/r$. The estimator needs neither the true retention nor the physical mean waiting time.
+
+\head{Why the two conditions differ.}
+The companion example \cite{J} has count period one throughout. Two strictly positive forward rate rows become proportional at a limit, and the risk can exceed this bound even on a compact family. At period two the forward matrix is invertible. Nearby period-one models can acquire a second nearby branch point. A continuation around both points remains stable. What needs proof is that the resulting scalar still separates the targets to first order.
+
+\head{Method.}
+At unequal alternating rates we choose coordinates with fixed entrance law. Two poles determine the change of the two holding rates. At equal alternating rates all first derivatives in the two unobserved directions vanish. We prove a weighted estimate for their quadratic products and the remaining two coordinates by comparing poles at imaginary and negative real arguments.
+
+\head{Dependencies.}
+We use the passage, continuation and sampling results of \cite{S}. Sections~3--10 give the additional local arguments. The rank-change example motivates the question and is independent of the proof.
+
+\topic{model}{1. Model and theorem}
+\noindent In $m\le2$ states let $U,D,O$ be nonnegative rate matrices for steps of count $+1,-1,0$, with $O_{ii}=0$. Counted self events are allowed. Write $\e$ for the all-ones column. Set
+\[
+ Q=O-\diag((U+D+O)\e),\qquad G=U+Q+D,\qquad
+ \pi G=0,\quad j=\pi(U-D)\e
+\]
+with $\pi$ an invariant probability. There is a positive diagonal matrix $P$ of trace one with $PU=vD^\top P$ and $PQ=Q^\top P$. The count period is the greatest common divisor of nonzero closed-walk counts.
+
+Fix $0<\eps<1<R$. Rates are at most $R$. Across every proper nonempty directed cut the sum of outgoing rates is at least $\eps$. Require
+\[
+ P_{ii},j\ge\eps,\qquad 1+\eps\le v\le R,\qquad
+ \eps\le\tau\le R,\qquad 0\le r\le\frac{\eps}{2R(1+\eps)}.
+\]
+In particular $h=1-r\tau$ satisfies $h\sqrt v>1$ uniformly. Physical rates at $r>0$ are base rates divided by $r$. Each successive integer high is retained independently with probability $r\tau$.
+
+\head{One observed gap.}
+At base frequency $s\ge0$ let $K_s$ be the transform matrix for the first passage from count zero to one. This is the unique substochastic solution of
+\begin{equation}
+ U+(Q-sI)K_s+DK_s^2=0 .                                    \label{ric}
+\end{equation}
+Let $\alpha$ be the invariant probability of $K_0$. Starting at a retained event with state law $\alpha$, write $Y$ for the next retained gap. For $s>0$ put
+\[
+ H_s=\tau K_s(I-hK_s)^{-1},\qquad
+ A(s)=\alpha H_s\e=r^{-1}\EE e^{-sY/r}.
+\]
+At $r=0$ use only the matrix formula, which is continuous there.
+
+\head{Theorem.}
+Take any closed subfamily of the preceding envelope with $\operatorname{rank}U$ locally constant at each size, including its limits at $r=0$. For comparisons at the same $r$, even across sizes, ranks and periods,
+\begin{equation}
+ \|\Delta(v,\tau,j)\|\le C\max_{1\le i\le15}|\Delta A(s_i)|       \label{goal}
+\end{equation}
+for any fixed positive $s_i$ algebraically independent over $\mathbb Q$. The constant can depend on the family and nodes. The same holds on any grid of $1025$ distinct fixed positive nodes.
+
+\head{What the rank assumption means.}
+At each size, every convergent sequence is eventually of the same forward rank as its limit. Equivalently here the smallest singular value has a positive lower bound on the two-state full-rank part if that part is nonempty. Rank-one models can still be present. Since a nonzero closed count and reversal imply $U\ne0$, there is no rank-zero case.
+
+\topic{paths}{2. Which paths can be used uniformly?}
+\noindent Suppose the grid estimate fails. Extract convergent pairs at fixed sizes for which
+\[
+ \eta=\max_{1\le i\le1025}|\Delta A(s_i)|=o(\|\Delta(v,\tau,j)\|)
+\]
+with nonzero target differences. The two limiting scalar germs agree. We record the precise inputs for the argument.
+
+\head{Sampling.}
+By the valence and propagation lemmas of \cite[Section~6]{S}, discrepancies on a common finite chain of regular analytic charts from a positive interval are $O(\eta)$, including any fixed number of derivatives on compact subsets. The same applies to the reciprocals where regular, starting with positive nodes bounded away from zero in value. Indeed the two-term valence bound is $2\cdot2\cdot2^{2\cdot2^2}=1024$. The univariate direction argument of \cite[Sections~13 and 16]{S} bounds this grid norm by the norm on the indicated fifteen nodes. One can use a rational grid for that reduction. The comparison is first made at $r>0$ and extended to zero before restricting the family.
+
+\head{Limiting cases.}
+The limiting scalar identifies $(v,\tau,j)$ by \cite[Sections~3--4]{S} and \cite[Theorem~2]{Q}. A period-one limit keeps period one nearby by persistence of the finite walks witnessing the gcd. If both limits have period one, the proof in \cite[Section~16]{S} already applies. Equivalently, restrict that theorem to the two convergent sequences and their limits, discarding finitely many terms. Rank and period are locally constant on this smaller compact family.
+
+A period-two limit must alternate with all four counted off-diagonal rates positive. Thus both $U,D$ are invertible nearby. At such a limit use a fixed small circle around the first real branch point. It flips both reciprocal pairs in the pencil \eqref{ric} at the limit and for all nearby models, even those of period one \cite[Sections~8--9]{S}. Denote this return by $-$ and the physical chart by $+$. When both limits alternate, the common scalar has the same first real branch point in both representations. Near infinity, the regular return is
+\[
+ H_-=\tau(J_s-hI)^{-1},\qquad J_s=D/s+O(s^{-2}),
+\]
+where $J_s$ is the downward kernel. We use this chart only after the full switch. The case of different limiting periods is handled in Section~10.
+
+\head{Why a single edge can split.}
+The pencil determinant after division by the square of the root variable is quadratic in $x=z+v/z$. At alternation its two roots are
+\[
+ x=\pm\sqrt{(1+v)^2+s(s+2m_0)/W^2}
+\]
+in the rate notation of Section~3. At the rightmost edge these attain distinct values $\pm2\sqrt v$, each with nonzero derivative. The nearby crossing parameters may differ. A single contour enclosing both flips both pairs. On the real return segment to infinity the limiting roots stay separated and the directions are those of $J_s^{-1}$. Isolated scalar poles can be bypassed with fixed detours in the limiting charts.
+
+\topic{limits}{3. Identifying the two alternating limits}
+\noindent Suppose both limits alternate. Call a quantity controlled if its difference along the two sequences is $O(\eta)$. The two expansions at infinity are
+\begin{align*}
+ H_+/\tau&=U/s+(QU+hU^2)/s^2+O(s^{-3}),\\
+ -h^2(H_-+\tau I/h)/\tau&=D/s+(QD+D^2/h)/s^2+O(s^{-3}).
+\end{align*}
+These follow by substitution in \eqref{ric} and its downward version. The constant $-\tau/h$ in $A_-$ gives control of $\tau$ since $r$ is common. The regular physical reciprocal has $(1/A_+)'(0)=1/(\tau j)$ by \cite[Sections~3 and 9]{S}. Thus $j$ is controlled. Every coefficient between $\alpha$ and $\e$ in the displayed expansions is controlled.
+
+\head{Rates at a limit.}
+From state $i$ write the up and down rates to the other state as $u_i,w_i$. Put
+\[
+ \begin{array}{ll}
+ (u_1,u_2)=(X+a,X-a), & (w_1,w_2)=(Y+b,Y-b),\\
+ U_0=\sqrt{u_1u_2},\quad W=\sqrt{w_1w_2},&
+ m_0=X+Y,\quad n_0=a+b,\quad R_i=u_i+w_i .
+ \end{array}
+\]
+Here $Y$ denotes a rate average. At alternation $\alpha=(1/2,1/2)$ and $K_s$ is off diagonal. With $x_i$ the entry from $i$ and $p=x_1x_2$,
+\begin{equation}
+ x_i=\frac{u_i+w_i p}{s+R_i},\qquad
+ p+\frac{v^2}{p}=1+v^2+\frac{s(s+2m_0)}{W^2},\qquad
+ v=U_0/W .                                                    \label{curve}
+\end{equation}
+The common first coefficients give $X,Y$. The common branch point $s_*$ and current give $U_0,W$ by
+\[
+ (U_0-W)^2=-s_*(2m_0+s_*),\qquad j=(U_0^2-W^2)/m_0 .
+\]
+These identities follow from \eqref{curve} and stationarity of $G$. The second physical coefficient equals
+$-2X^2-XY-ab+(1+h)U_0^2$.
+Thus $a^2,b^2,ab$ agree. The two limits coincide up to swapping states. This argument uses equality at the limit only. We make no claim of uniform tracking of an individual split branch point.
+
+\head{Derivation of the three invariants.}
+In the alternating case the state escape rates are $R_1,R_2$. The stationary row of $G$ is $(R_2,R_1)/(2m_0)$, which yields the displayed current. Multiplying the two equations for $x_i$ gives
+\[
+ (s+R_1)(s+R_2)p=(u_1+w_1p)(u_2+w_2p).
+\]
+The first coalescence from the right occurs at $p=v$. Finally $\alpha QU\e=-X^2-a^2-XY-ab$, while $\alpha U^2\e=U_0^2$. The two-fold ambiguity in the signs of $a,b$ corresponds to the simultaneous exchange of the state labels.
+
+\topic{gauge}{4. Unequal rates and a fixed entrance law}
+\noindent Assume first $a^2+b^2>0$ at the common alternating limit. We show that the entire rate triple, in a suitable choice of coordinates, is controlled.
+
+\head{Coordinates.}
+Use the similarity $B\mapsto TBT^{-1}$ for each matrix with
+\[
+ T=\begin{pmatrix}1-\lambda&\lambda\\ \kappa&1-\kappa\end{pmatrix},
+ \qquad
+ (1/2,1/2)T=\alpha,\qquad TP^{-1}T^\top\ \text{diagonal}.
+\]
+Writing $P=\diag(P_1,P_2)$, the scalar conditions are
+\[
+ \kappa-\lambda=2\alpha_1-1,\qquad
+ (1-\lambda)\kappa/P_1+\lambda(1-\kappa)/P_2=0 .
+\]
+At the limit $\lambda=\kappa=0$ and the two linearized rows are independent. A unique nearby solution exists. The limiting $P$ is determined by $P_1u_1=vP_2w_2$ and its trace. Thus $T\to I$ in both models. We still have $T\e=\e$, and balance holds with diagonal metric $T^{-\top}PT^{-1}$. In these coordinates some rates can be signed. Only matrix identities and their analytic continuations are used.
+
+\head{Normalized difference.}
+Unless the transformed rate triple is controlled, take a subsequence whose norm of the difference divided by $\eta$ tends to infinity, with the usual interpretation at $\eta=0$. Divide all differences by that norm of the rate difference, and take a nonzero limiting direction, denoted by a dot. Then $\dot\tau=\dot h=0$. The scalar derivative vanishes for every $s>0$, as do the projected coefficient derivatives in Section~3. The matrix derivatives are legitimate by the invertible derivative of \eqref{ric} for $s\ge0$ at the limit \cite[Section~8]{S}. The normalized differences are ordinary first differentials by continuity of these derivatives along short segments.
+
+Write $i'=3-i$. The directions have entries
+\[
+ \begin{array}{c|cc}
+       & ii & ii'\\ \hline
+ \dot U & d_i & q_i\\
+ \dot D & d_i/v & t_i\\
+ \dot Q & -r_i & k_i
+ \end{array}
+ \qquad
+ \begin{gathered}
+ r_i=q_i+t_i+(1+1/v)d_i+k_i,\\
+ P_1k_1=P_2k_2 .
+ \end{gathered}
+\]
+Balance gives these relations because the limiting diagonal counted rates and off-diagonal entries of $Q$ vanish. Here the normalized differences of $v$ and the metric ratio are bounded by the smooth formulas $v=\sqrt{\det U/\det D}$ and $P_1/P_2=vD_{21}/U_{12}$, applied in the transformed coordinates.
+
+\topic{poles}{5. Two poles determine the holding rates}
+\noindent Set $s_i=s+R_i$, $\ell=(x_1+x_2)/2$, $L=\tr\dot K_s$ and $\dot p=x_2\dot x_1+x_1\dot x_2$. Differentiating \eqref{ric} gives
+\begin{align}
+ s_i\dot x_i&=q_i+t_i p-r_i x_i+w_i\dot p,\notag\\
+ s_i(\dot K_s)_{ii}&=d_i(1+p/v)+k_i x_{i'}+w_i x_{i'} L.          \label{rows}
+\end{align}
+With $\Lambda=U_0^2/p-W^2 p$ we obtain
+\begin{align}
+ \Lambda\dot p&=\sum_i(q_i+t_i p)(u_{i'}+w_{i'}p)-p(s_2r_1+s_1r_2),\notag\\
+ \Lambda L&=(1+p/v)(d_1s_2+d_2s_1)+\sum_i k_i(u_{i'}+w_{i'}p).
+                                                                    \label{trace}
+\end{align}
+The last sum vanishes at $p=-v$ by balance. Thus $L$ is regular there. For any two-by-two $K$, the scalar divided by $\tau$ is
+$(\alpha K\e-h\det K)/(1-h\tr K+h^2\det K)$.
+Its vanishing derivative gives
+\begin{equation}
+ (1-h^2p)\dot\ell+h(1+h\ell)\dot p+
+       \big((1+h^2p)/2+h\ell\big)L=0 .                         \label{scalar}
+\end{equation}
+These are meromorphic identities on \eqref{curve}. Indeed its quadratic for $p$ is irreducible over $\mathbb C(s)$ since the discriminant has a simple zero at $s_*$.
+
+To see the elimination explicitly, multiply the first row of \eqref{rows} by $s_{i'}x_{i'}$ and sum in $i$. For the second row multiply by $s_{i'}$ and sum. Both left coefficients after collection are
+\[
+ s_1s_2-w_1(u_2+w_2p)-w_2(u_1+w_1p)=\Lambda .
+\]
+At $p=-v$ the relation $k_2=v w_2 k_1/u_1$ cancels the off-diagonal sum. These algebraic poles are used only for the limiting derivative. No uniform continuation path through a pole of a varying model is required.
+
+\head{Unequal ratios.}
+If $u_1/w_1\ne u_2/w_2$, take $s_i=0$, $p=-u_{i'}/w_{i'}$. Then $p\ne-v$, $\Lambda\ne0$, $s_i$ is a local coordinate, $x_i$ has a simple pole and $x_{i'}=p/x_i$ a zero. Both $\dot p,L$ are regular. In \eqref{rows} only $-r_i x_i/s_i$ can contribute a double pole to \eqref{scalar}, even if $s_1=s_2$. This gives $r_i=0$.
+
+\head{Equal ratios.}
+Now $u_i=vw_i$ and $R_1\ne R_2$. At $s_i=0$, put $\zeta=p+v$. Then $s_i=W^2\zeta^2/(p s_{i'})$, so $\zeta$ is a local coordinate and $x_i=w_i\zeta/s_i$ has a simple pole. Since $\Lambda=-2W^2\zeta+O(\zeta^2)$, \eqref{trace} gives $w_i\dot p=r_i x_i/2+O(1)$. In \eqref{scalar} the only possible pole of order three comes from $-r_i x_i/(2s_i)$ in $\dot x_i$. Again $r_i=0$.
+
+\topic{tangent}{6. Finishing the unequal-rate argument}
+\noindent The two first coefficients give $\sum_i(q_i+d_i)=\sum_i(t_i+d_i/v)=0$. Since $r_i=0$, we get $k_1+k_2=0$ and hence $k_1=k_2=0$ by balance. At $s=0$ each row and each column sum of $\dot K_0$ vanishes by the fixed entrance law. Its diagonal entries therefore agree. Substituting $x_i=1$ in \eqref{rows} gives
+\[
+ d_i=C(u_i-w_i),\qquad q_i=-d_i+\epsilon_i B,\qquad
+ t_i=-d_i/v-\epsilon_i B,\quad (\epsilon_1,\epsilon_2)=(1,-1)
+\]
+for two real numbers $C,B$. In fact $C=(\dot K_0)_{11}/(1+1/v)$. Taking the two second coefficients in Section~3 gives
+\begin{align}
+ -(n_0+2ha)B+2ha(a-b)C&=0,\notag\\
+ (n_0+2b/h)B+2b(a-b)C/(hv)&=0.                                \label{second}
+\end{align}
+For example $\alpha\dot U^{}U\e+\alpha U\dot U\e=2a(a-b)C-2aB$, and $\alpha Q\dot U\e=-n_0 B$.
+
+If $u_i=vw_i$, then $a=vb\ne0$. The coefficients of $B$ in \eqref{second} have opposite signs and those of $C$ are positive. Hence $C=B=0$.
+
+Otherwise consider the two points with $p=-v$. There $s+m_0=\pm\sqrt{m_0^2-(U_0+W)^2}$ and $s_1s_2$ is the same strictly positive number at both. The points are distinct. In \eqref{scalar}, after inserting \eqref{rows}, the coefficient of $\dot p$ at either point is
+\[
+ h+\frac12\sum_i\frac{w_i+h^2u_i}{s_i}.
+\]
+It cannot vanish at both, since its numerator over $s_1s_2$ there is affine in $s$ with positive slope. All remaining terms are regular. Thus \eqref{trace} forces
+$(1+v)B[(u_2-vw_2)-(u_1-vw_1)]=0$.
+The bracket has two nonzero terms of opposite signs before subtraction. This gives $B=0$.
+
+If $a\ne b$ then \eqref{second} gives $C=0$. If $a=b\ne0$, put $d=C(X-Y)$. Now $\dot U=v\dot D=d\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$. The $s^{-3}$ coefficient of $A_+/\tau$ equals
+$\alpha[Q^2U+DU^2+h(UQU+QU^2)+h^2U^3]\e$.
+Its derivative is $-2da^2(1+h)^2$. Hence $C=0$ since $X>Y$. This contradicts the nonzero direction. Control of the rate triple and of $v$ follows.
+
+\head{Check on the last coefficient.}
+When $a=b$ and $B=0$, $\alpha\dot U=0$, $\dot U\e=0$ and $\dot Q=0$. The only surviving terms between $\alpha$ and $\e$ are $D\dot U U,h Q\dot U U,h^2 U\dot U U$. Since $\dot U U\e=2da(1,-1)^\top$, they give respectively $-2da^2,-4hda^2,-2h^2da^2$.
+
+\topic{chart}{7. Coordinates at equal alternating rates}
+\noindent Suppose both limits have $a=b=0$. In each model choose the basis $(\e,f)$, where $f\in\ker\alpha$ has $f^\top P f=1$ and positive first component. It tends to $(1,-1)^\top$ since the limiting $P$ is $I/2$. The metric has diagonal entries one and off-diagonal entry $p_0$. The entrance row now has coordinates $(1,0)$.
+
+The first coefficients in Section~3 control $U_{11},D_{11}$ in this basis. Divide all three matrices by $D_{11}$, positive near the limit. The normalized model at frequency $s$ uses the original frequency $sD_{11}$. Comparing at these different arguments still costs $O(\eta)$ by propagation on a fixed interval and bounded first derivatives there. Write $V$ for the controlled ratio $U_{11}/D_{11}$. Use the normalized matrices
+\[
+ U=\begin{pmatrix}V&b_0\\c&d\end{pmatrix},\quad
+ D=\begin{pmatrix}1&x\\y&z_0\end{pmatrix},\quad
+ Q=\begin{pmatrix}-V-1&l\\-c-y&F\end{pmatrix},\quad
+ K_0=\diag(1,\mu).
+\]
+Here $V$ tends to a number greater than one. The limiting coordinates are $d=-V,F=-V-1,c=y=p_0=0,\mu=-1$. Balance, $\tr U=v\tr D$ and \eqref{ric} at zero imply
+\begin{align}
+ z_0&=(V+d)/v-1,& b_0&=v y+p_0(v-d),\notag\\
+ x&=(c+p_0(V-vz_0))/v,& l&=-c-y-p_0(V+1+F),\notag\\
+ V-v&=p_0(vy-c),& b_0+l\mu+x\mu^2&=0,\quad
+ d+F\mu+z_0\mu^2=0 .                                         \label{balance}
+\end{align}
+The last three equations determine $v,p_0,\mu$ analytically from $V,d,F,c,y$. In that order the diagonal pivots at the limit are $-1,2(V+1),1-V$.
+
+\head{Even variables.}
+Changing $(c,y)$ to $(-c,-y)$ conjugates by $\diag(1,-1)$ and changes $p_0$ to $-p_0$. Both $v$ and the scalar
+\[
+ Z=\frac{A}{\tau+hA}=K_{11}+\frac{h K_{12}K_{21}}{1-hK_{22}}
+\]
+are therefore analytic in $P'=(c^2,cy,y^2)$ near zero. This follows by grouping even total degree monomials, using $(cy)^2=c^2y^2$. At $P'=0$ they are independent of $d,F$. In fact $v=V$ and $Z$ is the scalar passage root.
+
+For these conclusions the displayed system need only be necessary for actual models. Its analytic solution on an open neighborhood supplies a continuation of the coordinates off and between the physical parameter values. The identity for $Z$ follows from the top left entry of $(I-hK_s)^{-1}$, and extends whenever its right hand side is regular.
+
+\topic{quadratic}{8. Computing the quadratic term}
+\noindent At $c=y=0$ the physical $K_s$ is diagonal, with entries $z,t$ given by
+\[
+ s=(1-z)(V-z)/z,\qquad d+(F-s)t+(d/V)t^2=0 .
+\]
+Take $0<z<1$ and $t$ near $-z$ at fixed $s>0$. The same formulas hold on the full return with $z>V$ and $t$ near $-z$. The local solutions are analytic since at equal alternating rates the factors $V-z^2$ and $V+z^2$ are nonzero on both intervals. In this and the next section $V$ in identities at the limiting point denotes its limiting value.
+
+Use $b_0,x,l$ below for their terms of degree one in $c,y$ in \eqref{balance}, at fixed $V,d,F$. The first-order off-diagonal entries of $K_s$ are
+\[
+ B_0=\frac{z(b_0+lt+xt^2)}{V-zt},\qquad
+ \Gamma=\frac{tV(1-z)(c-yz)}{d(V-zt)} .
+\]
+Indeed the coefficients of the two off-diagonal unknowns in \eqref{ric} are $-(V-zt)/z$ and $-d(V-zt)/(tV)$. The top left equation, with diagonal derivative $-(V-z^2)/z$, gives
+\begin{align}
+ Z&=z+\mathcal Y(c,y;d,F)+O(\|P'\|^2),\notag\\
+ \mathcal Y&=\frac{z\Gamma(l+x(z+t)+B_0)}{V-z^2}
+                    +\frac{hB_0\Gamma}{1-ht}.                    \label{Y}
+\end{align}
+The error is analytic with terms of degree at least two in $P'$.
+
+\head{Specialization.}
+Set $d=-V,F=-V-1$. Then $t=-z$ and $(b_0,x,l)=(-c,-y,-c-y)$. We get $B_0=-\Gamma$ and
+\begin{equation}
+ \mathcal Y_0=-\frac{z\Gamma(c+y)}{V-z^2}
+    -\frac{z+hV}{(V-z^2)(1+hz)}\Gamma^2,\qquad
+ \Gamma=\frac{z(1-z)(c-yz)}{V+z^2}.                             \label{spec}
+\end{equation}
+Let $\pol(W)$ mean \eqref{spec} with the three monomials $c^2,cy,y^2$ replaced by $W_1,W_2,W_3$. At this same point, keeping $V,s$ fixed, one has
+\[
+ t_F=\frac{-z^2}{V-z^2},\qquad
+ t_d=\frac{z(V+z^2)}{V(V-z^2)},\qquad
+ (b_0)_d=V x_d=\frac{c-y}{V-1},\qquad l_d=0 .
+\]
+The last identities follow by differentiating the second-column equations in \eqref{balance} with $\mu_d=(V+1)/(V(V-1))$.
+
+\head{Coordinates being differentiated.}
+While differentiating in $d,F$, the entries $b_0,x,l$ in \eqref{Y} vary with these parameters. For example at degree one in $(c,y)$ the upper equation gives $b_0=V y+p_0(V-d)$ and $x=(c+p_0(V-d))/V$. Thus $(b_0)_d=Vx_d$. Differentiating $b_0+l\mu+x\mu^2=0$ and using $l_d=0$ gives $(1+1/V)(b_0)_d+(y-c)\mu_d=0$.
+
+\topic{weights}{9. Separating the quadratic products}
+\noindent For the two models, consider the weighted difference
+\[
+ N=\|\Delta P'\|+\|P'_1\|(|\Delta d|+|\Delta F|).
+\]
+We claim $N=O(\eta)$. Otherwise pass to a subsequence with $\eta=o(N)$, $N>0$. Divide the three signed differences, weighted as displayed, by $N$. Let their limits be $W,A_d,A_F$, not all zero. Use $\|P'\|=c^2+y^2$ on the cone, the Frobenius norm of the associated symmetric matrix. Let $(c,y)$ below be a limiting unit direction of the first model, arbitrary when its product vector vanishes.
+
+At each $s>0$ the difference of the normalized $Z$ values is $O(\eta)$. First vary the controlled $V,h$, then $d,F$ at fixed $P'_1$, then the product vector. In \eqref{Y} the remainder has $P'$ derivative $O(\|P'\|)$ and $d,F$ derivatives $O(\|P'\|^2)$. Dividing by $N$ therefore gives the rational identity
+\begin{equation}
+ \pol(W)+A_d\mathcal Y_d(c,y)+A_F\mathcal Y_F(c,y)=0            \label{identity}
+\end{equation}
+at the alternating base point, first for $0<z<1$ and hence meromorphically.
+
+\head{An imaginary pole.}
+At $z=\ii\sqrt V$ only $\mathcal Y_F$ has a pole of order three. In \eqref{Y} the coefficient of $(V-zt)^{-2}$ is nonzero there by \eqref{spec}, since $c-yz\ne0$. Differentiating the denominator gives order three for $t_F=1/2$ and at most order two for $t_d=0$. Thus $A_F=0$.
+
+\head{A real pole.}
+At $z=-1/h$, $V-z^2>0$ by $h\sqrt V>1$. If $y\ne-hc$, $\mathcal Y_d$ has a double pole from differentiating $1/(1-ht)$, since $t_d\ne0$ and $B_0\Gamma\ne0$. Hence $A_d=0$. If $y=-hc$, substitution in \eqref{Y} instead gives
+\[
+ \mathcal Y_d(c,-hc)=
+ \frac{c^2z^2(h+1)(z-1)(hV+z)}
+ {V(z^2-V)(V-1)(V+z^2)} .
+\]
+It is regular at $-1/h$ and has at most a simple pole at $\ii\sqrt V$.
+
+In both cases the double coefficient of $\pol(W)$ at $\ii\sqrt V$ forces $W_1=V W_3$ and $W_2=0$. Its simple coefficient at $-1/h$ forces $W_3=0$. The exceptional formula is nonzero as a function, so $A_d=0$ there too. This contradiction proves the claim. By Section~7 the analytic $v$ has $d,F$ derivatives $O(\|P'\|)$, giving $|\Delta v|\lesssim\eta+N$.
+
+For clarity, the two real equations at $\ii\sqrt V$ come from $W_1-2zW_2+z^2W_3=0$ there. At $-1/h$ the same polynomial equals $(V+1/h^2)W_3$ after those two substitutions. These comparisons involve the limiting rational functions only. They do not require evaluating a noisy scalar at complex or negative frequencies.
+
+\topic{mixed}{10. Comparing different limiting periods}
+\noindent Let the first limit have period one and the second period two. The second must have equal alternating rates by \cite[Section~4.1]{S} and \cite[p.~18]{Q}. We detail why the comparison in \cite[Sections~16.2--16.3]{S} continues to apply when the second candidate is only \emph{near} alternation.
+
+\head{Matching continuations.}
+The common scalar has two germs. The first limit either has rank one or has constant forward and backward row sums \cite[Section~16.2]{S}. In the latter case the primary and secondary reciprocal pairs each have an edge joining their two branch points. The first real branch point belongs only to the primary pair. The alternating limit has both pairs on the primary edge. A loop about this first real point flips the primary pair in the first representation and both in the second. A loop about a secondary endpoint outside the primary edge's two endpoints flips only the first representation's secondary pair. Thus there is also a common full switch, composing the loops if needed.
+
+All loops can be taken along compact regular paths avoiding the finite exceptional sets of both limits. Distinct roots and independent selected directions persist on the paths. Hence the endpoint permutations persist under perturbation. In particular a loop enclosing two close branch points of the second candidate can be used without crossing between them. With a rank-one first model use only its scalar primary switch, stable at fixed rank as in \cite[Section~16.3]{S}. The full switch at infinity and the physical reciprocal at zero give control of $\tau,j$.
+
+\head{Eliminating the secondary choice.}
+For each generic fixed positive frequency, each primary choice $i$ of the first candidate has scalar within $O(\eta)$ of its corresponding eigenvalue $\rho_i$ of $H$. At rank one this is exact. Otherwise in the entrance basis $(\e,f)$ write the primary and secondary directions as $(1,r_i)^\top,(t_j,1)^\top$, with $r_i,t_j\to0$. Denote the secondary eigenvalues by $\sigma_j$. Then
+\[
+ A_{ij}-\rho_i=-\frac{r_i t_j(\sigma_j-\rho_i)}{1-r_i t_j},
+\qquad A_{i1}-A_{i2}=O(\eta).
+\]
+The second identity follows from the loops because the second representation ends on the same branch for both $j$. By the lower row of the pencil, $r_i$ is a common scale times a factor bounded above and away from zero after taking a subsequence and choosing the frequencies generically, as detailed next.
+
+\topic{surrogate}{10.1. A product test on the two branches}
+\noindent With unscaled entries named as in Section~7, and $\zeta_i$ the primary root of the first candidate, one has
+\[
+ r_i=-\frac{(1-\zeta_i)(c-y\zeta_i)}
+              {d+(F-s)\zeta_i+z_0\zeta_i^2}.
+\]
+If $c=y=0$ both deviations vanish. Otherwise take a subsequence with convergent normalized direction of $(c,y)$. Avoid zeros of the limiting numerator after normalization, zeros of the limiting denominator, coincident eigenvalues and poles. This excludes only isolated points since the two primary roots vary and the two limiting pairs are distinct. Dividing the two equations for $A_{i1}-A_{i2}$ by $r_i$ bounds each $\sqrt{c^2+y^2}\,|t_j|$ by $C\eta$. The coefficient determinant tends, up to sign, to $(\rho_1-\rho_2)(\sigma_1-\sigma_2)\ne0$ in limiting values.
+
+Use the physical and full-return scalars of the second candidate at this same frequency. Inverting the fractional transformation of Section~7 gives
+\begin{equation}
+ Z_+ Z_-=v_1+O(\eta)                                          \label{product}
+\end{equation}
+since the first primary roots have product $v_1$ and $\tau,h$ are controlled.
+
+\head{A quadratic contradiction.}
+Use the normalized coordinates of Section~7 for the second model. Write $E=c^2+y^2$ there. Suppose $\eta=o(E)$ along a subsequence with $E>0$. Take a limiting unit direction $(c_*,y_*)$ of this second pair. On both charts, expansion \eqref{Y} uses the actual $V$ and the frequency divided by the actual normalizing rate $D_{11}$. The zeroth-order roots have product exactly $V$. Thus \eqref{product} at a single generic frequency bounds $(v_1-V)/E$. Pass to a limit of that quotient.
+
+For every generic positive frequency the limit must be the same. Consequently, using $V,h$ now for their limiting values, the rational function
+\[
+ \Phi(z)=\frac{V}{z}\mathcal Y_0(z)+z\mathcal Y_0(V/z)
+\]
+is constant, where \eqref{spec} uses $(c_*,y_*)$. Indeed the limiting physical $z$ ranges through an interval and the expansion holds separately at each regular point. At $-1/h$ the second term is regular since $h^2V>1$. The first term has a pole unless $y_*=-hc_*$. For this exceptional direction \eqref{spec} yields
+\[
+ \mathcal Y_0(z)=
+ \frac{c_*^2 z^2(V+z)(z-1)(h^2z^2-1)}{(z^2-V)(V+z^2)^2},
+\qquad
+ \begin{aligned}
+ \Phi(0)&=0,\\
+ \Phi(1)&=\frac{2c_*^2(h^2V^2-1)}{(V+1)^2}>0 .
+ \end{aligned}
+\]
+These are limiting rational evaluations, even if the original scalar has a pole. This contradiction proves $E=O(\eta)$. Since $v_2=V+O(E)$ and \eqref{product} gives $v_1=V+O(\eta+E)$, the comparison is complete. This proves \eqref{goal}. \sq
+
+\topic{risk}{11. Statistical consequence and checks}
+\noindent At each fixed node use the sample average of $r^{-1}\exp(-s_iY/r)$. The conditional second moment given the starting state is $O(1/r)$ by the passage formula at $2s_i$. The conditional mean is uniformly bounded. For consecutive gaps the retained transition matrix is
+\[
+ P_r=r\tau K_0(I-hK_0)^{-1}.
+\]
+On the subspace of columns of zero $\alpha$-mean its Poisson inverse is $(I-hK_0)(I-K_0+\e\alpha)^{-1}$, uniformly bounded by compactness and simplicity at one, even through a period change. Subtracting the conditional means gives martingale differences. Applying this inverse to the centered means gives a bounded endpoint difference plus a second sum of bounded martingale differences. Thus the empirical vector has mean squared error $O(1/(nr))$ about the stationary vector, even from any fixed initial state at a retained event.
+
+Fit the nearest population vector at the known $r$, or approximate the minimum to $n^{-1/2}$ over a countable dense subset. The triangle inequality and \eqref{goal} give the first-page bound, using boundedness of the targets for short records. The same holds for independent stationary one-gap draws. The lower bound of \cite[Section~15]{S} applies to families containing its alternating path. No necessity of local rank constancy for each individual family is asserted.
+
+\head{Scope.}
+The fifteen nodes can be taken as $s_i=\exp(1/\sqrt{p_i})/3$ at the first fifteen primes by \cite[Section~2]{S}. This argument gives no certified rounding threshold. A simpler explicit design is the integer grid from 1 to 1025. All estimates use exact observed durations. The compactness constant can deteriorate as a full-rank family approaches rank one.
+
+\head{Checks.}
+The companion script \texttt{verify\_period.py} checks the differential identities, the coefficient and pole computations and the exceptional product formula using exact symbolic arithmetic. The 235 checks include twelve rational tests of the Jacobian from the entrance condition and the first six physical coefficients. Analytic continuation, the uniform inverse and the statistical argument require separate mathematical review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Independent research supplement, 28 December 2026, Sections~1--4, 6, 8--10 and 13--16.
+\bibitem{J} J. Qiu. \emph{A rank change limits precision in sparse forward-passage records}. Independent research supplement, 28 December 2026, Theorem~1.
+\bibitem{Q} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{10.5281/zenodo.25628940}.
+\end{thebibliography}
+\endgroup
+\end{document}

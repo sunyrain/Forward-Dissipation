@@ -12,6 +12,10 @@ For exact timing with at most two states, 15 adjacent-gap transforms give square
 
 The uniform $C/(nr)$ bound fails even for families of strictly positive two-state networks of count period one with known mean gap and unknown retention. On two explicit curves the minimax squared risk is of order $\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}$ for a stationary sequence. Independent restarts from the same marginal replace the last term by $(nr^3)^{-1}$. Together with the preceding upper bound this gives the optimal order $1/(nr^2)$ for $n\ge r^{-3}$ on any stated two-state envelope containing those curves.
 
+**[Stable recovery through a change of count period](2026-12-28/period-change/Period-Change.pdf)** · [中文导读及复算](2026-12-28/period-change/README.md)
+
+A change of count period alone preserves the uniform $C/(nr)$ squared risk bound on the stated two-state families. Local constancy of the forward rank suffices. The proof allows comparisons across periods and across ranks separated in the compact family. It uses fifteen one-gap Laplace values or a 1025-point integer grid with exact timing.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)
