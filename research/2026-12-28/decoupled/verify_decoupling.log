@@ -1,0 +1,128 @@
+Uniform recovery at a decoupled two-state limit
+Python 3.12.10 SymPy 1.14.0
+ok 001 row sum 0
+ok 002 row sum 1
+ok 003 cone
+ok 004 pencil cross product
+ok 005 primary fold
+ok 006 secondary shift
+ok 007 secondary direction
+ok 008 stationary projector
+ok 009 fractional transform
+ok 010 second scalar direction
+ok 011 first scalar direction
+ok 012 second fold weight
+ok 013 product numerator
+ok 014 fold numerator
+ok 015 homogeneous profile
+ok 016 product derivative
+ok 017 folded observable derivative
+ok 018 visible determinant
+ok 019 axis triple
+ok 020 axis quartic
+ok 021 angular zero
+ok 022 pole factor
+ok 023 angular numerator
+ok 024 second angular zero
+ok 025 interpolation ratio
+ok 026 mixed product cancellation
+ok 027 mixed angular error
+ok 028 mixed folded numerator
+ok 029 mixed signed ratio
+ok 030 mixed obstruction
+ok 031 common first coefficient
+ok 032 noncritical cubic
+ok 033 secondary log coefficient
+ok 034 secondary second log coefficient
+ok 035 mu and y contribution
+ok 036 secondary quadratic
+ok 037 folded edge quadratic
+ok 038 folded edge cubic
+ok 039 zero of the angular numerator
+ok 040 first edge numerator
+ok 041 second edge numerator
+ok 042 projector derivative
+ok 043 projector second multiplier
+ok 044 first coefficient factor
+ok 045 second coefficient factor
+ok 046 top product bracket
+ok 047 secondary coefficient 0
+ok 048 secondary coefficient 1
+ok 049 secondary coefficient 2
+ok 050 secondary coefficient 3
+ok 051 secondary product 1
+ok 052 secondary product 2
+ok 053 secondary product 3
+ok 054 fold series 1
+ok 055 fold series 2
+ok 056 fold series 3
+ok 057 product series 1
+ok 058 product series 2
+ok 059 product series 3
+ok 060 first fold comparison
+ok 061 second fold comparison
+ok 062 first product comparison
+ok 063 zero displacement test 0
+ok 064 zero displacement test 1
+ok 065 K from first equation
+ok 066 L quadratic
+ok 067 K reduction
+ok 068 reduced third fold comparison
+ok 069 common offset coefficient
+ok 070 common offset symmetry
+ok 071 symmetric quadratic
+ok 072 symmetric quadratic
+ok 073 mixed determinant
+ok 074 K square
+ok 075 positive polynomial coefficients
+ok 076 convex endpoint
+ok 077 regime I folded poles
+ok 078 regime I product poles
+ok 079 regime I double residue
+ok 080 two-scale residue
+ok 081 merged folded residue
+ok 082 merged product residue
+ok 083 scaled obstruction
+ok 084 regime II angular offsets
+ok 085 product folded derivative
+ok 086 folded derivative
+ok 087 product angular derivative
+ok 088 product signed frequency derivative
+ok 089 folded angular derivative
+ok 090 folded frequency derivative
+ok 091 secondary multiplier
+ok 092 first shifted folded denominator
+ok 093 second shifted folded denominator
+ok 094 final folded obstruction
+ok 095 first cancelled factor v=9, h=1
+ok 096 second cancelled factor v=9, h=1
+ok 097 fixed metric row sum 0, B=2 v=9, h=1
+ok 098 fixed metric row sum 1, B=2 v=9, h=1
+ok 099 fixed metric row sum 0, B=865/464 v=9, h=1
+ok 100 fixed metric row sum 1, B=865/464 v=9, h=1
+ok 101 matched reflected sum v=9, h=1
+ok 102 fold tangency v=9, h=1
+ok 103 individual transform derivative v=9, h=1
+ok 104 fixed mean compatibility v=9, h=1
+ok 105 first cancelled factor v=4, h=99/100
+ok 106 second cancelled factor v=4, h=99/100
+ok 107 fixed metric row sum 0, B=5/2 v=4, h=99/100
+ok 108 fixed metric row sum 1, B=5/2 v=4, h=99/100
+ok 109 fixed metric row sum 0, B=1692325/732451 v=4, h=99/100
+ok 110 fixed metric row sum 1, B=1692325/732451 v=4, h=99/100
+ok 111 matched reflected sum v=4, h=99/100
+ok 112 fold tangency v=4, h=99/100
+ok 113 individual transform derivative v=4, h=99/100
+ok 114 fixed mean compatibility v=4, h=99/100
+ok 115 first cancelled factor v=25/4, h=199/200
+ok 116 second cancelled factor v=25/4, h=199/200
+ok 117 fixed metric row sum 0, B=2 v=25/4, h=199/200
+ok 118 fixed metric row sum 1, B=2 v=25/4, h=199/200
+ok 119 fixed metric row sum 0, B=1387503226/706778625 v=25/4, h=199/200
+ok 120 fixed metric row sum 1, B=1387503226/706778625 v=25/4, h=199/200
+ok 121 matched reflected sum v=25/4, h=199/200
+ok 122 fold tangency v=25/4, h=199/200
+ok 123 individual transform derivative v=25/4, h=199/200
+ok 124 fixed mean compatibility v=25/4, h=199/200
+PASS: 124 exact identities
+Algebra only. See the note for analytic estimates and prior inputs.

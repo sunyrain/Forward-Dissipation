@@ -1,0 +1,429 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={A two-thirds recovery law for two locally regular families},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Two locally regular families}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sq}{\hfill$\square$}
+\linespread{1.17}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\e}{\mathbf1}
+\newcommand{\ca}{\mathfrak a}
+\newcommand{\cb}{\mathfrak b}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\ba}{b_\circ}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Two locally regular families}{title}
+\noindent{\color{navy}\LARGE\bfseries A two-thirds recovery law for two\\locally regular families\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+
+
+\head{Question.}
+Can the precision of an exact-time experiment deteriorate when two individually regular sets of possible networks are combined? A two-state counter provides a sharp example. Each small neighborhood alone admits a Lipschitz inverse from a few one-gap transforms. On their union the optimal inverse exponent is exactly $2/3$.
+
+\head{Statistical effect.}
+Let $r\tau$ be the unknown fraction of successive integer highs retained independently, with $r$ known. For $n$ exact retained gaps, the minimax squared risks for affinity, retention multiplier and base current on the union are
+\[
+ \boxed{\begin{aligned}
+ \mathcal R_{\rm seq}&\asymp\min\{1,(nr)^{-2/3},(nr^2)^{-1}\},\\
+ \mathcal R_{\rm iid}&\asymp\min\{1,(nr)^{-2/3}\}.
+ \end{aligned}}
+\]
+The first experiment keeps the temporal dependence. The second draws independent stationary gaps. On either neighborhood alone both orders are $\min\{1,(nr)^{-1}\}$ under the stated interior conditions.
+
+\head{Mechanism.}
+The two centers have identical homogeneous scalar laws. One has a fully decoupled hidden coordinate and the other retains state dependence. We match the transforms through second order in a perturbation parameter while moving the targets at second order. A cubic obstruction from the decoupling analysis gives the uniform converse. For dependent records the conditional laws require an additional estimate. The posterior update and the next conditional density each contribute a small factor on the decoupling side.
+
+\head{Scope.}
+This working supplement uses the inverse and likelihood analyses of \cite{S,J,R,D}. It sharpens the precision estimate after excluding the critical decoupled points and the earlier exceptional pairs. Restricted subfamilies may have better rates. No classification of all possible exponents on arbitrary closed subsets is asserted.
+
+\clearpage
+\fontsize{12.5}{18}\selectfont
+\setlength\parskip{5pt plus .5pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 1pt}
+\topic{model}{1. Model and observation}
+\noindent In one or two states let $U,D,O$ be nonnegative rate matrices for count steps $+1,-1,0$ with $O_{ii}=0$. Counted self events are allowed. With $\e$ the column of ones put
+\[
+ Q=O-\diag((U+D+O)\e),\quad G=U+Q+D,\quad
+ j=\pi(U-D)\e,\quad \pi G=0,\quad \pi\e=1 .
+\]
+There is a positive diagonal $P$ of trace one with $PU=vD^\top P$ and $PQ=Q^\top P$. Assume the compact envelope of \cite[Section~1]{D}. Fix $0<\eps<1<R_{\max}$. Rates are at most $R_{\max}$, every proper nonempty directed cut has outgoing rate at least $\eps$, and
+\[
+ P_{ii},j\ge\eps,\qquad
+ 1+\eps\le v\le R_{\max},\qquad
+ \eps\le\tau\le R_{\max},\qquad
+ 0\le r\le\frac{\eps}{2R_{\max}(1+\eps)}.
+\]
+Write $p=1/\sqrt v$, $h=1-r\tau$, so $h>p$ uniformly.
+
+For physical data $r>0$ the rates above are divided by $r$. Independently retain each successive integer high with probability $r\tau$. Let $Y$ be one retained gap in stationarity. The transform matrix $K_s$ of true passages from zero to one in base units and its invariant entrance probability $\alpha$ satisfy
+\[
+ U+(Q-sI)K_s+DK_s^2=0,\qquad \alpha K_0=\alpha .
+\]
+The measured quantity for positive frequency $s$ is
+\[
+ H_s=\tau K_s(I-hK_s)^{-1},\qquad
+ A(s)=\alpha H_s\e=r^{-1}\EE e^{-sY/r}.
+\]
+At $r=0$ use only the matrix formula as an analytic boundary. Set $\theta=(v,\tau,j)$ and compare candidates at common $r$. We use
+\[
+   \eta=\max_i|\Delta A(s_i)|,\qquad \Delta f=f_1-f_2 ,
+\]
+for any 1025 fixed distinct positive frequencies, or fifteen positive frequencies algebraically independent over $\mathbb Q$.
+
+\head{Units.}
+All statements concern the base current. The physical current is $j/r$. The affinity is $\log v$. Constants may depend on the envelope, closed subfamily and frequencies. The balance equations, thinning law and common known $r$ are essential parts of this experiment.
+
+\topic{charts}{2. Two kinds of homogeneous endpoints}
+\noindent In two states a rank-one forward rate with the homogeneous scalar law considered below has a positive eigenvalue $u$. Divide all rates by $u$ and use the normalized frequency $s=s_{\rm obs}/u$. As in \cite[Section~3]{D}, take a $P$-orthogonal basis of columns of equal norm with first covector along the dominant left eigenvector of $U$. Normalize $\e$ to coordinates $(1,q)^\top$. Put $k=1+p^2$. With $a+\ell=b$ and $\kappa=q^2$, the normalized matrices in this chart are
+\[
+ U=\begin{pmatrix}1&0\\(1-d)qa&d\end{pmatrix},
+ \, D=p^2 U^\top,\,
+ Q=\begin{pmatrix}
+ -k-(1-d)\kappa(\ell+p^2 a)&(1-d)q\ell\\
+ (1-d)q\ell&-(1-d)b-kd
+ \end{pmatrix}.
+\]
+These give balanced physical matrices by the rotation in Section~5. Define
+\[
+ \begin{gathered} e=\ell+p^2 a-a\ell,\qquad
+  \chi=\kappa a\ell,\quad
+  \nu=(1-d)\kappa e,\\
+  B=b+\chi+d\kappa e,\quad
+  M=\frac{d\kappa\ell}{b+(1-d)\chi}.\end{gathered}
+\]
+The notation here is used at the two endpoints and along our constructed paths. General nearby models are allowed in the upper bounds.
+
+\head{Decoupled endpoint.}
+At $d=q=0$ the representation of $a,\ell$ is immaterial except for their sum $b$. In physical coordinates, $U$ has rank one and both $U\e,D\e$ are constant across states. The number $b$ equals
+\[
+                    k+(O_{12}+O_{21})/u
+\]
+in terms of the original physical base rates. Call this point critical if $b=\ba=(1+p)^2$.
+
+\head{Coupled endpoint with homogeneous scalar law.}
+At $d=e=0$, $\kappa>0$, we have
+\[
+  a>1,\qquad \ell=p^2a/(a-1),\qquad
+  b=b(a)=a+\ell\ge\ba,\qquad B=b+\chi>b .
+\]
+These exhaust the other rank-one two-state limits with that scalar law by \cite[Sections~3 and 9]{R}. For each type the primary root satisfies $X(z)=s$ where $X(z)=1/z+p^2z-k$. Its stationary scalar is $A=\tau z/(1-hz)$. We take the root in $(0,1)$ when $s>0$.
+
+\topic{pairs}{3. The exceptional and mixed pairs}
+\noindent Put
+\[
+ \begin{gathered} \ca=k-2p^2/h,\qquad \cb=1+p^2/h,\qquad
+ \cc=(1-p^2)(1-p^2/h),\\
+ \GG_a(s)=s(s+\ca)+a(\cb s+\cc).\end{gathered}
+\]
+For $a>0$ write $-\gamma_a,-\omega_a$ for its two roots with
+$0<\gamma_a<\ca<\omega_a$. Indeed $\ca\cb>\cc$ since $h>p$.
+
+All pairs defined below have two states on both sides, the same $r,v,\tau,u$ and the same scalar law of Section~2. The order of the two sides is immaterial.
+
+\head{Exceptional pair of \cite{R}.}
+Both sides are coupled endpoints of Section~2, and after labeling,
+\[
+     a_1>1+p,\quad B_1=\omega_{a_1},\qquad
+     a_2=1+p,\quad B_2=b(a_1).
+\]
+
+\head{Mixed pair of this note.}
+The first side is a coupled endpoint with $a_1=1+p$ and $B_1=b>\ba$. The second side is a decoupled endpoint with hidden rate $b$. No angular direction is specified at the second point. Its role enters only when choosing a perturbation.
+
+\head{Theorem 1.}
+Let a closed family in Section~1 contain no critical decoupled point and no exceptional pair of \cite{R}. These exclusions apply also at $r=0$. Then
+\begin{equation}
+                     \|\Delta\theta\|^{3/2}\le C\eta .          \label{upper}
+\end{equation}
+If the family also contains no mixed pair, the left side may be replaced by $\|\Delta\theta\|$.
+
+\head{Theorem 2.}
+Fix a mixed pair with strictly positive physical rates and strict margins on the rate upper bounds, cuts, drift, $v$ and $\tau$. The metric $P$ on each side may be held fixed. On the union of sufficiently small fixed closed neighborhoods of the two centers, the exponent $2/3$ in the inverse \eqref{upper} is optimal. Each neighborhood separately has a Lipschitz inverse. The statistical rates on the first page hold for these neighborhoods with stationary initialization, uniformly for sufficiently small $r>0$. Here neighborhoods contain relative open sets about the centers in physical parameters, independent of $r$. The constants may depend on their radii.
+
+\topic{upper}{4. Extracting the intermediate upper bound}
+\noindent We specify precisely which parts of \cite{R,D} are needed. Suppose \eqref{upper} fails and take converging pairs with $\eta=o(\|\Delta\theta\|^{3/2})$. The continuation and scalar identification inputs of \cite[Sections~2 and 4]{D} give equal limiting targets. In particular $\eta=o(\|\Delta\theta\|)$. We need only those inputs and the local calculations before Section~11 there. If neither limiting point is decoupled, restrict to the two sequences and their limits after dropping initial terms. Theorem~2 of \cite{R} gives a Lipschitz contradiction under our exclusions.
+
+If both are decoupled, the arguments of \cite[Sections~5--7]{D} give a Lipschitz contradiction except for a common null direction. In that case the common hidden rate differs from $\ba$ by assumption. The noncritical comparison of \cite[Sections~9--10 and 18]{D} applies. It compares the two sequences in their normalized triangular coordinates, which have the same limit regardless of the original diagonal weights.
+
+\head{Exactly one decoupled limit.}
+The comparisons in \cite[Sections~5--7]{D} still give a Lipschitz contradiction except at the pair described in its Section~6.1. It is exactly the mixed pair above, with an additional restriction on the limiting angular direction of the second sequence. This already proves the Lipschitz assertion when no mixed pair occurs.
+
+For a mixed pair, \cite[Section~8]{D} uses a normalization $E$ controlling all first visible discrepancies. That comparison gives
+\[
+ \|\Delta\theta\|\asymp E,\qquad
+ E\asymp |d_2|\kappa_2,\qquad H=\max\{|d_2|,\kappa_2\}.
+\]
+Here $d_2$ is the small normalized forward eigenvalue on the decoupling side and $\kappa_2$ its squared angular coordinate. To see the first equivalence, the product comparison in Section~6.1 there forces both $M_i/E$ and $\Delta\log\tau/E$ to have nonzero limits. It uses only $\eta=o(E)$ and the equality of the limiting targets.
+
+The cubic contradiction of \cite[Sections~8.1--8.2]{D} needs $\eta=o(EH)$ and no smaller error. This follows since $E^{3/2}\lesssim EH$. All error terms used in that test are $o_s(EH)$ or have lower-order poles. Thus the same contradiction proves \eqref{upper}. The fifteen-node reduction is that of \cite[Section~2]{D}. \sq
+
+\topic{realize}{5. Physical realization and separation}
+\head{Why small neighborhoods suffice.}
+The mixed pair is disjoint from the closure of the critical points and of the earlier exceptional pairs. To check the latter statement suppose exceptional pairs approach the union of the two centers. Their first endpoints have $a'>1+p$ and $B'=\omega_{a'}$. If these endpoints tend to the coupled center, then $a'\to1+p$ and $B'\to\ba$, contrary to $B'>\ba$ at that center in the limit. If they tend to the decoupled center, $b(a')$ stays bounded and $B'-b(a')\to0$, since $q\to0$ and $a'\ell'$ is bounded. After extracting a limit we would have $\GG_{a'}(-b(a'))=0$. By \cite[Section~6.1]{D},
+\[
+ \GG_a(-b(a))=-\frac{a(a-1+h)p^2((a-1)^2-p^2)}
+                        {h(a-1)^2}.
+\]
+Thus $a'\to1+p$ and again $b\to\ba$, impossible. All these arguments allow a varying $r$ through subsequences, since $h>p$ uniformly.
+
+Likewise no mixed pair can lie inside just one sufficiently small neighborhood. For the coupled center this follows from positive distance to decoupling. For the decoupled center a coupled endpoint of a mixed pair would have $b(a')=\ba$ even as it approached the center with $b>\ba$. Hence Theorem~1 applies both to the union and separately as claimed.
+
+\head{Physical realization.}
+For any fixed diagonal $P$ put $\sigma=(P_{11},P_{22})$. Apply an orthogonal transformation sending $(1,q)^\top/\sqrt{1+q^2}$ to the column of square roots of $\sigma$, then undo whitening by $P^{1/2}$. In other words if $V$ is this orthogonal matrix, a displayed normalized rate $L$ gives $uP^{-1/2}V L V^\top P^{1/2}$ in physical coordinates. The determinant sign of $V$ can be chosen to agree with the center. The resulting changes in the rates are analytic, and all inequalities with strict margins persist.
+
+For example take $u=1$, $v=9$, $\tau=1$, $b=2$ and $P=I/2$ on both sides. At the coupled point $a_1=4/3$, $b_1=16/9$, $\kappa_1=3/8$. At the other point $q=0$. Both realizations with positive rotation determinant have strictly positive rates. The verification script checks the entries directly.
+
+\topic{direction}{6. The direction on the decoupling side}
+\noindent Work in common units with the forward eigenvalue $u=1$ at the two centers. For $t\ge0$ small we seek two paths whose targets differ by order $t^2$ but whose one-gap transforms coincide through order two in $t$.
+
+\head{Primary and hidden terms.}
+Recall from \cite[Sections~3 and 6]{D} the exact primary equation and leading scalar correction. For the physical or returned scalar put $Z=A/(\tau+hA)$ with the candidate's own $\tau,h$. Then $X(z)=s+S$ and
+\begin{align}
+ S\{s+B-dS/(1-d)\}&=\nu s,\notag\\
+ Z-z &=M \frac{z(1-hz)s\{a(1/z-1)-s\}}{(s+b)(s+B)}
+                              +o_s(M) .                       \label{hidden}
+\end{align}
+The coefficient after factoring $M$ is analytic in $a,b,\kappa,d,p,h,u$ near either chosen center and equals the displayed expression there. This follows by extracting the $q$ factors from the two projector directions. The scalar is even in $q$ by reflection in the second coordinate.
+
+\head{Choosing the angle.}
+At the first endpoint write $a_1=1+p$, $b_1=\ba$, $B_1=b$. At the decoupled endpoint choose the limiting angle
+\begin{equation}
+           a_2=\frac{b(b-\ca)}{\cb b-\cc},\qquad
+           b_2=B_2=b,\qquad \ell_2=b-a_2.                    \label{angle}
+\end{equation}
+We have $1+p<a_2<b$. Indeed $\GG_{1+p}(-b)>0$ and $\GG_b(-b)<0$. Moreover $b>b(a_2)$ by the sign in Section~5 and $\GG_{a_2}(-b)=0$. Thus
+$\beta=\ell_2+p^2a_2-a_2\ell_2<0$.
+
+Both product profiles in \eqref{hidden} reduce to
+\[
+        \frac{\GG_{a_i}(s)}{(s+b_i)(s+B_i)}
+                      =\frac{s+\gamma_i}{s+b},\qquad
+                     \gamma_i=\gamma_{a_i}.
+\]
+The zeros differ since a common one would make $s(s+\ca)$ and $\cb s+\cc$ vanish together. All quantities depend analytically on the known $r$ for small $r$, including at zero.
+
+\topic{second}{6.1. Matching the second displacement}
+\noindent Choose
+\[
+     m_1=\frac{b-\gamma_2}{h(\gamma_1-\gamma_2)},\qquad
+     m_2=\frac{b-\gamma_1}{h(\gamma_1-\gamma_2)} .
+\]
+Write $\Delta$ for side one minus side two, and use $s=X(z)$ at the common base. Then the desired coefficient of the hidden difference divided by $z$ is
+\[
+ L(z)=\Delta\left[m_i\frac{s(1-hz)\{a_i(1/z-1)-s\}}
+                         {(s+b_i)(s+B_i)}\right].
+\]
+Using $z^\star=v/z$, the product calculation of \cite[Section~4.1]{D} gives
+$L(z)+L(z^\star)=v s$.
+
+Prescribe changes $\Delta\log\tau=t^2$ and $\Delta\log v=(v-1)t^2$ with the second side fixed in these coordinates. At identical $A$ the corresponding second displacement of $Z$ would be $z(z-1)$. Thus for equal scalar coefficients through degree two the necessary folded difference at that order is
+\begin{equation}
+     F(z)=zX'(z)\{z-1-L(z)\}+(1-z)(1-p^2).                    \label{F}
+\end{equation}
+As in \cite[Section~18.2]{D}, the reflected sum makes this rational in $s$. At $s=-\ba$, the first numerator vanishes at $z=-1/p$ and so does $zX'(z)$, removing the double zero of $s+\ba$ in $z$. The only possible finite pole of $F$ is at $-b$, now of order at most two. Use $z=1$ to see $F=0$ at zero and the small root at infinity to see $F=O(s)$. Consequently there are unique real analytic coefficients $U_0,N_0,\Lambda$ with
+\begin{equation}
+   F(z)=-s U_0+\frac{s N_0}{s+b}
+                   -\frac{\beta s\Lambda}{(s+b)^2}.            \label{coeff}
+\end{equation}
+Here $\beta\ne0$ is important. The double coefficient can be supplied by displacing two nearly coincident denominators of a common first folded correction. The next page constructs that displacement.
+
+\topic{paths}{7. Actual balanced paths}
+\head{Second side.}
+Set $\kappa_2=t$, $q_2=\sqrt t$, $u_2=1$ and hold $a_2,\ell_2,v_2,\tau_2$ at their chosen values. Take
+\[
+ d_2=t m_2 b/\ell_2,\qquad
+ M_2=m_2 t^2+O(t^3),\qquad
+ \nu_2=\beta t+O(t^2),\qquad B_2=b+O(t).
+\]
+Here the last three quantities are determined by Section~2.
+
+\head{First side.}
+Set $u_1=\exp(U_0t^2)$, $\tau_1=\tau\exp(t^2)$, $v_1=v\exp((v-1)t^2)$ and keep $a_1$ fixed. Prescribe
+\[
+          M_1=m_1t^2,\qquad
+          \nu_1=\nu_2+N_0 t^2,\qquad B_1=B_2+\Lambda t .
+\]
+These are genuine coordinates. At fixed $a_1,v_1$ use $d,e,\chi$ and solve $\ell=(p_1^2 a_1-e)/(a_1-1)$, $\kappa=\chi/(a_1\ell)$. The derivative of $(M,\nu,B)$ in those coordinates is lower triangular at the center, with diagonal $\kappa_1\ell_1/b,\kappa_1,1$. Thus $d_1=O(t^2)$ and the rates exist analytically. Choose the sign of $q_1$ as at the center.
+
+\head{Verification.}
+In \eqref{hidden} the nonlinear folded term costs $O_s(t^3)$ since $d_i=O(t)$ and $S_i=O_s(t)$. At a common frequency the folded displacement has zero constant and linear terms and second coefficient \eqref{coeff}. The two primary roots have the same first derivative. Hence the quadratic correction from expanding $X$ in that common derivative cancels in the difference. The hidden difference has second coefficient $z L(z)$ by \eqref{hidden}. By \eqref{F} this proves $\Delta A(s)=O_s(t^3)$ at every fixed positive frequency. All scalar expansions are analytic in $t$ despite the square root in the second model.
+
+Since $\|\Delta\theta\|\asymp t^2$, no inverse exponent above $2/3$ is possible. By Theorem~1 the grid discrepancy is comparable to $t^3$. All choices can be made uniformly on a short closed interval of retention scales $r$ including zero.
+
+\topic{stats}{8. Stationary likelihoods on the two paths}
+\head{Mean calibration.}
+Let $m=\tau j$ and let $m_0$ be its common value at the centers. The equality of $A$ through second order holds for all positive frequencies. Its reciprocal is regular at zero with derivative $1/m$ there, also at $r=0$ by continuation. Thus $\Delta m=O(t^3)$. Rescale each path's rates by $m_0/m$ on that side. The rescalings have the same coefficients through degree two, so the scalar matching is preserved by the common frequency change through this order. We now have $m=m_0$ exactly on both paths. The second displacement differences for $\log\tau,\log v,j,j\log v$ are respectively
+\[
+                    1,\quad v-1,\quad -j,\quad j(v-1-\log v).
+\]
+All are nonzero, so each target is separated by order $t^2$.
+
+\head{A marginal comparison.}
+Use base time $x=Y/r$. The matrix density $W_i$ of one retained gap has transform $rH_s$. The strip and inversion argument of \cite[Sections~7--9]{J} in the form of \cite[Sections~19.2--19.3]{D} gives
+\begin{align}
+ W_i(x)&=r\{\Pi_i e^{\lambda_i x}+F_i(x)\},\qquad
+ \lambda_i=-m_0r+O(r^2),\quad \Pi_i(0,t)=m_0\e\alpha_i(0,t),\notag\\
+ cr e^{\lambda_i x}&\le \xi W_i(x)\e\le Cr e^{\lambda_i x}      \label{density}
+\end{align}
+for every probability row $\xi$. The fast matrix has uniform exponential decay $Ce^{-\sigma x}$ together with the finite derivatives used here. Indeed all physical rates stay positive in open neighborhoods in the independent coordinates $q,d$ and the other rates. The stopped path argument uses exponential moments and differentiation a fixed finite number of times. In particular it applies through six derivatives in $q$ and one in $r$.
+
+Write $f_i=\alpha_i F_i\e$ and $a_i'=\alpha_i\Pi_i\e$ for the scalar fast term and residue. These scalars are even in the second coordinate $q_2$ since the scalar transform is even and the simple pole decomposition is unique. The same holds for the pole location. Negative $q_2$ gives physical rates as well for sufficiently small $|q_2|$.
+
+\topic{marg}{8.1. Order-six information in a single draw}
+\noindent For each common $r$ expand the scalar pole representations
+\[
+     A_i(s)=\frac{a_i'}{s-\lambda_i}+\widehat f_i(s)
+\]
+in $\sqrt t$. At $t=0$ the scalar laws agree, so the poles and scalar residues agree and the fast terms agree. At each subsequent matching order the double pole in the difference fixes the next pole-location coefficient, because the lower-order coefficients already agree and the residue is positive. The simple pole then fixes the residue coefficient. The remaining fast terms agree at this order by uniqueness of the Laplace transform. Section~7 and evenness give this matching through degree five in $\sqrt t$.
+
+Taylor expansion in $\sqrt t$ and the uniform derivative estimates therefore yield
+\[
+ |\Delta f(x)|\le Ct^3e^{-\sigma x},\qquad
+ |\Delta a'|\le Cr t^3 .
+\]
+The factor $r$ uses $a_i'(0,t)=m_0$ for every $t$ after calibration. The sixth derivative of the residue difference in $\sqrt t$ is thus $O(r)$ by the mixed derivative bound. From $A_i(0)=1/r$ for $r>0$ it follows that $\lambda_i/r=-a_i'/(1-r\widehat f_i(0))$, so
+$|\Delta(\lambda/r)|\le Crt^3$.
+
+Put $q_i^{\rm stat}(x)=\alpha_i W_i(x)\e$. Taking $r$ sufficiently small, the poles lie between $-5m_0r/4$ and $-3m_0r/4$. As in \cite[Section~19.3]{D},
+\[
+ |\Delta q^{\rm stat}(x)|
+   \le Crt^3\{r(1+rx)e^{-3m_0rx/4}+e^{-\sigma x}\}.
+\]
+Squaring and integrating against the reciprocal lower density in \eqref{density} gives, for every probability row $\xi$ on side two,
+\begin{equation}
+ \int_0^\infty\frac{(\Delta q^{\rm stat}(x))^2}{\xi W_2(x)\e}
+                                      \dd x\le Crt^6.         \label{chi}
+\end{equation}
+This supplies a relative entropy upper bound $Cnrt^6$ for independent draws from the respective stationary marginals.
+
+\topic{posterior}{9. Two angular factors in the dependent record}
+\noindent Within either model write $P_\perp=I-\e\alpha$ for the complementary entrance projection. For a probability row $\xi$ at the start of a gap the posterior is $\xi'=\xi W(x)/(\xi W(x)\e)$. We claim
+\begin{align}
+ \|\xi'-\alpha\|&\le C |d|(|q|+\|\xi-\alpha\|)(r+e^{-\sigma x/2}),
+                                                             \label{filter}\\
+ |(\xi-\alpha)W(x)\e|
+      &\le C |q|\,\|\xi-\alpha\|r(r e^{\lambda x}+e^{-\sigma x}). \label{sensitivity}
+\end{align}
+On side one $|q|$ is bounded below, so the ordinary rank-one reset argument of \cite[Section~10]{J} suffices. For side two use independent $r,q,d$ coordinates with the other parameters fixed nearby. The following vanishings hold throughout these neighborhoods.
+
+\head{Posterior estimate.}
+At $d=0$ the forward matrix has rank one. Every true passage ends with the same distribution regardless of the initial state and time. Thus $\Pi P_\perp=F(x)P_\perp=0$ there. At $r=0$ one always has $\Pi P_\perp=0$ by the rank-one form of the pole residue. Consequently
+\[
+  \|\Pi P_\perp\|\le Cr|d|,\qquad
+  \|F(x)P_\perp\|\le C |d| e^{-\sigma x}.
+\]
+At $q=0$ both count rates are constant across states and the pencil is diagonal in the frame of Section~2. Its two directions remain fixed and $\alpha$ is the primary left direction. Thus $\alpha\Pi P_\perp=\alpha F(x)P_\perp=0$ there as well. Applying the fundamental theorem of calculus in each vanishing coordinate supplies the extra factor $|q|$ in both preceding estimates after left multiplication by $\alpha$. Split $\xi=\alpha+(\xi-\alpha)$, apply the bounds and divide by \eqref{density}. This proves \eqref{filter}.
+
+\head{Sensitivity estimate.}
+At $q=0$ the column $W(x)\e$ is proportional to $\e$ because the count law is independent of the starting state. The same is true separately for $\Pi\e$ and $F(x)\e$. For $\Pi\e$ it is also true at $r=0$. Applying the same smooth difference bounds after multiplication by a row of sum zero proves \eqref{sensitivity}.
+
+\topic{record}{9.1. A lower bound for every estimator}
+\noindent Use the same past data to compute both filters $\xi_{i,k}$ for gap $k$, starting in their own stationary entrance laws. Since $|d_i|\to0$, induction in \eqref{filter} gives
+\[
+                  \|\xi_{i,k}-\alpha_i\|\le C |d_i q_i|
+\]
+for every history. Indeed the coefficient of the previous deviation can be taken below $1/2$. Reapply \eqref{filter} to the immediately preceding gap. Its conditional density under model one is at most $Cr$ by \eqref{density}. For either filter this yields
+\[
+       \EE_1\|\xi_{i,k}-\alpha_i\|^2\le Cr d_i^2 q_i^2.
+\]
+For the first observation this is immediate.
+
+At each past history, split the two conditional density differences into the stationary difference and the two deviations from stationarity. Equations \eqref{chi}, \eqref{sensitivity} and the density lower bound imply that the conditional chi-square divergence is at most
+\[
+     Cr\left[t^6+\sum_{i=1}^2 q_i^2\|\xi_{i,k}-\alpha_i\|^2\right].
+\]
+Both products $d_i^2 q_i^4$ are $O(t^4)$. On side one $d_1=O(t^2)$, and on side two $d_2=O(t)$ while $q_2^2=t$. Taking expectations and using the entropy chain rule gives
+\[
+  \operatorname{KL}(P^{(n)}_{1,\rm seq},P^{(n)}_{2,\rm seq})
+                    \le Cn(rt^6+r^2t^4).
+\]
+Choose $t=c_*\min\{1,(nr)^{-1/6},(nr^2)^{-1/4}\}$ with fixed sufficiently small $c_*>0$. For independent draws drop the last term and use the marginal bound. Pinsker's inequality gives total variation at most $1/2$. Testing the nearer target gives a squared risk lower bound of order $t^4$ because every target in Section~8 is separated at order $t^2$. This proves the lower bounds on the union. They apply to the full observation laws and hence to every choice of statistics. \sq
+
+\topic{est}{10. Estimation and the individual neighborhoods}
+\head{Upper bounds.}
+The vector of empirical means of $r^{-1}\exp(-s_iY/r)$ has expected squared discrepancy $O(1/(nr))$ from the stationary vector by \cite[Section~14]{S}. For independent draws the same bound follows directly from the second moment. Fit a closest population vector on the closed family at known $r$, or a countable dense fit within $n^{-1/2}$ of the minimum. Theorem~1 and Jensen's inequality give squared risk $O((nr)^{-2/3})$ on the union. For consecutive gaps one may also use the two-gap procedure of \cite[Theorem~2]{S} with bound $C/(nr^2)$. Choose the smaller deterministic bound and use boundedness for short records. The Lipschitz estimate improves the single-neighborhood upper bound to $C/(nr)$. These conclusions transfer to the other listed targets by compactness.
+
+\head{Lower bounds on either neighborhood alone.}
+One can stay on the rank-one homogeneous scalar law. Vary $\log\tau$ and $\log v$ with first derivatives $1,v-1$, keeping $\tau j$ fixed by choosing $u=m_0/\{\tau(1-1/v)\}$. On the decoupled side maintain $q=d=0$. On the coupled side keep $a,\kappa$ fixed and adjust $\ell=p^2 a/(a-1)$ while keeping $d=0$. Each path remains physical and interior near its chosen center.
+
+On these paths the retained gaps are independent and have exactly the one-state homogeneous scalar law. Use the marginal proof of Section~8.1 with a first-order target displacement $t$. The fast difference is $O(|t|e^{-\sigma x})$ and the residue difference $O(r|t|)$ by the fixed mean. Thus the information of either experiment is at most $Cnrt^2$, and the same testing argument gives the lower bound $c\min\{1,(nr)^{-1}\}$ on that neighborhood. This completes Theorem~2. \sq
+
+\head{Interpretation.}
+The slower rate on the union comes from a comparison of two different hidden realizations with a common scalar law. Both have strictly positive physical rates. Neither point by itself forces the intermediate exponent. The neighborhoods are fixed as $n,r$ vary. No conclusion is claimed for shrinking neighborhoods or unknown common time units.
+
+\topic{verification}{11. A rational example and review guide}
+\noindent For the example of Section~5 take $h=1$ on the zero-retention boundary. The construction gives the exact values
+\[
+\begin{array}{cccc}
+ a_2&\beta&m_1&m_2\\ \hline
+ 45/29&-63/841&-543/8&-551/8
+\end{array}
+\]
+and
+\[
+                U_0=-131/8,\qquad N_0=-62,\qquad
+                          \Lambda=15979/18 .
+\]
+Some coefficients are large, so these are local paths. No particular parameter interval is implicit in the construction. At the frequency with physical root $z=1/2$ at the center, the coefficient of $t^3$ in the calibrated scalar difference is
+\[
+                   \frac{504053072223957593}{85316068184256}.
+\]
+The same construction applies to small positive retention. In particular both tests $h=9999/10000$ at $v=9$ and $h=1999/2000$ at $v=25/4$ use $b=2$ and produce positive endpoint rates.
+
+\head{Reproduction.}
+Run \texttt{python -I -B verify\_mixed.py} with SymPy in this directory. For each of the three parameter choices it verifies positivity and the rational identity for \eqref{coeff} in the entire variable $z$. It then constructs the two paths by rational Taylor arithmetic, checks exact mean calibration through the required order, and independently solves the original pencil and entrance projection on four physical and four returned roots. All 24 tests have zero constant, linear and quadratic differences and nonzero cubic coefficient.
+
+\head{Scope of the checks.}
+These checks are algebraic. They do not certify the previous inverse estimates or the uniform remainder and likelihood bounds. The proof of the upper estimate uses the cubic obstruction of \cite[Section~8]{D}. The present construction attains its intermediate scale. The conditional information bound on the decoupling side uses both vanishing statements of Section~9. Using only rank-one reset there would give an insufficient bound on the conditional deviations.
+
+\topic{references}{12. Scope and references}
+\noindent The observation consists of exact gaps and the retention scale $r$ is known. Independent draws are fresh stationary observations. Discarding the ordering in a single correlated record defines a different experiment. The proof keeps the physical neighborhoods fixed and may use different local alternatives for different $r$. It supplies no lower bound on classes that exclude the stated perturbations.
+
+\head{Dependency summary.}
+For comparisons outside the two mixed neighborhoods the relevant inputs are the continuation and finite sampling results of \cite{S}, the rank-change comparison of \cite{R} and the decoupling analysis in \cite{D}. The two-gap upper bound also uses \cite{S}. The density representation for the lower bound uses the stopped-path and Laplace inversion method of \cite{J,D}. The present note supplies the matched second displacement and the extra angular factors needed in the sequential likelihood.
+
+\head{Review priorities.}
+Section~4 extracts a stronger conclusion from the scale of the earlier moving-pole test. Section~7 uses different orders of forward-rank departure on the two sides. In Section~8 check smoothness in $\sqrt t$ and the mixed derivative in $r$ after fixing the mean. In Section~9 the uniform estimates must hold for filters computed from the same data under either model.
+
+\begingroup
+\begin{thebibliography}{9}
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Working supplement, 28 December 2026. Sections~4--6, 8--10, 13--14 and 16.
+\bibitem{J} J. Qiu. \emph{A rank change limits precision in sparse forward-passage records}. Working supplement, 28 December 2026. Sections~7--11.
+\bibitem{R} J. Qiu. \emph{Sharp recovery near a loss of forward rank}. Working supplement, 28 December 2026. Theorem~2 and Sections~3, 9--10.
+\bibitem{D} J. Qiu. \emph{Uniform recovery at a decoupled two-state limit}. Working supplement, 28 December 2026. Sections~1--10 and 18--19.
+\end{thebibliography}
+\endgroup
+\end{document}

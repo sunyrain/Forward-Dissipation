@@ -1,0 +1,1387 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Uniform recovery at a decoupled two-state limit},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape A decoupled two-state limit}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\sq}{\hfill$\square$}
+\linespread{1.17}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\e}{\mathbf1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ca}{\mathfrak a}
+\newcommand{\cb}{\mathfrak b}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PPi}{\mathcal P}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\ba}{b_\circ}
+\newcommand{\sa}{s_\circ}
+\newcommand{\cco}{c_\circ}
+\newcommand{\ts}{t_\circ}
+\newcommand{\ci}{c_\diamond}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{A decoupled two-state limit}{title}
+\noindent{\color{navy}\LARGE\bfseries Uniform recovery at a decoupled\\two-state limit\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+
+\head{Result.}
+An instrument records independently thinned successive integer highs of a continuous-time counter with one or two hidden states and a single affinity. The fraction retained is $r\tau$ with known $r$ and unknown $\tau$. On the compact classes of Section~1, fifteen fixed values of a stationary one-gap Laplace transform suffice for
+\[
+ \boxed{\displaystyle \|\Delta(v,\tau,j)\|^2\le C\max_i|\Delta A(s_i)| .}
+\]
+Here $\log v$ is the affinity and $j$ the base current. The estimate holds across changes of size, forward rank and count period, up to zero retention in the scaled coordinates. Individual rates may vanish.
+
+\head{Why the last case is different.}
+When a rank-one forward matrix and its reverse both have constant row sums, the scalar passage law forgets an entire hidden relaxation mode. All first derivatives in that mode disappear. Approaching this limit can bring two hidden poles together at the same time as they reach a branch point. In the most singular comparison the first three orders of a pole calculation must be considered together.
+
+\head{Scope.}
+This note proves the remaining local estimate in the program of \cite{S,H,R}. It uses their sampling and continuation results and the estimate away from decoupling. In the proof we separate regular and singular angular limits, use the two symmetric scalar observables in Section~4, and give a separate comparison for each of the two possible unbounded ratios of hidden scales.
+
+\head{Statistical consequence.}
+For exact stationary gaps near the critical decoupled point, and on the full envelope with the margins in Theorem~3, the minimax squared risks are
+\[
+ \begin{array}{ll}
+ \text{Consecutive gaps} & \min\{1,(nr)^{-1/2},(nr^2)^{-1}\},\\
+ \text{Independent draws} & \min\{1,(nr)^{-1/2}\},
+ \end{array}
+\]
+up to constants. We construct alternatives with equal means and matching scalar derivatives for every known retention scale. At other decoupled points the local inverse is Lipschitz. In physical rates the critical condition is
+\[
+             (O_{12}+O_{21})/\tr U=2/\sqrt v .
+\]
+
+\topic{guide}{A guide to the proof}
+\noindent Theorem~1 addresses inverse stability. Theorem~2 locates a physical threshold at which the optimal local exponent changes. Theorem~3 gives the corresponding statistical rates. For the main statistical consequences, read Sections~1--2 and 18--20. The intermediate sections prove the local inverse estimate.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{@{}p{2.1cm}p{12.8cm}@{}}
+\toprule
+\textbf{Sections}&\textbf{Question and calculation}\\
+\midrule
+1--4 & Which hidden variables remain after the primary and returned one-gap transforms agree? Derive the triangular coordinates and two symmetric observables.\\
+5--8 & Can a decoupled point be confused with a model of another rank, period, or angular direction? Use profile independence and the two preimages of a common pole.\\
+9--10 & Both hidden effects vanish in the same direction. Compare their differences with weights that can tend to zero, and treat separated preimages.\\
+11--13 & The two preimages meet. Derive the highest pole coefficients and check a determinant for displacements of comparable size.\\
+14--17 & One scale is larger. Remove the two near-edge poles by interpolation, or compare the polynomial part at a shifted pole.\\
+18--20 & Translate the result to physical rates, construct matching paths, compare likelihoods and handle boundary values of the rate constraints.\\
+21--22 & Reproduce the exact coefficient checks and identify the analytic dependencies.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Notation.}
+A subscript $i=1,2$ indexes the models and $\Delta$ takes the first minus the second. A star switches the primary root to the other reciprocal root. The physical diagonal metric $P$ is distinct from the product observable $\PPi$. In the local proof $s$ is frequency in units of the forward eigenvalue $u$. The quantities $\chi,\nu,M$ vary with the hidden coordinates. The near-edge coordinate $T=s+(1+p)^2$ is introduced in Section~11. Statistical notation is reset in Section~19.
+
+\head{About the pole tests.}
+The apparatus supplies only positive-frequency averages. Every negative-frequency calculation below is an algebraic comparison of coefficients in Taylor expansions. The finite sampling and continuation step is stated in Section~2.
+
+\topic{model}{1. Model and theorem}
+\noindent In $N\le2$ states let $U,D,O$ be nonnegative rate matrices for steps of count $+1,-1,0$, with $O_{ii}=0$. Counted self events are allowed. Write $\e$ for the all-ones column. Set
+\[
+ Q=O-\diag((U+D+O)\e),\qquad G=U+Q+D,\qquad
+ \pi G=0,\quad j=\pi(U-D)\e
+\]
+with $\pi$ an invariant probability. There is a positive diagonal matrix $P$ of trace one with $PU=vD^\top P$ and $PQ=Q^\top P$. The count period is the greatest common divisor of nonzero closed-walk counts.
+
+Fix $0<\eps<1<R_{\max}$. Rates are at most $R_{\max}$. Across every proper nonempty directed cut the sum of outgoing rates is at least $\eps$. Require
+\[
+ P_{ii},j\ge\eps,\qquad 1+\eps\le v\le R_{\max},\qquad
+ \eps\le\tau\le R_{\max},\qquad 0\le r\le\frac{\eps}{2R_{\max}(1+\eps)}.
+\]
+In particular $h=1-r\tau$ satisfies $h\sqrt v>1$ uniformly. Physical rates at $r>0$ are base rates divided by $r$. Each successive integer high is retained independently with probability $r\tau$.
+
+\head{One observed gap.}
+At base frequency $s\ge0$ let $K_s$ be the transform matrix for the first passage from count zero to one. This is the unique substochastic solution of
+\begin{equation}
+ U+(Q-sI)K_s+DK_s^2=0 .                                    \label{ric}
+\end{equation}
+Let $\alpha$ be the invariant probability of $K_0$. Starting at a retained event with state law $\alpha$, write $Y$ for the next retained gap. For $s>0$ put
+\[
+ H_s=\tau K_s(I-hK_s)^{-1},\qquad
+ A(s)=\alpha H_s\e=r^{-1}\EE e^{-sY/r}.
+\]
+At $r=0$ use only the matrix formula, which is continuous there.
+
+
+\head{Theorem 1.}
+Throughout this entire envelope let $\theta=(v,\tau,j)$ and compare models with a common value of $r$. Fix fifteen positive numbers algebraically independent over $\mathbb Q$, or any 1025 distinct positive numbers. Then
+\begin{equation}
+                 \|\Delta\theta\|^2\le C\max_i|\Delta A(s_i)|. \label{thm}
+\end{equation}
+The constant depends only on the bounds and nodes. Here $\Delta f=f_1-f_2$. In particular any closed subfamily inherits the same estimate. It covers pairs in which either, both or neither of the models have two states and satisfy
+\begin{equation}
+      \operatorname{rank}U=1,\qquad U\e\in\R\e,\qquad D\e\in\R\e. \label{dec}
+\end{equation}
+We call \eqref{dec} a decoupled point.
+
+\head{Interpretation.}
+The constants refer to the scaled transform $A$. For physical current, divide the recovered $j$ by $r>0$. There is no inference problem at exactly $r=0$ in the physical units. This boundary is used to prove a uniform estimate.
+
+\clearpage
+\fontsize{12.5}{18}\selectfont
+\setlength\parskip{5pt plus .5pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 1pt}
+\topic{reduce}{2. Reduction and earlier inputs}
+\noindent Put $\eta=\max_i|\Delta A(s_i)|$ on the larger grid. If \eqref{thm} fails there are convergent pairs of fixed respective sizes, nonzero target differences and
+\[
+                       \eta=o(\|\Delta\theta\|^2).
+\]
+By the direction argument of \cite[Sections~13 and 16]{S}, with the extension to zero retention made before restriction, it suffices for the smaller design to prove the estimate on one fixed large grid of rational nodes.
+
+\head{Continuation.}
+We use the following inputs as in \cite[Section~2]{R}. On common regular charts reached from positive frequencies, scalar differences and their fixed derivatives are $O(\eta)$, using reciprocals where appropriate. This is the bounded-valence argument of \cite[Section~6]{S}. The two limiting scalar germs agree and their limiting targets agree by \cite{Q,S}. Their first real branch points coincide. The real return around that edge replaces the primary root $z$ by $z^\star=v/z$. At period one the secondary direction stays on its physical choice. A period-one limit has period one nearby.
+
+At two period-one limits the physical and returned reciprocals near zero give
+\begin{equation}
+ \left|\Delta\frac{1-1/v}{\tau}\right|+|\Delta(\tau j)|=O(\eta),
+ \qquad \|\Delta\theta\|\lesssim|\delta|+\eta,\quad
+ \delta=\Delta\log\tau.                                        \label{beta}
+\end{equation}
+In particular $\Delta(p^2)=-(1-p^2)\delta+O(\delta^2+\eta)$ for $p^2=1/v$ evaluated in model two. These estimates use \cite[Sections~8--9]{S}.
+
+\head{Which pairs remain?}
+By \cite[Theorem~1]{R} at least one limit is decoupled. Indeed otherwise one may restrict to the two converging sequences and their limits after discarding initial terms. Every decoupled point has positive counted self rates and period one. Its limiting law is that of a homogeneous counter. The other limit is a scalar model, a full-rank model with that law, or a rank-one two-state model with affine folded root as classified in \cite[Sections~3 and 9]{R}. We use the classification of full-rank models in \cite[Section~16]{S}. Change the common frequency unit once so the homogeneous forward rate at the limit equals one.
+
+\topic{frame}{3. Local coordinates at a homogeneous scalar law}
+\noindent Use $p=v^{-1/2}$, $k=1+p^2$, $\ba=(1+p)^2$ and
+\[
+                    X(z)=1/z+p^2z-k .
+\]
+At any two-state rank-one limit now under consideration, $U$ has eigenvalues one and zero by \cite[Section~3]{R}. Choose a $P$-orthogonal coordinate system with first covector along the left eigenvector for the eigenvalue $u$ near one. Normalize the columns to equal $P$-length with the all-ones vector represented by $(1,q)^\top$. This is regular since that covector has nonzero pairing with $\e$. Within each model divide all rates by $u$, so a common frequency $s_{\rm obs}$ has coordinate $s=s_{\rm obs}/u$. In these coordinates write
+\[
+ U=\begin{pmatrix}1&0\\(1-d)c&d\end{pmatrix},\,
+ D=p^2U^\top,\,
+ Q=\begin{pmatrix}-k-(1-d)(l+p^2 c)q&(1-d)l\\
+              (1-d)l&-(1-d)b-kd\end{pmatrix}.
+\]
+Here $b>0$ since $-Q$ is positive definite at the limit \cite[Section~4]{R}. The row-sum equations give $q=(c+l)/b$ and the first diagonal entry of $Q$.
+
+At a decoupled point $c=l=d=0$ and $b\ge k$. Indeed $Q$ has nonnegative off-diagonal entries in whitened physical coordinates and the strictly positive all-ones direction is a top eigenvector there with eigenvalue $-k$.
+
+\head{Folded equation.}
+Set
+\[
+ \begin{aligned}
+ \chi&=cl,& E_0&=(l+p^2 c)q-\chi,& \nu&=(1-d)E_0,& D_0&=d/(1-d),\\
+ B&=b+\chi+d E_0,& N&=b+(1-d)\chi .
+ \end{aligned}
+\]
+The folded primary root $X(z)=s+S$ satisfies
+\begin{equation}
+       S(s+B-D_0S)=\nu s,\qquad
+       X(y)=s+(s+B)/D_0-S.                                    \label{fold}
+\end{equation}
+The second identity gives the small secondary root $y$, extended by zero at $d=0$. To check these equations, set the determinant of $U/z+Q+zD-sI$ to zero and use
+\[
+      (l+p^2 c z)(c/z+l)=b(l+p^2 c)q+\chi X(z).
+\]
+At both limits $\nu=d=0$ and $B>0$. The branch $S\to0$ is analytic near every fixed $s>0$. So is $y$, using $1/X(y)$ at $d=0$.
+
+\topic{scalar}{3.1. Entrance law and scalar correction}
+\noindent Right eigenvectors for the two passage roots can be written $(1,g)^\top$ and $(t,1)^\top$, with
+\begin{equation}
+ g=\frac{c/z+l}{s+b-D_0S},\qquad
+ t=-d\,\frac{l+p^2 c y}{s+N-D_0S},\qquad
+ t_0=-d\,\frac{l+p^2 c\mu}{N},\quad\mu=y(0).                  \label{vec}
+\end{equation}
+These formulas use respectively the lower and upper rows of the pencil. At zero the primary direction is $\e$, so the entrance row in these coordinates is $(1,-t_0)/(1-t_0 q)$. In particular it need not be the first covector when $d\ne0$.
+
+Use the model's own fractional transformation
+\[
+                Z=\frac{A}{\tau+h A}.
+\]
+The primary spectral projector has scalar weight $1+\zeta$, where
+\begin{align}
+ \zeta&=\frac{(g-q)(t-t_0)}{(1-t_0q)(1-tg)},\notag\\
+ Z&=z+\frac{\zeta(z-y)(1-hz)}{1-hy+h\zeta(z-y)}.             \label{Z}
+\end{align}
+Indeed the projector is $(1,g)^\top(1,-t)/(1-tg)$. Apply it to the rational function $\tau K_s(I-hK_s)^{-1}$ and simplify. This derivation also gives \eqref{Z} on the return, with $z^\star$ replacing $z$ in every occurrence including $g$. Write $Z^\star$ for that value. On fixed compact intervals of positive frequencies the formulas are analytic in all rate coordinates near the limits. When using continuation we can always take a smaller generic interval.
+
+\head{The small factors.}
+If $d=0$ the scalar correction is zero regardless of the angular variables $c,l$. If $c=l=0$ it is zero regardless of $d$. In general it is an analytic function of $d$ and the quadratic products $c^2,cl,l^2$ near a decoupled limit, by \eqref{vec}--\eqref{Z}. Its coefficient linear in $d$ contains a factor $l$. These facts will be useful when the leading correction has a small coefficient.
+
+\head{A convention.}
+Throughout, estimates at fixed positive frequencies hold on both choices of the primary root. Boundedness of the derivatives used in Taylor expansions follows by restricting each interval to a compact regular subinterval. None of the pole tests below requires observing a negative frequency.
+
+\topic{probes}{4. Two symmetric observables}
+\noindent At period one use
+\[
+ \PPi=\frac{ZZ^\star/v-1}{s},\qquad
+ \OO=\frac{X(Z)+X(Z^\star)-2s}{2s}.
+\]
+The first vanishes at $Z=z$. The second then gives $S/s$. The use of $s=s_{\rm obs}/u$ is local to the model. Later, all expressions will be compared at common $u$ by Taylor expansion.
+
+\head{First comparison.}
+At fixed $A$ and $r$ one has $\partial_{\log\tau}Z=Z(Z-1)$. By \eqref{beta} and the limiting relation $z+z^\star=v(s+k)$,
+\begin{align}
+ \Delta\PPi&=v\delta+O_s(\eta)+o_s(|\delta|+|\Delta u|),\notag\\
+ \Delta\OO&=\Delta u+
+   \frac{s+1+3p^2}{2p^2}\delta+O_s(\eta)+o_s(|\delta|+|\Delta u|). \label{first}
+\end{align}
+Indeed the change of $X$ per unit $\delta$ at the homogeneous limit is
+$z X'(z)(z-1)+(1-z)(1-p^2)$. Its average over the two roots divided by $s$ gives the indicated polynomial. The $\Delta u$ term uses the limiting $u=1$. For the product alone one can keep a fixed outside denominator, with no $\Delta u$ in its error. These are estimates in each model's own coordinates.
+
+\head{Coefficient comparison.}
+All symmetric functions just defined are rational in $s,S,y,\mu$ and the other coordinates. This follows by symmetry under interchange of $z$ and $v/z$. At $d=\nu=0$, their Taylor coefficients in any regular coordinates are rational functions of $s$, with bounded degrees up to each fixed order. Unsymmetrized coefficients are rational in the base $z$, where $s=X(z)$.
+
+We will compare such rational expressions even at a moving base. If a sum of Taylor terms is $o_s(L)$ on the positive interval, its numerator after division by $L$ and multiplication by a common bounded-degree denominator tends coefficientwise to zero, provided that denominator has bounded coefficients. This follows by interpolation at finitely many distinct points. We take monic denominators, with any bounded nonzero leading factors absorbed into the numerator. In particular polynomial parts and Laurent coefficients at separated poles obey the same estimate. When poles coalesce, we expand about a common base before extracting a coefficient, or use polynomial division with the entire cluster in the denominator.
+
+\topic{profile}{4.1. The first profiles}
+\noindent Put
+\[
+ \begin{gathered} \ca=k-2p^2/h,\quad \cb=1+p^2/h,\quad \cc=(1-p^2)(1-p^2/h),\\
+ G_0=s(s+\ca),\qquad G_1=\cb s+\cc .\end{gathered}
+\]
+For the polynomial $G_0+aG_1$ use the notation $\GG_a$. We have
+$\ca<k$ and $\ca\cb-\cc=2p^2(1-p^2/h^2)>0$.
+
+Near a decoupled limit let $n=c^2+l^2$, $W=lq$. Define
+\[
+ w=|d l|\sqrt n+d^2 n .
+\]
+At fixed positive frequencies, with the limiting $s=X(z)$ in leading coefficients, \eqref{vec}--\eqref{Z} give
+\begin{align}
+ \frac{Z-z}{z(1-hz)s}
+ &=\frac{d}{b}\frac{\chi(1/z-1)-W s}{(s+b)^2}\notag\\
+ &\quad+\frac{d^2p^2 c^2}{b^3}
+       \frac{(s+2b)\{b(1/z-1)-s\}}{(s+b)^3}+o_s(w).            \label{prof}
+\end{align}
+For the second term we may set $l=0$ since all other quadratic products times $d^2$ are $o(w)$. At $l=0$ one has to lowest order
+$t-t_0=d^2p^2 c\{b^{-2}-(s+b)^{-2}\}$. This gives that term. The first follows from the linear part of $t-t_0$.
+
+For the product, sum the two expressions after multiplying by $1-hz$ and its reflected counterpart. This gives
+\begin{align}
+ \frac{\PPi}{hv}
+ &=\frac{d}{b}\frac{W G_0+\chi G_1}{(s+b)^2}
+   +\frac{d^2p^2 c^2}{b^3}\frac{(s+2b)\GG_b}{(s+b)^3}
+   +o_s(w).                                                   \label{prodp}
+\end{align}
+At any limiting $b\ge k$, the constant function and the two profiles $G_i/(s+b)^2$ are independent. Otherwise $(s+b)^2=\GG_a$ with $a>0$, yet $\GG_a(-\ca)<0$. The last profile in \eqref{prodp} adds a third-order pole since
+\[
+              \GG_b(-b)=bp^2(k-b-2h)/h\ne0 .
+\]
+
+\topic{compare}{4.2. Changes in the visible parameters}
+\noindent We record a comparison used when the required error is much smaller than the first displacement. Suppose both models are in the angular chart of Section~5.1, with scalar factors $M_i$ defined in Section~6. Put $s=s_{\rm obs}/u_2$ and $\xi=|\delta|+|\Delta\log u|$. Apply the second model's fractional transformation to both scalars and denote the two resulting values by $\bar Z_i$. Then
+\[
+      \bar Z_1=\frac{e^\delta Z_1}{1+(e^\delta-1)Z_1},
+      \qquad \bar Z_2=Z_2,\qquad \bar Z_1-\bar Z_2=O_s(\eta).
+\]
+This holds on both branches. Thus $Z_1=Z_2+\delta Z_2(Z_2-1)+O_s(\eta+\xi^2)$. Use also $s_2/s_1=e^{\Delta\log u}$ and \eqref{beta}. The exact first expansions in the moving base are
+\begin{align*}
+ \Delta\PPi &= v_2\delta+\mathcal E_P,\\
+ \Delta\OO &=\Delta\log u+
+                 \frac{s+1+3p_2^2}{2p_2^2}\delta+\mathcal E_O ,
+\end{align*}
+where the errors are $O_s(\eta+\xi^2+\xi(|M_2|+|\nu_2|))$. The linear error terms are visible displacements times symmetric rational expressions in $Z_2,Z_2^\star$ minus their homogeneous values. Their denominators are regular near a finite negative primary preimage, including the coalescing preimage $-1/p$.
+
+\head{A common visible base.}
+Within the formulas for the two observables themselves one may freeze $u,p,h$ at the second model's values, keeping $R,e,\chi,d$ fixed in the first model. The additional error is $O_s((\xi+\eta)(|M_1|+|\nu_1|))$ by the analytic factors in Sections~3 and 6. When the two $B$ values coalesce near a critical point, a derivative in $s$ or $p$ can raise the pole order of a given symmetric Taylor coefficient by at most one. At a noncritical separated pole the same fact follows by differentiating the corresponding rational expression. We will use these pole bounds for linear errors when the size bound alone is insufficient.
+
+The same estimates hold if $M,\nu$ are treated as formal independent coordinates as in Section~12, since each correction remains divisible by the corresponding small factor. All statements concern regular positive frequencies followed by Taylor coefficient comparison.
+
+\topic{mixedrank}{5. A scalar or full-rank comparison}
+\head{Period one.}
+Suppose the other limit has one state or has full rank and period one. The scalar on that side agrees on both branches with the primary passage values up to $O_s(\eta)$ at generic points. For one state this is exact. In the full-rank case this is \cite[Section~14]{R}, using the auxiliary circuit that changes only the secondary root. That proof applies unchanged here. At the first limit the secondary root is zero, its direction and the primary direction are independent, and the formulas of Section~3 continue along compact paths avoiding the finite exceptional set. Hence the same circuit leaves the first scalar unchanged.
+
+The product discrepancy with a fixed outside denominator therefore gives $\PPi=v\delta+o_s(|\delta|)+O_s(\eta)$ on the decoupling side, after choosing the order of subtraction. Divide by $|\delta|+w$. In \eqref{prodp} the size of $(W,\chi)$ is comparable to $|l|\sqrt n$ and $d^2 l^2=o(w)$. The independence in Section~4.1 contradicts the normalization. Here and below pass to subsequences for all bounded normalized quantities.
+
+\head{Period two.}
+The other full-rank limit is then an equal-rate alternating model. Use \cite[Sections~7--8]{H} as in \cite[Section~14.1]{R}. In a basis with first vector $\e$ and second in the kernel of the entrance law, write $U_*,D_*$ for the forward and backward first diagonal entries, $V=U_*/D_*$, $c'=U_{21}/D_*$ and $y'=D_{21}/D_*$. The second vector has the same balance-metric length as $\e$. The second scalar $Z$ differs from the root defined by $s_{\rm obs}=U_*(1/z+z/V-1-1/V)$ by
+\[
+ \begin{gathered} -\frac{z\Gamma(c'+y')}{V-z^2}
+ -\frac{z+hV}{(V-z^2)(1+hz)}\Gamma^2+o_s(S_*),
+ \\ \Gamma=\frac{z(1-z)(c'-y'z)}{V+z^2},\quad
+ S_*=(c')^2+(y')^2 . \end{gathered}
+\]
+Here $V=v_2+O(S_*)$ and $U_*\to1$. Use the norm
+\[
+           E=\|\Delta\theta\|+|u_1-U_*|+|\nu_1|+w_1+S_* .
+\]
+After dividing the difference of the two scalars by $E$ and passing to the limit, the resulting identity is rational in $z$.
+
+\topic{angular}{5.1. The angular constraint}
+\noindent The only possible nonregular first-model term at $z=\ii/p$, $s=-k$, comes from $b=k$. In that case $w_1=o(E)$. Indeed in any limiting direction of $(c,l)$,
+\begin{equation}
+ b E_0=p^2 c^2+(k-b)cl+l^2 .                                 \label{cone}
+\end{equation}
+At $b=k$ this gives $n=O(|\nu|)$, whereas $w=o(n)$. Thus at worst the folded term $\nu s/(s+B)$ gives a simple pole there. In the alternating expansion the square of $\Gamma$ gives a double pole for every nonzero limiting real direction. Its multiplier does not vanish there. This proves $S_*=o(E)$.
+
+As in \cite[Section~14.2]{R}, the returned comparison at zero now gives \eqref{beta} with error $o(E)$, since the other model has the returning homogeneous approximation up to $o(E)$ there. The product argument yields $|\delta|+w_1=o(E)$ and then $\Delta\theta=o(E)$. The remaining folded difference is a linear combination of $s$ and $s/(s+b)$ with normalized coefficients from $u_1-U_*$ and $\nu_1$. These also vanish, a contradiction.
+
+\head{The zero directions of \eqref{cone}.}
+For the remaining comparisons both limits have size two and rank one. At a decoupled limit we pass to a limiting projective direction of $(c,l)$, disregarding indices where $n=0$ if necessary. An identically zero side is an exact homogeneous scalar. The product argument of Section~5 then applies, using the nonconstant profile of Section~6 for a nondecoupled partner. Call the direction null if $\nu/n\to0$. Then $b\ge k$ and \eqref{cone} imply $cl>0$ along the sequence and $b\ge\ba$ at the limit. Write
+\begin{equation}
+\begin{aligned} a&=c/q=1+R,\quad \ell=l/q,\quad \kappa=q^2,\quad
+ e=\ell+p^2 a-a\ell,\\ b&=a+\ell=b(R)-e/R,\qquad
+ b(R)=k+R+p^2/R .\end{aligned} \label{polar}
+\end{equation}
+At a null direction $R>0$, $e=0$ and $\ell=p^2 a/R$ in the limit. These coordinates also apply at any nondecoupled rank-one comparison limit with the same scalar law by \cite[Section~9]{R}. There $\kappa>0$, $e=0$ and $B=b+\chi>b$. In either chart $\chi=\kappa a\ell$, $\nu=(1-d)\kappa e$.
+
+\topic{different}{6. Separating different hidden limits}
+\noindent When \eqref{polar} applies near either model with $a,\ell$ bounded away from zero, put
+\[
+          M=\frac{d\kappa\ell}{N}=\frac{d\chi}{aN}.
+\]
+The scalar correction $Z-z$ is $M$ times an analytic function of the coordinates in \eqref{polar}, $d,p,h,u$. This follows by factoring $q$ out of $g-q$ and $dq$ out of $t-t_0$. At any rank-one limit in this chart its leading value is
+\begin{align}
+ Z-z&=M\,\frac{z(1-hz)s\{a(1/z-1)-s\}}{(s+b)(s+B)}+o_s(|M|),\notag\\
+ \PPi&=hv M\,\frac{\GG_a}{(s+b)(s+B)}+o_s(|M|).               \label{nullprod}
+\end{align}
+For a nondecoupled endpoint use $w=|M|$ in the following normalization.
+
+\head{An initial norm.}
+For two distinct limiting $B$ values take
+\[
+ E=|\delta|+|\Delta u|+|\nu_1|+|\nu_2|+w_1+w_2.
+\]
+For coincident $B$ values replace the two $\nu$ terms by
+\begin{equation}
+       |\Delta\nu|+|\nu_1\Delta B|+\nu_1^2|\Delta D_0|.         \label{foldnorm}
+\end{equation}
+The folded part of $\Delta\OO$ is then bounded by $O_s(E)$. At a common limit, with $T=s+B_{\rm lim}$, its linear comparison is
+\begin{equation}
+ \Delta(S/s)=\frac{\Delta\nu}{T}
+       -\frac{\nu_1\Delta B}{T^2}
+       +\frac{s\nu_1^2\Delta D_0}{T^3}+o_s(E).                 \label{foldsec}
+\end{equation}
+Indeed $S/s=\nu(s+B)^{-1}\Phi(D_0\nu s/(s+B)^2)$ with
+$\Phi=1+x\Phi^2$ near $x=0$. The change of frequency costs $o_s(E)$. These three profiles together with the constant are independent by their pole orders and their values at infinity. At distinct limits use the two separate simple poles. Thus, whenever the product forces $|\delta|+w_1+w_2=o(E)$, the scalar correction in $\Delta\OO$ vanishes to this order and \eqref{first} contradicts the norm.
+
+\topic{separate}{6.1. The possible coincidences}
+\head{Distinct $B$ values.}
+Any active decoupled profile must have a null direction, since $|\nu|=O(E)$ and $w=o(n)$. The corresponding product in \eqref{nullprod} has only the pole $-b$, of order two unless $R=p$. Indeed
+\begin{equation}
+ \GG_{1+R}(-b(R))=
+      -\frac{(1+R)(R+h)p^2(R^2-p^2)}{hR^2}.                   \label{cancel}
+\end{equation}
+At $R=p$ it has a simple pole. Distinct decoupled endpoints with different $b$ cannot match. A nondecoupled endpoint has denominator $(s+b')(s+B')$, $B'>b'\ge\ba$. Its sole surviving pole could match the decoupled one only at $b=\ba$. This is impossible since cancellation of $-B'$ requires $R'>p$ by \eqref{cancel}, so $b'>\ba$. Here $\GG_{1+R'}$ has one reflected zero below $\ca$ and one above, by its signs at zero and $-\ca$.
+
+\head{Same $B$, two decoupled limits.}
+If the angular directions differ, the third-order pole in \eqref{prodp} has at most one possible source, namely a direction with $l/\sqrt n\to0$. Its coefficient must vanish. The remaining two vectors are proportional to the limits of $((c+l)/b,c)/\sqrt n$, with independent directions. Hence Section~4.1 gives the contradiction of Section~6. Equal non-null directions are handled in Section~7, equal null directions in Sections~9--17.
+
+\head{Same $B$, one nondecoupled limit.}
+Label it model one. At the common $B=b_2$ the third-order pole of model two must vanish. The distinct pole $-b_1$ of model one must cancel, so $R_1=p$ and $b_2>\ba$. For the second profile to reduce to a simple pole, $W$ must contribute with nonzero normalized coefficient and $\GG_{a_2}(-b_2)=0$. At $b=b_2$ this forces
+\begin{equation}
+ a_2=\frac{b(b-\ca)}{\cb b-\cc}.                               \label{special}
+\end{equation}
+It lies strictly between $1+p$ and $b$. Indeed $\GG_{1+p}(-b)>0$ and $\GG_b(-b)<0$. In particular $R_2>p$, $b>b(R_2)$ by \eqref{cancel}, and $e_2<0$. Both $M_i$ must contribute and $\delta/E$ has nonzero limit. The two surviving numerators have different zeros since their $a_i$ differ. Section~8 excludes this comparison.
+
+\topic{nonnull}{7. Equal non-null directions}
+\head{A nonzero $l$ component.}
+Let $t'=c/l$, $n'=l^2$ and $w'=dn'$. The map $(b,n')\mapsto(B,\nu)$ is analytic with invertible derivative in these two variables at the limit for fixed $d,t',p$, by \eqref{cone} and non-nullity. In particular $n'=\nu f$ for an analytic nonvanishing $f$. Use
+\[
+ E=|\delta|+|\Delta u|+|\Delta\nu|+|\nu_1\Delta B|
+       +|\Delta w'|+|w'_1\Delta t'|.
+\]
+Then $|\nu_1\Delta d|\lesssim E$ by $w'=d\nu f$ and absorption of the term $O(|d\nu_1\Delta d|)$. Thus the last term of \eqref{foldnorm} is negligible. Both scalar corrections are $w'$ times analytic functions. Their variations due to changes in $d,\nu,B,p,u,h$ in these functions are $o_s(E)$ after multiplication by $w'_1$.
+
+Consequently the product comparison uses just $\Delta w'$ and $w'_1\Delta t'$ times the vector $((1+t')/b,t')$ and its derivative in $t'$ in \eqref{prodp}, with the common nonzero multiplier $1/b$. The vectors are independent. As in Section~6 this forces a contradiction.
+
+\head{Vanishing $l$ component.}
+Now put $t'=l/c\to0$, $n'=c^2$. Again $n'=\nu f$ for a nonvanishing analytic function of $B,\nu,t',d,p$. Use $E$ given by $|\delta|+|\Delta u|$, the three terms in \eqref{foldnorm}, and
+\[
+     |\nu_1|\sum_{j=1}^5|e_j|,\qquad
+     (e_1,\ldots,e_5)=\Delta(dt',d^2,d(t')^2,d^2t',d^3).
+\]
+The correction to each scalar after division by $\nu$ is analytic and has only monomials divisible by $dt'$ or $d^2$. Neither $d$ alone nor a term independent of $d$ can occur by Section~3.1. In taking differences of the coefficients in $B,\nu,p,h,u$ we pay $o_s(E)$ after multiplication by $\nu$. The difference of all terms of total degree four or higher in $d,t'$ also costs $o_s(E)$, as detailed next.
+
+\topic{axis}{7.1. Controlling the five monomials}
+\noindent For monomials $d(t')^j$ use the recurrence in $j$ with coefficients $t'_1+t'_2$ and $-t'_1t'_2$ on the previous two differences. Powers $d^j$, $j\ge4$, are products of powers of degree two or three. Products with at least two factors of $d$ and a positive power of $t'$ of total degree at least four can likewise be split into two of the controlled types. For instance $d^2(t')^j=(dt')d(t')^{j-1}$ and $d^3t'=d^2(dt')$. Induction gives a bound $C^m r_0^{m-3}\sum|e_j|$ for degree $m\ge4$ with $r_0=\max_i(|d_i|+|t'_i|)\to0$. Convergence of the analytic series proves the stated error.
+
+\head{A fourth-order pole.}
+In the product only $e_5$ contributes at order four at $s=-b$. To compute it put $t'=0$ and divide by $c^2$ before setting $c=0$. Now $B=b$, $T=s+b$ and
+\[
+ \frac{Z-z}{c^2 z(1-hz)}
+   =\frac{dp^2}{T}\{1/z-1-s/b\}
+       \left(\frac{\mu}{b}-\frac{y}{T}\right)
+          \frac{1-y/z}{1-hy}
+\]
+in that limit. Here $y=d/T+(b-k)d^2/T^2+O_s(d^3)$. The fourth-order coefficient of the cubic term in $\PPi/c^2$ is
+\[
+ -\frac{p^2}{s}\sum_{z,z^\star}(1/z-h)(b-k+h-1/z)
+      =\frac{2p^2}{s}\{(k-b-h)^2-p^2\}\ne0
+ \quad(s=-b).
+\]
+The other terms have order at most three by \eqref{vec} at $c^2=0$ after division. Thus $\nu_1 e_5=o(E)$. Also
+\[
+ |e_4|\lesssim r_0|e_1|+
+     \sqrt{|e_5|(|e_3|+2r_0|e_1|)} .
+\]
+Indeed $\Delta(d^2t')$ is bounded by $r_0|e_1|+|\Delta d|\max|d_i|\min|t'_i|$. Use $e_3=(t'_1+t'_2)e_1-t'_1t'_2\Delta d$ and $|e_5|\ge\half\max|d_i|^2|\Delta d|$.
+
+The third-order pole in \eqref{prodp} now removes $e_2$. The vectors for $e_1,e_3$ span the same space as $(1/b,1)$ and $(1/b,0)$, by expanding $t'(1+t')/b$ and $t'$. The factor $f$ preserves independence. Section~6 gives the contradiction.
+
+\topic{one}{8. Only one endpoint is decoupled}
+\noindent We exclude \eqref{special}. Model one has $\kappa_1$ bounded below and $b_1\to\ba$. In model two write $d=d_2$, $\kappa=\kappa_2$, $a=a_2$, $b=b_2$, $\ell=b-a$. Then
+\[
+ |M_1|\asymp |M_2|\asymp|\delta|\asymp E\asymp |d|\kappa,\qquad
+ \nu_1\sim\nu_2\sim\kappa e_2,\qquad |\Delta B|=O(|d|).
+\]
+Here $\sim$ denotes a ratio tending to one. Set $H=\max(|d|,\kappa)$. We have $\eta=o(EH)$. We compare the individual branches of $(X(Z)-s)/s$ in the moving coordinate $T=s+B_2$. The preimages of $T=0$ at the homogeneous base are two distinct negative points.
+
+\head{Functions for the test.}
+At a root with $X(z)=X$ put
+\[
+ F(z)=(1-hz)\{a(1/z-1)-s\},\qquad Q_z=zX'(z)F(z).
+\]
+In differentiating these functions with respect to $X$, keep $s$ fixed. At $s=X=-b$ write $q_0=Q_z$ on either branch. The values agree since $\sum F(z)=0$ by \eqref{special}. They are nonzero. Explicitly with $f=h(a+s)-ap^2$ and $t=X+k$,
+\begin{align}
+ \sum F(z)&=2(at-a-s-ah)+tf/p^2,\notag\\
+ \half\sum Q_z&=(t^2-4p^2)f/(2p^2).                           \label{FQ}
+\end{align}
+Both sums are over the two roots. Here $f<0$ at the points in question.
+
+\head{First comparison.}
+In model one the folded term is $\nu_1/(T+\Delta B)$ to first order in $D_0$. Its double coefficient is $-\nu_1\Delta B$ at scale $E$. The hidden part has at most a simple pole by $b_1\ne B_2$ at the limit. In model two the hidden part contributes $M_2Q_z/T^2$ at scale $E$. The target and frequency changes in Section~4 have regular first coefficients at both points. Hence
+\begin{equation}
+                  -\nu_1\Delta B=M_2 q_0+o(E).                \label{mixfirst}
+\end{equation}
+
+\topic{onecubic}{8.1. A cubic coefficient at two distinct points}
+\noindent At scale $EH$ comparison of the third-order coefficients gives, at each $s=-b$ preimage,
+\begin{equation}
+ \frac{\nu_1(\Delta B)^2}{M_2}
+  =\chi_2 q_0+\nu_2 s\,\partial_X Q_z
+      +d q_0(p^2 a/\ell+h-1/z)+\frac{d\nu_2^2 s}{M_2}+o(H).
+                                                               \label{mixthird}
+\end{equation}
+Coefficients on the right can be evaluated at the limit except for their small scalar multipliers.
+
+\head{Details of the expansion.}
+The first folded term contributes $\nu_1(\Delta B)^2$ after expanding its denominator. Its $D_0\nu_1^2$ term is $o(EH)$ since $d_1=O(E)$. The second folded term contributes $d\nu_2^2s$. In the hidden part, the first model starts with two distinct denominator factors. One extra power from $S$ or a shift of $B_1$ gives at most a double pole there. The second model starts with the factors $s+b_2$ and $s+N_2$ in \eqref{vec}. Since $B_2-b_2=\chi_2+O(E)$ and $B_2-N_2=O(E)$, their expansion gives $\chi_2 q_0$. Next $X=s+\nu_2s/T+\cdots$ gives the derivative term. At the highest pole the remaining multiplier is
+\[
+     (1+p^2a y/\ell)\,(1-y/z)/(1-hy),\qquad y=d/T+O_s(dH).
+\]
+Indeed the part of $t-t_0$ containing $\mu$ has no extra pole. At $s=-b$ the factor $-N_2/s$ in the term containing $y$ tends to one. These give precisely the third term of \eqref{mixthird}. Corrections quadratic in $M_i$ or containing $D_0S$ in those denominators are $o_s(EH)$.
+
+For a formal error bound, expand $\Delta(S/s)$ through the displayed terms using \eqref{foldsec} and the convergent series for $\Phi$. After factoring each $M_i$, expand the hidden term to first order in $\nu_i,d_i,\Delta B$ and in $B_2-b_2$ on side two. Keep the remaining angular coefficients and $b_1$ at their moving values. The omitted terms are $O_s(EH^2+E^2)$. Common $p,h,u$ can be fixed at side two. Their changes in the scalar transformation have analytic first coefficients at the homogeneous roots, and terms of size $O_s(EH)$ from the common first folded correction have at most a double pole. Section~4 then permits the coefficient comparison without any rate of approach for the remaining angular coordinates.
+
+\topic{onelast}{8.2. Incompatibility}
+\noindent Subtract the two identities \eqref{mixthird}. Since $zX'(z)=1/z^\star-1/z$ and $\sum F=0$, we obtain
+\[
+              d q_0+\nu_2 s\,\partial_X\sum F(z)=o(H).
+\]
+Here $q_0\ne0$ implies $H\asymp\kappa$. Thus $d/\kappa$ tends to
+$D=-e_2s\,\partial_X\sum F/q_0$. By \eqref{mixfirst}, averaging \eqref{mixthird} over the two points and dividing by $\kappa$ requires
+\begin{equation}
+ 0=\frac{D\ell q_0^2}{b e_2}-a\ell q_0
+       -e_2 s\,\partial_X\Big(\half\sum Q_z\Big)
+       -D q_0(p^2a/\ell+h-t/2)-\frac{e_2^2 s b}{\ell}.         \label{mixresult}
+\end{equation}
+All quantities are now evaluated at the limit, with second-model angular data.
+
+To check nonvanishing let
+\[
+ L=b(h+p^2)+hp^2-h-p^4+p^2=h(\cb b-\cc)>0,\qquad
+ W=-bh-h^2+hk-p^2<0.
+\]
+Substituting $a=b(b-\ca)/(\cb b-\cc)$ into \eqref{FQ} gives
+\[
+ e_2=\frac{bp^2((b-k)^2-4p^2) W}{L^2},\quad
+ q_0=\frac{b((b-k)^2-4p^2)W}{L},\quad
+ D=\frac{2b^2p^2(p^2-h^2)}{L^2}.
+\]
+After substituting $Dq_0=-e_2s\,\partial_X\sum F$ in \eqref{mixresult}, the right side reduces to
+\[
+      \frac{2 b^3 h p^2 (p^2-h^2)((b-k)^2-4p^2)\,W}{L^3} .
+\]
+Only nonzero factors were cleared, since $b>\ba$ and $\ell>0$. The numerator is nonzero because $h>p$. This is a contradiction. \sq
+
+\head{Remaining regime.}
+We are left with two decoupled limits at equal $b$, the same projective null direction and therefore the same limiting $R$ in \eqref{polar}. Both $\kappa_i$ and $d_i$ tend to zero. From here onward all coordinates in \eqref{polar} are used only in a neighborhood of that direction.
+
+\topic{secants}{9. Two approaches to one null direction}
+\noindent Choose the labels so $\chi_1\ge\chi_2$ along a subsequence. Recall $a=1+R$, $\chi=\kappa a\ell$, $M=d\chi/(aN)$, $\nu=(1-d)\kappa e$. Use
+\begin{align*}
+ L_0&=|\Delta R|+|\Delta e|+|\Delta\chi|+|\Delta d|,\\
+ E&=|\delta|+|\Delta u|+|\Delta\nu|+|\nu_1\Delta B|
+                  +|\Delta M|+|M_1|L_0 .
+\end{align*}
+In \eqref{foldsec} the $D_0\nu^2$ term is $o_s(E)$ after differencing since
+\[
+                       D_0\nu^2=M(N/\ell)e\nu .
+\]
+All the factors except $M$ are smooth functions of $p,R,e,\chi,d$ and $\nu$ near the limit. The corresponding higher terms obey the same bound by the series for $\Phi$.
+
+\head{Comparing the weights.}
+We must have $E\asymp |M_1|L_0$. Otherwise on a subsequence the only hidden term left in the product divided by $E$ is the limiting profile times $\Delta M/E$. It is nonconstant by \eqref{cancel} and Section~4.1. Hence $\delta,\Delta M=o(E)$, and then the folded comparison of Section~6 forces the remaining terms to vanish. Thus
+\begin{equation}
+ M_1\sim M_2\ne0,\qquad
+ |\delta|+|\Delta u|+|\Delta M|+|\Delta\nu|+|\nu_1\Delta B|
+                     \lesssim |M_1|L_0 .                      \label{weights}
+\end{equation}
+The sign of $d_1$ agrees with that of $d_2$. Write $M=M_1$ in estimates and put
+\[
+       H=\max\{|d_2|,\chi_1,|e_2|\},\qquad
+       \rho=(d_1-d_2)/d_2 .
+\]
+Here $1+\rho=d_1/d_2\sim\chi_2/\chi_1$ is bounded. Using
+$\nu/M=(1-d)eN/(d\ell)$, \eqref{weights} implies
+\begin{equation}
+   \Delta\chi=-\chi_1\rho+O(\chi_1 L_0),\qquad
+   \Delta e=e_2\rho+O(H L_0).                                 \label{exchange}
+\end{equation}
+For the second estimate use $\Delta(\nu/M)=O((1+|\nu_1/M|)L_0)$ and multiply by $|d_1|$. In particular $e_i=O(H)$.
+
+\topic{logsec}{9.1. The linear comparison}
+\noindent At the limiting $R$, let $T=s+b(R)$ and
+\[
+       F_R(z)=\frac{s(1-hz)(1-z)(R+p^2z)}{T^2},\qquad s=X(z).
+\]
+It is the limit of $(Z-z)/M$ by \eqref{nullprod}. From \eqref{vec}--\eqref{Z}, the first comparison of these corrections has the form
+\begin{equation}
+ \Delta(Z-z)=F_R(z)
+ \left[m+M\left\{
+   \frac{\Delta R}{R+p^2z}
+   -\frac{\Delta b+\Delta B}{T}
+   +\frac{(h+R-1/z)\Delta d}{T}
+                  \right\}\right]+o_s(E).                    \label{logsec}
+\end{equation}
+Here $m=\Delta M+O(E)$ is a scalar independent of $s$. To see this, factor $M$ using
+\begin{align}
+ (g-q)/q&=\{a(1/z-1)-s+D_0S\}/(s+b-D_0S),\notag\\
+ \frac{N(t-t_0)}{d q\ell}
+ &=\frac{s-D_0S+(p^2a/\ell)\{\mu(s+N-D_0S)-Ny\}}
+               {s+N-D_0S}.                                   \label{gg}
+\end{align}
+At the base, the logarithmic derivative from the $\mu,y$ numerator in $d$ is $R(1/b+1/T)$, since $p^2 a/\ell=R$. The $R/b$ term is absorbed into $m$. The difference of $N-B=-d(\chi+E_0)$ is $o(L_0)$. Changes of $S$ and of the common visible parameters cost $O_s(E)$ inside the factored expression, thus $o_s(E)$ after multiplication by $M$. The remaining analytic factors have the derivatives displayed in \eqref{logsec}.
+
+Using $T=(1+Rz)(R+p^2z)/(Rz)$, write the expression in braces as
+\[
+    \frac{A_1}{R+p^2 z}-\frac{A_2}{T},\qquad
+    A_1=\Delta R-R\Delta d,\quad
+    A_2=\Delta b+\Delta B-(h+2R)\Delta d .
+\]
+Consequently the first product relation is
+\begin{equation}
+ \frac{\delta}{h}=\frac{m\GG_a+M A_1 G_1}{T^2}
+                          -\frac{M A_2\GG_a}{T^3}+o_s(E).     \label{linear}
+\end{equation}
+
+\topic{ratio}{9.2. The size of the angular displacement}
+\noindent We have
+\begin{equation}
+                         L_0\asymp H|\rho| .                  \label{scale}
+\end{equation}
+Indeed \eqref{exchange} gives $H|\rho|\lesssim L_0$. If the reverse bound failed along a subsequence, only $\Delta R$ could survive in $L_0$. At $R=p$ the term $A_2=o(L_0)$ since $b'(p)=0$. Independence from Section~4.1 would force $\Delta R=o(L_0)$. At $R\ne p$ the third-order pole in \eqref{linear} first gives $A_2=o(L_0)$, with the same conclusion. Thus $\rho\ne0$ eventually. In what follows the data error satisfies
+\[
+           \eta=o(M^2 H^2\rho^2),\qquad |M|\lesssim H^2 .
+\]
+
+\head{Away from the critical direction.}
+Suppose $R\ne p$. Equation~\eqref{linear} and the same independence imply
+\[
+ m,\delta=o(E),\qquad A_1,A_2=o(L_0).
+\]
+The first corrected scalar difference \eqref{logsec} is now $o_s(E)$ and the folded comparison gives
+$\Delta u,\Delta\nu,\nu_1\Delta B=o(E)$. We show that $|d_2|\asymp H$. Otherwise along a subsequence $\Delta R=o(L_0)$, and
+\[
+ \Delta b=-e_2\rho/R+o(L_0),\quad
+ \Delta B=\Delta b-\chi_1\rho+o(L_0),\quad
+ \Delta b+\Delta B=o(L_0).
+\]
+Then $|e_2|\asymp\chi_1\asymp H$ and $|\Delta B|\asymp H|\rho|$. This contradicts $|\nu_1/M|\to\infty$ and \eqref{weights}.
+
+Take limits $K=\lim(-\chi_1/d_2)$ and $L=\lim(e_2/(R d_2))$, and set
+\[
+ X_0=p^2/R,\qquad g_0=R-X_0,\qquad U_0=h+R+X_0 .
+\]
+By \eqref{exchange} and $A_1,A_2=o(L_0)$,
+\[
+ \frac{\Delta b}{\Delta d}\to g_0-L,\qquad
+ K=h+2X_0+2L,\qquad
+ \frac{\Delta B}{\Delta d}\to U_0+L .
+\]
+Since $\nu_1\Delta B=o(E)$, necessarily $L(U_0+L)=0$.
+
+\topic{offcritical}{10. A pole on the other preimage}
+\noindent Continue with $R\ne p$. Choose a common moving center $R_c=R_2(1-d_2)$ and now take $T=s+b(R_c)$ at the common homogeneous base with $u,p,h$ from model two. The function $F_{R_c}$ has only a simple pole at $z=-R_c/p^2$, the preimage where $R_c+p^2 z$ vanishes. Every linear term in \eqref{logsec} at that base therefore has at most a double pole there. We compute the cubic coefficient at scale $|M|H|\Delta d|$.
+
+Write $b_i'=b_i-b(R_c)$ and $B_i'=B_i-b(R_c)$. For the highest poles in the quadratic Taylor terms of $(Z-z)/M_i$, only the following multiplier of $F_{R_c}$ is needed:
+\begin{equation}
+ \left(1+\frac{R_i-R_c}{R_c+p^2z}\right)
+ \frac{T^2}{(T+b_i')(T+B_i')}
+ \frac{(1+R_c y_i)(1-y_i/z)}{1-hy_i}.                         \label{factor}
+\end{equation}
+Here and in this calculation $y_i$ has first term $d_i/T$ and second term with highest denominator
+$\{(b(R_c)-k)d_i^2-B_i'd_i\}/T^2$, by \eqref{fold}. This assertion follows directly from \eqref{gg}. Terms involving $\mu$ cost one fewer pole. In the coefficient of $y$ from $t-t_0$ one may replace $-N/s$ by its limiting value one at the pole. Replacing $N$ by $B$ in a denominator changes a second-order contribution with just one extra pole.
+
+\head{Bounds for discarded terms.}
+Here $|\nu_i|=O(|M|)$ and $M=O(H^2)$. Factors involving $S$ or the projector denominators in the hidden part cost $O_s(|M|)$ after division by $M_i$. Their differences are $O_s(|M|\,|\Delta d|)$ after that division by \eqref{weights} and \eqref{gg}. They are negligible at the test scale. The primary root contributes no cubic at this scale. Indeed $\nu_1\Delta B=o(E)$, so the next denominator shift in $\nu/(s+B)$ is $o_s(EH)$ after differencing. Terms quadratic in $\nu$ have difference $O_s(M^2|\Delta d|)$. Analytic changes in visible parameters cost only regular first terms or negligible products with $M,\nu$.
+
+\topic{offend}{10.1. A nonzero second coefficient}
+\noindent At the chosen preimage the logarithm of \eqref{factor}, expanded at constant term one, has first pole coefficient
+\[
+  (R_i-R_c)(1-X_0/R)-b_i'-B_i'+U_0 d_i
+\]
+with coefficients evaluated at their limits. In the next computation write $j\ne i$ and substitute
+\[
+ R_i-R_c=R d_i,\qquad b_i'=\alpha d_i,\qquad
+ B_i'=\alpha d_i-K d_j,\qquad \alpha=g_0-L.
+\]
+These are substitutions in the limiting quadratic difference. Each error is $o(H)$ and its difference between sides is $o(|\Delta d|)$ by \eqref{exchange}, $A_1=o(L_0)$ and the choice of center. This controls errors even for $\rho\to0$. The first coefficient becomes $K(d_1+d_2)$, common to the two sides. Squaring it has no effect on the leading difference.
+
+Put $V_0=(h^2-R^2-X_0^2)/2$. The coefficient at $T^{-2}$ in the quadratic logarithm after these substitutions is
+\[
+ \frac{-g_0^2 d_i^2+(b_i')^2+(B_i')^2}{2}
+   +U_0\{(R+X_0)d_i^2-B_i'd_i\}+V_0d_i^2.
+\]
+Its difference divided by $d_1^2-d_2^2$ equals
+\begin{align*}
+ \frac{-g_0^2+2\alpha^2-K^2}{2}
+      +U_0(R+X_0-\alpha)+V_0
+              &=p^2-L(U_0+L)=p^2>0 .
+\end{align*}
+The common simple pole of $F_{R_c}$ has nonzero residue. Since the $d_i$ have the same sign, $|d_1^2-d_2^2|\asymp H|\Delta d|$. This contradicts the absence of a cubic term.
+
+To make the coefficient test explicit, in the hidden terms take the Taylor expansion through degree two in $R_i-R_c,e_i,\chi_i,d_i$ after extracting $M_i$. The difference of the remainders costs $O_s(|M|H^2|\Delta d|)$ by \eqref{scale} and \eqref{weights}. A change of $M_i$ multiplying a quadratic term has the same bound. Lower-order terms, including any imperfectly matched linear ones, have at most double poles there. Multiplication by common denominators as in Section~4 proves the assertion. This completes the noncritical case. \sq
+
+\topic{critical}{11. When the two preimages meet}
+\noindent Henceforth $R\to p$. Set $J_i=R_i-p$ with $p$ taken in model two. Define
+\[
+\begin{gathered} \sa=-\ba,\quad \ci=2(h+p),\quad \cco=(1+p)\ci,\quad
+  \ts=h+2p,\\
+  C_1=\frac{p-h}{2(p+h)},\quad C_0=C_1-\frac1{1+p}.\end{gathered}
+\]
+The symbols $C_0,C_1$ are strictly negative. Use $T=s+\ba$ unless a different center is stated.
+
+\head{First localization of $J$.}
+If $|A_2|\asymp L_0$ at the limiting $R=p$, then $J_i=O(H)$. To prove this, repeat \eqref{logsec}--\eqref{linear} at the moving center $R_2$ with $b(R_2)$ in the denominator. In the linear term for $\Delta b$ one can either use its actual value or its first-order expansion there. The error in the product identity is now $O_s(EH)$. Indeed all the displacements in $R,e,\chi,d$ from that center are $O(H)$, their differences $O(L_0)$, and $|\nu_i|+|M_i|=O(H^2)$. In \eqref{first} at the moving visible base the errors beyond the constant term of the product are $O_s(\eta+E H^2)$. This follows directly from $ZZ^\star/v=1+O_s(M_i)$ and $Z+Z^\star=v(s+k)+O_s(\nu_i+|M_i|)$, using absolute values for estimates.
+
+Extract the third-order pole of this moving product identity by interpolation. It yields
+\[
+        |A_2\,\GG_{1+R_2}(-b(R_2))|\lesssim L_0 H .
+\]
+The function of $R_2$ here has a simple zero at $p$ by \eqref{cancel}. This proves the claim.
+
+\head{What if $A_2=o(L_0)$?}
+In that case \eqref{linear} again gives $m,\delta=o(E)$ and $A_1=o(L_0)$. The argument of Section~9.2 proves $|d_2|\asymp H$, and with $R=p$ in that argument,
+\begin{equation}
+     K=\ts+2L,\qquad L(\ts+L)=0,\qquad
+     K=\lim(-\chi_1/d_2),\quad L=\lim(e_2/(p d_2)).             \label{Dzero}
+\end{equation}
+We give the needed third-order test for this possibility in Section~12.2.
+
+\topic{tops}{12. Extracting the leading pole coefficients}
+\noindent We derive two rational series at the critical point. Their use is only as a device for computing Taylor coefficients. In \eqref{fold}--\eqref{Z} give $J,e,\chi,d$ weight one and $M,\nu$ weight two. For this computation write
+\[
+ b'=-e/p,\quad B'=b'+\chi,\quad a_0=\sa\nu,\quad
+ C=\sa\cco M/2 .
+\]
+The following series are expanded in inverse powers of $T$:
+\begin{align}
+ y^{-1}+p^2 y&=(T+B')/d-2p,\quad y=d/T+O(T^{-2}),\notag\\
+ R_y&=\frac{y}{d(1-hy)},\quad
+ Y^2=1+\frac{a_0}{T(T+B')},\quad
+ D=\frac{C}{T+b'}R_y,\quad
+ \phi=\frac{p y}{1+p y}.                                      \label{symbols}
+\end{align}
+Here $Y$ has constant term one. Quotients by $d$ are extended by the indicated series. The top coefficients of $\OO$ and $\PPi$ are those of
+\begin{align}
+ \OO_{\rm top}&=\frac{T}{\sa}\{Y^2(1+D)^2-1\},\notag\\
+ \PPi_{\rm top}&=\frac{\cco M}{p}\frac{T R_y}{T+b'}
+ \left[-\frac{J}{T}-\frac{1}{1+p}
+      +C_1 Y^2-\frac12 Y^2D+Y^2(1+D)\phi\right].               \label{tops}
+\end{align}
+More precisely a Taylor term of weight $m$ has pole order at most $m-1$ at $T=0$, and its coefficient of $T^{1-m}$ is given by \eqref{tops}. Terms of weight two or more are understood, since both observables vanish identically when $M=\nu=0$.
+
+\head{Independent bookkeeping.}
+The equations naturally extend to independent formal parameters $M,\nu$. Use $S$ from \eqref{fold}, $b=b(R)-e/R$, $B=b+\chi+d\nu/(1-d)$, $N=b+(1-d)\chi$ and \eqref{gg}. In $t g,t_0q$ and $(g-q)(t-t_0)$ replace $d q^2\ell/N$ by $M$. This gives the same observables on actual models. Thus $\PPi$ is divisible by $M$, and $\OO-S/s$ is divisible by $M$.
+
+\topic{topproof}{12.1. Derivation of the two series}
+
+\noindent Substitute $T\mapsto\lambda^2 T$ and multiply a parameter of weight $m$ by $\lambda^{2m}$. Write $w^2=-T/p^3$ and $z_0=-1/p$. The two roots have expansions
+\[
+ z=z_0+\lambda w Y-\tfrac p2\lambda^2 w^2Y^2+O(\lambda^3)
+\]
+with the two signs of $w$, since $X(z)+\ba=(1+pz)^2/z$. The leading $y$ is exactly the series in \eqref{symbols}. The substitutions are analytic in $\lambda$ for fixed $T$ away from zero and small scaled parameters. For example $S/\lambda^2$ has limit $a_0/(T+B')$ from \eqref{fold}. Use $1/X(y)$ to extend through $d=0$.
+
+For detail, put $L_1,L_2$ for the coefficients at orders one and two of $(g-q)(t-t_0)$ in $\lambda$ and set
+$C_z=(1-hz)(z-y)/(1-hy)$. To the required orders $tg$ has leading term $\lambda L_1$ and $t_0q=O(\lambda^4)$. From \eqref{gg},
+\[
+ C_{z_0} L_1=w YD,\qquad
+ \frac{C_{z_0} L_2}{p w^2}
+     =D\left(-\frac{J}{T}+\frac{Y^2}{2}-\frac{1}{1+p}\right).
+\]
+Indeed the first two numerator coefficients of $(g-q)/q$ are $-(1+p)p^2wY$ and $-(1+p)J-(1+p)p^3w^2Y^2/2-T$. In the first identity use $(1+py)^2=y(T+B')/d$.
+
+Expanding \eqref{Z} now gives
+\[
+ Z=z_0+\lambda wY(1+D)+\lambda^2 w^2 E_2+O(\lambda^3),
+\]
+where, using $C'_{z_0}/C_{z_0}=-p/(1+py)-ph/(h+p)$,
+\begin{align*}
+ E_2/p={}&-Y^2/2+
+ D\left[-J/T+Y^2/2-1/(1+p)-hY^2/(h+p)\right]\\
+ &\hspace{25mm}-Y^2D(1+D)/(1+py).
+\end{align*}
+Thus $(ZZ^\star/v-1)/s$ has coefficient $2T\{E_2/p+Y^2(1+D)^2/2\}/(p\sa)$ at $\lambda^2$. This is \eqref{tops}. Applying $X$ gives the first series there directly. Comparing powers of $\lambda$ proves the pole order bound and leading coefficient statement.
+
+\topic{topuse}{12.2. Application to converging pairs}
+\head{Bounded ratios.}
+First assume $|d_2|\asymp H$ and $J_i=O(H)$. We have $|\nu_i|\lesssim |M|$. For $j=2,3,4$ the differences of the $T^{-j}$ coefficients in \eqref{tops} are
+\begin{equation}
+                            o(|M| H^{j-1}|\rho|).              \label{topcomp}
+\end{equation}
+Indeed the stated scale dominates $\eta$ by \eqref{scale} and $|M|\lesssim H^2$. To apply Section~4, Taylor expand the symmetric observables through weight $j+1$ about the common $u,p,h$ of model two with $J=e=\chi=d=M=\nu=0$. A monomial of weight $m$ contains $M$ or $\nu$, and its difference is $O(|M|H^{m-2}|\rho|)$ by \eqref{weights}--\eqref{scale}. The series tail is negligible by analyticity. Lower weights cannot give the requested order of pole.
+
+Here changes of $u,p,h$ inside the formulas cost $O(E)$ times a derivative. A variation of $s$ or $p$ can increase a pole order by at most one, so the weight-$m$ derivative can contribute only if $m\ge j$. The remaining change in \eqref{first} comes from applying different fractional transformations, and from $X$ and the outside denominators at fixed $A$. The term linear in $\delta,\Delta u$ at the homogeneous base is regular at $T=0$. The other linear terms obey the same pole estimate. Indeed at fixed $Z,Z^\star$ they are symmetric rational expressions regular near $Z=Z^\star=-1/p$. The substitution in Section~12.1 gives a constant and an $O(\lambda^2)$ remainder for any such expression. Quadratic errors in visible displacements are $O_s(E^2)$. This proves \eqref{topcomp} by coefficient comparison.
+
+\head{If $|J_2|/H\to\infty$.}
+By Section~11 we have \eqref{Dzero}. The $j=3$ test for $\OO$ in \eqref{topcomp} still holds with the center moved to $T=s+b(R_2)$. To see this, expand in $R_i-R_2,e_i,\chi_i,d_i$ about that center. At the limiting critical point the quadratic coefficient after factoring $M$ is continuous in $R_2$ and its third-order pole coefficient is given by \eqref{tops}. The only lower-order terms that could contribute are addressed on the next page.
+
+\topic{small}{12.3. The vanishing first pole displacement}
+\noindent At the moving center the symmetric hidden numerator for $\OO$ at first order in $M$ is $\half\sum Q_z$ in \eqref{FQ}. At $s=-b(R_2)$ it is $O(J_2^2)$, because $(s+k)^2-4p^2=O(J_2^2)$. The coefficient of a possible third-order pole from the linear displacements in \eqref{logsec} is proportional to $M A_2$ times this numerator. The bound $|A_2 J_2|\lesssim L_0 H$ in Section~11 holds for $A_2$ at the moving center. Hence this contribution is $o(|M|L_0H)$. No other linear term can have a third-order pole. The folded part has no such linear term by \eqref{foldsec} and $|\nu_i|=O(|M|)$. The higher Taylor remainder after weight four obeys the same positive-interval estimate as before. This proves the claimed $j=3$ comparison, with $J=0$ in the limiting expression because the first series of \eqref{tops} is independent of $J$.
+
+\head{A useful triangular form.}
+In comparing $\OO_{\rm top}$ we may equivalently compare
+\begin{equation}
+       \frac{2T}{\sa}\{Y(1+D)-1\}.                             \label{sqrt}
+\end{equation}
+Squaring the latter series in the manner of \eqref{tops} only adds a multiple of its square divided by $T$. Its coefficient of $T^{-1}$ is $\nu+\cco M$, with difference $O(E)$. Therefore at $j=3$ the extra term has difference $O(|M|E)=o(|M|H^2|\rho|)$. At $j=4$ use also the $j=2$ comparison. This verifies the equivalence in the cases where it is used.
+
+\head{Notation for the bounded ratios.}
+Along a subsequence take
+\[
+ x=\lim d_1/H,\quad y_0=\lim d_2/H\ne0,\qquad
+ K=\lim(-\chi_1/d_2),\qquad L=\lim e_2/(p d_2).
+\]
+Thus $x/y_0\in[0,1]$. In formulas for a single side use $(x,y)$ for the two scaled displacements in their own order. On the first side this is $(x,y_0)$ and on the second it is $(y_0,x)$. In the coefficient algebra $y$ denotes a scaled displacement. The root in \eqref{symbols} will be used only through its series.
+
+\topic{boundratio}{13. The bounded-ratio equations}
+\noindent In \eqref{symbols}--\eqref{sqrt} take out the indicated weights of $H$, and divide \eqref{sqrt} by $\cco M$ and $\PPi_{\rm top}$ by $\cco M/p$. Denote the new coefficients of $T^{-j-1}$ by $O_j,P_j$. Use
+\begin{align}
+ b'&=-Lx,\quad B'=-Lx-Ky,\quad a_0=KLxy,\quad
+ C=(h+p)Kxy,\quad g=L/\ci .                                   \label{input}
+\end{align}
+Here $g$ is the limit of $\nu/(\cco M)$, including when $M/H^2\to0$. Indeed $M/H^2\to-Kxy/(1+p)^3$. Put
+\[
+       [f]=\frac{f(x,y)-f(y,x)}{x-y}
+\]
+as a polynomial divided difference, using its continuous extension at $x=y$. The comparisons are $[O_j]=[P_j]=0$ for $1\le j\le3$ when $J_i=O(H)$. At a moving center in Section~12.3 only $[O_2]=0$ is used. These divided differences follow even when $\rho\to0$. Indeed \eqref{exchange} gives \eqref{input} with errors $o(1)$ whose differences are $o(|-1+d_1/d_2|)$. The same is true of $\nu/(\cco M)$ by \eqref{weights}. At this scale $M_1/M_2=1+O(H|\rho|)$. All series after substituting $a_0=2gC$ have polynomial coefficients after normalization. One may keep the ratio $e_2/(pd_2)$ and $-\chi_1/d_2$ at their common moving values until division.
+
+\head{The first two odd equations.}
+Put $r_1=\ts x-B'$. The expansion of $R_y$ from \eqref{symbols} begins with $T^{-1}+r_1T^{-2}+(r_1^2+p^2 x^2)T^{-3}$. Thus $[O_1]=[O_2]=0$ says
+\begin{align}
+ (1+g)K-(g+2)L-\ts&=0,\notag\\
+ (1+g)(L^2-K^2)+2L^2+3\ts L+\ts^2+p^2&=0.                 \label{eq12}
+\end{align}
+In the second equation we divided by $x+y\ne0$. If \eqref{Dzero} holds, the first equation holds automatically and the second left side is $p^2$, impossible. This finishes the moving-center case.
+
+\topic{bound3}{13.1. A third pair of equations}
+\noindent Let $t=\ts$ and $c=\ci$ in this calculation. From \eqref{eq12}, $L=-c$ is impossible since $c-t=h>0$. Solving the first equation for $K$ and substituting in the second gives
+\begin{equation}
+   L^2+(t-p^2/h)L-cp^2/h=0,\qquad K=2L+t-p^2/h.             \label{quad}
+\end{equation}
+In particular $K\ne0$. The first product equation gives the scaled angular values
+\[
+                J=J_0+\{p+C_0(t+2L-K)\}x
+\]
+with common $J_0$. Indeed $P_1=C_0(r_1-b')-J+px$. We detail the remaining coefficient calculation so it can be verified without the original model.
+
+Set $r_2=r_1^2+p^2 x^2$, $r_3=r_1^3+p^2x^2(2r_1+2px-B')$ and
+\[
+   D_1=r_1-b',\qquad D_2=r_2-b'D_1,\qquad D_3=r_3-b'D_2 .
+\]
+Multiplication of the series gives
+\begin{align*}
+ O_3&=-g(B')^3+\half g a_0 B'+D_3+\half a_0(D_1-B'),\\
+ f_1&=px,\quad f_2=px(px-B'),\quad
+ f_3=px\{(px-B')^2+p^2x^2\},\\
+ V_1&=-J+f_1,\quad V_2=C_1a_0-C/2+f_2,\\
+ V_3&=-C_1 a_0 B'-C D_1/2+f_3+f_1(a_0+C),\\
+ P_2&=C_0D_2+V_1D_1+V_2,\quad
+ P_3=C_0D_3+V_1D_2+V_2D_1+V_3 .
+\end{align*}
+Here $f_j$ are the coefficients of $\phi$ in \eqref{symbols}. Reducing by \eqref{quad},
+\begin{equation}
+ [O_3]=\frac{p^2}{h}\left\{p(2h+p)(x^2+xy+y^2)+(h+p)Kxy\right\}. \label{o3}
+\end{equation}
+The equation $[P_2]=0$ determines $J_0$ uniquely. Its coefficient is $-(t+2L-K)=-p^2/h$. Thus $J_0$ is a multiple of $x+y$. After this substitution both $[O_3]$ and $[P_3]$ are symmetric homogeneous quadratics in $x,y$.
+
+\topic{sign}{13.2. Why simultaneous cancellation fails}
+\noindent Write $[O_3]=a_O(x^2+y^2)+b_Oxy$ and similarly for $[P_3]$. Put $\lambda=p/h\in(0,1)$. The determinant after reducing by \eqref{quad} is
+\begin{align}
+ a_P b_O-a_O b_P
+ &= \frac{p^4 h^3}{2(h+p)(p+1)}
+       \{(L/h)\mathcal A+\mathcal B\},                         \label{det3}\\
+ \mathcal A
+ &= -2(p+1)-2(3p+1)\lambda-6p\lambda^2\notag\\
+ &\quad +(10p+12)\lambda^3+7(p+1)\lambda^4+(p+1)\lambda^5,\notag\\
+ \mathcal B
+ &=\lambda^2\{2p-2+(27p+5)\lambda+(49p+19)\lambda^2\notag\\
+ &\hspace{56pt} +(23p+9)\lambda^3+(3p+1)\lambda^4\}.\notag
+\end{align}
+This identity follows by ordinary multiplication of the displayed $D_j,V_j$ and substituting $J_0=(h/p^2)[P_2]|_{J_0=0}$, then reducing powers of $L$. The accompanying script performs this calculation over the rational function field.
+
+By \eqref{o3} we need $xy>0$, $K<0$ and
+$3p(2h+p)\le -(h+p)K$. Since
+\[
+ K^2/h^2=(1+2\lambda-\lambda^2)^2+8(1+\lambda)\lambda^2,
+\]
+this is impossible for $1/2\le\lambda<1$. Indeed the polynomial
+\[
+ 9\lambda^2(2+\lambda)^2-
+ (1+\lambda)^2\{(1+2\lambda-\lambda^2)^2+8(1+\lambda)\lambda^2\}
+\]
+has positive coefficients after substituting $\lambda=(1/2+u)/(1+u)$ and multiplying by $(1+u)^6$. In ascending order they are
+$(27,480,2084,3840,3296,1152,64)/64$.
+
+For $0<\lambda<1/2$ only the negative root in \eqref{quad} can have $K<0$, and $L/h<-1$. Also
+\[
+ \mathcal A/(1+p)
+    \le-2-2\lambda+12\lambda^3+7\lambda^4+\lambda^5<-1.
+\]
+The last polynomial is convex and the bound holds at both endpoints. Since $\mathcal B\ge-2\lambda^2$, the determinant is nonzero. This contradicts the required simultaneous zeros and completes the bounded-ratio case. \sq
+
+\topic{unbounded}{14. The two unbounded regimes}
+\noindent Now $|d_2|=o(H)$. By Section~11 we have $|A_2|\asymp L_0$ and $J_i=O(H)$ after taking subsequences. From \eqref{exchange} and $b'(p)=0$,
+\[
+ \Delta b=-(e_2/p)\rho+o(H|\rho|),\qquad
+ \Delta B=-(e_2/p+\chi_1)\rho+o(H|\rho|).
+\]
+The leading $T^{-2}$ coefficient in $\OO$ gives
+\begin{equation}
+           \nu_1\Delta B+\cco M(\Delta b+\Delta B)
+                   =o(|M|H|\rho|).                            \label{unbound}
+\end{equation}
+In fact $\Delta(S/s)$ has the coefficient $-\nu_1\Delta B$ by \eqref{foldsec} and \eqref{weights}. The hidden term has the coefficient $-\cco M(\Delta b+\Delta B)$ by \eqref{tops}, using only the linear shifts after factoring $M$. The change in $d$ is negligible by \eqref{scale}. This use does not require $|\nu_i|=O(|M|)$.
+
+If $|e_2|$ is comparable to $H$ then $|\nu_1/M|\to\infty$, so $\Delta B=o(H|\rho|)$ by \eqref{weights}. Otherwise \eqref{unbound} determines $\nu_1/M$ directly. In either case $\chi_1\asymp H$ and in what follows we set $H=\chi_1$. There are only two possibilities:
+\begin{align}
+ \mathrm{I}:\ &e_2=o(H),\qquad \nu_i/M_i\to-\cco,\qquad
+           e_2/d_2\to-p\ci ,                                  \label{case1}\\
+ \mathrm{II}:\ &e_2\sim-p H,\qquad
+   \nu_1/(\cco M)\sim-H/(\ci d_2),\qquad
+          \Delta B\sim\ci d_2\rho .                            \label{case2}
+\end{align}
+For the last equivalent, use $\Delta b\sim H\rho$ in \eqref{unbound}. Put $x=\lim(d_1/d_2)=\lim(\chi_2/H)\in[0,1]$.
+
+The next comparisons distinguish the two possibilities. In regime I, an interpolating linear combination of the symmetric observables removes two nearby poles exactly. In regime II the folded displacement cannot be ignored. We use the polynomial part of the rational coefficient at a shifted frequency.
+
+\topic{profilesA}{15. Regime I and the common angular offset}
+\noindent In regime I the $j=2,3$ product comparisons of \eqref{topcomp} apply, since $|\nu_i|\lesssim |M|$. Now $d_i/H\to0$ and $M_i/H^2,\nu_i/H^2\to0$. After scaling, the normalized series $\PPi_{\rm top}/(\cco M/p)$ at the two sides become
+\[
+                  \frac{C_0 T-J_i/H}{T(T+\chi_i/H)}
+\]
+in the leading comparisons. The equality of the second and third pole coefficients gives
+\begin{equation}
+       J_i=-C_0\chi_i+o(H),\qquad
+       \Delta J=-C_0\Delta\chi+o(H|\rho|).                    \label{Jcase}
+\end{equation}
+Indeed the second coefficients are minus $J_i/H+C_0\chi_i/H$, and the third are their negatives times $\chi_i/H$. Since $\Delta\chi/(H\rho)\to-1$ both normalized offsets must vanish. This argument includes $x=1$.
+
+\head{An exact first displacement.}
+Take common $p,h,u$ from side two. On each side use $R_i=p+J_i$, $b_i^0=b(R_i)$,
+\[
+    \xi_i=b_i^0-\ba=J_i^2/R_i,\qquad
+    \beta_i=\xi_i+\chi_i,\qquad
+    \lambda_i=(R_i-p^2/R_i)/2.
+\]
+We expand the scalar observables in $d_i$ about $d_i=e_i=0$ at fixed $\chi_i,R_i$. One can use $M_i$ as an extracted factor and $\gamma_i=\nu_i/(\cco M_i)$ as a bounded coordinate. Indeed $e_i=\cco\gamma_i d_i\ell_i/((1-d_i)N_i)$ determines $e_i$ analytically by the implicit function theorem. In these variables $\gamma_i\to-1$ and $\Delta\gamma=O(H|\rho|)$ by \eqref{weights}. Both $\OO/M_i$ and $\PPi/M_i$ extend analytically to $d_i=\chi_i=0$ for positive $s$.
+
+At order zero after division by $M_i$, the exact formulas are
+\[
+ \PPi/M_i=\frac{\sum F(z)}{(T+\xi_i)(T+\beta_i)},\quad
+ \OO/M_i=\frac{\cco\gamma_i}{T+\beta_i}
+      +\frac{\half\sum Q_z}{(T+\xi_i)(T+\beta_i)}
+\]
+with $X=s$ in \eqref{FQ}. The residue ratio $\OO/\PPi$ at $T=-\xi_i$ is $\lambda_i$. Indeed only the preimage $z=-1/R_i$ contributes there.
+
+\topic{interpolate}{15.1. Removing the two near-edge poles}
+\noindent Write $D_B=(T+\beta_1)(T+\beta_2)$. We compare the coefficient of $T^{-1}$ after multiplying a combination $\alpha(T)\OO+\psi(T)\PPi$ by $D_B$. Here, for a rational function with only a cluster of finite poles near zero, the coefficient refers to the sum of its residues in the cluster, equivalently the coefficient in the expansion outside the cluster. In applications the expansion is made about $T=0$ with all shifts tending to zero.
+
+We choose affine polynomials $\alpha,\psi$ satisfying
+\begin{equation}
+            \psi(-\xi_i)=-\lambda_i\alpha(-\xi_i).              \label{interp}
+\end{equation}
+Then the order zero terms of Section~15, including the $\gamma_i$ term, give polynomials after multiplication by $D_B$. All constant corrections from \eqref{first} are also polynomials. Since $\Delta J\asymp H|\rho|$ in absolute value and $J_1+J_2\asymp H$ by \eqref{Jcase}, both $\xi_1-\xi_2$ and $\lambda_1-\lambda_2$ are nonzero for large indices.
+
+\head{For $x>0$.}
+Take $\alpha=T$ and let $\psi$ interpolate \eqref{interp}. Its slope is $O(H)$ and its intercept $O(H^3)$, by the smooth dependence on $J$ and $\Delta\xi\asymp H|\Delta J|$ in absolute value.
+
+\head{For $x=0$.}
+Take $\psi=T+\psi_0$ and $\alpha=(\xi_1-\xi_2)/(\lambda_1-\lambda_2)$ constant. Then $\psi_0=\xi_1-\alpha\lambda_1=O(H^2)$, and
+\[
+                    \alpha\sim(J_1+J_2)/p\asymp H .
+\]
+
+\head{Which terms survive?}
+The first remaining term is $M_i d_i$ times the derivative with respect to $d_i$ of the normalized observables. We need its top coefficient at scale $|M d_2|H^2|\rho|$. In \eqref{tops} keep $\chi_i$ and $J_i$ at first weight, take $b'=\ci d_i$, $B'=\chi_i+\ci d_i$, $a_0=\ci d_i\chi_i$, $C=-a_0/2$. These are the leading substitutions under $\gamma_i\to-1$. Differentiate at $d_i=0$, setting $J_i=-C_0\chi_i$ after differentiation.
+
+\topic{residualA}{15.2. The remaining residues}
+\noindent Write $g_i=T+\chi_i$. At this order the terms linear in $d_i$ in \eqref{tops}, after extracting $\cco M_i d_i$, are
+\begin{align}
+ \OO:\ &\frac{-hT-\ci\chi_i/4}{Tg_i^2},\notag\\
+ \PPi:\ &\frac1p\left\{-\frac{\ci C_0}{T^2}
+             -\frac{h C_0}{Tg_i}+
+             \frac{p(T+2\chi_i)-\ci\chi_i/4}{Tg_i^2}\right\}.              \label{resA}
+\end{align}
+For example $R_y=g_i^{-1}-h d_i/g_i^2+\cdots$ and the bracket of $\PPi_{\rm top}$ starts with $C_0 g_i/T$. In $\OO_{\rm top}$ the terms proportional to $a_0$ after normalization contribute $3a_0/(4Tg_i^2)$. These give \eqref{resA}.
+
+For the first expression in \eqref{resA}, the double coefficient at $T=-\chi_i$ is $-(h-p)/2$. The only other pole is simple at zero. For $x>0$, multiply by $T(T+\chi_1)(T+\chi_2)$. The product term has lower order after multiplication by the chosen $\psi$. Thus the difference of the tested residues, divided by $\cco M$, is
+\[
+  -\frac{h-p}{2}(\chi_1-\chi_2)(d_1\chi_1+d_2\chi_2)
+                   +o(|d_2|H^2|\rho|).
+\]
+Its leading coefficient cannot vanish since $x>0$ and the signs of $d_i$ agree.
+
+For $x=0$ take the leading multiplier $\alpha\sim -C_0 H/p$, $\psi=T$ and $D_B=T(T+H)$. The first model is negligible since $d_1=o(d_2)$. On side two put $\chi_2/H=0$ in the scaled expressions \eqref{resA}. The first becomes $-h/T^2$, the second a constant times $1/T^2$. Only the first contributes after multiplication. The difference divided by $\cco M$ is
+\[
+                    h\alpha d_2 H+o(|d_2| H^2),
+\]
+again nonzero. This calculation at a merged pole uses the entire residue, including any simple pole at zero. Both conclusions contradict the coefficient test justified next.
+
+\topic{rescheckA}{15.3. Error bound in the residue calculation}
+\noindent We justify the test of Section~15.2 at
+$L_A=|M d_2|H^2|\rho|$. In this regime $|M|\lesssim |d_2|H$, so $E^2=o(L_A)$ and $\eta=o(L_A)$.
+
+Keep the order zero terms in Section~15 exact. Subtract them in each observable and factor $M_i d_i$. The resulting analytic functions admit Taylor expansions at $J_i=\chi_i=d_i=0$ with $\gamma_i$ bounded. A term of degree $m$ there has pole order at most $m+2$ at $T=0$. Indeed before the division the weights of $M_i,d_i$ are two and one. The substitutions for $e_i,\nu_i,M_i$ from Section~15 respect these weights. By \eqref{tops}, the terms achieving order $m+2$ are precisely the top expressions after division and removal of the order zero term.
+
+The multiplier $D_B\alpha$ or $D_B\psi$ has degree at most three. The coefficient of $T^j$ is $O(H^{3-j})$. To obtain the residue at order $H^2$ after factoring $M_i d_i$ it therefore suffices to retain degrees $m\le2$ and only their poles of order $m+2$. Terms still containing $d_i$ inside this leading homogeneous expression have smaller size since $d_i=o(H)$. This gives exactly \eqref{resA}. A single integer-power expansion in $T^{-1}$ through the required order gives the same answer as the sum of the displayed rational residues. This remains true when a ratio of shifts tends to zero.
+
+All discarded Taylor remainders through this computation cost $o_s(L_A)$ or have residue $o(L_A)$ \emph{after differencing}. For example, the degree-three remainder after extracting $M_i d_i$ has size $O_s(H^3)$, with difference $O_s(H^3|\rho|)$ by \eqref{weights}, \eqref{exchange}, \eqref{scale}. The replacements $\gamma_i\to-1$, $J_i\to-C_0\chi_i$ have errors $o(1),o(H)$ with differences $o(|\rho|),o(H|\rho|)$. These estimates follow from \eqref{Jcase} and $\Delta\gamma=O(H|\rho|)$. The same bounds apply to $M_i/M$ in the leading coefficients.
+
+\topic{toregB}{16. Regime II and its first constraint}
+\head{End of regime I.}
+Visible changes in the comparison beyond the regular homogeneous coefficients have size $O_s(E|M|+E^2)=O_s(L_A)$. At scale $E|M|$ the leading possible error is a common visible derivative times the first correction in $\nu_i,M_i$. At the decoupled critical point those symmetric corrections have at most a simple pole, so their derivatives have at most a double pole. This also follows from the substitution in Section~12.1 for variations in the fractional transformation. The multiplier tends to a multiple of $T^3$, possibly zero. These errors give no limiting residue. Section~4 now applies to the finite Taylor expressions, with the order zero terms turned into polynomials by \eqref{interp}. This completes the contradiction for regime I. \sq
+
+\head{Regime II.}
+Use \eqref{case2}. Then $s_\circ\nu_i\sim H\chi_2$ and $M_i=o(H\chi_2)$. The product comparisons at $j=2,3,4$ in \eqref{topcomp} still hold. Indeed the product has a factor $M_i$, so the only further estimates needed for its Taylor terms are $\nu_i=O(H^2)$ and $\Delta\nu=O(E)$. For the visible derivatives the bound of Section~12.2 uses only $\nu_i=O(H^2)$ as well.
+
+In the scaled comparison $b'_1/H\to x$, $b'_2/H\to1$, $B'_i/H\to1+x$ and $a_0/H^2\to x$. Let $j_i$ denote $J_i/H$, with a subsequential limit understood. The normalized products at top order become
+\begin{equation}
+ \frac{(C_0T-j_i)(T+1+x)+C_1x}
+      {(T+t_i)(T+1+x)^2},\qquad t_1=x,\quad t_2=1 .            \label{caseB}
+\end{equation}
+The polynomial numerator of the difference over the common denominator has degree at most two, so the three coefficient tests force it to vanish, with differences divided by $\rho$ throughout. Evaluate at $T=-1-x$. The result requires $C_1 x=0$, since $(t_2-t_1)/\rho\to-1$ in the moving variables. For clarity, when $x=1$ use $x_n=d_1/d_2$, $t_1=x_n,t_2=1$. By \eqref{exchange} and $\Delta B=o(H|\rho|)$ the errors have differences $o(|\rho|)$, and common offsets tending to zero do not affect this divided difference.
+
+\topic{regB}{16.1. A finer scale when one side is smaller}
+\noindent Since $C_1\ne0$, we have $x=0$. Equality of the two functions in \eqref{caseB} then gives $J_1=o(H)$ and $J_2\sim-C_0H$. Write
+\[
+  \begin{gathered} D_*=\max\{\chi_2,|d_2|\}=o(H),\qquad
+  B=B_2,\quad \beta=B-\ba\sim H,\\ W=s+B,\quad
+  r_i=b_i-B . \end{gathered}
+\]
+The preceding estimates imply
+\begin{align}
+  &r_1\sim-H,\qquad r_2\sim-\chi_2,\qquad
+    \Delta B\sim-\ci d_2,\qquad d_1=o(d_2),\notag\\
+  &\sa\nu_i\sim H\chi_2,\qquad
+    \nu_1/(\cco M)\sim-H/(\ci d_2),\qquad
+    |M|\asymp |d_2|\chi_2 .                                   \label{Bscales}
+\end{align}
+Here $r_2=-\chi_2-d_2 E_{0,2}$ is exact. Compare at scale
+\[
+          L_B=|M| H^2 D_*,\qquad \eta=o(L_B),\quad E^2=o(L_B).
+\]
+We test the value at $W=0$ of the \emph{polynomial part} in $W$ after multiplication by
+\[
+                        D_B=(W+r_1)(W+r_2)W^2 .
+\]
+Thus $[W^0]$ means the constant coefficient of the Laurent expansion outside the cluster. The test annihilates polynomial changes of data before multiplication. The justification of the error bounds is in Section~17.2.
+
+\head{First term at a moving folded root.}
+With $F,Q_z$ as in \eqref{FQ}, put
+\[
+      N_P(s,X)=\sum F(z),\qquad N_O(s,X)=\half\sum Q_z .
+\]
+For the hidden terms take first
+\begin{equation}
+     \frac{M_i N_j(s,s+\nu_i s/W)}
+             {(s+b_i)W},\qquad j=P,O .                         \label{mainB}
+\end{equation}
+The angular parameter in each numerator is its own $a_i$. The shift of $B_1$ and the corrections involving the secondary root are accounted for separately. At $s=X=\sa$, $a=1+p$ we have
+\[
+          \partial_X N_P=\cco C_1/p,\qquad
+          \partial_X N_O=\cco.
+\]
+
+\topic{productB}{17. The shifted product test}
+\noindent Divide the product test by $\cco M/p$, and the $\OO$ test by $\cco M$. Errors in the next calculations are $o(H^2 D_*)$ in these units. For \eqref{mainB} the term at $X=s$ contributes zero because a factor $W$ remains. The term linear in $\nu_i s/W$ contributes, after subtraction,
+\begin{equation}
+      C_1 H^2\chi_2 \quad\text{for the product},\qquad
+            H^2\chi_2 \quad\text{for }\OO .                    \label{Blinear}
+\end{equation}
+Indeed $r_2-r_1\sim H$ and $-\!B\nu_i\sim H\chi_2$. The quadratic term in $N_O$ costs $O(\nu_i^2)=o(H^2D_*)$.
+
+\head{The extra pole from $y_2$.}
+At the second side insert the factor
+\[
+              (p^2 a_2/\ell_2+h-1/z)\frac{d_2}{W}
+\]
+inside each sum in \eqref{mainB}, with $X=s$. This is the part of the first correction that can survive the test. At $s=-B$, $N_P(s,s)=o(H)$ on that side since $J_2\sim-C_0H$ and $b_2-B=o(H)$. Explicitly $N_P(s,s)=(\cco/p)\{C_0(s+\ba)-J_2\}+o(H)$ there, by \eqref{FQ} and $s+\ba\sim-H$. Also $N_O(s,s)\sim-\cco H$.
+
+The identity $1/z=(X+k-zX')/2$ gives for the corrected numerators before the factor $d_2/W$
+\begin{align*}
+   &\{p^2a_2/\ell_2+h-(s+k)/2\}N_P+N_O
+                      =-\cco H+o(H),\\
+   &\{p^2a_2/\ell_2+h-(s+k)/2\}N_O+
+                  \frac{(s+k)^2-4p^2}{4}N_P
+                      =-\ts\cco H+o(H).
+\end{align*}
+Multiply by the remaining $r_1\sim-H$ and subtract side two. This gives $-p d_2 H^2$ and $-\ts d_2 H^2$. Hence the product requires
+\begin{equation}
+                      C_1\chi_2-p d_2=o(D_*).                 \label{reqP}
+\end{equation}
+In particular $|d_2|\asymp\chi_2$, with $d_2$ negative.
+
+\topic{foldB}{17.1. The shifted folded test}
+\noindent In $\OO$ there is also the exact folded contribution $S_i/s$. To compute its difference, expand the first part of \eqref{fold} in $W$:
+\begin{align}
+ \Delta(S/s)=
+      \frac{\Delta\nu}{W}
+      -\frac{\nu_1\Delta B}{W^2}
+      +\frac{\nu_1(\Delta B)^2}{W^3}
+      +\cdots .                                               \label{shift}
+\end{align}
+The dots include the higher shifts and the term $D_0\nu^2s/(s+B_i)^3$ treated below. The first displayed term disappears in the test. The next two terms contribute, after division by $\cco M$,
+\begin{align*}
+   -\frac{\nu_1\Delta B}{\cco M}r_1r_2
+       &=-H^2\chi_2+o(H^2D_*),\\
+    \frac{\nu_1(\Delta B)^2}{\cco M}(r_1+r_2)
+       &=\ci d_2H^2+o(H^2D_*),
+\end{align*}
+by \eqref{Bscales}. The first cancels \eqref{Blinear}. The coefficient from the second side's additional pole in Section~17 is $-\ts d_2H^2$. The remaining relation is
+\[
+                (\ci-\ts)d_2=h d_2=o(D_*),
+\]
+which contradicts \eqref{reqP}.
+
+\head{Why the two tests are both needed.}
+A comparison using only the product at this order allows a signed displacement $d_2$ proportional to the small angular mass $\chi_2$. The extra comparison of folded coordinates sees the second-order shift of a much larger common folded correction. Dropping that shift would alter the coefficient from $\ci-\ts$ to $-\ts$. Likewise a first-order analysis with $\chi_2/H\to0$ alone would miss both terms in \eqref{reqP}.
+
+\head{Location of the test.}
+The variable $W$ in this calculation moves with model two. The polynomial multiplication uses its own $B_2$ and both $b_i$. No control of the rate at which $B-\ba$ differs from $H$ is required. In particular, $D_*\ll H^2$ is allowed. The leading terms in \eqref{mainB} are kept with exact denominators for this reason.
+
+\topic{errB}{17.2. Justification of the finer coefficient test}
+\noindent We provide details because $D_*$ can be arbitrarily small compared with $H$. After division by $M_i$, the hidden terms are analytic at fixed positive frequencies in
+\[
+             d_i,\quad M_i,\quad \nu_i,\quad B_i-B,\quad N_i-B ,
+\]
+with $b_i,a_i$ kept exact. This is the extension in Section~12, using \eqref{gg} and allowing the two denominator shifts to vary independently. In the formula for $X(y)$ use $B_i$ for the shifted parameter. At zero in the displayed variables the numerator is $N_j(s,s)$ and the denominator is $(s+b_i)W$.
+
+For estimating the Taylor series give $d_i,B_i-B,N_i-B$ weight one and $M_i,\nu_i$ weight two. The normalized sizes, after division by $H$ to these powers, are respectively
+\[
+  O(D_*/H),\quad O(D_*/H),\quad O(D_*/H),\quad
+  O((D_*/H)^2),\quad O(D_*/H).
+\]
+Every term containing at least two of the small variables, or one $M_i$, contributes $O(H^3(D_*/H)^2)=o(H^2D_*)$ to the test after division by $M_i$.
+
+\head{Proof of this bound.}
+For a direct coefficient estimate put $s=-B+H z'$ on a complex circle $|z'|=4$, and only in the Taylor coefficients continue the rational functions to this circle. Both $W$ and $s+b_i$ have size comparable to $H$. The series in the rescaled variables is uniformly analytic on a fixed small polydisc. Each hidden observable divided by $M_i$ is bounded there by $C/H$. Indeed the argument of Section~12.1 with $\lambda=\sqrt H$ gives this bound after taking out the weight-two factor $M_i$. Its hypotheses use only that $b_i-\ba$, $B-\ba$, $J_i$ are $O(H)$ and the denominator shifts have size $O(H)$ on the polydisc. Equivalently the two primary roots lie within $O(\sqrt H)$ of $-1/p$, their leading deviations have opposite signs, and the normalized symmetric expressions have the indicated bound by \eqref{gg}. The possible extension at $M_i=0$ follows by analyticity and Cauchy's inequality in $M_i/H^2$.
+
+Multiplying by $D_B$ costs $O(H^4)$ on this circle. Taking the constant Laurent coefficient costs at most the supremum there. Cauchy's inequalities in the rescaled variables give the claimed bound. This bound is applied only to the rational Taylor coefficients.
+
+\topic{errfinish}{17.3. The linear terms and the positive interval}
+\head{Remaining hidden terms.}
+The terms linear in $\nu_i$ are exactly the linear part of \eqref{mainB}. The shifts $N_i-B$ give a multiple of
+\[
+        (N_i-B)\,N_j(-B,-B)\,r_{3-i}
+\]
+in the test. On side one the numerator is $O(H)$ and $r_2=o(H)$. On side two $N_2-B=O(|d_2|\chi_2)=o(D_*)$. Thus both are negligible. The shift $B_i-B$ has no separate linear effect on the hidden term because $y,S$ vanish at the expansion point. In \eqref{gg} the part of the $d_i$ derivative involving $\mu$ has only the original denominator and gives zero in the test. The $y$ part is exactly the term in Section~17 at $W=0$, since $-N/s=1$ at the coefficient base there. On side one it is negligible by $d_1=o(D_*)$. This verifies the linear terms.
+
+\head{Folded terms.}
+The terms following the displayed shifts in \eqref{shift} give $o(L_B)$. For example the cubic and higher shifts are bounded in the test by $O(|\nu_1||d_2|^3)=o(L_B)$. This follows from the same circle bound for the tail of the geometric series. The $D_0$ correction and higher powers from $\Phi$ cost $O(|d_2|\nu_1^2H)=o(L_B)$ after multiplication by $D_B$.
+
+\head{Return to positive frequencies.}
+For the hidden terms use the Taylor expansion on the positive interval through ordinary degree three in the variables of Section~17.2. The error after factoring $M_i$ is $O_s(D_*^4)=o_s(H^2D_*)$. For the folded difference one may also truncate the denominator shifts through degree three, as $|\nu_i|=O(H\chi_2)$ and each shift is $O(|d_2|)$. The omitted $D_0$ terms beyond linear order cost $O_s(d_2^2|\nu_i|^3)$ and the shift of the linear term costs $O_s(d_2^2\nu_i^2)$, both $o_s(L_B)$.
+
+Finally $E(|M|+|\nu_i|)=O(L_B)$. The leading mixed terms from visible changes have at most double poles in the limit as in Section~16, and are annihilated by $D_B\to T^4$ at $T=0$. Thus the interpolation argument of Section~4 applies at scale $L_B$. This justifies both tests and finishes the proof of Theorem~1. \sq
+
+\topic{local}{18. A local dichotomy in physical rates}
+\noindent Consider a two-state decoupled point in physical state coordinates. Write $\sigma=(P_{11},P_{22})$ and $u=\tr U$. The directions in Section~3 give
+\begin{equation}
+ U=u\e\sigma,\qquad D=p^2 U,\qquad
+ O_{ij}=u\,w\,\sigma_j\quad(i\ne j),\qquad b=k+w .              \label{physical}
+\end{equation}
+Indeed constant row sums of the rank-one matrix $U$ make its rows equal, and those of $D$ fix their proportions by balance. The uncounted transitions are reversible for $\sigma$. In particular $w=(O_{12}+O_{21})/u$ and the critical direction $b=\ba$ means exactly $w=2/\sqrt v$.
+
+\head{Theorem 2.}
+If $w\ne2/\sqrt v$, the inverse in Theorem~1 is Lipschitz on some neighborhood of this point. If $w=2/\sqrt v$ and there is room for the perturbations below, every fixed neighborhood has pairs that preclude any inverse exponent above $1/2$, even at a fixed value of $r$. It suffices that $v,\tau$ and the rate, current and cut bounds have strict margins. We can hold $P$ fixed.
+
+\head{Lipschitz proof.}
+If the first assertion failed there would be pairs approaching the point with $\eta=o(\|\Delta\theta\|)$. Both limiting ranks are one and the two limiting hidden rates $b$ coincide. The initial contradictions in Sections~5--7 require only this weaker error. In the equal null-direction case we have $R\ne p$ by \eqref{polar}. Equations \eqref{weights}--\eqref{scale} and all of Section~9.2 also use only this weaker error.
+
+Repeat \eqref{linear} at the moving $R_2$ base as in Section~11, keeping the $O_s(\eta)$ error. The four rational functions are uniformly independent near this noncritical direction by \eqref{cancel} and Section~4.1. Evaluating at four generic frequencies gives $|\delta|\lesssim EH+\eta$. Hence $\eta=o(EH)$ by \eqref{beta}. This is all that the cubic comparison of Section~10 requires. The same contradiction proves the Lipschitz assertion. The grid reduction of Section~2 carries it to the fifteen nodes. \sq
+
+\topic{localcontact}{18.1. A pair inside every critical neighborhood}
+\noindent Normalize the center's $u$ to one. Choose a fixed $R_1>p$ sufficiently close to $p$ and put $R_2=p$. Set $a_i=1+R_i$, $b_i=b(R_i)$, $\ell_i=p^2 a_i/R_i$. Write $-\gamma_i,-\omega_i'$ for the zeros of $\GG_{a_i}$, with $\gamma_i<\ca<\omega_i'$. These are simple by the sign at $-\ca$ and the positive constant term. By \eqref{cancel},
+\[
+ B_1=\omega_1'>b_1,\qquad
+ B_2=b_1>b_2=\omega_2'=\ba.
+\]
+Choose $\chi_i=B_i-b_i$, $\kappa_i=\chi_i/(a_i\ell_i)$ and $d_i=e_i=0$. These are rank-one endpoints. Their scalar laws agree for every common $r$ at fixed $v,u,\tau$. Although $B_1$ depends on $h=1-r\tau$, the choice is analytic in $r$ near each admissible value. Both $\chi_i$ go to zero as $R_1\downarrow p$, uniformly for $r$ in a compact interval with $h>p$.
+
+\head{Physical realization with fixed $P$.}
+In the frame of Section~3 put $q_i=\sqrt{\kappa_i}$, $c_i=q_i a_i$, $l_i=q_i\ell_i$. Map $(1,q_i)^\top/\sqrt{1+q_i^2}$ to the column of square roots of the fixed $\sigma$ by an orientation-preserving orthogonal transformation. Conjugate the whitened rates by this rotation and then undo the whitening by $P^{1/2}$. The transformed all-ones direction is correct and $P$ remains fixed. As $R_1\downarrow p$ both networks converge to \eqref{physical}. At $w=2p$ all counted and off-diagonal uncounted rates there are strictly positive. Thus the endpoints and small perturbations are physical, with room in any fixed neighborhood satisfying the stated margins.
+
+\head{Coordinates for the perturbation.}
+At either chosen endpoint, $M,\nu$ are valid analytic coordinates in place of $d,e$ at fixed $R,\chi,v$. The diagonal derivatives in these two variables are $\chi/(aB)$ and $\kappa$, both nonzero. Together with $u,v,\tau$ this permits the following construction at each fixed $r$. It is a version of \cite[Sections~14.3--14.4]{R} in the triangular coordinates.
+
+\topic{localderivatives}{18.2. Matching at every retention scale}
+\noindent Use dots for derivatives in a small path parameter $t$ at zero. Choose
+\begin{align*}
+ \Delta\dot{\log\tau}=1,\qquad &\Delta\dot{\log v}=v-1,\\
+ \dot M_1=\frac{b_1-\gamma_2}{h(\gamma_1-\gamma_2)},\qquad
+ &\dot M_2=\frac{b_1-\gamma_1}{h(\gamma_1-\gamma_2)} .
+\end{align*}
+The smaller zeros differ since the polynomials $G_0,G_1$ are coprime. Both product profiles of \eqref{nullprod} reduce to $(s+\gamma_i)/(s+b_1)$. Thus for the following difference of hidden derivative terms one has
+\[
+ L(z)=\Delta\left[
+ \dot M_i\frac{s(1-hz)\{a_i(1/z-1)-s\}}{(s+b_i)(s+B_i)}\right],
+ \qquad L(z)+L(z^\star)=v s .
+\]
+Here $\Delta$ takes side one minus side two. To make $\Delta\dot A=0$, the required difference of folded derivatives is
+\[
+             F_*(z)=zX'(z)\{z-1-L(z)\}+(1-z)(1-p^2).
+\]
+It is invariant under $z\mapsto z^\star$ by the sum identity, hence rational in $s$. At $s=-\ba$ the numerator of the second hidden term vanishes at $z=-1/p$ and so does $zX'(z)$. Their product removes the double zero in $z$ of $s+\ba$. The only possible finite poles left are simple poles at $-B_1,-B_2$. At $s=0$ use $z=1$ to see $F_*=0$ and at positive infinity the small root gives $F_*=O(s)$. Consequently $F_*$ is a linear combination of
+\[
+                         s,\quad s/(s+B_1),\quad s/(s+B_2).
+\]
+Choose $\Delta\dot{\log u},\dot\nu_1,\dot\nu_2$ accordingly since $\dot X=-s\dot{\log u}+\dot\nu\,s/(s+B)$ by \eqref{fold}.
+
+All coefficients can be chosen analytically in $r$ by partial fractions at distinct $B_i$. Take affine paths in the coordinates, holding $R_i,\chi_i$ fixed at each $r$. This gives $\Delta\dot A(s;r,0)=0$ for every $s>0$ and each such $r$. Thus discrepancies at fixed nodes are $O(t^2)$ whereas the target separation is comparable to $|t|$. This proves the second assertion of Theorem~2. \sq
+
+\topic{stats}{19. Minimax risk and the observation scheme}
+\noindent Assume $0<r\le r_*$ for a sufficiently small fixed $r_*$ in the envelope. Consider exact stationary data. The sequential experiment observes $n$ consecutive retained gaps. The independent experiment observes $n$ independent draws from the stationary one-gap law. For either experiment let the risk be the infimum over all estimators of the worst expected squared Euclidean error for $\theta=(v,\tau,j)$.
+
+\head{Theorem 3.}
+On the full envelope with $\eps\le1/2$ and $R_{\max}>1+\eps$, the minimax orders are
+\begin{align}
+ \mathcal R_{\rm seq}&\asymp\min\{1,(nr)^{-1/2},(nr^2)^{-1}\},\notag\\
+ \mathcal R_{\rm iid}&\asymp\min\{1,(nr)^{-1/2}\}.              \label{minimax}
+\end{align}
+The same holds on every fixed sufficiently small closed neighborhood of a critical decoupled point with the margins in Theorem~2. At every noncritical decoupled point with those margins, both experiments instead have local minimax order $\min\{1,(nr)^{-1}\}$ on sufficiently small fixed closed neighborhoods. Neighborhoods here contain a relative open set about the point in physical parameters independent of small $r$. Constants can depend on that set. These conclusions also apply to each of $v,\log v,\tau,j,j\log v$ separately.
+
+\head{Why the independent lower bound changes.}
+On the two fixed curves of \cite{J}, the first derivatives of the marginal law agree at $r=0$. At positive $r$ those same curves have an additional signal. Here the two alternatives are allowed to depend on known $r$ inside a fixed physical family. Section~18.2 matches the derivatives at that very $r$. This removes the additional first-order information of the independent experiment. The sequential experiment retains a contribution from dependence of successive gaps.
+
+\head{Nonempty interior for the hard pairs.}
+In the stated full envelope choose $1+\eps<v<R_{\max}$, $u=v$, $\sigma=(1/2,1/2)$ and $w=2p$ in \eqref{physical}, with $\tau$ strictly interior. Then $j=v-1>\eps$, the forward, reverse and uncounted off-diagonal rates are $v/2,1/2,\sqrt v$, and cut bounds have strict slack. This works also for $\eps=1/2$ since $P$ can remain fixed.
+
+\topic{est}{19.1. Estimation and mean calibration}
+\head{Upper bounds.}
+For $r>0$ use the empirical means of $r^{-1}\exp(-s_iY/r)$ at the chosen frequencies. By \cite[Section~14]{S} their total expected squared discrepancy about the stationary vector is $O(1/(nr))$ for consecutive observations, also with any initial retained state. This uses the conditional second moment at $2s_i$ and a bounded Poisson inverse. For independent observations the same order follows directly from the second moment. Fit a closest admissible vector in the closed family at the given $r$, or a countable dense fit within $n^{-1/2}$ of the minimum. Theorem~1 and Cauchy--Schwarz give squared risk at most $C(nr)^{-1/2}$. Boundedness supplies a constant bound, and the two-gap procedure of \cite[Theorem~2]{S} supplies $C/(nr^2)$ in the sequential experiment. Local Lipschitz inversion gives $C/(nr)$ at a noncritical point.
+
+\head{Mean calibration of the alternatives.}
+For the lower bound at a critical point take the analytic pair of Sections~18.1--18.2 for $0\le r\le r_*$. Choose the fixed $R_1>p$ first and then shrink $r_*$ and the allowed interval of $t$ if necessary. Write $m=\tau j$ and let $m_0$ be its common value at $t=0$. We can require
+\begin{equation}
+                      m_i(r,t)=m_0 \quad(i=1,2).               \label{m0}
+\end{equation}
+Indeed at fixed $r>0$ the derivative matching and the equality of the two scalar laws at $t=0$ imply $\Delta\dot m=0$, by $\EE Y=1/m$ or the derivative of the reciprocal at zero. This continues to $r=0$. Multiply all rates on each path by $m_0/m_i$. The factors have the same first derivative, so changing the frequency by this rescaling preserves the matching for every $s$.
+
+At these calibrated alternatives the derivative differences of $\log\tau,\log v,j,j\log v$ are respectively
+\[
+                    1,\qquad v-1,\qquad -j,\qquad
+                           j(v-1-\log v).
+\]
+All are nonzero. The separation is at least $c|t|$ uniformly for small $r,t$, for every target in Theorem~3. At $t=0$ each model has rank-one forward rates, so every forward passage resets its ending state to the invariant entrance row. The two gap laws agree there.
+
+\topic{density}{19.2. The fast and slow parts of a stationary gap}
+\noindent We give details of the information bound because pointwise matching of transforms alone does not establish a statistical lower bound. Work in base time $x=Y/r$. Denote the retained kernel density by $W_i(x)$ and its stationary scalar by $q_i(x)=\alpha_i W_i(x)\e$. The matrix Laplace transform is $rH_s$. By the argument of \cite[Sections~7--8]{J}, on these two analytic surfaces
+\begin{align}
+ W_i(x)&=r\{\Pi_i e^{\lambda_i x}+F_i(x)\},\qquad
+      \lambda_i=-m_0r+O(r^2),\qquad
+      \Pi_i(0,t)=m_0\e\alpha_i(0,t),\notag\\
+ \|\partial_{r,t}^{\,\beta} F_i(x)\|&\le C e^{-\sigma_0 x}
+                   \quad (|\beta|\le 3)                       \label{density}
+\end{align}
+for some $\sigma_0>0$. The simple pole $\lambda_i$ and its matrix residue $\Pi_i$ are analytic. Also for every probability row $\xi$,
+\begin{equation}
+          cr e^{\lambda_i x}\le \xi W_i(x)\e
+                              \le Cr e^{\lambda_i x}.          \label{dens}
+\end{equation}
+
+\head{Applicability of the density estimates.}
+All counted entries and uncounted off-diagonals are uniformly positive on the two short surfaces. The stopped unthinned passage time and number of events before passage have uniform exponential moments by the tilted-generator and Poisson bounds of \cite[Section~7]{J}. Differentiating the stopped path law in either coordinate $r,t$ costs only polynomial factors in those two quantities, since physical base rates depend smoothly on both coordinates and stay positive. Hence the strip of analyticity in frequency, and $K_s=U/s+O(|s|^{-2})$ with derivatives on that strip, hold as in that proof.
+
+The factor $I-hK_s$ produces one simple pole near zero by the primary derivative $-1/j$. At nonzero imaginary frequencies the strict contraction follows from continuous positive direct passage densities. Compactness and the large-frequency bound give a smaller common strip without further poles. Subtract the pole and a fixed fast exponential transform cancelling the remaining term at infinity. The remainder is $O((1+|s|)^{-2})$ with derivatives on a fixed line of negative real part, giving \eqref{density} by inversion. For \eqref{dens} use the positive limiting residue at large $x$ and a single retained forward jump on bounded intervals.
+
+\topic{density2}{19.3. A second-order marginal comparison}
+\noindent Put $a_i=\alpha_i\Pi_i\e$ and $f_i(x)=\alpha_i F_i(x)\e$. Then $A_i(s)=a_i/(s-\lambda_i)+\widehat f_i(s)$, where the hat denotes the Laplace transform. At each fixed $r$ the equality of the scalar laws at $t=0$ gives equality of the poles, scalar residues and scalar fast parts. By Section~18.2, after the mean calibration, the same holds for the first derivatives in $t$ at zero. Indeed the double and simple Laurent coefficients of $\Delta\dot A$ vanish. The common residue is bounded away from zero, so first $\Delta\dot\lambda=0$ and then $\Delta\dot a=0$. Uniqueness of the Laplace transform applies to the remaining fast derivative.
+
+Taylor expansion with \eqref{density} gives
+\[
+ |\Delta f(x)|\le Ct^2 e^{-\sigma_0 x},\qquad
+ |\Delta a|\le Crt^2 .
+\]
+For the second bound use also $a_i(0,t)=m_0$ for every $t$ by \eqref{m0}. Thus $\partial_t^2\Delta a=O(r)$ by the mixed derivative bound. The identity $A_i(0)=1/r$ at positive $r$ gives
+\[
+        \lambda_i/r=-a_i/(1-r\widehat f_i(0)),\qquad
+        |\Delta(\lambda/r)|\le Crt^2 .
+\]
+After reducing $r_*$ we have $-5m_0r/4\le\lambda_i\le-3m_0r/4$ and $5m_0r/4<\sigma_0/2$. Consequently
+\[
+ |\Delta q(x)|\le C r t^2
+       \{r(1+rx)e^{-3m_0rx/4}+e^{-\sigma_0x}\}.
+\]
+Squaring and using \eqref{dens} yields for every probability row $\xi$
+\begin{equation}
+       \int_0^\infty \frac{(q_1(x)-q_2(x))^2}{\xi W_2(x)\e}
+                       \dd x\le C r t^4 .                     \label{marg}
+\end{equation}
+The slow part costs at most $Cr^2t^4$ and the fast part at most $Crt^4$. This is the step where matching at each $r$ and keeping $m$ fixed both matter. At $\xi=\alpha_2$ it bounds the relative entropy of one independent draw and thus gives $Cnr t^4$ for the independent record.
+
+\topic{likelihood}{19.4. The full dependent record}
+\noindent Let $\xi_{i,k}$ be the entrance row used by the model-$i$ filter for gap $k$ conditional on the same observed past. Both start in their own stationary law. For an arbitrary previous row $\xi$,
+\begin{align}
+ \left\|\frac{\xi W_i(x)}{\xi W_i(x)\e}-\alpha_i\right\|
+      &\le C |t|(r+e^{-\sigma_0 x/2}),\notag\\
+ |\xi W_i(x)\e-q_i(x)|
+      &\le Cr\|\xi-\alpha_i\|(r e^{\lambda_i x}+e^{-\sigma_0 x}). \label{filter}
+\end{align}
+To verify the first bound multiply the decomposition \eqref{density} by $I-\e\alpha_i$ on the right. At $t=0$ both parts vanish by rank-one reset. For the residue this also holds at $r=0$ for all $t$. The respective sizes are therefore $O(r|t|)$ and $O(|t|e^{-\sigma_0 x})$ before the outer factor $r$. Divide by \eqref{dens}. The second bound follows by subtracting the stationary row and using $\Pi_i(0,t)\e=m_0\e$.
+
+By the first inequality in \eqref{filter} and the upper bound $Cr$ for each conditional gap density under model one, both filters satisfy
+$\EE_1\|\xi_{i,k}-\alpha_i\|^2\le Crt^2$. For $k=1$ the left side is zero. For each past split the conditional density difference into the two deviations from stationarity and the marginal difference. By \eqref{marg}, \eqref{filter} and the lower bound in \eqref{dens}, the conditional chi-square divergence is bounded by
+\[
+            Cr\{t^4+\|\xi_{1,k}-\alpha_1\|^2+
+                            \|\xi_{2,k}-\alpha_2\|^2\}.
+\]
+Taking expectations and applying the entropy chain rule gives a bound $Cn(rt^4+r^2t^2)$ for the relative entropy of the full record.
+
+For the sequential experiment choose
+$t=c_*\min\{1,(nr)^{-1/4},(nr^2)^{-1/2}\}$
+and for the independent experiment omit the last term. For sufficiently small fixed $c_*>0$, Pinsker's inequality gives total variation at most $1/2$. Testing the nearer of the two separated targets gives a lower bound of order $t^2$ for every estimator. This proves both critical lower bounds in \eqref{minimax}. \sq
+
+\topic{ordinary}{19.5. The ordinary local rate}
+\noindent At a noncritical decoupled point with the stated margins, remain inside the homogeneous family \eqref{physical}. Keep $\sigma,w$ fixed, vary $\log\tau,\log v$ with derivatives $1,v-1$ at the origin, and select $u=m_0/\{\tau(1-1/v)\}$. Then $\tau j=m_0$ throughout. The scalar count has constant forward and reverse rates $u,u/v$ independent of the hidden state. All retained gaps are independent with the same scalar law. This is also true when $w=0$, where some uncounted rates vanish.
+
+Use the one-state passage density in Section~19.2. The comparison of the point and the displaced point has fast difference $O(|t|e^{-\sigma_0 x})$ and residue difference $O(r|t|)$ by the same fixed-mean argument. As in Section~19.3 the information of the whole record is bounded by $Cnrt^2$. Choosing $t=c_*\min\{1,(nr)^{-1/2}\}$ proves the noncritical lower bound. The separation computation of Section~19.1 applies with the difference taken from the origin. This finishes Theorem~3. \sq
+
+\head{Fixed subfamilies.}
+The upper bounds in \eqref{minimax} hold on every closed family of Section~1. The sequential lower bound continues to hold on every family containing the two fixed curves of \cite{J} for each small $r$ by the full-record comparison there. The stronger independent lower bound here is proved for classes containing the alternatives of Sections~18--19, or permitting an equivalent calibration. In particular it does not replace the rate for the two fixed curves in \cite{J}.
+
+\head{Role of the experiment.}
+The independent samples are repeated fresh stationary gaps. Removing the order from a dependent record does not in itself produce this experiment. The sequential upper bounds allow any initial entrance row as in \cite{S}. The likelihood comparisons use stationary initialization. Every bound refers to base current $j$. For physical current $j/r$, the corresponding squared risks acquire the factor $r^{-2}$.
+
+\topic{limits}{20. Boundary values of the envelope}
+\noindent For clarity the full-envelope risk for the vector $\theta$ can also be given when the margins needed for the critical pair fail. Assume $R_{\max}\ge1+\eps$, since otherwise there is no admissible $v$.
+
+\head{Proposition 4.}
+In the remaining full envelopes the sequential and independent orders coincide. They are
+\[
+\begin{array}{ll}
+ \min\{1,(nr)^{-1}\},&
+       \eps\le1/2,\quad R_{\max}=1+\eps,\\
+ \min\{1,(nr)^{-1}\},&
+       \eps>1/2,\quad R_{\max}>1+\eps,\\
+ 1/n,& \eps>1/2,\quad R_{\max}=1+\eps .
+\end{array}
+\]
+The first and last rows have fixed affinity.
+
+\head{First row.}
+With $v$ fixed, any comparison of two period-one limits gives Lipschitz control directly from \eqref{beta}. If both limiting ranks persist use \cite{H}. Otherwise a mixed comparison with a period-two limit has a Lipschitz contradiction by Section~5 for a decoupled point and \cite[Sections~14.1--14.2]{R} for a nondecoupled one. This proves the upper bound by the estimator of Section~19.1. For the lower bound choose $\sigma=(1/2,1/2)$ and $v=R_{\max}$, $w=0$, $R_{\max}<u<2R_{\max}$. All rate upper bounds, current and cut inequalities have strict slack. Vary $\tau$ and $u$ inversely so that $\tau j$ stays fixed and use Section~19.5 with fixed $v$.
+
+\head{Second row.}
+The metric constraint excludes two states. Lipschitz control follows from \eqref{beta}. For a one-state interior example take $1+\eps<v<R_{\max}$, $u=v$ and interior $\tau$. Apply the one-state construction of Section~19.5.
+
+\head{Last row.}
+Only one state is possible. The lower drift bound forces $u\ge R_{\max}$, hence $u=R_{\max}$ and $j=\eps$ are known. Only $\tau$ varies. The sample mean estimates $1/(\tau j)$ with squared error $O(1/n)$ by the bounded variance of a scaled geometric sum of independent passage times. Project onto the known mean interval and invert. Conversely, observing the geometric number of true gaps in each retained gap would suffice to simulate the observations with known passage law. The resulting lower bound is detailed next.
+
+\topic{audit}{20.1. A single unknown retention factor}
+\noindent For $a=r\tau$ and $b=r\tau'$ the relative entropy between geometric laws on the positive integers is
+\[
+             \log(a/b)+\frac{1-a}{a}\log\frac{1-a}{1-b}.
+\]
+As a function of $\tau'$ it vanishes to second order at $\tau'=\tau$ and its second derivative is uniformly bounded on the allowed interval for sufficiently small $r$. Thus the divergence for $n$ geometric variables is at most $Cn(\tau-\tau')^2$. Data processing gives the same upper bound for the observations. Picking two interior values separated by $c_*/\sqrt n$ proves the last lower bound. \sq
+
+\head{Scope.}
+All the results use a known common $r$, independent thinning, exact gap times, positive drift bounded away from zero and the single-affinity balance equations. Constants depend on the fixed family and observation design. They are not numerical calibration guarantees. The inverse estimate controls the specified targets. Additional hidden rates may remain unidentified. More hidden states and the sharp rates for a quantized clock are separate questions.
+
+\head{Earlier inputs.}
+The key external dependencies of these local arguments are the one-gap continuation and sampling results of \cite{Q,S}, the persistent-rank comparison of \cite{H}, and the earlier reduction away from decoupling in \cite{R}. The statistical proof uses the two-gap upper bound of \cite{S} and details how the likelihood method of \cite{J} applies to alternatives depending on $r$. The distinct choices of alternatives are relevant even though the stationary marginal is the same type of observation.
+
+\head{Status.}
+This independent working supplement has not received independent mathematical review. The algebraic checks described in Section~21 are intended to help review the coalescing-pole calculations. Uniform Taylor remainders, analytic continuation, the reduction to regular charts and the information bounds require the accompanying proofs.
+
+\topic{audit2}{21. Exact checks}
+\noindent Run the following two commands with Python. The first uses SymPy and the second uses only the standard library.
+\begin{quote}\small\ttfamily
+ python -I -B verify\_decoupling.py\\
+ python -I -B verify\_jets.py
+\end{quote}
+
+\head{Algebraic calculation.}
+The first script checks 124 algebraic identities for the coordinates, mixed comparison, scaled coefficients, unbounded regimes and tangency constructions. Its determinant calculation eliminates $J_0$ using $[P_2]=0$ and reduces all powers of $L$ by the quadratic relation. It also checks the sign polynomial under the interval substitution of Section~13.2.
+
+\head{Independent expansion at positive frequencies.}
+The second script works with rational Taylor coefficients. It starts at a rational $z_0\in(0,1)$, sets $s=X(z_0)>0$, solves the determinant near $X=s$, takes the other folded root by the quadratic sum, and computes the two scalar branches by the stationary projector. This gives an independent test of the top series by interpolation of the cleared coefficients at positive frequencies. Extra frequencies check the interpolants. Four paths test 32 pole coefficients through weight five.
+
+Five additional paths in the second script test the multiplied observables of Sections~15--17 directly. They use $p=1/3$, $h=1$, $H=\chi_1$ as path parameter and $d_2$ of order $H^2$. The tested coefficient is of order $H^j$ in the residue of Section~15 for regime I, or in the constant Laurent coefficient of Section~17 for regime II.
+\[
+\begin{array}{lcccc}
+ \toprule
+ \text{Regime} & \chi_2/H&j&\text{Tested value}&\text{Product in II}\\
+ \midrule
+ \mathrm I& 2/5&7&-16/375&\\
+ \mathrm I& 1-H&8&-4/9&\\
+ \mathrm I& H&8&2&\\
+ \mathrm {II}&H&8&2/3&-17/12\\
+ \mathrm {II}&H&8&27/32&0\\
+ \bottomrule
+\end{array}
+\]
+The last row tunes the product coefficient to zero and retains a nonzero folded coefficient. These are exact checks on the stated paths. They do not establish the general estimates.
+
+\topic{references}{22. Review guide and references}
+\head{Local proof.}
+Sections~3--4 give the triangular coordinates and two observables. The mixed comparison of Section~8 needs both negative preimages. Sections~9--10 control unequal displacements by a weighted difference, which is essential when $d_1/d_2\to1$. Sections~11--13 extract the top coefficients at the coincident preimages and exclude bounded ratios. In Section~15 the first angular poles are removed exactly before any scale comparison. Sections~16--17 use an additional moving polynomial test when one angular mass is small compared with the other.
+
+\head{Tangent checks.}
+The script \texttt{verify\_decoupling.py} also checks three choices of $(v,h,B_1)$, namely $(9,1,2)$, $(4,99/100,5/2)$ and $(25/4,199/200,2)$. It uses \eqref{special} with $b=B_1$ to select $a_1$, verifies positivity after a fixed-metric realization and tests the whole rational transform derivative and first-order mean calibration.
+
+\head{Statistical proof.}
+Section~18 gives the physical condition for criticality. Its matching alternatives approach a fixed critical point when the auxiliary $R_1$ approaches $p$. For the information comparison $R_1$ is chosen once within the fixed neighborhood. The matching directions then depend analytically on $r$ and provide uniform control for small $r$. No assertion is made about neighborhoods shrinking with $n$ or $r$.
+
+\begingroup
+\begin{thebibliography}{9}
+\bibitem{Q} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{10.5281/zenodo.25628940}. Passage analysis and one-gap identification.
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Working supplement, 28 December 2026. Sections~1--4, 6, 8--10, 13--14 and 16.
+\bibitem{H} J. Qiu. \emph{Stable recovery through a change of count period}. Working supplement, 28 December 2026. Sections~7--10.
+\bibitem{J} J. Qiu. \emph{A rank change limits precision in sparse forward-passage records}. Working supplement, 28 December 2026. Theorem~1 and Sections~2--5 and 7--11.
+\bibitem{R} J. Qiu. \emph{Sharp recovery near a loss of forward rank}. Working supplement, 28 December 2026. Theorems~1--2 and Sections~2--4, 9--10 and 14.
+\end{thebibliography}
+\endgroup
+\end{document}

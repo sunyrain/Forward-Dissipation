@@ -27,6 +27,14 @@ A change of count period alone preserves the uniform $C/(nr)$ squared risk bound
 
 The one-gap inverse is uniformly $1/2$-Hölder on the stated two-state compact families allowing changes of both rank and period. The theorem excludes rank-one two-state limits with both counted row sums constant across states. With exact consecutive gaps, the combined squared risk is at most $C\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}$. This order is sharp on these families when they contain the two curves of the rank-change example. Independent mathematical review is pending.
 
+**[Uniform recovery at a decoupled two-state limit](research/2026-12-28/decoupled/Decoupling.pdf)** · [中文导读及复算](research/2026-12-28/decoupled/README.md)
+
+This adds the previously excluded two-state limits. On the full envelope of Theorem 3 with its stated margins, exact consecutive gaps have minimax squared risk of order $\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}$. For independent draws from the stationary marginal the order is $\min\{1,(nr)^{-1/2}\}$. At a decoupled point, the local transition occurs when $(O_{12}+O_{21})/\mathrm{tr}(U)=2/\sqrt v$. Boundary cases are listed separately. Independent mathematical review is pending.
+
+**[A two-thirds recovery law for two locally regular families](research/2026-12-28/mixed/Mixed-Limits.pdf)** · [中文导读及复算](research/2026-12-28/mixed/README.md)
+
+The two specified neighborhoods each have a Lipschitz one-gap inverse. Their union has optimal exponent $2/3$. With exact timing the corresponding squared risks on the union have orders $\min\{1,(nr)^{-2/3},(nr^2)^{-1}\}$ for a consecutive record and $\min\{1,(nr)^{-2/3}\}$ for independent stationary draws. The working draft includes explicit paths and full-record comparisons.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.
