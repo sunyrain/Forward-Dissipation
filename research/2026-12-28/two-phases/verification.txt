@@ -1,0 +1,8 @@
+Python 3.12.10 SymPy 1.14.0
+Sections 3-4: both pencils, crossing equations, pair and three-cycle test
+Section 5: column independence and the rational row obstruction
+Sections 6-7: active equation modulo the stated ideal and row constraints
+Sections 8-9: odd term, both sheets, cancellation and common-root tests
+Sections 10-13: lower-order residual and both third-column tests
+Section 14: exact exchange of the two rate models, common current 8/17
+Polynomial checks passed: 101

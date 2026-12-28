@@ -75,6 +75,10 @@ For any compact set of positive three-state rings together with count-period-one
 
 For $M\ge3$ and exact timing, the full compact envelope with at most $M$ states admits a Lipschitz inverse for the normalized target from words of length $2M-3$, including changes of rank and count period. At three states, two consecutive gaps already suffice near compact sets combining count period one, the three-rings and the period-two models with nilpotent forward matrix. The period-two case with a forward cycle remains outside the latter result. Both bounds are sufficient lengths under the stated measurement rules.
 
+**[Two gaps near coupled two-phase counters](2026-12-28/two-phases/Two-Phases.pdf)** · [中文与复算](2026-12-28/two-phases/README.md)
+
+The preceding two-gap result extends to three-state count-period-two references with a forward cycle when the kernel line is coupled. Two explicit, inequivalent rate matrices have the same joint law of every retained gap sequence and the same base dissipation $(8/17)\log 2$. This result leaves fully decoupled limits and mixed comparisons with true two-state period-two models to a separate analysis.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

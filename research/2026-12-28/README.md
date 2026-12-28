@@ -29,6 +29,7 @@
 | [任意正三环](three-rings/README.md) | 包括同质环、闭谱隙及其周围破周期扰动 | 两间隔足以稳定反演，三状态情形可用 27 个频率对 |
 | [One-Fewer.pdf](one-fewer/One-Fewer.pdf) · [中文与复算](one-fewer/README.md) | 精确计时，状态数上界 $M\ge3$ | 不限秩和计数周期，长度 $2M-3$ 足以稳定反演，未断言最短 |
 | [Nilpotent-Pairs.pdf](nilpotent-pairs/Nilpotent-Pairs.pdf) · [中文与复算](nilpotent-pairs/README.md) | 三状态计数周期二，正向矩阵幂零 | 与周期一和三环合并的任意紧参考集附近，两间隔足够，允许附近升秩或改变周期 |
+| [Two-Phases.pdf](two-phases/Two-Phases.pdf) · [中文与复算](two-phases/README.md) | 三状态周期二，正向有环且核方向耦合 | 上一行的两间隔结论延伸至这类紧参考集。给出两组速率不同且无法通过重编号互换的模型，全部间隔记录同律，基准耗散均为 $(8/17)\log 2$ |
 
 ## 同样的刻度，计时方式能改变样本量的数量级
 

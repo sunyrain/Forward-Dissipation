@@ -82,6 +82,10 @@ For any compact set of positive three-state rings together with count-period-one
 
 For $M\ge3$ and exact timing, the full compact envelope with at most $M$ states admits a Lipschitz inverse for the normalized target from words of length $2M-3$, including changes of rank and count period. At three states, two consecutive gaps already suffice near compact sets combining count period one, the three-rings and the period-two models with nilpotent forward matrix. The period-two case with a forward cycle remains outside the latter result. Both bounds are sufficient lengths under the stated measurement rules.
 
+**[Two gaps near coupled two-phase counters](research/2026-12-28/two-phases/Two-Phases.pdf)** · [中文与复算](research/2026-12-28/two-phases/README.md)
+
+The preceding two-gap result extends to three-state count-period-two references with a forward cycle when the kernel line is coupled. Two explicit, inequivalent rate matrices have the same joint law of every retained gap sequence and the same base dissipation $(8/17)\log 2$. This result leaves fully decoupled limits and mixed comparisons with true two-state period-two models to a separate analysis.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.
