@@ -1,0 +1,976 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Two gaps near every positive three-state ring},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Two gaps near every positive three-state ring}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.7em\hbox{$\square$}}
+\linespread{1.31}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\gset}{\mathcal G}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ddotw}{\widetilde w}
+\newcommand{\td}[1]{\widetilde{#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sfD}{D_{\mathrm{sf}}}
+\newcommand{\lvec}{\mathcal F}
+\newcommand{\rvec}{\mathcal G}
+\newcommand{\ddp}{\partial}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\fontsize{12.5}{16}\selectfont
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+
+
+
+\pdfbookmark[0]{Two gaps near every positive three-state ring}{title}
+\noindent{\color{navy}\Large\bfseries Two gaps near every positive three-state ring\par}
+\vspace{4pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Review pending. OpenAI Codex assisted with derivations, checks and typesetting.}
+
+\head{Question.}
+Consider a continuous-time counter with one affinity. Each unit of forward progress can be missed independently. Can adjacent recorded durations still determine the affinity, retention factor and current as an arbitrary positive three-state ring is approached? Even a tiny additional rate can destroy the count period. The three states can also become indistinguishable from the durations.
+
+\head{Result.}
+Two gaps suffice for uniform Lipschitz recovery on a neighborhood of any compact set of positive three-state rings in the model below. This covers closed spectral gaps, invisible phase directions, homogeneous rings and arbitrary admissible perturbations of the rates. One can include a compact family of count period one, even in other dimensions. With at most three states, 27 suitably chosen ordinary pairs of frequencies suffice. For $n$ consecutive exact gaps and retention $r\tau$, with $r$ known and $\tau$ unknown, the squared risk is at most
+\[
+                       C\min\{1,(nr^2)^{-1}\}.
+\]
+The theorem gives a sufficient length. It leaves open the optimal statistical rate and the case of arbitrary three-state networks of count period two.
+
+\head{Method.}
+For a nonconstant ring we recover an algebraic curve from one gap and a choice of coordinates from pairs. We then eliminate invisible first variations using the real and complex directions at the branch points. A separate calculation resolves a loss of row rank. At a homogeneous ring the first observable deviations can tend to zero at different orders. The two nonreal phases give disjoint pole sets after rescaling. This yields uniform control even there.
+
+\head{Relation to previous work.}
+This supplement removes the genericity restrictions of \cite{T} in size three. It uses the passage, continuation and finite-design results of \cite{S,C,G}. We state these inputs explicitly.
+\clearpage
+\fontsize{12.5}{18}\selectfont
+\setlength{\parskip}{4pt plus .6pt minus 1pt}
+\setlength{\abovedisplayskip}{8.5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8.5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}
+
+\topic{model}{1. Counter, clocks and transforms}
+\noindent Let $m\le M$. Nonnegative $m\times m$ matrices $U_0,D_0,O$ specify base rates for events of increments $1,-1,0$ respectively. Counted self events are allowed and $O_{ii}=0$. For the ones column $\ee$, set
+\[
+ Q=O-\diag((U_0+D_0+O)\ee),\qquad G=U_0+Q+D_0 .
+\]
+Write $\pi$ for the stationary probability of the irreducible $G$ and $j=\pi(U_0-D_0)\ee$ for the base current. Require a positive diagonal probability matrix $P_0$ with
+\[
+        P_0U_0=vD_0^\top P_0,\qquad P_0 Q=Q^\top P_0.
+\]
+The affinity is $\log v$. Fix $0<\eps<1<R$. We work on the disjoint union over sizes of the closed envelopes of \cite{G}. All rates are at most $R$ and each nonempty proper cut has outgoing rate at least $\eps$. Require
+\[
+ (P_0)_{ii}, j\ge\eps,\quad 1+\eps\le v\le R,\quad
+ \eps\le\tau\le R,\quad 0\le r\le\frac{\eps}{2R(1+\eps)}.
+\]
+These bounds ensure $h=1-r\tau$ satisfies $h\sqrt v>1$ uniformly. The count period is the gcd of the absolute nonzero closed-walk increments.
+
+\head{Observation.}
+At $r>0$ divide the base rates by $r$. Independently retain each successive first passage to an integer high with probability $r\tau$. The factor $\tau$ is unknown and $r$ is given. Let $K_s$ be the matrix of base-time transforms for reaching level one from zero, with terminal state specified. Then
+\[
+ U_0+(Q-sI)K_s+D_0K_s^2=0,\quad
+ \alpha K_0=\alpha,\qquad H_s=\tau K_s(I-hK_s)^{-1}.
+\]
+Use the unique substochastic solution for $s\ge0$ and its unique stationary probability $\alpha$ at zero \cite[Sections~1, 3]{S}. For consecutive exact gaps $Y,Z$ from this entrance law, define
+\[
+ C_1(s)=\alpha H_s\ee,\qquad
+ C_2(s,t)=\alpha H_s H_t\ee=r^{-2}\EE e^{-(sY+tZ)/r}.
+\]
+At $r=0$ use the matrix formulas at positive frequencies.
+
+\topic{main}{2. An unconditional ring comparison}
+\head{Reference sets.}
+A positive three-state ring has, after a labeling by $\mathbb Z/3$,
+\[
+       U_0=\diag(u_i)S,\quad D_0=\diag(d_i)S^{-1},
+       \qquad O=0,\qquad (Sz)_i=z_{i+1},
+\]
+where $u_i,d_i>0$. Thus $v^3=\prod u_i/\prod d_i$ and $K_0=S$, so $\alpha=\ee^\top/3$. These are precisely the three-state models of period three. Indeed path increments define phases modulo three, each phase occurs and every counted edge has a reverse. The two possible increments between different phases are distinct modulo three.
+
+\head{Theorem 1.}
+Let $\mathcal A$ be a compact reference set in Section~1. Assume each member is a positive three-state ring or has count period one. Let $\theta=(v,\tau,j)$. There is a compact relative neighborhood $\mathcal B$ of $\mathcal A$ in the envelope and a constant $C<\infty$ such that for any two members of $\mathcal B$ at common $r$,
+\begin{equation}
+   \|\Delta\theta\|\le C\max_{(s,t)\in\mathcal D}
+                       |\Delta C_2(s,t)|.                     \label{goal}
+\end{equation}
+One can use either of the following fixed designs.
+\begin{enumerate}
+\item Take all ordered pairs from any $1+2M\,2^{2M^2}$ distinct positive rational numbers.
+\item Take $2M^2+2M+3$ positive pairs with all coordinates algebraically independent over $\mathbb Q$.
+\end{enumerate}
+The neighborhood and constant may depend on the reference set, envelope and design. No lower bound on the size of any secondary feature of the scalar transform is imposed.
+
+\head{Changes of period.}
+For example one can add small counted self rates or uncounted transitions consistent with the balance equations. Such changes may alter the period discontinuously. The estimates use limiting rings and hold for perturbations on either side of the comparison. They include the formal zero-retention limit.
+
+\topic{arc}{3. Reduction to a pair of analytic arcs}
+\head{Orders of vanishing.}
+We first use the grid in Theorem~1. A failure on every shrinking closed neighborhood gives a sequence of pairs converging to two points of $\mathcal A$, with common limiting $r$, a nonzero target difference and a grid difference negligible compared with it. The envelope and the measured quantities are semialgebraic, by the uniqueness statements of Section~1. Adjoin the ratio of grid norm to target discrepancy and use real analytic curve selection at the limiting pair and ratio zero, as in \cite[Section~3]{G}. The resulting arc lies in the ambient envelope. The reference set itself need not be semialgebraic.
+
+Denote the arc parameter by $\eta\downarrow0$. All model entries have convergent expansions at zero, as do $K_s$ at fixed $s\ge0$ and $\alpha$, by the regularity in \cite[Sections~3, 7]{S}. Let $b\ge0$ be the order of the nonzero vector $\Delta\theta$. We call a difference \emph{controlled} if it is $O(\eta^{b+1})$. The grid differences are controlled. We use the following consequences of \cite[Sections~3--5]{G}.
+
+\head{Observation lemma.}
+The differences of $C_2$ and $C_1$ are controlled for all fixed positive frequencies. This holds on any fixed common chain of regular continuation charts, independently in the two arguments. Taylor coefficients in local frequency coordinates are controlled as well.
+
+To recall the grid step, in one argument the difference of two nonconstant words has at most $2M\,2^{2M^2}$ inverse images of a generic value on the initial regular domain, unless the difference is constant. This follows from the two matrix quadratics and the cleared scalar equation of degree at most $2M$ by B\'ezout. The graph solutions at generic levels are isolated by the regular matrix derivatives. Divide the discrepancy by its first nonzero power of $\eta$, if this order is at most $b$. Its limiting coefficient is analytic on the connected initial domain. Vanishing at all the nodes contradicts the bound by Rouch\'e, taking a nearby generic level if needed. Apply this first with the other variable on the grid, then for arbitrary fixed positive values. Coefficients through order $b$ continue as zero on regular chains.
+
+\topic{shorter}{Shortening the pair and finding the current}
+\head{Removing a letter.}
+For a positive limiting $r$, evaluating the second argument at zero and multiplying by $r$ gives $C_1$. When $r$ tends to zero, write $\psi(g)$ for the Perron eigenvalue of $e^{-g}U_0+Q+e^g D_0$. On a fixed small disk $H_s$ has just one simple physical pole at
+\[
+         p=\psi(-\log h)=-r\tau j+O(r^2).
+\]
+This follows from the simple principal passage root and $\psi'(0)=-j$. Set
+\[
+ g(s,t)=(s-p)(t-p) C_2(s,t),\qquad g(0,0)=(-p/r)^2,
+\]
+using $-p/r=\tau j$ at $r=0$. The last equality follows from the stochastic normalization at positive $r$ and continuity at zero. Both functions $g$ are bounded away from zero on a small bidisk. Control of $\Delta(1/C_2)$ on the product of boundary circles extends throughout. Evaluate at the first pole in the first coordinate, keeping the second on its circle. This controls $\Delta p$ and then $\Delta g$. Taking the positive square root at the origin controls $\Delta(-p/r)$. Setting the second argument to zero in $g$ now gives the asserted one-gap comparison, because
+\[
+                g(s,0)=(s-p)(-p/r)C_1(s).
+\]
+
+\head{Reciprocal slope.}
+For the physical positive root $z$ of $\psi(\log z)=s$ near $z=1$, the corresponding eigenvalue of $H_s$ is $\tau z/(1-hz)$. Both $\alpha$ and $\ee$ are the corresponding eigenvectors at zero for $K_0$. Hence
+\[
+                    (1/C_1)'(0)=1/(\tau j).
+\]
+At a pole this means the derivative of the holomorphic reciprocal. For positive $r$ this follows by differentiating the simple eigenvalue against its normalized left and right vectors. Continuity covers $r=0$. The reciprocal is regular in a fixed small disk by the same pole cancellation. We have proved control of $\Delta(\tau j)$.
+
+\topic{charts}{4. Branches used in the comparison}
+\head{Primary return.}
+We state the continuation input of \cite[Sections~3--4, 7]{C}. At a limiting model of count period $d$, the passage kernel has $d$ simple peripheral roots $z\omega$, $\omega^d=1$, for positive $s$. A circuit about the real edge $\psi((\log v)/2)$ exchanges them with $(v/z)\omega$ and preserves the action on the interior generalized eigenspaces. At zero $\alpha H_-(0)\ee$ is negative, while the physical scalar is positive or has a pole. The edge is the first obstruction to meromorphic continuation of the physical scalar to the left along the real axis.
+
+Since the limiting physical scalars agree, the edges agree. For small fixed positive frequencies a common circuit is therefore available. It gives regular charts for all nearby models, with the exchange taken at the \emph{limiting} period. This follows by separating the interior pencil roots by contours and continuing the simple exchanged pairs on a small fixed circle. The limits of the exchanged directions are complementary to the interior on the return segment by the positive phase pairings in \cite{C}. In our applications the interior either has codimension one or is zero. Denote the physical and returned letters by $H_+,H_-$.
+
+\head{Full return at a ring.}
+At a limiting three-state ring the primary circuit exchanges all three roots. Both counted matrices are invertible. The returned kernel and letter extend along the real positive axis as
+\[
+ K_s^{\rm all}=J_s^{-1},\qquad H_-=\tau(J_s-hI)^{-1},
+ \qquad J_s=D_0/s+O(s^{-2}),
+\]
+where $J_s$ is the small reversed solution with $U_0,D_0$ interchanged. Indeed its reciprocal roots are the three exchanged roots with the same directions, by the reversed equation. The three phase directions stay independent on the real segment. Use $1/s$ at infinity for the regular letter. The charts persist under perturbations by simplicity and compactness on the finite segment and the small-solution expansion at infinity \cite[Sections~5, 10]{G}. Thus for two limiting rings the same circuit gives a full return for both. A comparison with period one uses the common circuit only near zero.
+
+\topic{normal}{Two limiting rings and normalized coordinates}
+\noindent Until Section~17 both limiting models are three-state rings. The scalar return at infinity gives $-\tau/h$, so $\Delta\tau$ is controlled since $r$ is common. The reciprocal slope controls $\Delta j$. Replace the second $\tau$ along the arc by the first. This leaves all claimed controls intact by regularity at fixed positive frequencies and on the full return. The $h$ used below is common along the arcs.
+
+\head{Notation.}
+Write
+\[
+ U=hU_0,\quad D=D_0/h,\quad K=hK_s,\quad
+ T=h H/\tau=K(I-K)^{-1},\qquad \rho=h^2v>1.
+\]
+Use the same notation with a branch specified where necessary. Then
+\[
+ U+(Q-sI)K+DK^2=0,\qquad Q\ee=-U\ee/h-hD\ee.
+\]
+Both single and paired scalar measurements in $T$ are controlled. For
+\[
+ X(s)=T(s)\ee,\qquad Y(s)=\alpha T(s)
+\]
+this gives control of differences of $Y(s)X(t)$, $\alpha X(t)$ and $Y(s)\ee$. In particular we may use columns $\ee$ and rows $\alpha$ as well as the two frequency families. These notations for columns and rows supersede the gap variables of Section~1.
+
+\head{Two expansions.}
+The physical and reversed small letters are $T_+$ and $\wh T=-I-T_-$. For the former,
+\begin{equation}
+ T_+=\frac{U}{s}+\frac{(Q+U)U}{s^2}+
+ \frac{(Q+U)^2U+DU^2}{s^3}+O(s^{-4}).               \label{expand}
+\end{equation}
+For $\wh T$ interchange $U,D$. These follow by successive substitution, since $\wh T=(J_s/h)(I-J_s/h)^{-1}$. We may freely take pairings between coefficients in either expansion. In particular $U\ee,D\ee$ can serve as columns and $\alpha U,\alpha D$ as rows.
+
+It remains to control $\Delta v$ at these two limits. The next three sections classify common data at the limiting rings.
+
+\topic{ring}{5. The spectral curve of a reference ring}
+\noindent At a reference ring put
+\[
+  a_i=h u_i,\qquad b_i=d_i/h,\qquad q_i=-u_i-d_i,\qquad
+  A=\prod_i a_i,\qquad B=\prod_i b_i .
+\]
+Thus $A/B=\rho^3$. On the physical sheet $K=\diag(k_i)S$ by the count phases, and
+\[
+ k_i=\frac{a_i}{s-q_i-b_i k_{i-1}},\qquad c=\prod_i k_i .
+\]
+Indeed each entry starts at $a_i/s$ and the matrix equation gives this recurrence. The three eigenvalues of $K$ have cube $c$. Introduce
+\begin{align*}
+ P(s)&=\prod_i(s-q_i)-\sum_i a_i b_{i+1}(s-q_{i+2}),\\
+ \Phi(s,x)&=\det(sI-Q-U/x-xD)=P(s)-A/x^3-Bx^3,\\
+ \Delta(s)&=P(s)^2-4AB .
+\end{align*}
+The symbol $\Delta(s)$ with a frequency argument denotes this polynomial. We continue to use $\Delta$ before a model quantity for its discrepancy. Since the roots of $K$ satisfy the pencil equation,
+\[
+ Bc^2-P(s)c+A=0,\qquad c\sim A/s^3\ \text{or}\ s^3/B
+\]
+at the physical or returning infinity, respectively. In particular all entries on the reference ring are on a quadratic curve. In detail,
+\begin{equation}
+ F_i=(s-q_i)(s-q_{i-1})-b_i a_{i-1},\qquad
+ k_i=\frac{a_i(s-q_{i-1})+b_i b_{i-1}c}{F_i}.       \label{ki}
+\end{equation}
+This follows by using the recurrence twice. The returning asymptote is $k_i\sim s/b_{i+1}$.
+
+\head{Two real spectra.}
+For $\sigma=+1,-1$, let $J_\sigma$ have diagonal $q_i$ and entries $\sigma\sqrt{a_i b_{i+1}}$ along the undirected edges $i,i+1$. Its characteristic polynomial is $P-2\sigma\sqrt{AB}$. It is similar by a positive diagonal matrix to $Q+U/x+xD$ at $x=\sigma\sqrt\rho$, by balance.
+
+\topic{gaps}{Multiplicity and closed gaps}
+\noindent All six roots, with multiplicity, of $\Delta(s)$ are strictly negative. For either sign the form of $-J_\sigma$ on a real vector $y$ is
+\[
+                \sum_i(\sqrt{u_i}\,y_i-\sigma\sqrt{d_{i+1}}\,y_{i+1})^2.
+\]
+A nonzero null vector would contradict $v>1$. The two characteristic polynomials have no common root. For sign $+$ the greatest eigenvalue is simple with a positive eigenvector. For sign $-$ the least has that property. We call these two roots the positive-vector extremes. They are the overall greatest and least roots, respectively. Indeed for any real vector the form of each $J_\sigma$ lies between the forms of $J_-$ and $J_+$ on its entrywise absolute value.
+
+\head{Closed gap.}
+A repeated root $p_*$ of one sign has multiplicity two, since $J_\sigma$ has nonzero off-diagonal entries. In that case $J_\sigma-p_*I$ has rank one with diagonal entries of sign $\sigma$, and every principal minor $F_i(p_*)$ of size two vanishes. The sign follows from the product of the three off-diagonal entries of the rank-one matrix. Conversely, if all these minors vanish at a common real point, the three values $q_i-p_*$ have the same sign and one of the two matrices has rank one after subtracting $p_*I$.
+
+Two repeated roots imply that the monic quadratics $F_i$ coincide. Comparing coefficients gives constant $q_i$ and constant $u_i d_{i+1}$. Then $u_{i+1}=-q_i-u_i d_{i+1}/u_i$ is the iteration of a strictly increasing map $x\mapsto-q_0-u_0d_1/x$ on positive arguments. A finite cycle must be constant. The two rate lists are therefore constant. We call this case homogeneous. Direct diagonalization gives two repeated roots for every homogeneous ring.
+
+Thus a nonhomogeneous ring either has no closed gap or has exactly one. Write
+\[
+ \Delta=R_0^2\sfD
+\]
+with both factors monic and $\sfD$ squarefree. Its degree is six, four or two as there are zero, one or two closed gaps.
+
+\topic{curve}{What a single scalar determines at the limit}
+\head{Lemma 2.}
+The one-letter scalar at two reference rings with common $h,\tau$ determines whether they are homogeneous. If their scalar functions coincide then $P,A,B$ and $v$ agree. In the homogeneous case the rates themselves agree.
+
+\head{Proof.}
+Use the smooth compact curve $w^2=\sfD(s)$ with two points at infinity, distinguished by the sign of the leading term of $w$. The expressions in \eqref{ki} are meromorphic functions on this curve. On the physical sheet take $w$ with positive leading term and $2Bc=P-R_0w$. The two limits of $\alpha T\ee$ at infinity are zero and $-1$. Hence it is nonrational and generates the quadratic field over $\C(s)$.
+
+Equality of the physical germs therefore identifies the two quadratic fields. In fact a square root of the second squarefree polynomial in the first field must be a rational multiple of the first square root, by squaring and comparing the irrational part. The quotient of the polynomials is a rational square. Their monic squarefree factors agree by the parity of orders at every finite point. This identifies the number of closed gaps.
+
+Now $P+R_0w$ and $P-R_0w$ have constant product $4AB$. They have no finite poles or zeros. At the two infinities $P+R_0w$ has a pole and a zero of order three, with leading coefficient two at the pole. The quotient of these functions for the two rings has no poles on the compact curve. It is constant and the normalization gives one. Thus $P,R_0,AB$ agree. The physical root at zero has $c=h^3$, giving
+\[
+         P(0)=A/h^3+B h^3,\qquad A/h^3>B h^3 .
+\]
+This determines $A,B$ separately, then $v=\rho/h^2$. For constant rates their positive cube roots give the two normalized rates. \sq
+
+\head{A useful elementary fact.}
+A function in $\C(s,w)$ with no finite poles is $g(s)+f(s)w$ with both coefficients polynomials. Indeed the even part under $w\mapsto-w$ is regular and the odd part divided by $w$ stays regular at every simple branch point in the coordinate $w$. We use this fact several times below.
+
+\topic{poles}{6. Poles and the dimensions seen by pairs}
+\head{Finite poles of the cycle.}
+Each $F_i$ has two simple real roots, above and below both relevant diagonals. At either root $p$, substitution in $Bc^2-Pc+A$ gives
+\[
+                       c=-\frac{a_i(p-q_{i-1})}{b_i b_{i-1}}
+\]
+as one solution. Thus if $\Delta(p)\ne0$ the numerator of \eqref{ki} cancels on one sheet and the other gives a simple pole. If $p$ is a simple root of $\Delta$, the numerator has a simple zero in a square-root coordinate there. The denominator vanishes to order two in that coordinate, again giving a simple pole. At a double root of $\Delta$ the numerator vanishes at both regular points above $p$ and no pole remains.
+
+At a finite pole of $k_i$, the product $c$ stays finite and nonzero. The recurrence first gives a simple zero of $k_{i+1}$ and
+\[
+                      k_{i-1}\longrightarrow t_i=(p-q_i)/b_i\ne0.
+\]
+No other $k$ has a pole at the same point of the smooth curve.
+
+\head{Regularized columns and rows.}
+Put
+\[
+ \lvec=(1-c)(I+T)\ee,\qquad \rvec=3(1-c)\alpha(I+T).
+\]
+Since $(1-c)(I+T)=I+K+K^2$, their entries are
+\[
+         \lvec_i=1+k_i+k_i k_{i+1},\qquad
+         \rvec_i=1+k_{i-1}+k_{i-2}k_{i-1}.
+\]
+At the pole just described, the coefficients of the singular part, divided by the leading coefficient of $k_i$, are
+\begin{equation}
+              e_i+t_i e_{i-1},\qquad (1+t_i)e_{i+1}^\top .     \label{res}
+\end{equation}
+Here $e_i$ are coordinate columns. We call the row pole visible if $1+t_i\ne0$. Even if this vanishes the column pole is visible. The spans of the two families on positive frequencies with $\ee,\alpha$ adjoined contain all these vectors by continuation, since a fixed annihilator continues to annihilate the family.
+
+\topic{ranks}{Where can rank be lost?}
+\head{No closed gap.}
+For each $i$ both root values of $t_i$ occur, giving three-dimensional column span. The upper root has $t_i>0$ and gives the corresponding coordinate row. The row span is also three-dimensional.
+
+\head{One closed gap.}
+The one remaining pole for each $i$ lies over
+\[
+             p_i=q_i+q_{i-1}-p_*,\qquad t_i=(q_{i-1}-p_*)/b_i .
+\]
+Multiplying the three identities $F_i(p_*)=0$ gives $\prod |t_i|=\sqrt{A/B}>1$. Hence the determinant $1+t_0t_1t_2$ of the column directions in \eqref{res} is nonzero. At least one row pole is visible. If two or more are visible, the coordinate rows together with $\alpha$ span dimension three.
+
+\head{The exceptional case.}
+Suppose only one row pole is visible. The repeated root has sign $-$, since then and only then can $t_i$ be negative. Define
+\[
+ \gamma_i=p_*-q_i>0,\qquad L=\sqrt{A/B}>1,\qquad
+ a_i=\theta_i\gamma_{i+1},\qquad b_i=\gamma_{i-1}/\theta_{i-1}.
+\]
+The last identity uses $F_i(p_*)=0$. Now $t_i=-\theta_{i-1}$, so a cyclic relabeling makes $\theta_0=\theta_1=1,\ \theta_2=L$. Solving $p_*-\gamma_i=-a_i/h-h b_i$ gives
+\begin{equation}
+ \gamma_0=\frac{-p_* h(h+1)}{h^3+L},\quad
+ (\gamma_0,\gamma_1,\gamma_2)=\gamma_0(1,k,L),\quad
+ k=\frac{h+L}{h+1}.                                      \label{exception}
+\end{equation}
+Indeed substitution gives these values and the linear equations have a unique solution, as checked below. Consequently
+\[
+                   (a_i)=\gamma_0(k,L,L),\qquad
+                   (b_i)=\gamma_0(1,1,k).
+\]
+The only visible row pole has direction $e_1^\top$.
+
+\topic{classification}{7. Identification of the limiting coordinates}
+\head{Exactly two row directions.}
+In \eqref{exception} the coefficient matrix for the equations in $\gamma_i$ has diagonal $-1$, superdiagonal $\theta_i/h$ cyclically and subdiagonal $h/\theta_{i-1}$. Its determinant is $2+L/h^3+h^3/L$. The function $\rvec_2-\rvec_0$ has no finite poles. At returning infinity its quadratic term cancels, since $k_i\sim s/b_{i+1}$ and $b_0=b_1$. At physical infinity it vanishes. As $\deg\sfD=4$, the polynomial decomposition in Section~5 forces this function to be zero. Indeed the average and difference on both sheets have at most linear growth, so the coefficient of $w$ vanishes. The row span is exactly two, generated by $\alpha$ and $e_1^\top$.
+
+Consider now all pairings of the row family $Y,\alpha$ and column family $X,\ee$. Define their rank as the maximum rank of any finite subarray. At a nonhomogeneous ring the columns span all three dimensions, hence the pairing rank is the row dimension. At a homogeneous ring both families have dimension one. Thus an equality of scalar and paired measurements forces the same case on both sides. Lemma~2 and \eqref{exception} show that in the exceptional case the two limiting models coincide up to a cyclic relabeling.
+
+\head{Full rank.}
+Suppose the pairing rank is three. Choose three common column labels, including $\ee$, forming a basis in one model. Pairing with three independent rows proves independence in the other. The resulting linear map taking corresponding columns of model one to model two, say $B_*$, satisfies
+\[
+ B_*\ee=\ee,\qquad \alpha B_*=\alpha,\qquad
+ B_*X_1(s)=X_2(s),\qquad Y_2(s)B_*=Y_1(s).
+\]
+Indeed the row identity follows from testing the basis, and then the column identity from the full row span. The labels can use only fixed positive frequencies and the empty word. Here and below $\alpha=\ee^\top/3$ at both reference rings.
+
+\topic{perm}{The remaining freedom is a cyclic relabeling}
+\noindent By Lemma~2 the functions $c$ coincide, so $\rvec_2 B_*=\rvec_1$ for the two row families on the entire curve. In this identity the subscripts label models. Each visible pole with a coordinate row direction must occur for both models, since $B_*$ is invertible. Their row directions therefore correspond under $B_*$ up to a scalar factor. Evaluation on $\ee$ sets that factor equal to one for the coordinate rows. There are at least two different such directions. Preservation of $\alpha$ gives the third. Thus $B_*$ is a permutation.
+
+The first coefficients on the two branches give the vectors $U\ee,D\ee$ and rows $\alpha U,\alpha D$. Consequently the two lists $a_i,b_i$ and their cyclic translates are carried to one another by the same permutation. A permutation reversing the cycle would require each list to agree with its translate by two, since $S$ and $S^{-1}$ would then be interchanged. This would make the ring homogeneous. The permutation is therefore cyclic.
+
+\head{Classification at a coincident pair.}
+After relabeling, all the limiting rates in the two-ring comparison agree. In the full-rank and exceptional cases we will show that agreement of the measured coefficients in the arc forces agreement of the rate coefficients, after a suitable analytic change of basis. In the homogeneous case only an estimate on the scalar target will be needed.
+
+\head{Why the exceptional rank matters.}
+Both signs of the real spectrum participate in this argument. A double root of sign $+$ has no invisible row poles among the remaining points. A double root of sign $-$ may have two. For example, take $h=1,L=3,\gamma_0=1$ in \eqref{exception}. The normalized rates are $(2,3,3)$ and $(1,1,2)$. The base diagonal is $(-3,-4,-5)$, the double root is $-2$ and the rank is two. Any proof that assumes full rank for every nonhomogeneous ring would omit this example.
+
+\topic{variation}{8. Passing to an invisible variation}
+\noindent Assume the common limiting ring is nonhomogeneous. For full rank use a basis of columns consisting of $\ee$ and two fixed $X$ labels as in Section~7. For rank two use $\ee,U\ee,D\ee$, independent by \eqref{exception} since $1<k<L$. Use these respective bases along both arcs, then a fixed common change restoring the original limiting coordinates. Both coordinate changes are analytic with bounded inverses and tend to the identity. They give equal $\ee$ and controlled differences of $\alpha$ and every $Y(s)$ by testing the basis columns. In full rank, testing any $X(s)$ against a basis of rows gives control of all column differences as well. In rank two, testing against the known rows still controls the corresponding pairings.
+
+Since both limits agree, $b\ge1$. Some discrepancy among $U,D,Q$ has order $d\le b$. Otherwise
+\[
+                 v=h^{-2}(\det U/\det D)^{1/3}
+\]
+would be controlled by balance and invertibility. Use $\delta$ to denote the coefficient of order $d$ in the difference. Products obey the first variation rule at the common limit. The same holds for any regular analytic expression in these matrices, by expansion at the two input points. In particular the rule applies to $K,T$ on fixed regular charts. The two changes of basis preserve their matrix equations.
+
+\head{Conditions.}
+We have $\delta\alpha=0$, $\delta\ee=0$, and
+\begin{align}
+  \delta Y(s)&=0,\qquad \delta U\ee=\delta D\ee=\delta Q\ee=0,\notag\\
+  \alpha\,\delta X(t)&=0,\qquad Y(s)\delta X(t)=0.       \label{invisible}
+\end{align}
+Indeed the first columns of $U,D$ are matched by the basis in rank two, and in full rank by \eqref{expand}. The condition on $Q$ follows from its action on $\ee$. These identities include independent continuation in either frequency and extraction of expansion coefficients. In full rank they give $\delta X=0$.
+
+Our aim in Sections~9--13 is to prove $\delta U=\delta D=\delta Q=0$. This will contradict the definition of $d$.
+
+\topic{special}{9. An eight-variable test at row rank two}
+\noindent Divide all rates and their variations by $\gamma_0$ for this calculation. This only rescales frequency. Use the ordered basis
+\[
+        \ee,\quad (-1,2,-1)^\top,\quad (1,0,-1)^\top .
+\]
+Indices start at zero. Now $\alpha=(1,0,0)$ and the limiting rows in \eqref{invisible} span the first two coordinate rows, since they spanned $\alpha,e_1^\top$ in the original coordinates. Thus every varied letter coefficient has zero row zero and zero entry $(1,0)$.
+
+The first coefficients give zero top rows of $\delta U,\delta D$. Testing the second coefficients on $\ee$ gives $\alpha\,\delta Q U\ee=\alpha\,\delta QD\ee=0$. Since $\delta Q\ee=0$ the top row of $\delta Q$ vanishes too. On the last two coordinates the rows $\alpha(Q+U)$ and $\alpha(Q+D)$ are respectively
+\[
+             \frac{L-1}{3}(-1,1),\qquad \frac{L-1}{3}(1,1).
+\]
+Testing the entire top row of each second coefficient now leaves the forms
+\[
+ \delta U=\begin{pmatrix}0&0&0\\0&x&y\\0&x&y\end{pmatrix},
+ \quad
+ \delta D=\begin{pmatrix}0&0&0\\0&z&w\\0&-z&-w\end{pmatrix},
+ \quad
+ \delta Q=\begin{pmatrix}0&0&0\\0&A'&B'\\0&C'&E'\end{pmatrix}.
+\]
+Take $(1,0)$ of each second coefficient, then $(0,1),(0,2),(1,0)$ of each third coefficient. Use the physical direction first within each order. From \eqref{expand} the determinant of these eight variations in the displayed variable order is
+\[
+ \frac{h^2 L^2(h+2)(2h+1)(L-1)^8}{6561(h+1)^{10}}
+       (3h+2L+1)(5h^2+9h+5)(hL+2h+3L).
+\]
+The accompanying exact script expands the determinant directly. It is strictly positive, contradicting a nonzero variation.
+
+\topic{spec}{10. The first variation of the pencil}
+\noindent We now work in full rank. In particular $\delta X=\delta Y=0$. The variation of the normalized pencil determinant is taken at fixed $s,x$. Fix $\rho$ at its limiting value in the auxiliary variable $y=x/\sqrt\rho$.
+
+\head{Form of the polynomial.}
+For the nearby models the determinant is invariant under exchange of $x$ and $\rho_{\rm model}/x$, by transposition and balance. Its coefficients at powers $\pm j$ have degree at most $3-j$ in $s$. At the ring the coefficients at $j=1,2$ vanish in both directions. It follows, by taking the difference at order $d$, that
+\begin{align}
+ \delta\Phi={}&p(s)+a(y^3+y^{-3})+d_0(y^3-y^{-3})\notag\\
+              &+b_1(s)(y^2+y^{-2})+c_1(s)(y+y^{-1}),       \label{form}
+\end{align}
+where $a,d_0$ are constant, $\deg p,\deg c_1\le2$ and $\deg b_1\le1$. In fact the change in $\rho_{\rm model}$ contributes to order $d$ only through the cubic powers, since the determinant ratio in Section~8 gives $\Delta\rho=O(\eta^d)$. The coefficient of $s^3$ is fixed.
+
+Let $\omega=\exp(2\pi\mathrm i/3)$ and set
+\[
+  U_\sigma=p+2\sigma a,\qquad V_\sigma=2b_1+2\sigma c_1.
+\]
+At each root $p_0$ of $P-2\sigma\sqrt{AB}$, the three values of \eqref{form} at $x_j=\sigma\sqrt\rho\,\omega^j$, $j=0,1,2$, are
+\begin{equation}
+       U_\sigma+V_\sigma,\qquad U_\sigma-V_\sigma/2,\qquad
+       U_\sigma-V_\sigma/2                                  \label{vals}
+\end{equation}
+evaluated at $p_0$. At a repeated root all the values vanish, because the pencil has rank one at these three points. Indeed its three values are conjugate by diagonal phase matrices to the one with $j=0$, which is similar to $p_0 I-J_\sigma$. Its adjugate is zero. The next step handles the simple roots.
+
+\topic{fold}{11. Real and nonreal modes at a simple root}
+\noindent Fix a simple root $p_0$ of sign $\sigma$. Use $\xi^2=s-p_0$ as local parameter on the curve. The roots of $K$ near that point are
+\[
+     x_j=\omega^j x(\xi),\qquad x(0)=\sigma\sqrt\rho,\quad x'(0)\ne0.
+\]
+Write $W_j=(\omega^{ji} w_i(\xi))_{i=0}^2$ for their right eigenvectors. Here $w(\xi)$ is a regular nonzero pencil direction at $x(\xi)$, real at zero. It can be chosen from the adjugate since the pencil has rank two there. The ring recurrence gives $k_i=xw_i/w_{i+1}$. The directions agree with those of $K$ at generic points, by the pencil equation and simplicity. Write $W$ for the matrix with these columns.
+
+The first variation at fixed regular frequency, followed to this chart, satisfies
+\begin{equation}
+ \delta x_j=\frac{B_j}{\xi}x_j'(\xi)+O(1),\qquad
+ \delta W_j=\frac{B_j}{\xi}W_j'(\xi)+O(1),                  \label{move}
+\end{equation}
+where $B_j$ is the value of $\delta\Phi$ in \eqref{vals} times a common nonzero constant. Indeed $\delta x_j=-\delta\Phi/\Phi_x$ away from the branch point, and
+\[
+           \Phi_x x_j'=-2\xi P'(s).
+\]
+Take an analytic local formula for each direction from the adjugate at fixed $s,x_j$, normalized so its value along the reference curve is $W_j$. The direct rate variation is bounded and the difference between its derivative along $\xi$ and its $x_j$ derivative times $x_j'$ is $O(\xi)$. This proves \eqref{move}. In particular $B_1=B_2$.
+
+These meromorphic computations are justified on the reference curve itself. Differentiate the matrix equation at generic frequencies to obtain
+\begin{equation}
+  (sI-Q-DK)\delta K-D\,\delta K K=\delta U+\delta QK+\delta D K^2.
+                                                               \label{lin}
+\end{equation}
+Its linear coefficient is invertible near physical infinity. Thus the entries of $\delta K$ are meromorphic by linear algebra, and identities holding on the physical sheet continue to them throughout the curve.
+
+\topic{regular}{When the eigenvector matrix stays invertible}
+\noindent At the branch point at most one $w_i$ vanishes, because a vector supported on one coordinate cannot be a pencil eigenvector. If all are nonzero, $W$ is invertible and $K=W\diag(x_j)W^{-1}$ is regular. Conversely a zero component gives a pole of the preceding $k_i$, and it is simple by Section~6. First suppose all components are nonzero.
+
+By \eqref{move} the only possible pole of $\delta K$ is simple. Let $N$ be its coefficient of $\xi^{-1}$ and in the next formulas evaluate unvaried matrices at the point. From \eqref{lin},
+\[
+       L_0 N=D N K,\qquad L_0=sI-Q-DK=\diag(a_i/k_i).
+\]
+Here $L_0$ is invertible and diagonal since the ring product $DK$ is diagonal. The nonzero columns among $N W_j$ are linearly independent, being eigenvectors of $L_0^{-1}D$ for distinct eigenvalues $1/x_j$.
+
+Put $q=W^{-1}\ee$ locally. Since $\sqrt\rho>1$, the matrix $I-K$ is invertible at the point. Taking the pole in $\delta X=0$ gives
+\[
+             0=N(I-K)^{-1}\ee=\sum_j\frac{q_j}{1-x_j} N W_j .
+\]
+Whenever $q_j\ne0$ this forces $N W_j=0$. The simple-eigenvalue formula $\delta x_j=(W^{-1}\delta K W)_{jj}$ then gives $B_j=0$. Equivalently, the corresponding value in \eqref{vals} vanishes.
+
+\head{Which projections can vanish?}
+At the point
+\[
+                    q_j=\frac13\sum_i \frac{\omega^{-ji}}{w_i}.
+\]
+The real projection may vanish only if $w_0w_1+w_1w_2+w_2w_0=0$. Since $w_i$ are real, a nonreal projection vanishes only if all $w_i$ are equal. In that case the real projection is nonzero. We will bound the number of such failures across the two signs after treating the pole case.
+
+\topic{dirichlet}{When a component of the direction vanishes}
+\noindent Now $w_l(0)=0$ for one $l$. Its first derivative is nonzero because $k_{l-1}$ has a simple pole. Hence
+\[
+ q_j=\frac{\omega^{-jl}}{3w_l'(0)\xi}+O(1),\qquad
+ T=W\diag(f_j)W^{-1},\qquad f_j=\frac{x_j}{1-x_j}.
+\]
+By the explicit expression $T=(K+K^2+cI)/(1-c)$, its singular coefficient is a nonzero column times $e_l^\top$. The $l$-th row has off-diagonal entries $O(\xi)$ and diagonal entry $f_{\rm diag}=c/(1-c)$, regular since $|c(0)|>1$.
+
+Differentiate $X$ at fixed regular $s$. The result is
+\begin{equation}
+          0=\sum_j q_j\big[(\delta f_j)W_j+
+                                    (f_j I-T)\delta W_j\big]. \label{dx}
+\end{equation}
+Only the pole of $T$ can contribute to order $\xi^{-3}$. Since
+$e_l^\top W_j'(0)=\omega^{jl} w_l'(0)$, this coefficient forces
+\[
+                            \sum_j B_j=0.
+\]
+In row $l$, the term containing $\delta f_j$ has order at worst $\xi^{-1}$ because $e_l^\top W_j=O(\xi)$. The off-diagonal part of $e_l^\top T$ contributes at worst the same order. Therefore row $l$ at order $\xi^{-2}$ gives
+\[
+                   \sum_j (f_j(0)-f_{\rm diag}(0)) B_j=0 .
+\]
+The average of the $f_j$ equals $f_{\rm diag}$. Since $B_1=B_2$, these two relations imply $B_j=0$ for all $j$. Indeed $f_0(0)=f_{\rm diag}(0)$ would imply $x(0)=x(0)^3$, impossible for $|x(0)|>1$.
+
+We conclude that at a simple root with a vanishing component all three variations vanish. This step does not require regularity of the passage matrix at the branch point. It uses the leading singular part of the measured column equation.
+
+\topic{count}{12. Counting the missing constraints}
+\head{Real mode.}
+For either sign choose a real eigenbasis of $Q+U/x+xD$ at $x=\sigma\sqrt\rho$ orthonormal for the diagonal weight $P_0$. The sum of the values of
+\[
+                       w_0w_1+w_1w_2+w_2w_0
+\]
+on that basis is zero, since the sum of the outer products is $P_0^{-1}$. On the positive-vector extreme the value is strictly positive. Thus among three simple roots at most one real constraint can be missing. With a closed gap the double root already gives all constraints, and the remaining root is the positive-vector extreme.
+
+\head{Complex modes.}
+An exception for the complex pair requires a constant direction. It occurs only at the positive-vector extreme for its sign. Putting $\kappa=\sigma\sqrt v$ gives the necessary relations
+\begin{equation}
+        u_i-\kappa d_i=f\quad\text{for all }i,\qquad
+        H=\frac{1-\kappa}{\kappa} f,                        \label{constant}
+\end{equation}
+where $H$ here denotes that extreme. They follow by applying the tilted matrix to $\ee$. The two signs cannot both satisfy the first equality on a nonhomogeneous ring. Also $f\ne0$ by the rate products and $v>1$.
+
+\head{A closed gap rules out this exception.}
+Suppose a closed gap $p_*$ and \eqref{constant} coexist. Set
+\[
+      r_i=\frac{u_i}{q_i-p_*},\qquad z_i=\frac{d_i}{q_i-p_*}.
+\]
+Then $r_{i-1}z_i=1$ by $F_i(p_*)=0$. If $f+p_*=0$ then $z_i=-1/(\kappa+1)$ and $r_i$ is constant too. The identity $r_i-\kappa z_i=f/(q_i-p_*)$ forces constant rates, excluded. Otherwise
+\[
+        r_i=C_0+D_0'/r_{i-1},\quad C_0=-f/(f+p_*),\quad
+        D_0'=\kappa+(\kappa+1)C_0 .
+\]
+This follows from $q_i-p_*=-(\kappa+1)d_i-f-p_*$. A constant cycle again forces constant rates.
+
+\topic{polynomial}{Elimination using the two spectra}
+\noindent A nonconstant three-cycle of $x\mapsto C_0+D_0'/x$ has three distinct points and $D_0'\ne0$. The cube of its projective matrix fixes all three points and hence is scalar. Taking the lower left entry gives
+\[
+                 0=C_0^2+D_0'=(C_0+1)(C_0+\kappa).
+\]
+The first factor would give $p_*=0$. The second would give $H=p_*$ by \eqref{constant}. Both are impossible. This proves the exclusion.
+
+\head{Lemma 3.}
+At every nonhomogeneous full-rank reference ring satisfying \eqref{invisible}, we have $\delta\Phi=0$ identically.
+
+\head{Proof, no missing complex constraints and no closed gap.}
+The polynomial $2U_\sigma-V_\sigma$ vanishes at three distinct points for each sign. It has degree at most two, hence is zero identically. Adding the two identities gives $p=b_1$, of degree at most one. At least two real constraints $U_\sigma+V_\sigma=0$ hold for each sign, so both $U_\sigma$ and $V_\sigma$ vanish identically.
+
+\head{One closed gap.}
+Let $g$ be the sign with the double root $p_*$ and $o$ the other sign. For $o$ we still have $V_o=2U_o$ identically and $U_o=0$ at two distinct roots $a',b'$. Let $m'$ denote the third root. At sign $g$, the two values $p_*,H$ with $H$ the positive-vector extreme give $U_g=V_g=0$. If the common quadratic coefficient of $U_o,U_g$ is nonzero, then $U_o-U_g$ constant gives
+\[
+             a'+b'=p_*+H .
+\]
+But the two spectra have equal traces, so $a'+b'+m'=2p_*+H$. This would imply $m'=p_*$, contradicting disjointness. Thus both $U$ polynomials vanish. So does $V_o$, and $V_g=4b_1-V_o$ has degree at most one with two distinct zeros. It too vanishes.
+
+\topic{extreme}{One missing complex constraint}
+\noindent The remaining case has no closed gap and one potentially missing complex constraint, at the positive-vector extreme $H$ of sign $g$. Again $V_o=2U_o$ for the opposite sign and
+\[
+                   U_o=\lambda(s-a')(s-b')
+\]
+with $a',b'$ two of its three roots of the characteristic equation and $m'$ the remaining spectral point. Write $H,c',d'$ for the roots at sign $g$, choosing $c'$ with its real constraint available. Then
+\[
+ U_g=U_o+\text{constant},\qquad V_g=4b_1-2U_o.
+\]
+Since $2U_g-V_g$ vanishes at $c',d'$ and has quadratic coefficient $4\lambda$,
+\[
+  2U_g-V_g=4\lambda(s-c')(s-d'),\quad
+  U_g(c')=0,\quad 3U_g(H)=4\lambda(H-c')(H-d').
+\]
+The last two identities use the real constraints at $c'$ and $H$. If $\lambda\ne0$, subtract $U_g(c')$ from $U_g(H)$ and divide by $\lambda(H-c')$ to obtain
+\[
+                3(H+c'-a'-b')=4(H-d').
+\]
+Equal traces give $m'=(4H-d')/3$. This lies strictly beyond the overall extreme $H$ of the two spectra, impossible by Section~5. Thus $\lambda=0$. We get $U_o=V_o=0$, $U_g=0$ since it is constant with a zero, and $V_g=0$.
+
+\head{The last coefficient.}
+In all three cases \eqref{form} reduces to $d_0(y^3-y^{-3})$. Every candidate has $\Phi(0,h)=0$ by the generator identity, with the same $h$ along both arcs. Taking the order $d$ difference gives $\delta\Phi(0,h)=0$ at the limiting $h$. Here $y=1/\sqrt v<1$, so $d_0=0$. \sq
+
+The conclusion fixes the first variation of the spectral data. The remaining possibility is a change of directions with the same pencil determinant. We address it next because such a variation at lower order than the target would prevent the arc argument from closing.
+
+\topic{similarity}{13. A meromorphic infinitesimal similarity}
+\head{Lemma 4.}
+In the full-rank case the invisible variation is zero.
+
+\head{Proof.}
+By Lemma~3 all three eigenvalue variations $\delta x_j$ vanish generically, by implicit differentiation. The column $\ee$ is cyclic for $K$ at generic points. To see this, use $W$ as in Section~11 with a local choice of cube root of $c$. At every finite pole of a $k_i$ one may choose $w$ regular with exactly one component vanishing simply, by $k_i=xw_i/w_{i+1}$ and the pole and zero orders. Hence every component of $W^{-1}\ee$ has a simple pole there. Such a pole of some $k_i$ exists by nonhomogeneity. The three distinct eigenvalues and the Vandermonde determinant give cyclicity on an open set. This extends to generic points by the determinant of $(\ee,K\ee,K^2\ee)$. The same conclusion holds for $T$.
+
+There is therefore a unique matrix $Z$ satisfying generically
+\begin{equation}
+                \delta K=[Z,K],\qquad Z\ee=0 .              \label{comm}
+\end{equation}
+In fact, writing $q=W^{-1}\ee$,
+\[
+       Z=\delta W W^{-1}+W\diag(\lambda_j)W^{-1},
+       \qquad \lambda_j=-\frac{(W^{-1}\delta W q)_j}{q_j}.
+\]
+This proves existence. A commuting difference killing a cyclic vector is zero. The linear system \eqref{comm} makes $Z$ meromorphic on the reference curve, without any need for a global cube root.
+
+Since $\delta T=[Z,T]$, we have $Z X=0$. Moreover $\delta(\alpha T^k\ee)=0$ for $k=0,1,2$ by the paired data. Thus $\alpha Z$ annihilates $\ee,T\ee,T^2\ee$ and is zero. Using $\delta Y=0$ gives $Y Z=0$. In particular,
+\begin{equation}
+  \rank Z\le1,\quad Z\ee=ZX=0,\qquad \alpha Z=Y Z=0 .       \label{kernels}
+\end{equation}
+The rank bound uses independence of $\ee$ and $X$ at generic points.
+
+\topic{invisible}{An obstruction to poles in regular charts}
+\noindent First take a finite point with $K$ regular, away from a closed gap. Its three eigenvalues are distinct and nonzero, since $c$ has no finite zeros or poles. The pencil at each of those eigenvalues has rank two. This follows from simplicity as a root in $x$ away from the branch points, and from simplicity in $s$ at a branch point. Local adjugate columns give independent directions $W_j$ and regular variations $\delta W_j$, since $\delta x_j=0$. Thus $\delta K$ is regular.
+
+If $Z$ has a pole, its nonzero leading coefficient $N$ commutes with $K$, has rank one and kills $\ee$ on the right and $\alpha$ on the left. It must be a scalar multiple of a spectral projector, since $K$ has simple spectrum. Write $w$ for its right eigenvector, whose entries are all nonzero because the three weights of $K$ are nonzero. Its left eigenrow is proportional to $(1/w_i)_i$ by the cycle structure. Consequently
+\[
+                         \sum_i w_i=\sum_i 1/w_i=0 .
+\]
+The entries are therefore the roots of a polynomial $z^3-\text{constant}$, so they are proportional in cyclic order to $(1,\omega,\omega^2)$ or $(1,\omega^2,\omega)$. The cyclic weights $k_i$ must all be the same number $\kappa_0$.
+
+\head{That point is real.}
+Put $\kappa=\kappa_0/h$. The ring equations imply
+\[
+        s=(1-\kappa)(u_i-\kappa d_i)/\kappa
+\]
+for each $i$. Thus either $\kappa=1$ or the nonconstant pair of lists forces $\kappa$ real by subtraction. Both $s$ and $c$ are real, hence the point is real on the smooth curve away from a closed gap. Choose a local coordinate real under conjugation, for example $s-s_0$ off a branch point and $w$ of Section~5 at a simple branch point. The Laurent coefficients of $X$ are real. The first coefficient outside $\C\ee$ exists by full rank. Since $Z\ee=0$ and $ZX=0$, the leading coefficient $N$ kills that real vector too. This is impossible for either of the two nonreal Fourier rows, whose real kernel is $\R\ee$.
+
+\topic{otherpoles}{Infinity and poles of a cyclic weight}
+\head{The two infinities.}
+The preceding obstruction applies also at physical infinity to $sK$ and at returning infinity to $K/s$. The limiting matrices are $U$ and $D^{-1}$ respectively, both weighted cyclic shifts with positive entries. Their variations in these coordinates are bounded by the two small-solution expansions. Thus a pole coefficient $N$ of $Z$ would again commute with a simple weighted shift and satisfy the two annihilation identities. The Fourier argument and the first real coefficient of $X$ outside $\C\ee$ in the coordinate $1/s$ rule this out.
+
+\head{Finite poles of $k_i$.}
+Use a local parameter $\xi$ vanishing at the pole. The pencil still has rank two at each of the three eigenvalues, since there is no pole at the closed gap. Local adjugate directions $W_j$ and their variations are regular with $\delta x_j=0$. They can be chosen with the reference phase convention of Section~11. Exactly one row of $W$ vanishes simply, say row $l$. The Fourier representation gives
+\[
+            W^{-1}=\xi^{-1} a e_l^\top+O(1),\qquad
+            q=\xi^{-1}a+O(1)
+\]
+with each component of $a$ nonzero. The expression for $\lambda_j$ in Section~13 then gives
+\[
+                    \lambda_j=\xi^{-1}\lambda+O(1)
+\]
+with the same $\lambda=-e_l^\top(\delta W)(0)a$ for every $j$. Subtract that common pole inside the diagonal matrix before multiplying by $W,W^{-1}$. It follows that $Z$ has at most a simple pole, with leading coefficient
+\[
+                         \lambda I+b e_l^\top
+\]
+for a column $b$. Its rank at most one forces $\lambda=0$. The condition $Z\ee=0$ then forces $b=0$. Thus no pole occurs here either.
+
+We have proved that $Z$ is constant when there is no closed gap, by compactness. Then $ZX=Z\ee=0$ and full column span immediately give $Z=0$. We treat the last possible poles next.
+
+\topic{node}{At the two points of a closed gap}
+\noindent Let $p_*$ be the repeated root, of sign $\sigma$. At either point over $p_*$, the matrix $K$ is regular with simple nonzero eigenvalues. The pencil at each of these eigenvalues has rank one. Its adjugate on the curve vanishes to first order as a matrix, since its principal minors include the $F_i$, each having a simple zero there. Taking a column with a simple zero and dividing by $s-p_*$ gives a regular nonzero eigenvector. Its variation is at worst a simple pole because the frequency is fixed and $\delta x_j=0$. Hence $\delta K$ has at worst a simple pole by varying its eigenvector decomposition.
+
+If $Z$ had a pole of order at least two, the leading coefficient would commute with $K$ and the Fourier argument in Section~13 would force uniform weights $\kappa_0$. Their common cube is $c=\sigma\rho^{3/2}$. The common weight must be real by subtracting the ring equations as before, regardless of whether the two points over the double root are real. Thus $\kappa=\kappa_0/h=\sigma\sqrt v$. This implies \eqref{constant} with $H=p_*$. Here $f>0$ by the rate products for positive $\kappa$, and trivially for negative $\kappa$. But then
+\[
+              q_i-p_*=-(1+\kappa)d_i-f/\kappa
+\]
+has sign $-\sigma$, contradicting Section~5. So $Z$ has at worst simple poles at the two points.
+
+Now $(s-p_*)Z$ has no finite poles and grows at most linearly at both infinities. Since $\deg\sfD=4$, it is affine in $s$ by Section~5. An affine matrix of rank at most one has a common row or a common column direction if nonzero. Indeed two rank-one values with independent rows and independent columns would have a sum of rank two. A common row direction contradicts $Z\ee=ZX=0$ and full column span. A common column direction contradicts $\alpha Z=Y Z=0$ and full row span. Thus again $Z=0$.
+
+Then $\delta K=0$. The two infinity expansions give $\delta U=\delta D=0$ and \eqref{lin} gives $\delta Q=0$. This proves Lemma~4. \sq
+
+\topic{hom}{14. Two homogeneous limiting rings}
+\noindent We start again with the arc in Section~4, with common $\tau,h$. By Lemma~2 both limiting rings have the same positive normalized rates $a,b_0$ and diagonal $q=-a/h-hb_0$. Here $b_0$ denotes a rate and $b$ is the order of the target discrepancy. The limiting physical scalar root $x$ is parametrized by
+\[
+          s=q+a/x+b_0 x,\quad x\longrightarrow0
+               \quad(s\longrightarrow+\infty),\qquad a/b_0=\rho>1.
+\]
+Use a real analytic basis with first column $\ee$ and remaining columns spanning $\ker\alpha$, so $\alpha=(1,0,0)$. At the limit the restriction of $S$ to that hidden plane is $R$, a real matrix with eigenvalues $\omega,\omega^2$. The limiting $U,D,Q$ are block diagonal, with hidden blocks $aR,b_0R^{-1},qI$ respectively. For either arc denote blocks by
+\[
+ U=\begin{pmatrix}u&\beta\\ c&U_h\end{pmatrix},
+ \quad D=\begin{pmatrix}d&\zeta\\ y&D_h\end{pmatrix},
+ \quad Q=\begin{pmatrix}-u/h-hd&l\\ -c/h-hy&Q_h\end{pmatrix}.
+\]
+A subscript $h$ on a block means the hidden plane, distinct from the scalar $h$. At zero the normalized physical kernel $K(0)$ is block diagonal with entries $h,B_*$ since both $\ee,\alpha$ are eigenvectors. Its top right equation gives
+\begin{equation}
+                  l=-\beta B_*^{-1}-\zeta B_*.             \label{lrow}
+\end{equation}
+The inverse exists near the limiting $B_*=hR$.
+
+\head{Two orders.}
+Let $g=\ord(c,y)$ and $k=\ord(\beta,\zeta)$ separately for each model, allowing infinity for the zero germ. Both are positive. At fixed positive frequencies the lower left and upper right blocks of $T$ are respectively $O(\eta^g)$ and $O(\eta^k)$, by triangularity on setting the corresponding rate blocks to zero and analytic dependence of the small physical solution. Formula \eqref{lrow} is used for the row estimate.
+
+\topic{leading}{The two leading hidden curves}
+\noindent Suppose $g<\infty$. Write $c^0,y^0$ for the coefficients at order $g$ and use a conjugate eigenbasis of $R$ with eigenvalues $\lambda_i=\omega^i$, $i=1,2$. The order $g$ coefficient of the hidden part of $X$ is
+\begin{equation}
+ \frac{1-x/h}{1-x} f_i(x),\qquad
+ f_i(x)=\frac{x(c^0_i-hx y^0_i)}
+             {(1-\lambda_i x)(a-b_0\lambda_i^{-1}x^2)}.       \label{col}
+\end{equation}
+Indeed the lower left equation for $K$ at that order has multiplier $a/x-b_0\lambda_i^{-1}x$. Its right side is $c_i^0+(-c_i^0/h-hy_i^0)x+y_i^0 x^2$. Multiplication by the two resolvents in $I+T=(I-K)^{-1}$ gives \eqref{col}. Lower-order changes in other blocks cannot contribute, since at least one lower left block is needed.
+
+Likewise if $k<\infty$, use $\beta^0,\zeta^0$ at order $k$. The order $k$ coefficient of the hidden part of $Y$ is
+\begin{equation}
+       \frac{1-x/h}{1-x}
+       \frac{x(\beta^0_i-h\lambda_i^2 x\zeta_i^0)}
+            {(1-\lambda_i x)(a-b_0\lambda_i x^2)} .          \label{row}
+\end{equation}
+Here the top right equation has multiplier $a/x-b_0\lambda_i x$. Its right side is $\beta^0_i+\lambda_i x l_i^0+\lambda_i^2 x^2\zeta_i^0$ with $l^0$ from \eqref{lrow} at $B_*=hR$.
+
+Each displayed curve spans the hidden plane or its dual over the reals for positive frequencies. Indeed each conjugate coordinate has a nonzero numerator by reality and the definition of the order. At least one of the two roots of its quadratic denominator survives. These roots have modulus $\sqrt\rho>1$ and are disjoint for different coordinates of the same curve. Thus the two rational coordinate functions are independent. This reasoning only uses the positive-frequency germ to infer a rational identity in $x$.
+
+\topic{product}{When a product of small blocks is observed}
+\noindent Put $w_0=g+k$ separately on each arc. The centered pair
+\[
+ \alpha T(s)T(t)\ee-\alpha T(s)\ee\,\alpha T(t)\ee
+                 = Y_h(s)X_h(t)
+\]
+has order exactly $w_0$ as a family of functions, by \eqref{col}--\eqref{row} and both span conclusions. Here $Y_h,X_h$ denote the hidden parts. For infinite order it vanishes identically. If both orders exceed $b$, all physical moments $\alpha T(s)^p\ee$ differ by controlled amounts for every fixed $p$. Indeed every term beyond $(\alpha T(s)\ee)^p$ contains both off-diagonal blocks. Section~16 will give the contradiction from these moment estimates.
+
+Otherwise the product orders must coincide, say $w_0\le b$, by control of the centered pairs. The same proof shows that the two leading product functions are equal. Choose two common positive frequencies $s_1,s_2$ so the limiting scaled columns $\eta^{-g}X_h(s_j)$ are independent in the first model. They are independent in the second too, by testing with two rows that give an invertible leading pairing matrix. The orders $g$ can differ.
+
+\head{An analytic representation with a singular change of basis.}
+In each model change hidden basis by the two columns
+\[
+               B(\eta)=(X_h(s_1),X_h(s_2))=\eta^g V(\eta),
+\]
+where $V$ has an invertible limit. Keep the first coordinate unchanged. All transformed matrices are analytic at zero. The lower left blocks have order at least zero and the top right blocks order at least $w_0$. For $T$ this follows also on the two infinity charts by the same expansions and triangular decoupling. At positive frequencies the transformed hidden columns at $s_1,s_2$ are the coordinate columns.
+
+From now on use these transformed coordinates. Testing against the chosen columns controls $\Delta Y_h(s)$ to order $b+1$ for every fixed positive frequency. Two suitable transformed rows divided by $\eta^{w_0}$ have independent limits. Testing against them gives
+\begin{equation}
+     \Delta X_h(s)=O(\eta^{b+1-w_0}).                        \label{smallcol}
+\end{equation}
+
+\topic{rescaled}{15. Matching the scaled hidden rates}
+\head{First columns and rows.}
+The estimates for $X_h,Y_h$ in the new coordinates continue to both infinity charts. Indeed multiplying by the meromorphic change of basis has only a finite possible pole in $\eta$. Its negative Laurent coefficients vanish on the physical domain and hence throughout the fixed regular chains, including $1/s=0$ for the letters. The same continuation applies to every vanishing coefficient of the differences. Consequently \eqref{expand} gives
+\begin{align}
+   \Delta(u,d,\beta,\zeta)&=O(\eta^{b+1}),\notag\\
+   \Delta(c,y)&=O(\eta^{b+1-w_0}),\qquad
+                    (\beta,\zeta,l)=O(\eta^{w_0}).             \label{outer}
+\end{align}
+The transformed $B_*$ in \eqref{lrow} still has a nonsingular limit since the common scalar factor in its hidden basis cancels.
+
+\head{Agreement at order zero.}
+The hidden blocks at the limit have the form $aR,b_0 R^{-1},qI$ in each model, for a possibly different real representation $R$ of the two nonreal phases. The limiting $X_h$ curves agree by \eqref{smallcol}. The formula \eqref{col} holds in the corresponding eigenbasis, with $c^0,y^0$ now the transformed lower left limits. As a rational vector function, its pole over at least one root of $a-b_0\lambda_i^{-1}x^2=0$ has direction exactly the $\lambda_i$ eigenline. No other coordinate contributes there. Thus these labeled eigenlines agree and the two $R$ matrices agree. With \eqref{outer}, the limiting rate matrices in the new coordinates coincide.
+
+\head{Analytic dependence after scaling.}
+For physical $s\ge0$ the limiting kernel is block lower triangular with diagonal blocks $x,xR$. This follows from the original unscaled diagonal blocks and the leading column calculation for $K$. Its implicit derivative in \eqref{lin} is invertible. Indeed in a basis triangularizing the diagonal blocks its eigenvalues are $a/x-b_0(\lambda_j/\lambda_i)x$ for $\lambda_i,\lambda_j\in\{1,\omega,\omega^2\}$. None vanish for $0<x\le h$. Thus the transformed solution is regular as a function of the transformed entries.
+
+\topic{hidden}{A linear equation in the hidden plane}
+\noindent We claim the remaining differences among $U_h,D_h,Q_h,l$ are all $O(\eta^{b+1-w_0})$. If not let $d'$ be their smallest order, with $1\le d'\le b-w_0$. Write $\delta$ for the discrepancy coefficient at $d'$. Formula \eqref{lrow}, analytic dependence at zero and \eqref{outer} give $\delta l=0$ because $\beta,\zeta$ vanish at the limit. All other outer variations vanish by \eqref{outer}. We may therefore vary only the three hidden matrices at the common block lower triangular limit.
+
+For a triangular system with these hidden matrices variable, write $B$ for the small solution of
+\[
+                    U_h+(Q_h-sI)B+D_h B^2=0 .
+\]
+Keep the first diagonal scalar and lower left rates fixed. The hidden column has the form $X_h=(1-x/h)f/(1-x)$, where
+\begin{equation}
+       \mathcal M f=c-hxy,\qquad
+       \mathcal M=sI-Q_h-U_h-D_h+(1-x)D_h(I-B).           \label{Meq}
+\end{equation}
+Indeed if $z$ is the lower left block of $K$, its equation is
+\[
+       (sI-Q_h-D_h(B+xI))z=(1-x/h)(c-hxy).
+\]
+Now $z=(1-x)(I-B)X_h$. Multiplying the two matrix factors and using the equation for $B$ gives \eqref{Meq}. At the reference point $B=x R$ and $f$ is \eqref{col} in the common eigenbasis. From \eqref{smallcol}, $\delta f=0$ and hence
+\[
+                             (\delta\mathcal M) f=0.
+\]
+
+Fix row $i$, column $j$, with $i,j$ now hidden labels $1,2$. Write $A,E,F$ temporarily for the $(i,j)$ entries of $\delta U_h,\delta Q_h,\delta D_h$. Then
+\[
+    \delta B_{ij}=\frac{x(A+\lambda_j x E+\lambda_j^2 x^2 F)}
+                       {a-b_0(\lambda_j/\lambda_i)x^2}.
+\]
+This is the scalar linearization at the diagonal solution $B=x R$.
+
+\topic{coprime}{Two disjoint denominators}
+\noindent Put $L_{ij}=a-b_0(\lambda_j/\lambda_i)x^2$ and $W_{ij}=L_{ij}\delta\mathcal M_{ij}$. Equation \eqref{Meq} gives
+\begin{align*}
+ W_{ij}={}&-a(E+A)
+   -\big[a(1+\lambda_j)F+b_0 A/\lambda_i\big]x\\
+ &+\big[b_0(1+\lambda_j)A/\lambda_i+a\lambda_j F\big]x^2
+   +(b_0\lambda_j/\lambda_i)(E+F)x^3 .
+\end{align*}
+For row $i$ let $j$ be the other hidden label. Then $\lambda_j/\lambda_i=\lambda_i$ and $\lambda_i^{-1}=\lambda_j$. After division by $x$ the two terms of $(\delta\mathcal M) f=0$ have denominators
+\begin{align*}
+   D_1&=(1-\lambda_i x)(a-b_0 x^2)(a-b_0\lambda_j x^2),\\
+   D_2&=(1-\lambda_j x)(a-b_0\lambda_i x^2)^2 ,
+\end{align*}
+and respective numerators
+\[
+      W_{ii}(c_i^0-hxy_i^0),\qquad W_{ij}(c_j^0-hxy_j^0).
+\]
+These are polynomial expressions before any cancellation. Each numerator has degree at most four. Each denominator has degree five, and they are relatively prime since $\rho>1$ and the three phases differ. The identity of rational functions forces both numerators to vanish identically. By reality in the original hidden basis, neither linear factor is the zero polynomial. Thus every $W_{ij}=0$.
+
+The constant and cubic terms give $E=-A=-F$. The linear term then gives
+\[
+                  \big[a(1+\lambda_j)+b_0/\lambda_i\big]A=0.
+\]
+As $|1+\lambda_j|=1$ and $a>b_0$, this forces all three entries to vanish. We contradict the choice of $d'$. This proves the claim.
+
+By analytic dependence in Section~15 the hidden block differences of the physical $T$ at fixed positive frequencies are therefore $O(\eta^{b+1-w_0})$. This estimate is exactly what the small measured rows require.
+
+\topic{root}{16. Obtaining the target from the moments}
+\head{Completing the homogeneous comparison.}
+At fixed positive $s$, expand $\alpha T(s)^p\ee$ into scalar and hidden blocks. Every term using a hidden block contains a top right block $Y_h$ of size $O(\eta^{w_0})$. The latter has controlled difference. All other factors are bounded with differences $O(\eta^{b+1-w_0})$ or smaller, by Sections~14--15. Thus every fixed moment has controlled difference. This also holds when both product orders exceed $b$, as seen in Section~14.
+
+\head{The positive eigenvalue.}
+We recall briefly why this is enough. At a fixed small positive frequency put
+\[
+  \sum_{p\ge0}\alpha T^p\ee\, z^p
+  =\frac{N(z)}{D(z)},\qquad
+  D(z)=\det(I-zT),\quad N(z)=\alpha\adj(I-zT)\ee .
+\]
+Control of the first six coefficients, including index zero, controls $N_1D_2-N_2D_1$ coefficientwise by the degree bound five. The simple positive leading eigenvalue $\lambda$ of $T$ has nonzero projected weight at the homogeneous limit. Writing $D=(1-\lambda z)D_*$, we have $D_*(1/\lambda)\ne0$ and $N(1/\lambda)$ has nonzero limit. Evaluate the cross product at $z=1/\lambda_1$. The limiting leading eigenvalues agree, so $D_{*,2}$ stays away from zero there. We obtain control of $\Delta\lambda$.
+
+The positive passage root in the original normalization is $z_+=\lambda/[h(1+\lambda)]$. Its differences are controlled for all small fixed $s>0$. The functions $s=\psi(g)$, $g=\log z_+$, are regular inverses near zero since $\psi'(0)=-j<0$. Therefore their arc coefficients through order $b$ agree near zero and by real analytic continuation along the real $g$ axis. Balance gives $\psi(g)=\psi(\log v-g)$ and the second zero $\log v$ is simple with derivative $j$. Both limits have the same $v$ by Lemma~2, so their second zeros have controlled differences. This contradiction finishes all two-ring comparisons.
+
+\topic{mixed}{17. Comparisons involving count period one}
+\head{Normalized scalar data.}
+For either limiting type use the common primary circuit of Section~4. Write $i,j\in\{+,-\}$ for branches and
+\[
+ A_i=\alpha H_i\ee,\qquad a_i=1/A_i,\quad B_i=H_i/A_i,\quad
+ q_{ij}(s,t)=\alpha B_i(s)B_j(t)\ee-1 .
+\]
+These notations are local to this section. All ratios are taken in a small zero disk, where a possible pole of $H_+$ cancels against the scalar. The returned scalar at zero is negative. The observation lemma, pole cancellation and analytic continuation give control of differences of all $a_i,q_{ij}$ and their derivatives. For example, work first on the boundary circles avoiding poles and zeros, then use regularity of the ratios inside. At $s=0$, $\alpha B_+=\alpha$ and $B_+\ee=\ee$.
+
+Let $z_+$ be the original physical leading root and $z_-=v/z_+$. Put $\lambda_i=\tau z_i/(1-hz_i)$, and $P_i=1/\lambda_i$. Then
+\begin{equation}
+ \begin{split}
+   P_+(0)&=r,\qquad P_-(0)=r-(1-1/v)/\tau,\\
+   P_+'(0)&=1/(\tau j),\qquad P_-'(0)=-1/(v\tau j).
+ \end{split}                                                \label{slope}
+\end{equation}
+These follow by differentiating $\psi(\log z_+)=s$.
+
+\head{At a period-one limit.}
+The common invariant interior of $H_+,H_-$ has codimension one and their restrictions coincide there. The row $\alpha(H_+-H_-)$ kills the interior and is a common left eigenrow for the exchanged eigenvalues wherever it is nonzero. At zero $\alpha$ itself kills the interior, by the simple physical root. Thus $\alpha B_-(0)=\alpha$. By \cite[Sections~9--10]{S} the observable below equals $P_-(s)$ on this arc.
+\begin{equation}
+ W(s)=a_-(s)\frac{a_-(s)-a_+(s)}
+ {a_-(s)(1+q_{+-}(s,s))-a_+(s)(1+q_{--}(s,s))}.            \label{obs}
+\end{equation}
+
+\topic{mixedcol}{Column orders at a ring facing period one}
+\noindent Indeed evaluate the common eigenrow on $H_-\ee$ and on $\ee$, then take the reciprocal of the quotient. At zero the denominator of \eqref{obs} is $-(1-1/v)/\tau$, uniformly separated from zero. For two period-one limits the controlled observable and \eqref{slope} prove control of $v,\tau,j$ using Section~3. It remains to compare a ring limit with a period-one limit. Return here to the original, possibly different $\tau$ on each arc.
+
+\head{An estimate from mixed frequencies.}
+On the ring side use an analytic basis with first column $\ee$, remaining columns spanning $\ker\alpha$, and $\alpha=(1,0,0)$. In this section use unscaled counted matrices $U_0,D_0$. If the limiting ring is nonhomogeneous put $g=0$. If homogeneous let $g$ be the order of their two lower left blocks as in Section~14. The scalar normalization factors are units for this purpose. In finite order there exist two fixed positive frequencies $s_1,s_2$ such that
+\[
+      \eta^{-g}\big((H_+(s_1)\ee)_h,\ (H_+(s_2)\ee)_h\big)
+\]
+has an invertible limit. For nonhomogeneous rings this follows from Section~6 and for homogeneous rings from \eqref{col}. The latter argument uses only one model and works with varying $h$ by taking its limiting value in the leading term.
+
+On the period-one side $\alpha B_-(0)=\alpha$. Thus for either $s_i$ the difference of paired and product measurements with first letter $H_-(0)$ and second $H_+(s_i)$ vanishes on that side. These measurements are controlled on the ring side by continuation. Writing
+\[
+                   y_-=(\alpha H_-(0))_h
+\]
+there, we obtain
+\begin{equation}
+                      \eta^g \|y_-\|=O(\eta^{b+1}).          \label{smallrow}
+\end{equation}
+We next show why this suffices even if its exponent does not force a small row on its own. We also handle the case $g=\infty$.
+
+\topic{balance}{Order of the hidden row from local balance}
+\noindent At a homogeneous ring limit we claim all the off-diagonal blocks between the first coordinate and the hidden plane of $U_0,D_0,Q$ are $O(\eta^g)$. For $g=\infty$ read this as identically zero. Use Section~14 notation for these blocks, now at $h=1$ for the unscaled rate identity, so $B_*$ denotes the hidden block of the original $K_0$. The positive form after the change of coordinates has the congruence matrix
+\[
+ P=\begin{pmatrix}1&p\\ p^\top&F\end{pmatrix}.
+\]
+The top left entry is one by normalization in the original basis. Balance gives
+\begin{align*}
+ \beta&=v y^\top F + p(vd I-U_h),\\
+ \zeta&=c^\top F/v+p((u/v)I-D_h),\\
+ l&=-(c+y)^\top F+p(-(u+d)I-Q_h).
+\end{align*}
+Substitute in $l+\beta B_*^{-1}+\zeta B_*=0$. At the homogeneous limit $U_h=uR,D_h=dR^{-1},Q_h=-(u+d)I$, $v=u/d$ and $B_*=R$. The multiplier on $p$ becomes
+\[
+                         u(R^{-1}-I)+d(R-I)
+\]
+which is invertible, since each eigenvalue has negative real part. Thus $p,\beta,\zeta,l=O(\eta^g)$ as claimed. For nonhomogeneous limits we need only boundedness, already true with $g=0$.
+
+\head{Consequences in the zero charts.}
+The off-diagonal blocks of $H_-$ and $B_+$ and their first frequency derivatives at zero are $O(\eta^g)$. At a homogeneous limit these functions depend analytically on the rates near the limiting block diagonal matrices. For the physical ratio, cancel the simple determinant factor by using the same adjugate for numerator and scalar denominator. At the limiting zero frequency the scalar numerator is nonzero by simplicity and the principal weight, even for $r=0$. The full return uses the three separated exterior directions. For nearby block diagonal matrices the chosen subspaces remain block diagonal, so the estimates follow by bounded derivatives.
+
+\topic{sym}{Why the returned column is also small}
+\noindent We record the zero-frequency identity needed to turn \eqref{smallrow} into a column estimate. It is a three-state version of the congruence calculation in \cite[Section~12]{S}. Keep the transformed original $K_0$ and $P$. Set
+\[
+                 L=-Q-D_0K_0,\qquad U_0=L K_0.
+\]
+Then $PL$ is symmetric. Indeed $PD_0=K_0^\top L^\top P/v$, so the antisymmetric part $A=PL-L^\top P$ satisfies $A=K_0^\top A K_0/v$. Iteration gives zero. At the ring in original coordinates $L=\diag(u_i)$, hence $PL$ is uniformly positive definite near the limit in our bounded coordinates.
+
+Define the symmetric positive matrix
+\[
+             S_0=\sum_{n\ge0}v^{-n}K_0^n(PL)^{-1}(K_0^\top)^n .
+\]
+It and its inverse stay bounded by $v>1$ and bounded powers of the stochastic kernel in original coordinates. If $K_0^\top f=\lambda f$, then
+\[
+ S_0 f=(I-\lambda K_0/v)^{-1}(PL)^{-1} f .
+\]
+The vector $(PL)^{-1} f$ is an eigenvector of $L^{-1}D_0$ for $\lambda/v$ by the balance formula. The factorization
+\[
+           U_0+Qz+D_0 z^2=-(L-zD_0)(zI-K_0)
+\]
+therefore shows that $S_0f$ is the exchanged direction at $z=v/\lambda$. All three eigenvalues of $K_0$ are simple near the ring and all three exchange. Applying the retained transform gives
+\begin{equation}
+    H_-(0) S_0=S_0
+      \begin{pmatrix}\lambda_-(0)&0\\0&C_*\end{pmatrix},
+ \qquad C_*=\tau v(B_*^\top-hv I)^{-1}.                    \label{cong}
+\end{equation}
+The eigenvalues of $C_*$ stay separated from $\lambda_-(0)$, since the other two eigenvalues of $K_0$ tend to $\omega,\omega^2$.
+
+\topic{lastmixed}{The reciprocal and its derivative}
+\noindent Write $S_0=\left(\begin{smallmatrix}a&z^\top\\ z&V\end{smallmatrix}\right)$ with $a$ bounded away from zero. Set $A=A_-(0)$ and $\lambda=\lambda_-(0)$. The first row in \eqref{cong} gives
+\[
+           (A-\lambda)a=-y_- z,\qquad
+           z^\top(C_*-A I)=y_- V .
+\]
+We have $y_-\to0$ by \eqref{smallrow} for $g=0$ and by Section~17's balance estimate for $g>0$. Thus $A-\lambda\to0$. Separation gives $z=O(\|y_-\|)$ and \eqref{cong} gives the same bound for the lower left block of $H_-(0)$. All these quantities vanish where appropriate for $g=\infty$.
+
+For finite $g$, products of $\|y_-\|$ with $O(\eta^g)$ are controlled by \eqref{smallrow}. In particular $A-\lambda$ is controlled. The spectral projector for $\lambda$ in \eqref{cong} is $S_0 e_0 e_0^\top S_0^{-1}$, where $e_0$ is the first coordinate vector. Its off-diagonal blocks are $O(\|y_-\|)$ and its diagonal blocks differ from those of $e_0 e_0^\top$ by $O(\|y_-\|^2)$, by block inversion. Differentiating the simple eigenvalue by the trace against $H_-'(0)$ now gives
+\[
+                 A_-'(0)-\lambda_-'(0)=O(\eta^{b+1}),
+\]
+since the off-diagonal derivative blocks are $O(\eta^g)$. For $g=\infty$ this equality is exact.
+
+Finally $q_{--}(s,s)$ and $q_{+-}(s,s)$ are products of an off-diagonal row and column of the normalized letters. At zero both their values and their first derivatives are controlled relative to zero by the same estimates and $B_+(0)\ee=\ee,\ \alpha B_+(0)=\alpha$. Thus $W$ in \eqref{obs} differs from $a_-$ and then from $P_-$ by controlled amounts in value and first derivative at zero. The denominator is regular by comparison with period one. Equation \eqref{slope} and the reciprocal slope of Section~3 control the target, finishing the mixed case. \sq
+
+\topic{design}{18. Finite designs and a single record}
+\noindent All possible limiting pairs have now led to a contradiction, proving the grid assertion of Theorem~1. We specify the inputs for the shorter design and the risk bound.
+
+\head{Choosing 27 pairs in size three.}
+Use the length-two specialization of \cite[Section~12]{G}. Its design argument operates on normalized differences of ordinary transforms over all positive rate scales and retentions. On a sufficiently large rational grid the semialgebraic image of those transforms has dimension at most $p=M^2+M+1$, by symmetrizing the zero-count matrix and using the generator determinant constraint. The closure of the nonzero grid differences divided by their grid norm has dimension at most $2p$.
+
+The enlarged grid and the four-term valence argument in that result give a continuous family of analytic limits on positive frequencies, indexed by this compact set of directions. Every limit has grid norm one. Its zero set on positive pairs has dimension at most one. The evaluation graph is semialgebraic over $\mathbb Q$. Consequently the tuples of $J=2p+1$ pairs on which some direction vanishes simultaneously have dimension at most $2p+J<2J$ and lie in a proper rational algebraic set. Algebraic independence excludes them. Compactness then bounds the grid norm by the largest value on those pairs times a constant.
+
+For the present application first enlarge the grid in the proved estimate. For $r>0$ the factor $r^{-2}$ is common to the differences and the frequency scaling can be absorbed in the rate scale. The norm comparison therefore transfers to the normalized measurements and extends to $r=0$ by taking limits with fixed rates and $\tau$. It is a comparison over the ambient measurement class, so this limiting step need not stay in the chosen neighborhood. This proves the second assertion of Theorem~1. \sq
+
+Almost every design of this size works. The direction bound persists on an open set. We give no rounding radius for particular nodes.
+
+\topic{risk}{A mean-square bound for exact consecutive gaps}
+\head{Corollary 5.}
+With known $r>0$ and $n$ consecutive exact retained gaps in Theorem~1, there is a bounded estimator of $\theta$ with mean squared error at most
+\[
+                    C\min\{1,(nr^2)^{-1}\}
+\]
+uniformly on the neighborhood of that theorem. This covers $\log v$ and $j\log v$ too, from any initial recorded state. Physical current and dissipation scale by $1/r$ before squaring.
+
+\head{Argument.}
+Following \cite[Section~12]{G}, average $r^{-2}\exp(-(sY+tZ)/r)$ over all adjacent pairs at each fixed design point. At a positive frequency the row sums of $H_s$ are uniformly bounded since the first waiting time gives
+\[
+                \|K_s\|_\infty\le\frac{3MR}{3MR+s}.
+\]
+Thus the conditional means given starting states are bounded, and conditional second moments are $O(r^{-2})$ by doubling the frequencies. Separate even and odd starting positions. After subtracting conditional means the terms in each subsequence are martingale differences on disjoint windows.
+
+The entrance transition at successive retained records is
+\[
+             P_r=r\tau K_0(I-hK_0)^{-1}.
+\]
+On the $\alpha$-centered space the inverse of $I-P_r$ equals
+$(I-hK_0)(I-K_0+\ee\alpha)^{-1}$, uniformly bounded by simplicity at one and compactness. The Poisson equation writes the centered sum of conditional means over all starts as a bounded endpoint term plus a sum of bounded martingale differences. Thus the array estimate has mean square $O(1/(nr^2))$ for $n\ge4$.
+
+Fit by minimum distance in the compact neighborhood at given $r$. Theorem~1 transfers the bound to the target. Use a constant estimate for small $nr^2$. The remaining claims follow by bounded derivatives and rate scaling. \sq
+
+\topic{checks}{19. Verification and scope}
+\head{Reproducing the finite calculations.}
+Run \texttt{python -I -B verify\_rings.py} with SymPy available. The script uses exact expressions. It checks the cyclic determinant and recurrence, the pole cancellation, the exceptional rate lists and all eight rows of the determinant in Section~9. Further checks treat the two equations at a singular branch point, the projective cube and equal-trace comparison, both leading source polynomials at homogeneity, the hidden cubic and the zero-frequency congruence on a rational ring.
+
+For the disjoint denominators of Section~15 it sets $b_0=1$, $a=\rho$ in those factors. For each row the norm from $\mathbb Q(\omega)$ to $\mathbb Q$ of the resultant in $x$ is
+\[
+                        19683\,\rho^{16}(\rho^2+\rho+1)^4 .
+\]
+These finite tests support the algebra. They do not verify the analytic continuation, compactness, statistical argument or previous inputs.
+
+\head{Open cases.}
+A limiting model of count period two in size three has unequal phase sizes and a singular forward matrix. Such limits are outside the theorem. The similarity argument uses dimension three. We have no lower bound requiring pairs.
+
+\begingroup\linespread{1.08}\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026. Sections~1, 3, 6--10, 12.
+\bibitem{C} J. Qiu. \emph{Short blocks for a finite hidden counter}. Independent working supplement, 28 December 2026. Sections~3--4, 7.
+\bibitem{G} J. Qiu. \emph{Shortening forward-passage measurements by matrix reachability}. Independent research supplement, 28 December 2026. Sections~1, 3--5, 10, 12.
+\bibitem{T} J. Qiu. \emph{Two-gap recovery near generic driven rings of arbitrary size}. Independent research supplement, 28 December 2026. Sections~2--3.
+\end{thebibliography}
+\endgroup
+\end{document}

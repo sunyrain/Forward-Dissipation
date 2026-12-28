@@ -67,6 +67,10 @@ Near the two-state nilpotent point, put $\delta=\min(1,(Nr)^{-1/2})$. Without ca
 
 In the local two-state experiment, both scatter and the budget for adjacent readings may shrink relative to the available record. The minimax rate accounts for how a selected reading changes the distribution of its follower. For example, with $q=r$, $N\asymp r^{-13}$ and $A\asymp r^{-8}$ without calibration, adaptive and fixed squared risks have orders $r^9/\log^2(e/r)$ and $r^6/\log^2(e/r)$ respectively. The adaptive order also holds without external randomness or with only expected budgets. Independent mathematical review remains pending.
 
+**[Two gaps near every positive three-state ring](2026-12-28/three-rings/Three-Rings.pdf)** · [中文导读与复算](2026-12-28/three-rings/README.md)
+
+For any compact set of positive three-state rings together with count-period-one reference models, two consecutive gaps suffice for a uniform Lipschitz estimate on a relative neighborhood. This includes homogeneous rings and perturbations breaking the count period. With at most three states, 27 suitable ordered frequency pairs give squared risk at most $C\min\{1,1/(nr^2)\}$ for the normalized target from one exact record. Period-two limiting networks with three states remain outside this theorem.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

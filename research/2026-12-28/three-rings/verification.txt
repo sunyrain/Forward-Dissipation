@@ -1,0 +1,12 @@
+Python 3.12.10 SymPy 1.14.0
+PASS S5-6  pencil, three recursions, pole cancellations and product
+PASS S6-9  exceptional rate lists, row reduction and 8 by 8 determinant
+det = L**2*h**2*(L - 1)**8*(h + 2)*(2*h + 1)*(2*L + 3*h + 1)*(5*h**2 + 9*h + 5)*(L*h + 3*L + 2*h)/(6561*(h + 1)**10)
+PASS S11-12  singular fold constraints, projective cube, equal-trace step
+row 1 resultant = 81*rho**8*(rho**2 + rho + 1)*(omega*rho**2 - 2*omega*rho - 2*omega - rho**2 - 4*rho - 1)
+row 1 field norm = 19683*rho**16*(rho**2 + rho + 1)**4
+row 2 resultant = -81*rho**8*(rho**2 + rho + 1)*(omega*rho**2 - 2*omega*rho - 2*omega + 2*rho**2 + 2*rho - 1)
+row 2 field norm = 19683*rho**16*(rho**2 + rho + 1)**4
+PASS S14-15  leading sources, hidden cubic and both resultants
+PASS S17  zero-frequency congruence on a rational nonconstant ring
+All finite exact checks passed. Analytic and statistical arguments require review.
