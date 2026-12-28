@@ -1,0 +1,588 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Clock offsets and one-bit labels for sparse forward passages},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Clock offsets and sparse forward passages}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.09}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+
+\pdfbookmark[0]{Clock offsets and one-bit labels}{title}
+\noindent{\color{navy}\LARGE\bfseries Clock offsets and one-bit labels\\for sparse forward passages\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Statistical design for a restarting counter}\hfill{\small 28 December 2026}\par
+\vspace{6pt}
+\noindent A counter measures each waiting time $Y$ separately. It reports an integer
+\[
+ K=\lfloor(Y+U)/\delta\rfloor
+\]
+at tick spacing $\delta$, where $U$ shifts the first threshold. Suppose $U$ can take $M$ equally spaced values per tick. Should the shifts be programmed or randomized? When shifts are random, how many labels about the shift should be saved with the count?
+
+\head{Three conclusions.}
+For the single-state forward-passage model of Section~1, write $r$ for the known order of the retention probability, $b=\delta/r$, and $c=b/M$. The time unit keeps the mean observed gap of order one. We prove matching squared-error bounds, uniform in the sample size and the two resolution ratios.
+\begin{enumerate}
+\item Two programmed offsets, used on separate halves of the sample, attain the minimax order of a counter with ticks $M$ times finer. This is optimal even among adaptive choices on the same grid.
+\item For independent uniform random offsets and \emph{unknown} retention, one extra bit suffices to attain the order from saving every offset exactly. The bit is needed only with a zero count. With bounded $c$ and large $b$, omitting it costs a factor of order $b^2$ in the number of observations for fixed accuracy.
+\item With \emph{known} retention the answer depends on the number of labels. For fixed small accuracy the sample gain over counts alone, using $H$ labels, has order
+\[
+             \min\{H,1+\log(1+\min(M,b))\}.
+\]
+This bound applies to any rule for encoding the current shift given the count, even if the rule is chosen from past reports.
+\end{enumerate}
+
+\noindent The results also cover continuous shifts. We distinguish a known mean from an unknown one. For coarse grids, not knowing the mean can make the cost exponential in $c$. Theorems~1--3 give the full formulas and Section~10 explains the resolution thresholds.
+
+\medskip
+\noindent{\footnotesize\color{muted}Working supplement to \cite{FT,TR}. Mathematical review is pending. OpenAI Codex assisted with the derivations, checks, writing and typesetting. This note includes its own proofs.\par}
+
+\topic{model}{1. Process, parameters and loss}
+\noindent Start at a retained integer high of the difference of independent Poisson processes of rates $u>d>0$. A true passage occurs upon first reaching the next integer high. Retain each passage independently with probability $\eta$ and let the walk continue across missed passages. For $n$ successive complete visible gaps $Y_i$, beginning at that retained event, the strong Markov property gives independent and identically distributed durations.
+
+Write $q=d/u$. The targets are the affinity $A=-\log q$ and, when unknown, the scaled retention $\tau=\eta/r$. The entropy production rate in units of Boltzmann's constant is $\dot S=A(u-d)$. The visible mean $\mu$ satisfies
+\[
+ \mu=\frac1{\eta(u-d)},\qquad u=\frac1{\mu\eta(1-q)},\qquad d=qu.
+\]
+In particular the two rates need not be given. If $F_0(s)$ and $B(s)$ are the Laplace transforms of a true passage time and a visible gap, then
+\begin{equation}
+ (s+u+d)F_0=u+d F_0^2,\qquad
+ B=\frac{\eta F_0}{1-(1-\eta)F_0}.
+ \label{eq:exact}
+\end{equation}
+These identities follow by first-step conditioning and geometric summation. Use the smaller quadratic root. Differentiating at zero gives the mean above.
+
+\head{Uniformity.}
+Use the family of \cite{TR}. Fix nondegenerate compact positive intervals for $a,\tau,\kappa$. In an external time unit and for known $r>0$ put
+\begin{equation}
+ \eta=r\tau,\quad h=1-\eta,\quad \rho=ra,\quad
+ \lambda=(1+rah)^{-1},\quad q=\frac{ah^2}{\tau+ah},
+ \qquad \mu=\frac{\lambda}{\kappa}.
+ \label{eq:chart}
+\end{equation}
+For an unknown mean use the full product of intervals. For a known mean of one impose $\kappa=\lambda$ and use an ambient rate interval containing a neighbourhood of one. For known retention fix any $\tau$ in its interval. The order $r$ is given in both experiments. Rescaling durations and tick widths by $1/r$ gives an equivalent family with bounded physical rates.
+
+\head{Risk.}
+Write $\mathcal R_n$ for the infimum over allowed designs and estimators of the supremum of $\EE|\widehat A-A|^2$ over the chosen family. The same orders hold for relative squared error in $\dot S$ and, when retention is unknown, for squared error in $\tau$. All constants in $\asymp,\lesssim$ and all smallness thresholds may depend on the fixed intervals. They are uniform in $n\ge1$, all sufficiently small $r,\delta>0$, the numbers of offsets and labels, and the known $\tau$ if specified.
+\topic{experiments}{2. Counter and encoding rules}
+\noindent For a fixed known tick spacing $\delta$, the allowed offsets are
+\[
+ U\in\{0,\Delta,\ldots,(M-1)\Delta\},\qquad
+ \Delta=\delta/M,\quad M\ge1 .
+\]
+We also allow $M=\infty$ with $0\le U<\delta$ and $\Delta=0$. Put
+\[
+     b=\delta/r,\qquad c=\Delta/r,\qquad T=\delta-U.
+\]
+We will use $T$ as the first threshold. It ranges over $\Delta,2\Delta,\ldots,\delta$ for finite $M$ and over $(0,\delta]$ otherwise. Every count is kept. Ties at thresholds have probability zero because the latent law has a density. In particular $K=0$ means $Y<T$.
+
+\head{Programmed shifts.}
+The observer knows each selected shift. It may be chosen using preceding reports and independent randomness before seeing the new duration. A schedule fixed before any measurements requires no per-gap shift labels. We count only gaps.
+
+\head{Random shifts and side information.}
+Now the shifts are independent uniform draws on the grid or on $[0,\delta)$, independent of the durations. The observer sees $K$ and a label from an alphabet of size $H\ge1$. An encoder may randomize its label using $T,K$ and earlier \emph{reported} information. It has no other access to the duration, past private shifts or future records. No shared random seed reveals the shift. The value $H=1$ means counts alone. We allow $H=\infty$ to mean full access to $T$. A finite label alphabet limits the alternatives per report, without any average coding-cost constraint.
+
+\head{Threshold probabilities.}
+Write $F(t)=\PP(Y<t)$ for the gap distribution function and $\nu$ for the uniform law of $T$ in the random experiment. Conditional on $T=t$,
+\begin{equation}
+ \begin{aligned}
+ \PP(K=0\mid t)&=F(t),\\
+ \PP(K=k\mid t)&=F(k\delta+t)-F((k-1)\delta+t),\qquad k\ge1 .
+ \end{aligned}
+ \label{eq:counts}
+\end{equation}
+For every $j\ge1$, $\PP(K<j)$ averages $F((j-1)\delta+t)$ over $\nu$. These relations account for the endpoint cell $t=\delta$ of the finite grid. The formulas would change for phases on the opposite half-open grid, or if zero reports were merged.
+
+\topic{theorems}{3. Sharp risk statements}
+\noindent Put $R(I)=\min\{1,(nI)^{-1}\}$. For an increasing convex function $G$ with $G(0)=0$, set
+\[
+ \mathcal D(G)=
+ \max\{d^2:0\le d\le\tau_+-\tau_-,\ G(d)\le n^{-1/2}\}.
+\]
+Here $d$ denotes a separation of scaled retentions. Subscripts $-,+$ denote endpoints of the fixed parameter intervals. Put
+\[
+ \beta=\frac{\kappa(1-\sqrt q)}{\lambda\tau(1+\sqrt q)},\qquad
+ L_c(d)=c^{-1/2}\int_{\tau_-}^{\tau_-+d} e^{-c\beta_*(t)}\dd t,\qquad
+ E(d)=\ind_{\{\text{known mean one}\}}\,r^2d .
+\]
+In $\beta_*(t)$ evaluate $\beta$ at $a_-,\tau=t$ and either $\kappa=\kappa_+$ for an unknown mean, or $\kappa=\lambda$ for a known mean of one. We use $L_c$ only for $c>0$. In the following statements $V$ is a sufficiently large fixed constant.
+
+\head{Theorem 1. Programmed offsets.}
+Two offsets suffice. For known retention,
+\[
+                   \mathcal R_n\asymp R(r/(1+c)).
+\]
+For unknown retention, $\mathcal R_n\asymp R(r)$ when $c\le V$. Otherwise
+\[
+      \mathcal R_n\asymp\mathcal D\big((r/\sqrt\Delta)L_c+E\big).
+\]
+These are the orders for observing all counts $\lfloor Y_i/\Delta\rfloor$, with exact gaps as the continuous-grid limit.
+
+\head{Theorem 2. Random offsets with known retention.}
+For all $M,H$,
+\[
+ \mathcal R_n\asymp R\left(
+ \frac{r}{1+b}\min\{H,1+\log(1+\min\{M,b\})\}\right).
+\]
+
+\head{Theorem 3. Random offsets with unknown retention.}
+The upper bounds for $H\ge2$ use just two labels. The risk is comparable to the entries below.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & $H=1$ & $H\ge2$\\
+\midrule
+$c\le V$ & $R(r/(1+b)^3)$ & $R(r/(1+b))$ \\[3pt]
+$c>V$ & $\mathcal D\big(\tfrac{r}{M\sqrt\delta}L_c+E\big)$
+& $\mathcal D\big(\tfrac r{\sqrt\delta}L_c+E\big)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent For $M=1$ the expressions agree up to constants. No information is supplied by a label of the sole possible offset.
+\topic{density}{4. A spectral representation and its derivatives}
+\noindent Write $S(y)=1-F(y)$ and $f=F'$. We use the decomposition
+\begin{equation}
+ \begin{aligned}
+ f(y)&=(1-ra)\kappa e^{-\kappa y}+W_r(y/r),\\
+ S(y)&=(1-ra)e^{-\kappa y}+rT_r(y/r),\qquad
+ T_r(v)=\int_v^\infty W_r(x)\dd x,\qquad T_r(0)=a ,\\
+ W_r(x)&=\frac{2q}{\pi\mu(1-q)}
+ \int_0^\pi \frac{\sin^2 w\,e^{-x\omega(w)}}{h^2+q-2h\sqrt q\cos w}\dd w,\qquad
+ \omega(w)=\frac{1+q-2\sqrt q\cos w}{\tau\mu(1-q)} .
+ \end{aligned}
+ \label{eq:density}
+\end{equation}
+The symbol $T_r$ denotes a tail function and $T$ alone the counter threshold.
+
+\head{Derivation.}
+Track the distance below the running maximum. At zero a downward step has rate $d$ and absorption has rate $\eta u$. A missed upward passage stays at zero. At positive depth the rates toward zero and away from it are $u$ and $d$. For the return entry of the killed semigroup one may replace both off-diagonals by $\sqrt{ud}$. Every returning path in the exponential series uses both equally often. Thus $f(y)$ is $\eta u$ times entry $(0,0)$ of $\exp(-uyJ)$ with $J$ symmetric tridiagonal, diagonal $(q+\eta,1+q,\ldots)$ and off-diagonal $-\sqrt q$.
+
+The diagonal resolvent for the constant tail of $J$ satisfies $m(z)=(1+q-z-qm(z))^{-1}$ and $m(z)\sim-1/z$. The full first resolvent is $m(z)/(1-hm(z))$. At $z=1+q-2\sqrt q\cos w$ the upper boundary value of $m$ is $e^{\mathrm i w}/\sqrt q$. Stieltjes inversion gives the integral in \eqref{eq:density} after multiplying by $\eta u$. For small $r$, $h>\sqrt q$, and there is one simple pole off the band at $1+q-h-q/h$ of mass $1-q/h^2$. The resolvent is bounded at the band endpoints. The pole contributes exactly the displayed exponential after substitution from \eqref{eq:chart}. Total mass gives $T_r(0)=a$.
+
+\head{Elementary bounds.}
+Uniformly in the parameter box, $f(y)\asymp e^{-\kappa y}$. The functions $W_r,T_r$ and their first parameter derivatives are bounded by $C e^{-\epsilon x}$ at argument $x$, for some $\epsilon>0$. The same is true after one space derivative. These statements follow by differentiation, since all denominators stay away from zero. They extend smoothly to $r=0$ for bounded arguments.
+
+\topic{positive}{4.1. Why averaging over random shifts works}
+\noindent A sign property is useful when the label is omitted. In what follows $D_\tau$ denotes the derivative with $a$ fixed and either $\kappa$ fixed or $\kappa=\lambda$ throughout. For all sufficiently small $r$ we have the uniform estimates
+\begin{equation}
+ \begin{aligned}
+ D_\tau T_r(v)&\asymp v &&(0<v\le V),\\
+ D_\tau T_r(v)&\asymp v^{-1/2}e^{-\beta v} &&(v\ge V).
+ \end{aligned}
+ \label{eq:positive}
+\end{equation}
+In particular the derivative is positive everywhere on the open half-line. Constants for the first line may depend on the chosen $V$.
+
+\head{Large arguments.}
+At $r=0$, $\beta=\omega(0)=\kappa/(\sqrt{\tau+a}+\sqrt a)^2$. It decreases in $a,\tau$ and increases in $\kappa$, with derivative magnitudes separated from zero. The signs persist for small $r$, including the first two decreases on the calibrated surface $\kappa=\lambda$. Integrating out $x$ in \eqref{eq:density} gives a smooth positive multiplier of $\sin^2 w\,e^{-v\omega(w)}$. Since $\omega(w)-\beta\asymp w^2$ on $[0,\pi]$, integration gives $T_r(v)\asymp v^{-3/2}e^{-\beta v}$ for large $v$, by restricting to $[0,v^{-1/2}]$ for the lower estimate. Differentiation gives a factor $-vD_\tau\omega(w)+O(1)$, positive of order $v$ near zero. The complement is exponentially smaller. This proves the second line of \eqref{eq:positive}.
+
+\head{A positive convolution at $r=0$.}
+Let $\widehat W_0(z)$ denote the Laplace transform of $W_0$ and use the same notation for $T_0$. Subtract the slow term from $B(z/r)/r$ and let $r\downarrow0$. Equation \eqref{eq:exact} and rationalization give, for $z>0$,
+\[
+ G(z)=\sqrt{(\kappa+\tau z)^2+4\kappa az},\qquad
+ \widehat W_0(z)=\frac{G(z)-\kappa-\tau z}{2z},\qquad
+ \partial_\tau\widehat T_0(z)=\frac{\widehat W_0(z)}{G(z)} .
+\]
+Use $\widehat T_0=(a-\widehat W_0)/z$. The inverse transform of $1/G(z)$ is $(\pi\tau)^{-1}\int_0^\pi e^{-x\omega_0(w)}\dd w$, with $\omega_0$ taken at $r=0$. Integrate first in $x$ and use $t=\tan(w/2)$ to verify this formula. Thus $\partial_\tau T_0(v)$ is a convolution of two strictly positive functions. At the calibrated limit $\kappa=1$ is constant. Positivity persists on every compact interval inside $(0,\infty)$. At zero, $W_0(0)=\kappa a/\tau$ by the transform at infinity, so $D_\tau T_r(v)=(\kappa a/\tau^2+O(r+v))v$. This completes \eqref{eq:positive}. \sq
+\topic{tools}{5. Comparing observations with risks}
+\head{Lower bounds.}
+If retention is known, vary $a$ with $\tau$ fixed. Otherwise vary $\tau$ with $a$ fixed. Keep $\kappa$ constant for unknown mean and set $\kappa=\lambda$ for known mean one. Along these paths the change in $\kappa$ is bounded by $Cr$ or $Cr^2$ respectively times the varying coordinate difference $d$. At $r=0$ the limits of $A,r\dot S$ are $\log(1+\tau/a),\kappa\log(1+\tau/a)/\tau$. Both have derivatives bounded away from zero in magnitude along either path, using $\log(1+x)>x/(1+x)$ for $x>0$. Hence target separation is at least a constant times $d$ for small $r$.
+
+A one-observation chi-square divergence bound $C I d^2$ on these paths gives risk at least a constant times $R(I)$ by choosing $d$ a small constant times $\min(1,(nI)^{-1/2})$. Indeed relative entropy is bounded by chi-square divergence and sums conditionally over observations. These facts also apply to a policy whose next rule depends on reported history, if the bound holds for every fixed next rule. Pinsker's inequality bounds total variation away from one, so testing the nearer target has maximum error bounded below. For a bound $C G(d)^2$ choose $d$ a small constant times $\sqrt{\mathcal D(G)}$ and use convexity. For exact observations \eqref{eq:density} gives the bound $Cr d^2$. The fast density change is at most $Cd e^{-\epsilon y/r}$ and the slow change at most $Crd(1+y)e^{-\kappa_{\min}y}$, while the denominator dominates a constant times $e^{-\kappa_{\max}y}$. On the paths $2\kappa_{\min}-\kappa_{\max}$ stays uniformly positive.
+
+\head{Upper bounds.}
+For a fixed number of statistics use empirical means and fit their population values by minimum distance over the compact family. Divide each discrepancy by the stated standard deviation bound for one observation. The expected squared fitted discrepancy from the truth in this norm is $O(1/n)$ by the triangle inequality and the variance bounds. A countable dense search within $n^{-1/2}$ of the infimum suffices. Separate sample halves or fixed proportions cost only constants.
+
+If this discrepancy dominates $G(|\Delta\tau|)$, then $\EE|\Delta\tau|^2\lesssim\mathcal D(G)$. Indeed for $d_*=\sqrt{\mathcal D(G)}$ in the interior, $G(x)\ge x/(d_*\sqrt n)$ for $x\ge d_*$. At an endpoint use boundedness. For linear inverse bounds the same reasoning gives $R(I)$. We write $\Delta a,\Delta\tau,\Delta\kappa$ for parameter differences and use the same prefix for population discrepancies. The step size $\Delta$ alone is as in Section~2.
+
+\topic{inverse}{5.1. Short and long thresholds}
+\head{Long thresholds.}
+For a probability $P_*$ averaging $F(t)$ at arguments in $[1/2,2]$, the $\kappa$ derivative is bounded below by a positive constant and the $\partial_a,\partial_\tau$ derivatives are $O(r),O(r e^{-\epsilon'/r})$ in the ambient rectangle. This follows from \eqref{eq:density}. All averages used here have parameter-independent weights. Derivative bounds can be integrated along a segment in that rectangle.
+
+\head{Bounded resolution ratios.}
+Suppose we can estimate two short averages of $F(t)$, with $t/r$ in $[W,W+C_0]$ and $[2W,2W+C_0]$ respectively. Fix the width $C_0$ first, then $W$ sufficiently large. The short probabilities are $O(r)$. Their $a$ derivatives divided by $r$ lie in $[1/2,2]$ for small $r$, and the corresponding $\kappa$ derivatives divided by $r$ are bounded. The $\tau$ derivatives divided by $r$ are negative by \eqref{eq:positive}. The first magnitude is bounded below by a positive constant depending on $W,C_0$. The second is at most one tenth the first by exponential decay at the same parameters.
+
+These properties remain valid on integrating the derivatives along a segment. Subtract the second difference times the ratio of the integrated $a$ derivatives from the first. Since this ratio lies between $1/4$ and $4$, one recovers $|\Delta\tau|$, then $|\Delta a|$, up to constant multiples of $|\Delta\kappa|$. Use the long statistic to absorb the latter error, since its other derivatives are small. Thus
+\[
+ |\Delta a|+|\Delta\tau|+|\Delta\kappa|
+ \lesssim |\Delta P_*|+\big(|\Delta P_1|+|\Delta P_2|\big)/r.
+\]
+Short indicator variances of order $r$ and bounded long variance give $R(r)$.
+
+\head{Application to random offsets.}
+Fix any constant $B_0$. If $b\le B_0$, counts alone provide the short averages by using $K<\lceil W/b\rceil+1$ and $K<\lceil2W/b\rceil+1$. Their arguments have the stated property with $C_0=2B_0$. A long threshold uses $K<\lceil1/\delta\rceil+1$. This proves Theorems~2 and 3 for every bounded range of $b$, together with the exact-data lower bound. When $V<c\le b\le B_0$, $M\le B_0/V$ and $L_c(d)\asymp d$, so the two inverse risk formulas also agree with $R(r)$ on this range.
+\topic{coarse}{5.2. A common inverse estimate for coarse ticks}
+\noindent We record a short argument used for several instruments. Suppose $P_1,P_2,P_*$ average $F$ over three sets of times, the first two in $(0,Cw]$ and the last in $[1/2,2]$. Here $w>0$ is a small width. Write $T_i$ for the corresponding average of $T_r(t/r)$. Compare two candidates and set
+\[
+    x=r|\Delta a|,\quad z=|\Delta\kappa|,\qquad y=r|\Delta_\tau T_1|.
+\]
+The change $\Delta_\tau$ varies $\tau$ first, with $a$ fixed and either $\kappa$ fixed or $\kappa=\lambda$ throughout. If $\tau$ is known take $y=0$. The remaining change is at fixed $\tau$.
+
+Assume the changes of $T_2,T_*$ in the first step, multiplied by $r$, are at most $\varepsilon y$. For the second step assume the change of $rT_2$ is bounded by $\varepsilon(x+wz)$ and that of $rT_1$ by $C(x+wz)$. For $rT_*$ the remaining change is at most $C x+o(1)z$ by \eqref{eq:density}. On the calibrated surface a remaining change of $\kappa$ is $O(x)$, even if the two endpoint values of $\kappa$ agree.
+
+The slow change at each short statistic is bounded by $C(x+wz)$, and at the second short statistic its magnitude is at least $(1-Cw)x-Cwz$. This follows by first changing the mass and then the rate in $(1-ra)e^{-\kappa t}$. For the long statistic the analogous lower bound is $c_0 z-Cx$ for some $c_0>0$. Consequently
+\begin{align*}
+ x&\lesssim |\Delta P_2|+wz+\varepsilon(x+y),\\
+ y&\lesssim |\Delta P_1|+x+wz,\\
+ z&\lesssim |\Delta P_*|+x+\varepsilon y .
+\end{align*}
+Choose $\varepsilon$ sufficiently small and then $w$ small. Substitution and absorption give
+\begin{equation}
+ z+\frac{x+y}{\sqrt w}
+ \lesssim |\Delta P_*|+\frac{|\Delta P_1|+|\Delta P_2|}{\sqrt w}.
+ \label{eq:inverse}
+\end{equation}
+For known mean one, $z+x\gtrsim r^2|\Delta\tau|$ since $\partial_\tau\lambda=r^2a\lambda^2$ and $\partial_a\lambda=O(r)$. Thus this same discrepancy controls $y/\sqrt w+E(|\Delta\tau|)$. In each use the short variances will be $O(w)$. The resulting inverse modulus for $\tau$ is at most a constant times $rd/\sqrt w$ at distance $d$. Hence the $a,\kappa$ risks are no larger in order, by \eqref{eq:inverse} and boundedness. All targets of Section~1, with $\dot S$ scaled by $r$, have uniformly bounded first derivatives.
+
+\topic{programmed}{6. Two programmed offsets suffice}
+\noindent For finite $M$ all shifted counts can be simulated from the complete fine bins $N_i=\lfloor Y_i/\Delta\rfloor$. Indeed if $U=j\Delta$ then $K_i=\lfloor(N_i+j)/M\rfloor$. This remains true for adaptive policies, by simulating each next choice from preceding reports. Conversely, any comparison $Y<m\Delta$ can be made with one offset. Choose the unique $0\le j<M$ with $m+j$ a multiple of $M$ and compare $K<(m+j)/M$. A long comparison in $[1,1+\delta]$ can be made using \emph{either} chosen offset by taking the next threshold at or above one.
+
+\head{Upper bound.}
+For $c\le V$ round $Wr,2Wr$ up to multiples of $\Delta$, using the two corresponding offsets on separate halves of the data. For a continuous grid the comparisons are exact, using $U=k\delta-t$ for $k=\lceil t/\delta\rceil$ at threshold $t>0$. Section~5.1 with width $V$ gives the upper bound, and exact gaps give the lower bound.
+
+When $c>V$ take $P_1=F(\Delta), P_2=F(2\Delta)$, and $w=\Delta$ in Section~5.2. Use the same two-group procedure. From \eqref{eq:positive}, the ratio of the $\tau$ derivatives of $T_r(v)$ and $T_r(c)$ at identical parameters is at most $C e^{-\epsilon(v-c)}$ for $v\ge c$. Thus all required first-step smallness estimates hold for large $V$. The second-step estimates follow directly from exponential decay since $r\le w$. The short variances are $O(w)$. Moreover
+\[
+            y\gtrsim r L_c(|\Delta\tau|).
+\]
+Indeed $\beta$ is maximized at the designated $a,\kappa$ of Section~3 for a fixed $\tau$, and $e^{-c\beta_*(t)}$ increases with $t$. Its integral at a given separation is smallest beginning at $\tau_-$. This also shows convexity of $L_c$. Equation \eqref{eq:inverse} proves both upper bounds.
+
+\head{Lower bound for $c>V$.}
+Use the paths of Section~5. For unknown retention take $a=a_-$ and endpoints $\tau_-,\tau_-+d$, using $\kappa_+$ or the calibrated rate as in Section~3. The fast masses agree. The change in fast survival at $k\Delta$ for $k\ge1$ is bounded by $CrL_c(d)e^{-\epsilon(k-1)c}$ by \eqref{eq:positive}. For known retention the bound is $Crd e^{-\epsilon kc}$, and at zero the fast mass changes by $rd$ in magnitude.
+\topic{programmed-lower}{6.1. Matching lower bounds and design cost}
+\noindent Difference the fast survivals in consecutive bins $[k\Delta,(k+1)\Delta)$, including $k=0$. Each full probability dominates a constant times $\Delta e^{-\kappa_{\max}(k+1)\Delta}$. Squaring the changes, dividing by this bound and summing the geometric tail gives a contribution to chi-square divergence of at most
+\[
+ C\frac{r^2}{\Delta}
+ \begin{cases}
+ d^2&\text{known retention},\\
+ L_c(d)^2&\text{unknown retention}.
+ \end{cases}
+\]
+The slow contribution is at most $Cr^2d^2$ for known retention and $C E(d)^2$ otherwise. Indeed the denominator dominates the slow part. Before recording, the squared slow density difference divided by the slow reference integrates to at most $C$ times the squared changes of mass and rate, as on the paths of Section~5. Integrating over bins cannot increase this bound by Cauchy--Schwarz.
+
+Combining the contributions by $(x+y)^2\le 2x^2+2y^2$ proves the matching lower bounds by Section~5, since $r^2/\Delta\asymp r/(1+c)$ here. This completes Theorem~1. \sq
+
+\head{What the procedure needs.}
+One short comparison on each half of the record, plus a long comparison on the first half, suffices. All three use the same counter with at most two shifted origins. The actual positions must be programmable on the stated grid and known to the observer. Periodic cycling through two settings is also possible. At small sample sizes the bounded-risk conclusion absorbs the cost of splitting the sample.
+
+\head{Two different resources.}
+With a dense enough grid, $c=O(1)$, an experimenter who controls the shift can put a nonvanishing fraction of observations at thresholds of order $r$. Thus the exact-data risk order is attained even at large $b$. A uniform random shift rarely places the first threshold there. Hence its performance can differ even when the shift is observed exactly. Recording labels can preserve the information in rare near-zero thresholds, but cannot change their probability.
+
+\head{A useful comparison.}
+When $M$ is finite and $c>V$, the fine experiment supplies an observation within the first $\Delta$ units whenever that short gap occurs. The random experiment uses that same first threshold only once every $M$ observations on average. In the regime where the fast tail controls the risk, Theorem~3 quantifies the cost of this dilution, and the additional cost of concealing the shift.
+
+\topic{known}{7. Label budget when retention is known}
+\noindent It remains to work with uniform random shifts at large $b$. Fix $V$ as in \eqref{eq:positive} and take $b\ge B_0$ for a sufficiently large constant $B_0>8V$. For $k\ge1$, the probability of $K=k$ conditional on $T=t$ is bounded below by a constant times $\delta e^{-\kappa_{\max}(k+1)\delta}$ by the slow term. The conditional zero probability is comparable to $t$. These bounds are uniform.
+
+\head{Lower bound with all shifts available.}
+On the known-retention paths of Section~5 the fast survival change at argument $s$ has magnitude at most $Crd e^{-\epsilon s/r}$. For $k\ge1$ the change of fast bin mass in \eqref{eq:counts} is at most $Crd e^{-\epsilon((k-1)\delta+t)/r}$. For $k=0$ the change is at most $Cd\min\{t,r\}$ by integrating the fast density change. Integrate the squared changes divided by the conditional probabilities over $\nu$. The positive cells cost at most $Cr^2d^2/\delta$ by a geometric sum. Cell zero contributes at most
+\begin{equation}
+ C d^2\int\frac{\min(t,r)^2}{t}\dd\nu(t)
+ \ \lesssim\ \frac{r^2d^2}{\delta}\big[1+\log(1+\min(M,b))\big].
+ \label{eq:harmonic}
+\end{equation}
+For continuous shifts split at $r$. For a finite grid sum $t$ over $t\le r$ and use the harmonic sum of $r^2/t$ over the remaining cells, each with mass $1/M$. Since $\lfloor r/\Delta\rfloor$ terms precede the latter sum, the logarithm is bounded as stated. The slow contribution is $O(r^2d^2)$ by Section~6.1 and data processing.
+
+\head{Lower bound for a finite alphabet.}
+For any one label let $w(t)\in[0,1]$ be its reporting probability conditional on $T=t,K=0$ for a given history. Set $m=\int w\dd\nu$. The full probability of that label with a zero count is at least a constant times $\int t w(t)\dd\nu(t)\ge\delta m^2/2$. Indeed $\nu\{T\le x\}\le x/\delta$, so integrating $(m-x/\delta)_+$ over $x\ge0$ suffices. The fast difference is at most $Crd m$. Thus a label of positive probability costs at most $Cr^2d^2/\delta$ in this cell. The positive cells and slow contribution obey the previous bounds by data processing. Summing over $H$ and taking the better of the two bounds proves the risk lower bound in Theorem~2, even for encoders varying with reported history.
+\topic{labels}{7.1. A matching label construction}
+\noindent For finite $M$ put $\ell_0=\max\{1,\lceil V/c\rceil\}$. Use whole disjoint groups of threshold indices
+\[
+      I_j=\{\ell\Delta: 2^j\ell_0\le \ell<2^{j+1}\ell_0\},
+      \qquad j=0,1,\ldots,\quad 2^{j+1}\ell_0\le M+1 .
+\]
+For continuous shifts use $I_j=[2^j Vr,2^{j+1}Vr)$ with right end at most $\delta$. Choose the first $J$ groups with $J$ the smaller of $H-1$ and the number of whole groups. With $H\ge2$ and $b$ large enough at least one group exists, and
+\[
+            J\asymp\min\{H,1+\log(1+\min(M,b))\}.
+\]
+For the grid this follows by counting $\lfloor\log_2((M+1)/\ell_0)\rfloor$ groups. If $c\ge V$ then $\ell_0=1$. Otherwise $\ell_0\in[V/c,2V/c]$. The continuous count is $\lfloor\log_2(b/V)\rfloor$. The constants may depend on $V$.
+
+\head{Encoding.}
+For $K=0$ report which chosen group contains $T$, with one remaining symbol for all other thresholds. For $K>0$ no shift information is needed. Estimate the mean of the single statistic
+\[
+   X=\frac1J\sum_{j=0}^{J-1}
+       \frac{\ind_{\{T\in I_j,\,K=0\}}}{\nu(I_j)}.
+\]
+For each group $\sup I_j\le 2\delta\nu(I_j)$ and $F(t)\le Ct$. Disjointness gives $\EE X^2\le C\delta/J$. The mean is the average of $J$ conditional averages of $F$. The $a$ derivative is at least a positive constant times $r$ because $t/r\ge V$ and $\partial_a F(t)=r(e^{-\kappa t}-\partial_a T_r(t/r))$. The $\kappa$ derivative has magnitude at most $C\delta/J$, using $|\partial_\kappa F(t)|\le Ct$ by integrating the bounded density derivative, and $\sum_j\nu(I_j)\le1$.
+
+Estimate also the long probability $P_*$ of Section~5.1. Its derivative bounds and absorption now give
+\[
+ r|\Delta a|\lesssim |\Delta\EE X|+(\delta/J)|\Delta P_*|.
+\]
+For $H=1$ take $X=\ind_{\{K=0\}}$ and $J=1$. The same derivative lower bound follows by averaging $\partial_a T_r(t/r)$, whose absolute average is $O(1/b)$ by exponential decay and the right-endpoint grid sum. Its variance is $O(\delta)$. Section~5 proves the desired upper bounds and hence Theorem~2. \sq
+
+\topic{unknown}{8. Unknown retention with one extra bit}
+\noindent Continue to assume $b\ge B_0$. Use the first group $I_0$ of Section~7.1, reporting only its membership when $K=0$. Estimate the probabilities or averages
+\[
+ P_1=\EE\frac{\ind_{\{T\in I_0,\,K=0\}}}{\nu(I_0)},\qquad
+ P_2=\PP(K<2),\qquad P_*=\PP(K<\lceil1/\delta\rceil+1).
+\]
+The first two variances for one observation are $O(\delta)$ by the preceding calculation and $F(2\delta)\le C\delta$. The long variance is bounded.
+
+\head{Fast change at the first group.}
+Apply Section~5.2 with $w=\delta$. For $c\le V$ the times in the first group have $t/r\in[V,4V]$. Thus $D_\tau T_r(t/r)$ is bounded away from zero there. When $c>V$ this group is the singleton $\{\Delta\}$. As in Section~6,
+\[
+ y\gtrsim r\, Q_c(|\Delta\tau|),\qquad
+ Q_c(d)=
+ \begin{cases}
+ d&c\le V,\\
+ L_c(d)&c>V.
+ \end{cases}
+\]
+For $c\le V$, the arguments for $P_2,P_*$ divided by $r$ are at least $b$, so the changes of their fast tails along $\tau$ are negligible compared with $y/r$ for $B_0$ large. For $c>V$, the arguments are at least $c+b$ on this scale, and the ratio bound in Section~6 gives the needed smallness at identical parameters. Integrate along the prescribed path.
+
+The remaining changes satisfy the requirements of Section~5.2 by exponential decay for $P_2$ and bounded derivatives for $P_1$, since $r\le\delta$. Therefore \eqref{eq:inverse} gives the upper bound with
+\[
+                G(d)=\frac r{\sqrt\delta}Q_c(d)+E(d).
+\]
+For $c\le V$ this is comparable to $rd/\sqrt\delta$ and the upper risk bound has order $R(r/(1+b))$.
+
+\head{Uniformity in the number of shifts.}
+The bit uses a group of probability comparable to $1/b$ at $c\le V$, and probability $1/M$ at $c>V$. The conditional zero probability on this group has size comparable to $\delta\nu(I_0)$. This is why reweighting by $1/\nu(I_0)$ leaves a variance bound of order $\delta$, uniformly even when the group is rare.
+\topic{unknown-lower}{8.1. Even full labels cannot improve the order}
+\noindent Use the unknown-retention pair of Section~6. The slow contribution to chi-square divergence is at most $CE(d)^2$ as in Section~6.1. In particular it vanishes for the free-mean pair. We bound the fast contribution for the full observation $(K,T)$, which dominates any encoded version.
+
+\head{Fine offsets, $c\le V$.}
+By \eqref{eq:positive}, the absolute change in fast survival at $t$ is bounded by
+\[
+  C rd \min(t/r,1)e^{-\epsilon t/r}.
+\]
+The change at zero vanishes. Since the conditional zero probability dominates a constant times $t$, the contribution of cell zero is at most
+\[
+     C d^2\int t e^{-2\epsilon t/r}\dd\nu(t)
+      \ \lesssim\ \frac{r^2d^2}{\delta}.
+\]
+For the integral use $t e^{-2\epsilon t/r}\le Cr e^{-\epsilon t/r}$ and the bound $\int e^{-\epsilon t/r}\dd\nu(t)\le C/b$. The latter holds for either grid by comparison of a right-endpoint sum with an integral. The positive cells obey the estimate of Section~7 with the same upper bound. Together these give $C G(d)^2$ for the $G$ of Section~8.
+
+\head{Coarse offsets, $c>V$.}
+At $t=\ell\Delta$, $1\le\ell\le M$, the absolute change of fast survival is at most
+\[
+          Cr L_c(d)e^{-\epsilon(\ell-1)c}.
+\]
+The zero-cell contribution therefore has the bound
+\[
+  \frac{Cr^2 L_c(d)^2}{M}
+          \sum_{\ell=1}^M \frac{e^{-2\epsilon(\ell-1)c}}{\ell\Delta}
+       \ \lesssim\ \frac{r^2}{\delta} L_c(d)^2.
+\]
+For cell $k\ge1$ the fast mass change is at most the same survival bound times $C e^{-\epsilon(k-1)b}$. The denominator now dominates a constant times $\delta e^{-\kappa_{\max}(k+1)\delta}$. Summing over $k$ and averaging over $\ell$ gives at most the displayed upper bound.
+
+Together with the slow contribution the result is again at most $C G(d)^2$. Conditional data processing and Section~5 prove the lower bound for all $H\ge2$ in Theorem~3. The case $H=1$ requires a calculation after averaging the shifts.
+
+\topic{hidden}{9. Counts alone with hidden offsets}
+\noindent For $b\ge B_0$ average the fast tails and define, for integers $j\ge0$,
+\[
+       A_j=\int T_r(jb+t/r)\dd\nu(t),\qquad
+       Q_c^{\rm hid}(d)=
+       \begin{cases}
+          d/b & c\le V,\\
+          L_c(d)/M & c>V .
+       \end{cases}
+\]
+On the parameter paths of Section~5.2 we have
+\begin{equation}
+ |\Delta_\tau A_0|\gtrsim Q_c^{\rm hid}(|\Delta\tau|),\qquad
+ |\Delta_\tau A_j|\le C e^{-\epsilon jb}|\Delta_\tau A_0|
+       \quad(j\ge1).
+ \label{eq:averaged}
+\end{equation}
+The first bound is two-sided up to constants for the specified pair of Section~6.
+
+\head{Proof of \eqref{eq:averaged}.}
+For $c\le V$ the derivative of $A_0$ is comparable to $1/b$. The upper bound follows by averaging $C e^{-\epsilon t/r}$. For the lower bound retain just $I_0$, whose $\nu$-mass is comparable to $1/b$, and use the positive lower bound on $[V,4V]$ from Section~4.1. All omitted derivatives are positive. For $j\ge1$ the same exponential upper bound gains $e^{-\epsilon jb}$.
+
+For $c>V$, the derivative of $A_0$ is comparable to $c^{-1/2}e^{-\beta c}/M$ by \eqref{eq:positive}. Its sum over $t=\ell\Delta$ is governed by the first summand, by a geometric comparison with identical parameters. Shifting the arguments by $jb$ gains $e^{-\epsilon jb}$ as before. Integration along the path proves \eqref{eq:averaged}, including the upper bound for the chosen pair by the definition of $\beta_*$.
+
+\head{Upper bound.}
+Use $P_1=\PP(K=0)$ and the same $P_2,P_*$ as in Section~8. Their tail averages are $A_0,A_1,A_{\lceil1/\delta\rceil}$. The smallness estimates in Section~5.2 follow from \eqref{eq:averaged}, and the remaining derivatives have the required bounds by \eqref{eq:density}. Equation \eqref{eq:inverse} applies with $w=\delta$ and short variances $O(\delta)$. Hence use
+\[
+        G(d)=(r/\sqrt\delta)Q_c^{\rm hid}(d)+E(d).
+\]
+For $c\le V$, $G(d)\asymp r^2d/\delta^{3/2}$ since $\delta$ is small, giving the upper bound $R(r/(1+b)^3)$.
+
+\topic{costs}{9.1. Matching the hidden-offset bound}
+\noindent For the two candidates in Section~6 the fast masses agree. Therefore the change of fast mass in cell zero has magnitude $r|\Delta_\tau A_0|$. For $k\ge1$ it is $r|\Delta_\tau(A_{k-1}-A_k)|$, at most $CrQ_c^{\rm hid}(d)e^{-\epsilon(k-1)b}$ by \eqref{eq:averaged}. The unconditional denominator for cell zero is bounded below by a constant times $\delta$ since $\int t\dd\nu(t)\ge\delta/2$. For positive cells use the uniform lower bound in Section~7. Thus summation gives the chi-square upper bound
+\[
+       C\frac{r^2}{\delta} Q_c^{\rm hid}(d)^2+C E(d)^2
+\]
+after including the slow term as in Section~6.1. Section~5 proves the corresponding risk lower bound. This completes Theorem~3. \sq
+
+\head{Testing the same separated pair.}
+Each comparison based on $G$ has a matching testing interpretation. Consider the unknown-retention pair with $a=a_-$, scaled retentions $\tau_-,\tau_-+d$ and the rate choices of Section~6. For any fixed maximum error in $(0,1/2)$ the required number of observations is comparable to $G(d)^{-2}$, using $G$ for the indicated design. The divergence argument proves necessity. Conversely \eqref{eq:inverse} separates the population statistics by at least a constant times $G(d)$ in the displayed norm. Testing the nearer vector has error at most $C/(nG(d)^2)$ by the variance bounds. The same argument in bounded-ratio regimes uses the linear estimate of Section~5.1.
+
+\head{Interpreting the exponents.}
+For $c>V$ the derivative $-\beta_*'$ is bounded above and below by positive constants. Hence
+\[
+ L_c(d)\asymp c^{-3/2}e^{-c\beta_*(\tau_-+d)}\min\{1,cd\}.
+\]
+For a fixed $d>0$ and unknown mean the three required sample orders are therefore
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Programmed shifts & $N_0=r^{-1}c^4 e^{2c\beta_*(\tau_-+d)}$\\
+Random shifts, one bit or full labels & $M N_0$\\
+Random shifts, no label & $M^3 N_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent With known mean one, evaluate the same expressions with the calibrated $\beta_*$ and take the smaller of each and $r^{-4}$. Constants may now depend on $d$ and the error threshold.
+
+\topic{limits}{10. Resolution and label requirements}
+\head{How fine should the offsets be?}
+Take unknown retention and unknown mean. At fixed separation in the pair above, the cost is at most polynomial in $1/r$ exactly when $c=O(\log(1/r))$. This follows from Section~9.1 when $c>V$, since then $1\le M=b/c\le C/r$, and from Theorems~1 and 3 for smaller $c$. Necessity along subsequences follows from $\beta_*$ being bounded below by a positive constant. Equivalently the number of uniformly spaced available offsets must be at least of order $b/\log(1/r)$ for this polynomial guarantee.
+
+For programmed shifts to attain the exact-gap order $r^{-1}$ in the same testing problem, one needs $c=O(1)$. For uniform shifts with the bit, this is also the condition for attaining the continuous-shift order $(1+b)/r$. With hidden shifts it is the condition for attaining $(1+b)^3/r$. Indeed in each comparison the extra factor for unbounded $c$ contains a growing exponential. The shift grid must therefore be finer to keep the continuous-shift rate than to guarantee a polynomial cost.
+
+\head{Number of side labels.}
+With known retention, let $J_*=1+\log(1+\min\{M,b\})$. By Theorem~2 it takes an alphabet of size at least of order $J_*$ to retain the full rate uniformly as $J_*$ grows. Up to additive constants this requires $\log_2 J_*$ bits at fixed length on zero reports. For unknown retention one bit suffices for the full rate for all grids. When $c\le V$ and $b\to\infty$, the fixed-accuracy cost with no side label is of order $b^2$ times the cost with a bit by Theorem~3. On other grids the benefit may be much smaller, including a single available shift or a dominant known-mean term.
+
+\head{What the bit encodes.}
+The group is determined in advance from $r,\delta,M$ and the parameter bounds. For example with continuous shifts at large $b$ report whether the first threshold lies in $[Vr,2Vr)$ whenever the count is zero. The encoder need not know $\tau$. The information comes from placing a small threshold and identifying reports that used it. A shift derived from a shared seed would give both parties the shift and falls outside the hidden-label lower bound.
+
+The statements concern a fixed number of complete gaps, known hardware settings, no dead time, and independent retention of completed rising passages. They do not address general hidden-state networks or missed individual jumps.
+\topic{certificate}{11. A finite comparison with 2,048 settings}
+\noindent Use the two alternatives of \cite[Section~2.1]{TR} in \eqref{eq:chart}, with $r=10^{-4}$, $a=1/2$, $\kappa=1$ and $\tau=1,2$. Take $\delta=1/20$, $M=2048$ and $\Delta=1/40960$. Require maximum error at most $1/10$. The following bounds are checked by \texttt{offset\_certificate.py} using rational arithmetic.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Experiment & Bound & Complete gaps\\
+\midrule
+Programmed shift $U=\delta-\Delta$ & Sufficient & $97\,895\,039$\\
+Uniform shifts, one bit on zero counts & Sufficient & $200\,489\,038\,921$\\
+Uniform shifts with counts alone & Necessary & $1\,290\,106\,091\,321$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{Program and bit.}
+Let $B=f_1(0)\Delta$ and $g_0=B+f'_1(0)\Delta^2/2-f_2(0)\Delta>0$. The density is decreasing and convex by \eqref{eq:density}. Thus at $T=\Delta$ both zero probabilities are at most $B$ and their separation is at least $g_0$. Here $f_i(0)=1/(\mu_i(1-q_i))$ and $f_i'(0)=-(q_i+\eta_i)/(\mu_i^2\eta_i(1-q_i)^2)$ by Section~4. A midpoint comparison has error at most $4B/(ng_0^2)$. Counting just $\{K=0,T=\Delta\}$ under uniform shifts multiplies this bound by $M$.
+
+\head{Hidden shifts.}
+Both slow components are $(1-\rho)e^{-y}$. Write $R_i(y)=rT_{r,i}(y/r)$ for each fast survival. Its integral is $m_i=\mu_i-(1-\rho)$, with $m_2>m_1$. Squaring shows $\beta_i>p=19/100$, so $R_i(y)\le \rho e^{-py/r}$. Put $z=e^{-95}$. The average of $R_i$ over the grid lies between $m_i/\delta-\rho/M-\rho r z/(p\delta)$ and $m_i/\delta$ by monotonicity, a right-endpoint Riemann sum and the tail bound. Thus the absolute probability difference is at most
+\[
+ g=(m_2-m_1)/\delta+\rho/M+\rho r z/(p\delta)
+\]
+for cell zero, $g+\rho z$ for cell one, and $\rho(1+z)z^{k-1}$ for $k\ge2$. Put $x=1-\delta$, $p_*=(1-\rho)\delta/(1+\delta)$. The slow terms give denominators at least $p_*/2$ at zero and $p_* x^k$ in cell $k\ge1$. Therefore
+\[
+ \chi^2\le U_*=\frac1{p_*}\left[2g^2+\frac{(g+\rho z)^2}{x}
+ +\frac{\rho^2(1+z)^2z^2}{x(x-z^2)}\right].
+\]
+Pinsker's inequality requires $n\ge 2(4/5)^2/U_*$. The checker bounds $z$ above by the reciprocal exponential series through degree 300. These numbers apply to this pair.
+
+
+\topic{cdf}{11.1. Stronger bounds from jump-count probabilities}
+\noindent The same parameters admit two sharper procedures. All three columns below refer to the same testing problem. For programmed shifts the lower bound even applies to a fine counter with spacing $\Delta$. For random shifts the lower bound allows the full shift, while the procedure uses only a binary label on zero counts.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Experiment & Necessary & Sufficient\\
+\midrule
+Programmed grid & $1\,135\,285$ & $22\,886\,042$\\
+Independent random shifts & $385\,371\,057$ & $9\,251\,759\,101$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent By Section~11, the count-only lower bound exceeds this improved one-bit upper bound by a factor greater than 139. The bit upper bound is less than 25 times the necessary number even with full labels. These unequal bounds do not give an exact optimal sample size.
+
+\head{Exact probability enclosures.}
+For each candidate use a jump clock of rate $u+d$. At positive distance below the maximum, jump towards it with probability $1/(1+q)$ and away with probability $q/(1+q)$. At zero jump down with probability $q/(1+q)$, stay put with probability $h/(1+q)$ and be absorbed with probability $\eta/(1+q)$. Starting at zero compute $C_j$, the probability of absorption by jump $j$, recursively through $N=112$. These numbers are rational. For $t=\ell\Delta$, $1\le\ell\le48$, set $x=(u+d)t$. With
+\[
+   D=\sum_{j=0}^N x^j/j!,\quad
+   A=\sum_{j=0}^N C_j x^j/j!,\quad
+   R=\frac{x^{N+1}}{(N+1)!}\frac1{1-x/(N+2)}
+\]
+we have $x<N+2$ and $A/(D+R)\le F(t)\le (A+R)/D$ by the Poisson law and the geometric tail estimate. Round outwards at 20 decimal places. Each resulting interval has length at most $2\cdot10^{-20}$.
+
+\head{Two improved tests.}
+For programming take $T=2\Delta$ and use zero counts. For uniform shifts count only $K=0$ with $T\le10\Delta$. Use the enclosures at index two or sum the first ten divided by $M$. In either experiment let $p$ be the resulting lower probability for model 1 and $q'$ the upper one for model 2. In both cases $p>q'$. The Bernoulli likelihood-ratio test between these endpoints is monotone in the count and controls both actual errors by the endpoint error sum. This is at most the $n$th power of the Hellinger affinity, hence at most $\exp[-n(p-q')^2/(4(p+q'))]$ by the square-root difference in the first cell alone. Use $\log10<7/3$ and round up.
+\topic{fine-lower}{11.2. Lower bounds even with extra information}
+\noindent We give the divergence bounds implemented in \texttt{offset\_certificate.py}. For intervals $I,J$ write $d(I,J)=\max_{x\in I,y\in J}|x-y|$. Let $I_{i,\ell}$ be the enclosure of the CDF for model $i$ at $\ell\Delta$, using $I_{i,0}=\{0\}$. Set $N_0=48$.
+
+\head{Fine bins.}
+Let $B_{i,k}=I_{i,k+1}-I_{i,k}$ by interval subtraction. Each lower endpoint of $B_{2,k}$ for $k<N_0$ is positive. Put $\gamma=p\Delta/r$ with $p=19/100$ as in Section~11, use an upper bound $w$ for $e^{-\gamma}$, and set
+\[
+  y=w^2/(1-\Delta),\qquad p_\Delta=(1-\rho)\Delta/(1+\Delta).
+\]
+The checker uses a reciprocal series rounded up at 25 decimal places, giving $y<1$. Then the one-gap chi-square divergence with model 2 in the denominator is at most
+\[
+ \sum_{k=0}^{N_0-1} \frac{d(B_{1,k},B_{2,k})^2}{\inf B_{2,k}}
+     +\frac{\rho^2\gamma^2 y^{N_0}}{p_\Delta(1-y)} .
+\]
+Indeed the slow terms coincide. For $k\ge N_0$, a fast exponential of rate $\omega/r$ gives a bin fraction at most $x e^{-kx}$ with $x=\omega\Delta/r\ge\gamma$. Since $N_0\gamma\ge1$ this is at most $\gamma w^k$. Both fast masses in that bin lie between zero and $\rho\gamma w^k$. The denominator dominates $p_\Delta(1-\Delta)^k$.
+
+\head{Random shifts with full labels.}
+Keep $x=1-\delta$ and $p_*$ from Section~11 and now use $z=10^{-41}>e^{-95}$. Write
+\[
+ e_\ell=d(I_{1,\ell},I_{2,\ell})^2,\qquad
+ R_*=\rho^2w^{2N_0+2}/(1-w^2),\qquad
+ S_*=\sum_{\ell=1}^{N_0}e_\ell+R_* .
+\]
+For $\ell>N_0$ the squared zero-cell probability difference is at most $\rho^2 w^{2\ell}$. Thus $S_*$ bounds the sum over the grid. Averaging over shifts bounds the full divergence by
+\[
+ \frac1M\left(\sum_{\ell=1}^{N_0}\frac{e_\ell}{\inf I_{2,\ell}}
+       +\frac{R_*(1+\delta)}{(1-\rho)(N_0+1)\Delta}\right)
+ +\frac{2S_*/M+2\rho^2z^2}{p_* x}
+ +\frac{\rho^2(1+z)^2 z^2}{p_* x(x-z^2)} .
+\]
+The terms cover cells zero, one and higher. For late grid indices the zero probability is at least $(1-\rho)(N_0+1)\Delta/(1+\delta)$. For cell one add $\rho z$ to the zero-cell difference before squaring and use $(a+b)^2\le2a^2+2b^2$. The remaining cells use Section~11. Apply Pinsker's inequality as before to obtain both necessary numbers.
+\topic{numeric}{12. Numerical checks across grids}
+\noindent The companion \texttt{offset\_precision.py} compares squared Hellinger distances $\sum(\sqrt p-\sqrt q)^2$ of one reported symbol. In the table we use the unknown-retention pair of Section~11, varying only the number of available shifts. The first three columns of distances use independent uniform shifts. The last uses bins of width $\Delta$ with no shift.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$M$ & Counts alone & One bit & Full labels & Fine bins\\
+\midrule
+1 & $5.74\,10^{-97}$ & $5.74\,10^{-97}$ & $5.74\,10^{-97}$ & $5.74\,10^{-97}$\\
+8 & $1.65\,10^{-23}$ & $3.74\,10^{-22}$ & $4.15\,10^{-22}$ & $5.93\,10^{-21}$\\
+32 & $1.27\,10^{-15}$ & $3.97\,10^{-13}$ & $4.10\,10^{-13}$ & $2.51\,10^{-11}$\\
+128 & $6.98\,10^{-14}$ & $1.34\,10^{-10}$ & $1.45\,10^{-10}$ & $2.58\,10^{-8}$\\
+512 & $1.43\,10^{-13}$ & $2.10\,10^{-10}$ & $6.33\,10^{-10}$ & $1.93\,10^{-7}$\\
+2048 & $1.53\,10^{-13}$ & $2.36\,10^{-10}$ & $7.66\,10^{-10}$ & $2.60\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Here the bit is membership of $I_0$ on a zero report with $V=1$ for illustration. Its group can differ from the single setting used in Section~11. The theorem uses sufficiently large fixed constants depending on the parameter intervals. The single-bit guarantee is an order statement, and it allows different constants from those of the full labels.
+
+We use the fast spectral mass in \eqref{eq:density}, keeping fast and slow probability differences separate to avoid subtracting identical slow terms. All counts from four ticks onward are merged into a last cell, at the same physical cutoff for fine bins. Doubling both the spectral divisions from 192 to 384 and the cutoff from two ticks to four changes the computed entries by less than $3\cdot10^{-7}$ in relative value. The file \texttt{offsets.csv} also compares a known-retention pair. These are numerical consistency checks. Only the rational script is used for the finite inequalities in Section~11.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{10.5281/zenodo.25628940}. Page 6 specifies the retention model.
+\bibitem{TR} J. Qiu. \emph{Timing resolution and sparse observation of forward passages}. Companion working supplement, 28 December 2026. Sections 1--2 and 7 give the scalar family, spectral formula and resetting counter without shifts.
+\end{thebibliography}
+\endgroup
+\end{document}

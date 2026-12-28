@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Retained passages and sample complexity · 28 December 2026
+
+[Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)
+
+The [timing analysis](2026-12-28/Timing-Resolution.pdf) includes finite tests on the same pair of one-state networks. The [finite design](2026-12-28/Finite-Networks.pdf) and its [stability refinement](2026-12-28/Lipschitz-Recovery.pdf) allow unknown retention and varying hidden networks on compact classes. These single-author notes are for mathematical review.
+
 ## Independently missed events
 
 [What one forward turn can identify · v3](Forward-Turns.pdf) · [TeX](Forward-Turns.tex) · [One-law calculations](one-law/README.md) · [Earlier checks](retention/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)

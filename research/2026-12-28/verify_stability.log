@@ -1,0 +1,15 @@
+states 3 retention 1/8 rho 4/9 base drift 261121806/1316994755
+states 4 retention 1/4 rho 4/9 base drift 38981008746115545/367739955350082112
+blocks 7 cross numerator degree 6
+states 4 retention 1/4 rho 4/7 base drift 7806753810482196281600/54501811059111290081091
+blocks 7 cross numerator degree 6
+states 5 retention 1 rho 1/2 base drift 64071762580183176/325458957468655105
+sizes 1 1 second tau 1 reduced degree 2
+sizes 1 1 second tau 2 reduced degree 3
+sizes 2 3 second tau 1 reduced degree 12
+sizes 2 3 second tau 2 reduced degree 18
+sizes 3 3 second tau 1 reduced degree 18
+sizes 3 3 second tau 2 reduced degree 27
+calibrated True first terms in b b**2/3 - b/9
+calibrated False first terms in b b**2/18
+PASS

@@ -1,0 +1,19 @@
+Tick 1/20 r 1/10000 grid 2048 step 1/40960
+One programmed shift 2047/40960
+Certified lower probability separation 519180001/134217728000000
+Target maximum error 1/10
+Programmed shift, sufficient 97895039
+Uniform shift plus one bit, sufficient 200489038921
+Uniform shift without label, necessary 1290106091321
+Integer part of necessary / sufficient (one bit) 6
+Integer part of necessary / sufficient (programmed) 13178
+CDF enclosures by uniformization and Poisson series
+Grid thresholds 48 Poisson truncation 112
+Adaptive programmed, necessary 1135285
+Programmed threshold 2, sufficient 22886042
+All random-shift labels, necessary 385371057
+One bit flagging thresholds 1 to 10, sufficient 9251759101
+Counts-only necessary / one-bit sufficient exceeds 139
+One-bit sufficient / all-label necessary below 25
+Programmed sufficient / fine-bin necessary below 21
+PASS exact finite-grid comparisons.

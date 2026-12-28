@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Finite measurements and uniform stability for forward passages},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Finite measurements of forward passages}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.09}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Finite measurements and stability}{title}
+\noindent{\color{navy}\LARGE\bfseries Finite measurements and uniform stability\\for forward passages\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Hidden states and timing errors}
+\hfill{\small 28 December 2026}\par
+\vspace{5pt}
+
+\noindent A counter detects a small fraction of successive forward passages in a finite continuous-time Markov chain. We ask how many fixed statistics of a single stationary record suffice to identify the affinity, the retention probability and the current. We give a construction for bounded state count and prove a polynomial sample guarantee on compact families, including some with missing edges, singular count matrices and periodic entrance states.
+
+\head{Theorem 1. Finite measurements.}
+Let $M\ge1$ bound the number of physical states. Use the single-affinity model of Section~1, without assuming that two candidate networks have the same size, support, period or transition rates. Starting at a retained record let $Y_i$ be successive observed gaps and put
+\[
+ B_k(s)=\EE e^{-s(Y_1+\cdots+Y_k)},\qquad
+ L=2M-1,\qquad J=2M^2+2M+3 .
+\]
+There exist $J$ explicitly specified pairs $(s_i,z_i)$ in $(0,1)^2$ such that the $J$ scalar quantities
+\begin{equation}
+ C_i=\sum_{k=1}^{L}z_i^{k-1}B_k(s_i)
+ \label{eq:obs}
+\end{equation}
+identify all three targets globally. Almost every such design works. These are weighted measurements of overlapping block lengths from the same record. No knowledge of the initial hidden state is needed.
+
+\head{Theorem 2. Uniform statistical stability.}
+Let $\eta=r\tau$ be the unknown retention, where $r>0$ is known and $\tau$ belongs to a fixed positive compact interval. Use rates equal to base rates divided by $r$ so the mean observed duration remains of order one. On the compact families in Section~5 the vector $C$ satisfies
+\[
+ \|(v,\tau,j)-(v',\tau',j')\|
+ \le C_0 r^{-1}\|C-C'\|^{1/D_M}.
+\]
+Here $v=e^A$ for the affinity $A$, $j$ is the base current and $D_M$ is an explicit, very large integer. The bound implies a polynomial sample guarantee in $1/r$ and the reciprocal accuracy, also for known independent timing errors. We make no claim that the exponent is close to optimal.
+
+\head{Proof outline.}
+The dominant growth rate of block transforms determines a real inverse function. Its first obstruction recovers retention. Symmetry then gives the affinity. A diagonal change of basis bounds the number of independent algebraic parameters. For statistical control we keep the passage matrices as bounded auxiliary variables and apply a polynomial error bound even at zero retention.
+
+\medskip
+\noindent{\footnotesize\color{muted}Working supplement to \cite{FT} with a separate identification proof. Mathematical review is pending. OpenAI Codex assisted with the derivations, checks, writing and typesetting.\par}
+
+\topic{network}{1. Model and passage matrices}
+\noindent The physical state space has $m\le M$ points. Channel counts belong to $\{-1,0,1\}$. Let $U,D$ be the nonnegative matrices of forward and backward rates and $O$ the nonnegative off-diagonal rates of zero-count moves, with $O_{ii}=0$. Marked self moves with count $\pm1$ are allowed. Parallel moves with a common count are aggregated. Null self moves can be erased. Put
+\[
+ Q=O-\operatorname{diag}((U+D+O)\mathbf1),\qquad
+ G=U+Q+D .
+\]
+Assume $G$ is irreducible and that a closed walk has nonzero count. For a positive diagonal $P=\operatorname{diag}(p)$ with $\sum_i p_i=1$ and $v>1$ impose
+\begin{equation}
+ PU=vD^\top P,\qquad PQ=Q^\top P.
+ \label{eq:balance}
+\end{equation}
+These are the aggregate relations for paired channels with rate ratio $(p_j/p_i)v^{d_e}$ for count $d_e$. We use units with Boltzmann's constant one.
+
+\head{Drift and affinity.}
+Let $\pi$ be the stationary row of $G$ and $j=\pi(U-D)\mathbf1$. The stationary entropy production is $j\log v$. Indeed in the paired sum of fluxes times the log ratio of opposite fluxes, all state-potential differences cancel by stationarity, including those from $\pi$. Each pair contributes $(x-y)\log(x/y)\ge0$ for positive opposite fluxes $x,y$. Equality in every pair would force the product of rate ratios on every closed walk to be one, which contradicts the nonzero count assumption. Thus $j>0$. A strong law for the additive count follows, for instance, by regeneration at returns to a state in the embedded jump chain. Its asymptotic slope is $j$ by stationary averaging.
+
+\head{Passage.}
+Start at an integer high of the count and let $T$ be the first time the next integer is reached. The drift implies $T<\infty$ almost surely. With $X$ the physical state, let
+\[
+ K_s(i,l)=\EE_i[e^{-sT}\ind_{\{X_T=l\}}],\quad s\ge0.
+\]
+The strong Markov property after a backward move and first-step conditioning give
+\begin{equation}
+ U+(Q-sI)K_s+DK_s^2=0 .
+ \label{eq:riccati}
+\end{equation}
+For each $s\ge0$ this equation has exactly one nonnegative solution with row sums at most one. Indeed such a solution $K$ gives bounded functions $K^d$ at positive integer depths $d$ below the target, with $K^0=I$. Multiplying \eqref{eq:riccati} on the right by $K^{d-1}$ gives the discounted harmonic equation at every depth. Stop the bounded discounted process at $T\wedge t$ and let $t\to\infty$. The depth-one value is forced to be $K_s$.
+
+\topic{growth}{2. A real inverse determined by block lengths}
+\noindent The matrix $K_0$ is stochastic. If $K_0x=x$, \eqref{eq:riccati} gives $Gx=0$. By irreducibility that right eigenspace consists exactly of constants. Hence $K_0$ has a unique invariant probability row $\alpha$, including when the entrance states have a period or transient states. Start in this distribution by record index.
+
+Retain each new high independently with probability $\eta\in(0,1]$. Starting at a retained event, the transform to the next retained event and the total-time transforms are
+\begin{equation}
+ H_s=\eta K_s(I-(1-\eta)K_s)^{-1},\qquad B_k(s)=\alpha H_s^k\mathbf1 .
+ \label{eq:visible}
+\end{equation}
+The geometric sum counts missed records without resetting the physical state. In particular $\alpha H_0=\alpha$. The transforms are analytic for $s>0$ by the Laplace integral and the converging matrix series.
+
+\head{The tilted generator.}
+Let $\psi(g)$ denote the dominant real eigenvalue of
+\[
+ G_g=e^{-g}U+Q+e^gD .
+\]
+It is simple with a positive right eigenvector $h_g$ by irreducibility, and is real analytic for all real $g$. Equation \eqref{eq:balance} gives $\psi(g)=\psi(\log v-g)$. Also $\psi(0)=0$ and $\psi'(0)=-j$ by the stationary eigenvectors at zero. The function is convex since it is the limit of $t^{-1}\log\EE_i e^{-gN_t}$ for the net count $N_t$ started at zero. Indeed the moment vector is $e^{tG_g}\mathbf1$, bounded above and below by positive multiples of $e^{t\psi(g)}h_g$. Therefore $\psi$ is strictly decreasing on $(-\infty,0]$, diverges as $g\to-\infty$ by its tangent at zero, and diverges at $+\infty$ by symmetry.
+
+\head{A scalar limit.}
+For $s>0$ let $g<0$ satisfy $\psi(g)=s$. The process $e^{-gN_t-st}h_g(X_t)$ is a martingale, as follows from the generator equation. Stopped at $T$ it stays bounded because $N_{t\wedge T}\le1$ and $g<0$. Taking its expectation at passage yields
+\[
+ K_s h_g=e^g h_g,\qquad
+ H_s h_g=\frac{\eta e^g}{1-(1-\eta)e^g}h_g .
+\]
+Comparison of $\mathbf1$ with positive multiples of $h_g$ in \eqref{eq:visible} shows
+\begin{equation}
+ w(s):=\lim_{k\to\infty}B_k(s)^{-1/k}
+       =\frac{e^{-g}-(1-\eta)}{\eta}.
+ \label{eq:root}
+\end{equation}
+This uses no convergence of the normalized matrix powers and no assumption on their peripheral multiplicities.
+
+\topic{inverse}{3. Separation without a common hidden representation}
+\noindent As $s$ increases from zero to infinity, $w(s)$ increases from one to infinity. Its inverse, initially seen for $w>1$, is
+\begin{equation}
+ s(w)=\psi(-\log(1-\eta+\eta w)),\qquad
+             w>w_*:=-(1-\eta)/\eta .
+ \label{eq:inverse}
+\end{equation}
+This is real analytic throughout the stated interval and diverges to $+\infty$ as $w\downarrow w_*$. If two models have identical $B_k(s)$ for all $k\ge1,s>0$, their inverses agree on $w>1$ and hence on the intersection of the two intervals. The endpoints must coincide since otherwise one inverse remains finite at the other's divergent endpoint. Thus $\eta=1/(1-w_*)$ agrees, even in the unthinned case $w_*=0$.
+
+Equation \eqref{eq:inverse} now gives the same $\psi$ on the entire real line. Two different affinities would give two different reflection centres for this function, hence a nonzero period. This contradicts divergence at infinity. The common derivative at zero also gives the same current. This proves target separation directly from the family of block laws, without a prior assumption of parameter identifiability.
+
+\head{Finite block lengths.}
+For candidates of sizes $m,m'$ and fixed $s>0$, the generating function of the differences $B_k(s)-B'_k(s)$, including $B_0=B'_0=1$, is
+\[
+ \alpha(I-zH_s)^{-1}\mathbf1-\alpha'(I-zH'_s)^{-1}\mathbf1 .
+\]
+The numerator after clearing determinants has degree at most $m+m'-1$ and the denominator has constant term one. If the first $2M-1$ positive-index terms agree, the numerator vanishes to order at least $2M$ and is identically zero. Thus these block lengths suffice when their entire transforms are given. This simple argument does not aim at the optimal number of lengths. In particular \cite{FT} obtains a sharper length guarantee using the count period.
+
+\head{What is and is not observed.}
+The limit in \eqref{eq:root} is used only to prove separation. We will estimate the finite list \eqref{eq:obs} directly. No continuation of empirical data is used. The $B_k$ are transforms of the sum of $k$ consecutive retained gaps. The joint distribution of a long stationary record need not be a product distribution. In particular $B_k$ need not be the $k$th power of $B_1$.
+
+\head{Mean wait.}
+The underlying high count up to time $t$ divided by $t$ converges almost surely to $j$ by the count strong law and positivity of $j$. Independent thinning changes this limit to $\eta j$. Equivalently the mean stationary gap is $1/(\eta j)$. To justify the mean, the first-passage tail is exponential by $\PP(T>t)\le\PP(N_t\le0)\le\EE e^{-gN_t}$ with small positive $g$ and $\psi(g)<0$. The finite-state Markov renewal law then follows by regeneration in the recurrent entrance class, or by the finite-state strong law and martingale differences with bounded second moments.
+
+\topic{algebraic}{4. A finite explicit design}
+\noindent An algebraic description of the scalar output uses fewer coefficients after an orthogonal change of basis. Take $P$ from Section~1 and an orthogonal matrix $R$ diagonalizing $P^{1/2}QP^{-1/2}$. In coordinates given by $V=R^\top P^{1/2}$,
+\[
+ VUV^{-1}=A_0,\qquad VQV^{-1}=\Lambda,\qquad
+ VDV^{-1}=v^{-1}A_0^\top ,
+\]
+where $\Lambda$ is diagonal. The generator has a simple zero eigenvalue, so
+\begin{equation}
+ \det(vA_0+v\Lambda+A_0^\top)=0 .
+ \label{eq:det}
+\end{equation}
+This polynomial in the entries of $A_0$, the diagonal and $v$ is nonzero as a formal polynomial, by setting $A_0=0,\Lambda=I$. The real field $F$ generated over $\mathbb Q$ by these entries, $v$ and $\eta$ thus has transcendence degree at most $m^2+m+1$. The transformed column $V\mathbf1$ is a unit vector in the null space in \eqref{eq:det}, hence algebraic over $F$. This holds for any diagonalizing basis, even with repeated eigenvalues.
+
+\head{Algebraicity of the output.}
+The entries of $Z(s)=V K_s V^{-1}$ are algebraic functions over $F(s)$. Indeed for $x=1/s$ near zero,
+\[
+ Z=x\left(A_0+\Lambda Z+v^{-1}A_0^\top Z^2\right).
+\]
+The physical solution tends to zero by the Laplace integral. For all positive $x$ below some rational bound the displayed mapping is a contraction on a fixed small closed matrix ball and maps it into itself. Its unique fixed point there is therefore defined by polynomial equalities and inequalities over $F$. By real quantifier elimination, the graph of each coordinate over this interval is semialgebraic over $F$. A graph has empty interior. In a finite sign description each nonempty piece must force some nonzero polynomial equality. Multiplying these polynomials gives a nontrivial relation between $x$ and the coordinate. Analyticity extends the resulting relation in $s$ to every positive $s$.
+
+Remove any common power of $s$ from the coefficients before taking $s\downarrow0$. Continuity then shows that the entries of $Z(0)$ are algebraic over $F$. The transformed row $\alpha V^{-1}$ is characterized by the left invariant equation for $Z(0)$ and normalization against $V\mathbf1$. Hence its entries are algebraic as well. By \eqref{eq:visible}, every $B_k(s)$ is algebraic over $F(s)$. The same holds over $F(s,z)$ for the polynomial response $C(s,z)$ in \eqref{eq:obs}. The sign and norm choices used to select the branch have introduced no additional transcendental parameters.
+
+\topic{design}{4.1. Distinct candidates and a common list}
+\noindent Suppose two candidates have different target triples. In the field $F_*$ generated by their two coefficient fields, the transcendence degree over $\mathbb Q$ is at most
+\[
+ m^2+m+1+(m')^2+m'+1\le 2M^2+2M+2=J-1 .
+\]
+Their difference $C(s,z)-C'(s,z)$ is a nonzero analytic function by Section~3. Its minimal polynomial over $F_*(s,z)$ has nonzero constant term since the function is not identically zero. Clear denominators. At every point where the outputs agree, the resulting nonzero constant-term polynomial in $s,z$ must vanish. This conclusion holds at zeros of the cleared denominators too, by analyticity of the polynomial identity.
+
+Consequently, if a design of $J$ pairs failed for these targets, each of its pairs would have transcendence degree at most one over $F_*$. The total degree of transcendence of the $2J$ real coordinates would be at most $(J-1)+J<2J$. Thus \emph{every} design algebraically independent over $\mathbb Q$ works, uniformly over all candidates. Such tuples have full Lebesgue measure since the rational polynomials form a countable set.
+
+\head{A deterministic list.}
+With $p_i$ the $i$th prime choose
+\begin{equation}
+ s_i=\frac{e^{1/\sqrt{p_{2i-1}}}}{3},\qquad
+ z_i=\frac{e^{1/\sqrt{p_{2i}}}}{10},\qquad 1\le i\le J.
+ \label{eq:list}
+\end{equation}
+The reciprocals of these square roots are rationally independent. For example, in the multiquadratic extension the distinct prime classes in $\mathbb Q^\times/(\mathbb Q^\times)^2$ are independent by parity of valuations, and individual sign changes isolate the terms. The Lindemann--Weierstrass theorem \cite{LW} gives algebraic independence of the exponentials since distinct monomials have distinct algebraic exponents. Rational scaling preserves this. The construction follows the principle of the explicit Laplace list in \cite[p.~24]{FT}.
+
+\head{Exact and rounded designs.}
+The exceptional set is also semialgebraic over $\mathbb Q$. Express the rate equations, irreducibility by positive flow across every nontrivial cut, nonzero count by a simple cycle, the stochastic constraints for $K_0$, substochastic constraints for $K_s$ and the invariant row equations. Clear the positive or nonzero denominators of \eqref{eq:visible}, include a target disagreement, and project out the candidate rates and matrices. Take a finite union over all sizes. The preceding measure argument gives empty interior, so the set is contained in the zero set of a nonzero rational polynomial by the same sign argument. In particular the explicit list has a neighbourhood of valid designs. This does not specify a certified rounding radius. \sq
+
+\topic{compact}{5. A compact domain that includes rate degeneracies}
+\noindent Now $U,D,O,Q,G$ refer to \emph{base} rates. Physical rates are divided by a common known $r>0$ and $\eta=r\tau\le1$. A physical frequency $s$ uses the base matrix $K_{rs}$. The base current is $j$ and the physical current is $j/r$. Thus the stationary mean gap is $1/(\tau j)$. We do not assume a known mean. Equivalent units keep base rates fixed and multiply all durations and timing-error widths by $1/r$.
+
+\head{An explicit envelope.}
+Fix $0<\epsilon<1$ and $R>1$. At each size $m\le M$ use the following closed constraints, omitting empty sizes.
+\begin{enumerate}
+ \setlength\itemsep{1pt}\setlength\parskip{0pt}
+ \item All entries of $U,D,O$ lie in $[0,R]$, with $O_{ii}=0$. Require \eqref{eq:balance}, $\sum p_i=1$, $p_i\ge\epsilon$ and $1+\epsilon\le v\le R$.
+ \item For each nonempty proper state subset $S$, the sum of $(U+D+O)_{il}$ over $i\in S,l\notin S$ is at least $\epsilon$. This condition is vacuous in one state.
+ \item The probability row $\pi$ satisfies $\pi G=0$ and $j=\pi(U-D)\mathbf1\ge\epsilon$. Take $\epsilon\le\tau\le R$, $0\le r\le1$ and $r\tau\le1$.
+\end{enumerate}
+The point $r=0$ will be included only in a polynomial argument. The other constraints are imposed even there. Positive $j$ implies existence of a nonzero-count cycle. Otherwise all channel counts are potential differences on the connected graph, so the stationary average vanishes.
+
+These bounds allow new zero rates in a limit, changes of support or period and singular count matrices. They rule out disappearance of irreducibility, loss of positive drift and vanishing scaled retention. By compactness, a family whose closure at each size obeys the strict versions of the conditions of Section~1, with positive $\tau$ bounded away from zero and positive normalized $p$, fits some such envelope. The family itself need not be semialgebraic.
+
+\head{Continuity.}
+On each component $K_s$ is continuous jointly in $s\ge0$ and the base rates. Indeed any limit of substochastic solutions satisfies the limiting equation and the same constraints, so uniqueness from Section~1 applies. The stationary rows of $G$ and $K_0$ are continuous by uniqueness and compactness of probability rows. These statements do not require continuity of a particular basis of eigenvectors. Different sizes are compared on separate products of components. We never add unreachable states to force equal sizes.
+
+\head{What the bounds protect.}
+Without a drift condition the rising records need not even have a finite mean wait. Near reducibility the invariant-row Poisson equation used in Section~7 can become ill conditioned. The proof gives no uniform constant across these excluded limits.
+
+\topic{holder}{6. A polynomial error bound at sparse retention}
+\noindent Fix a design from Theorem~1. We compare two points of Section~5 with the same $r$. Add to each candidate's variables a stochastic $K_0$, its invariant probability $\alpha$, and for every node $i$ a substochastic $K_i=K_{rs_i}$ and $L$ columns $u_{ik}\in[0,1]^m$. Enforce \eqref{eq:riccati} at the indicated arguments and the equations
+\begin{equation}
+ u_{i0}=\mathbf1,\qquad
+ u_{ik}=r\tau K_i u_{i,k-1}+(1-r\tau)K_i u_{ik},\qquad
+ k=1,\ldots,L .
+ \label{eq:lift}
+\end{equation}
+Here $u_{i0}$ is a fixed column. For $r>0$, \eqref{eq:lift} has a unique solution by $1-r\tau<1$, and $u_{ik}=H_{s_i}^k\mathbf1$ in physical units. Thus $C_i=\sum_k z_i^{k-1}\alpha u_{ik}$. At $r=0$ extra solutions are harmless in the next argument.
+
+On this compact set of paired variables consider
+\[
+ f=\sum_{i=1}^J(C_i-C'_i)^2,\qquad
+ g=r^2\big((v-v')^2+(\tau-\tau')^2+(j-j')^2\big).
+\]
+Both polynomials and every defining constraint have degree at most four. In particular $j$ is an extra scalar with its defining equation. By Theorem~1, $f=0$ implies $g=0$ when $r>0$, since equality of physical currents and retentions at common $r$ gives equality of $j,\tau$. The factor $r^2$ enforces the implication at every extra point with $r=0$. We need no extension of the physical observation law to that face.
+
+\head{Counting coordinates.}
+There are $3m^2-m$ rate coordinates, $3m$ coordinates for $p,\pi,\alpha$, three for $v,\tau,j$, $m^2$ for $K_0$, and $J(m^2+mL)$ for the remaining matrices and columns. The paired dimension including the shared scalar $r$ is bounded by
+\[
+ N_M=1+2\big[4M^2+2M+3+J(M^2+ML)\big].
+\]
+The effective semialgebraic \L ojasiewicz inequality of Basu and Mohammad-Nezhad \cite[Theorem~1]{BMN}, applied with degree four to the closed bounded set and the graphs of $f,g$, gives $g^D\le C f$ with
+\[
+ 1\le D\le D_M=32^{2(N_M+7)}.
+\]
+The coefficients may be real. The functions on the lifted set are polynomials, so their graphs require no further elimination. Enlarge the exponent to $D_M$ by boundedness of $g$ and take the largest constant over the finitely many size pairs. Taking roots gives the inverse estimate in Theorem~2. The exponent is effective, while the multiplicative constant here is existential. In particular the bound is a guarantee of power-law stability, not a practical sample prescription.
+
+\topic{variance}{7. Estimating the list from a single trajectory}
+\noindent Let $I_t$ be the hidden physical state at retained event index $t$, with transition $P_r=H_0$ and invariant row $\alpha$. Write $\Pi=\mathbf1\alpha$. Even for periodic entrance chains the Poisson operator is bounded uniformly on the zero-mean subspace. Indeed $I-K_0+\Pi$ is invertible since the eigenspace for eigenvalue one of $K_0$ consists of constants. Its inverse is uniformly bounded by Section~5. On $\alpha x=0$,
+\begin{equation}
+ (I-P_r)^{-1}x=(I-(1-r\tau)K_0)(I-K_0+\Pi)^{-1}x .
+ \label{eq:poisson}
+\end{equation}
+This follows by subtracting \eqref{eq:visible} from the identity at zero. It gives a bound independent of small $r$ and requires no mixing-rate assumption.
+
+\head{Observation errors.}
+We allow any one of the following recording rules, with timing errors independent of the latent process and of each other. Their laws are known. Exact observations are included by taking the error zero.
+\begin{itemize}
+ \setlength\itemsep{2pt}\setlength\parskip{0pt}
+ \item For each gap record $Y_i+E_i$. For a block of length $k$ use the exponential of minus $s$ times the recorded block sum divided by $(\EE e^{-s E})^k$.
+ \item For each retained timestamp record $T_i+E_i$ in the given event order. Use the exponential of minus $s$ times the difference of the recorded endpoints divided by $\EE e^{-sE}\,\EE e^{sE}$.
+\end{itemize}
+The errors within each rule are identically distributed. At the chosen nodes require a uniform upper bound on the second exponential moments in the signs used and a positive lower bound on the corresponding denominators. Examples include Gaussian errors of bounded standard deviation, and independently randomized duration bins with retained offsets as described below.
+
+\head{A variance estimate.}
+Let $V_t$ be the corrected statistic for a block from $t$ to $t+k$, with $k\le L$. Its second moment is uniformly bounded since the latent exponential is at most one. With the history through the state $I_t$ but only the errors strictly before the starting timestamp, its conditional mean is a bounded function $a(I_t)$, and $\alpha a=B_k(s)$. For timing errors on gaps use the analogous history excluding errors of the new block. Split
+\[
+ V_t-B_k(s)=V_t-a(I_t)+a(I_t)-\alpha a .
+\]
+Group the first differences by $t\bmod(k+1)$. Each group is a martingale difference sequence in its successive starting histories, since the previous block, including its terminal measurement error, ends before the next start. Its sum has second moment bounded by a constant times its length. There are only finitely many groups. This separation is important when adjacent differences share a timestamp error.
+
+\topic{risk}{8. A sample guarantee and its interpretation}
+\noindent For the second term of Section~7 solve $a-\mathbf1\alpha a=(I-P_r)g$ with $\alpha g=0$ by \eqref{eq:poisson}. The solution is uniformly bounded. For $m$ consecutive starting indices its sum equals
+\[
+ g(I_0)-g(I_m)+\sum_{t=0}^{m-1}\big(g(I_{t+1})-P_rg(I_t)\big).
+\]
+The sum on the right has bounded martingale differences. Thus each corrected block average over $n-k+1$ windows has mean squared discrepancy at most $C/n$ for $n\ge 2L$. This argument works from every starting state, also conditional on a past before the new errors. The full vector of empirical weighted sums satisfies $\EE\|\widehat C-C\|^2\le C_1/n$.
+
+\head{Fitting.}
+At the known $r>0$ minimize Euclidean discrepancy from $\widehat C$ over the compact model class in Section~5, or search a countable dense subset within $n^{-1/2}$ of the infimum. The fitted population vector differs from the true vector by at most $2\|\widehat C-C\|+n^{-1/2}$. Jensen's inequality and Section~6 yield
+\[
+ \sup \EE\|\widehat\theta-\theta\|^2
+   \le C_2\min\{1,r^{-2}n^{-1/D_M}\},\qquad
+ \theta=(v,\tau,j).
+\]
+Enlarging the constant covers shorter records. The same rate holds for $A=\log v$, the mean waiting time $1/(\tau j)$ and relative errors in retention, physical current and entropy production $j\log(v)/r$. These functions after the indicated scaling are Lipschitz with denominators bounded below on the envelope. This proves Theorem~2. \sq
+
+\head{Confidence levels.}
+The conditional second moment argument allows a median construction. Divide the record into $b$ chunks of equal length $m\ge2L$, discarding one intervening gap to keep endpoint errors out of the next chunk. Each chunk estimate of a coordinate errs by more than $C_3/\sqrt m$ with conditional probability at most $1/8$ for a suitable $C_3$. If $K$ counts bad chunks for that coordinate, conditioning successively gives $\EE 4^K\le(1+3/8)^b$. Hence $\PP(K\ge b/2)\le(11/16)^b$. Taking coordinatewise medians and a union bound, followed by the same fit, gives accuracy $\xi$ in the target vector with failure probability at most $\alpha_0$ for
+\[
+ n\ge C_4(r\xi)^{-2D_M}\log(2J/\alpha_0),\qquad
+ 0<\xi,\alpha_0<1 .
+\]
+This controls the number of retained observations. It does not bound the computational cost of the fit.
+
+\topic{boundary}{9. Measurement choices and limitations}
+\head{Independent rounding offsets.}
+For each recorded duration $Y$ draw an independent $U$ uniform on $[0,\delta)$ and save both $U$ and $\lfloor(Y+U)/\delta\rfloor$. The corrected reading
+\[
+ \delta\lfloor(Y+U)/\delta\rfloor-U+\delta
+\]
+equals $Y$ plus an independent uniform error on $[0,\delta]$. Indeed the fractional position of $Y+U$ is uniform conditional on the latent record. For $\delta$ bounded this satisfies Section~7. The same procedure can be applied independently to timestamps while retaining their record order. Reusing one deterministic clock phase is a different experiment.
+
+\head{A genuine obstruction.}
+The companion one-state calculation \cite{TR} gives a pair of models with a common slow exponential and distinct fast components of the same mass. With fixed-origin duration bins and unknown mean, their first-bin difference comes only from exponentially small tails. Their base rates, positive currents and scaled retentions stay in a compact envelope of Section~5. Thus a polynomial sample guarantee on all such envelopes would fail for fixed-origin duration bins at fixed tick size. Randomized offsets with the offsets retained change that conclusion.
+
+\head{Size and interpretation.}
+For $M=2$, the design in Theorem~1 uses 15 scalar sums, each using lengths one through three. The one-gap construction of \cite{FT} uses 15 one-gap values in that case and answers a stronger question about the type of data. For $M>2$ our measurements still require consecutive gaps from the original chain. We do not claim that one gap law generally identifies retention or affinity. The single-state sharp rates of \cite{TR} also do not follow from the large exponent here.
+
+\head{Verification.}
+The companion check tests the equations on a one-state walk, on a periodic entrance chain and on a chain with a transient entrance state. It verifies finite algebra and individual numerical examples. The continuum separation argument and the error bound require mathematical review. The displayed power of the reciprocal accuracy is an upper bound only.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{10.5281/zenodo.25628940}.
+\bibitem{BMN} S. Basu and A. Mohammad-Nezhad.
+\href{https://arxiv.org/abs/2211.10034}{Improved effective \L ojasiewicz inequality and applications}.
+Theorem 1, \href{https://arxiv.org/pdf/2211.10034\#page=3}{arXiv:2211.10034v2, p.~3}.
+\bibitem{LW} \href{https://encyclopediaofmath.org/wiki/Lindemann\%E2\%80\%93Weierstrass_theorem}{Lindemann theorem}. \emph{Encyclopedia of Mathematics}. We use the algebraic independence form.
+\bibitem{TR} \emph{Timing resolution and sparse observation of forward passages}. Companion research supplement, 28 December 2026, Sections 2.1 and 7.
+\end{thebibliography}
+\endgroup
+\end{document}

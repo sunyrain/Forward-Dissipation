@@ -1,0 +1,326 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,tikz,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14334F}
+\definecolor{sea}{HTML}{006754}
+\definecolor{muted}{HTML}{516678}
+\definecolor{rust}{HTML}{A23E1C}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+pdftitle={Lipschitz recovery from finitely many forward-passage transforms},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement for review, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Forward passages and finite measurements}
+\fancyhead[R]{\small\color{muted}Stability under sparse retention}
+\fancyfoot[L]{\footnotesize\color{muted}Jiangjie Qiu\quad$\cdot$\quad 28 December 2026\quad$\cdot$\quad Working supplement}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .5pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000
+\raggedbottom\linespread{1.14}
+\newcommand{\head}[1]{\par\addvspace{5pt}{\bfseries\color{sea}#1.}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}{\Large\bfseries\color{navy}#2\par}\vspace{2pt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\FN}{\textup{[F]}}
+\newcommand{\TR}{\textup{[T]}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[0]{Lipschitz recovery}{title}
+{\color{navy}\LARGE\bfseries Lipschitz recovery from finitely\\many forward-passage transforms\par}
+\vspace{4pt}
+{\large Jiangjie Qiu}\hfill{\color{sea}\bfseries 28 December 2026}\par
+{\small\color{muted}Independent research supplement for mathematical review. OpenAI Codex assisted with derivations, checks, writing and typesetting.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+
+A counter retains an unknown fraction $r\tau$ of successive integer highs in a finite Markov network. On a compact class with uniform positive drift we recover the affinity, retention and current at the ordinary inverse-sample-size rate for mean squared error. We give explicit powers for the cost of sparse retention. Network size, support and entrance period may vary within the class.
+
+\head{Measurements}
+Let $M$ bound the number of physical states. Set $L=2M-1$ and
+\[
+ p=\begin{cases}
+ 3M^2 &\text{for unknown retention},\\
+ 2M^2 &\text{for calibrated retention}.
+ \end{cases}
+ \qquad \omega_i=\frac{i}{p+1},\qquad 1\le i\le p .
+\]
+For $r\le\sigma\le1$, use Laplace transforms at $\omega_i/\sigma$ of the duration of $k=1,\ldots,L$ consecutive observed passages. These are $pL$ ordinary scalar measurements. Other fixed distinct positive nodes work for the full array. The rational search in Section 10 uses rational frequencies $\omega_i$.
+
+\head{Main conclusion}
+For $n$ consecutive observed gaps with independent timing errors of scale at most $\sigma$ as specified below, the squared risk for $\theta=(v,\tau,j)$, with affinity $\log v$ and base current $j$, satisfies
+\[
+ \boxed{\qquad \sup_\theta \E\|\widehat\theta-\theta\|^2
+    \ \le\ C \min\left\{1,\frac{1}{n\sigma^L}
+                        \left(\frac{\sigma}{r}\right)^{2p-2}\right\}.\qquad}
+\]
+The supremum ranges over networks and initial states. With exact timing use $\sigma=r$ and the cost is at most $r^{-(2M-1)}$ for fixed accuracy. The exponent for $M>1$ is an upper bound. No optimality in the number of nodes or in the sparse-retention power is asserted.
+
+The argument bounds the number of preimages of a difference of two eigenvalue functions. It needs neither generic parameters nor a minimum nonzero channel rate. Section 9 also compresses these measurements into $2M^2+2M+3$ weighted sums, preserving the rate.
+
+\topic{model}{1. Model and the deterministic estimate}
+Use the single-affinity model of \FN, Section 1. For $m\le M$ let $U,D$ be nonnegative matrices for increments $+1,-1$ and $O$ nonnegative with zero diagonal for uncounted moves. Counted self moves are allowed. Put
+\[
+ Q=O-\operatorname{diag}((U+D+O)\one),\qquad G=U+Q+D .
+\]
+These are base rates. The physical rates are divided by $r$, where $0<r\le1$ is known. Require $G$ irreducible, and assume for a positive probability diagonal $P$ and $v>1$ that
+\[
+ PU=vD^\top P,\qquad PQ=Q^\top P,\qquad
+ \pi G=0,\quad\pi\one=1,\quad j=\pi(U-D)\one>0 .
+\]
+Here $\pi$ is the stationary row. At every first passage to a new integer high of the count, retain the record independently with probability $\eta=r\tau\in(0,1]$. Missed records do not reset the state.
+
+\head{Uniformity}
+Use the closed classes of \FN, Section 5. The rates, $v$ and $\tau$ are bounded above. The entries of $P$ and the quantities $v-1,\tau,j$ are bounded below by a positive constant. The total base rate across every nontrivial directed cut has a common positive lower bound. These conditions are imposed separately at each size. There is no restriction on the rank of $U$ or the period at entrance. Constants below may depend on the class, $M$ and the chosen nodes.
+
+Write $Y_i$ for the physical duration of the $i$th gap after a retained event. In the stationary law by event index define, with $b=r/\sigma$,
+\[
+  B_k(s)=\E e^{-s(Y_1+\cdots+Y_k)},\qquad
+  C_{ik}=\sigma^{-k} B_k(\omega_i/\sigma).
+\]
+\head{Theorem 1}
+For two networks in the class, compared at the same $r,\sigma$, and at the same $\tau$ in the calibrated case,
+\[
+      \|\theta_1-\theta_2\|\le C b^{1-p}
+                      \max_{i,k}|C^{(1)}_{ik}-C^{(2)}_{ik}| .       \tag{1}
+\]
+In particular these nodes identify the targets globally for positive drift, since any two fixed admissible models fit in a common class. Sections 2--6 prove (1). Section 7 proves the risk bound from a single trajectory. A hidden state at the start of the trajectory need not be stationary.
+
+\topic{reflection}{2. Two zeros and their slopes}
+Let $\psi(g)$ be the dominant real eigenvalue of
+$G_g=e^{-g}U+Q+e^gD$. It is simple, with a positive eigenvector, by the Perron theorem after a diagonal shift. The relations of Section 1 give $P G_g=G^\top_{\log v-g}P$. Consequently
+\[
+ \psi(g)=\psi(\log v-g),\qquad \psi(0)=0,\qquad \psi'(0)=-j.
+\]
+The derivative follows from the stationary eigenvectors. The function is convex by the log moment formula for the net count, as in \FN, Section 2. In particular $\psi'(g)\le-j$ for $g\le0$.
+
+\head{A change of variable}
+Define the real analytic function
+\[
+  F(u)=\psi(-\log(1+\tau u)),\qquad u>-1/\tau .
+\]
+It increases from zero to infinity on $[0,\infty)$, with $F'(u)\ge\tau j/(1+\tau u)$. Write $\zeta$ for the inverse on this half-line. There is a second zero at $-a$ with
+\[
+   a=\frac{1-1/v}{\tau},\qquad F'(0)=\tau j,\qquad
+   F'(-a)=-v\tau j .                                             \tag{2}
+\]
+Convexity of $\psi$, the endpoint slopes and symmetry imply $F<0$ on $(-a,0)$. Thus $v=-F'(-a)/F'(0)$, $\tau=(1-1/v)/a$ and $j=F'(0)/\tau$.
+
+\begin{center}
+\begin{tikzpicture}[xscale=4.9,yscale=2.1]
+\draw[->,muted] (-.91,0)--(1.06,0) node[right] {$u$};
+\draw[->,muted] (0,-.29)--(0,1.15) node[above] {$F(u)$};
+\draw[sea,very thick,domain=-.82:.91,samples=110] plot(\x,{\x*(1.3-.52/(1+\x))});
+\draw[rust,thick] (-.77,.3315)--(-.45,-.2925);
+\draw[navy,thick] (-.27,-.2106)--(.65,.507);
+\fill[rust] (-.6,0) circle(.47pt) node[above right] {$-a$};
+\fill[navy] (0,0) circle(.47pt) node[below right] {$0$};
+\node[anchor=west,muted] at (.26,1.01) {\small $v=2.5$};
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}One state with upward and downward base rates $1.3$ and $.52$, and $\tau=1$. The two tangents encode the ratio of the rates.}
+
+\head{Uniform complex neighborhoods}
+Choose $Y>0$ larger than all $\zeta(\omega_i)$. Such a choice follows from $F(u)\ge j\log(1+\tau u)$. On $[-a,Y]$ we have $1+\tau u\ge1/v$. Simplicity and compactness give a common positive radius of holomorphic extension about every point of this segment, with uniform bounds. Indeed the spectral gap in the complex plane at the simple eigenvalue has a positive minimum on these compact real data. The local branches agree on overlaps by their real values.
+
+
+\topic{degree}{3. A bound on the number of preimages}
+For a pair of networks let $f=F_1-F_2$ and $a_*=\min(a_1,a_2)$. Work on a connected tube of uniform width about $[-a_*,Y]$, reduced if needed so $1+\tau_i u\ne0$ for both networks. On that tube either $f=0$ identically, or every complex value is taken at most $p$ times, counting multiplicity.
+
+\head{A polynomial for each branch}
+For a network of size $m$ put $w=1+\tau u$ and
+\[
+      A(u,s)=\det\big(w^2 U+w(Q-sI)+D\big).
+\]
+Then $A(u,F(u))=0$. The degree in $s$ is $m$ and the coefficient of $s^j$ has degree at most $2m-j$ in $u$, since the $j$ selected terms in $s$ each contain just one $w$. This bound persists after translating $s$ by a constant. The coefficient after translation is still divisible by $w^j$.
+
+\head{Two different networks}
+Write $m,m'$ for their sizes. For a complex constant $c$ use the resultant in $s$ of $A_1(u,s)$ and $A_2(u,s-c)$. Except for finitely many $c$ it is a nonzero polynomial in $u$. Indeed at $u=0$ the two polynomials have degree $m,m'$ and their spectra can overlap after translation only for finitely many differences. If $f(u)=c$, this resultant vanishes.
+
+In each term of the Sylvester determinant there are $m'$ coefficients from the first polynomial and $m$ from the second. The sum of their indices $j$ is $mm'$. To see this use columns numbered $0,\ldots,m+m'-1$ and subtract the sum of the shifts $0,\ldots,m'-1$ and $0,\ldots,m-1$ of the two row families. The resultant therefore has degree at most
+\[
+                  2mm'+2m'm-mm'=3mm'.
+\]
+When retention is calibrated both $w$'s agree. Each term is divisible by $w^{mm'}$. Dividing it out costs no zeros on the tube and leaves degree at most $2mm'$.
+
+\head{Exceptional values}
+A constant difference must vanish by $f(0)=0$. Otherwise, if the asserted bound failed, one could enclose zeros of $f-c$ of total multiplicity greater than $p$ in finitely many disjoint disks in the tube. Perturb $c$ slightly to avoid the finite resultant exceptions and the critical values of $f$. The latter form a countable set. By Rouch\'e's theorem there would be more than $p$ distinct zeros, a contradiction.
+
+\topic{normal}{4. Stable sampling near a common zero}
+Take the nonzero differences of Section 3. Choose $t>0$ so every disk of radius $4t$ centred on the real segment there is in the tube. Write
+\[
+            N(f)=\max_{|u|\le t}|f(u)|.
+\]
+We prove the two bounds
+\[
+\begin{split}
+ \sup_{[-a_*,Y]}(|f|+|f'|)&\le C N(f),\\
+ N(f)&\le C b^{-p}\max_i|f(\zeta_1(b\omega_i))| .
+\end{split}\tag{3}
+\]
+
+\head{Growth on disks}
+In any such disk of radius $4t$ let $M(\rho)$ denote the maximum modulus on the subdisk of radius $\rho$ with the same centre. Jensen's formula applied to $f-z$ at radii $t,3t$ bounds the increase in the mean of $\log|f-z|$ by $p\log3$. Average in $z$ on $|z|=M(t)$. The circular mean of $\log|w-z|$ is $\log\max(|w|,M(t))$. Hence the mean of $\log^+(|f|/M(t))$ on radius $3t$ is at most $p\log3$. This function is subharmonic. The Poisson kernel from radius $3t$ to radius $2t$ is at most five times its mean, giving
+\[
+                         M(2t)\le 3^{5p}M(t).
+\]
+Chaining disks with centres at most $t$ apart and applying Cauchy's estimate proves the first line of (3). The normalized functions $f/N(f)$ are uniformly bounded on a fixed neighborhood of $[0,Y]$.
+
+\head{Sampling}
+If the second line failed, take a sequence of normalized functions with all indicated values $o(b^p)$. A subsequence converges locally uniformly on a common neighborhood of $[0,Y]$, including the closed disk of radius $t$ about zero. The limit has maximum modulus one on that disk and vanishes at zero, so it is nonconstant. It has at most $p$ zeros counting multiplicity by Rouch\'e's theorem.
+
+The points $x_i=\zeta_1(b\omega_i)/b$ stay in a bounded interval, separated uniformly from zero and one another, by upper and lower bounds on $F'_1$ on $[0,Y]$. If $b$ stays away from zero, taking limits gives $p$ further zeros. If $b\to0$, write the Taylor series of each normalized function as $\sum_{j\ge1}d_j u^j$. Then $\sum_{j=1}^p d_j b^j x_i^j=o(b^p)$ by uniform Taylor bounds. The matrices $(x_i^j)_{i,j=1}^p$ have uniformly bounded inverses. Thus $d_j=o(b^{p-j})$ for every $j\le p$, forcing a zero of order at least $p+1$ in the limit. Both cases are impossible.
+
+
+\topic{passage}{5. From observations to a positive eigenvalue}
+Let $K_s$ be the matrix of Laplace transforms in base time up to the first count $+1$, with rows indexed by initial state and columns by arrival state. Positive drift ensures passage almost surely. First-step conditioning gives
+\[
+               U+(Q-sI)K_s+DK_s^2=0 .
+\]
+The substochastic solution is unique by stopped discounted harmonicity at each depth. Hence it is continuous in the compact data and $s\ge0$ by taking convergent subsequences. The stochastic matrix $K_0$ has a unique stationary probability $\alpha$ since $K_0x=x$ implies $Gx=0$.
+
+\head{Normalized matrices}
+At physical frequency $\omega/\sigma$ put $K=K_{b\omega}$. The matrix of transforms between retained events divided by $\sigma$ is
+\[
+       \calH=b\tau K(I-(1-b\sigma\tau)K)^{-1}.
+\]
+This geometric sum keeps the hidden state at each missed passage, and $C_{ik}=\alpha\calH^k\one$ for $\omega=\omega_i$. Let $g=-\log(1+\tau\zeta(b\omega))<0$. If $h_g>0$ is the right eigenvector of $G_g$, stopping the martingale $e^{-gN_t-b\omega t}h_g(X_t)$ at first passage gives $Kh_g=e^g h_g$. Here $N_t$ is the net count in base time. The stopped process is bounded since the count is at most one. Thus the dominant positive eigenvalue of $\calH$ is
+\[
+           \rho=\left(\sigma+\frac{\zeta(b\omega)}{b}\right)^{-1}.  \tag{4}
+\]
+
+\head{Uniform simplicity}
+Every eigenvector for $e^g$ of $K$ belongs to the one-dimensional eigenspace of $G_g$ at $b\omega$ by the quadratic equation. Diagonal similarity by $h_g$ turns $e^{-g}K$ into a stochastic matrix, so this eigenvalue is algebraically simple. The fractional linear transformation giving $\calH$ preserves its simplicity and the positive eigenvector. Periodicity may leave other eigenvalues of equal modulus.
+
+The matrices extend continuously to the compact closure $0\le b,\sigma\le1$, $b\sigma\tau\le1$. At $b>0$ even $\sigma=0$ causes no singularity since $K$ has spectral radius less than one. At $b=0$ the simple spectral projection of $K$ tends to $\one\alpha$. The inverse on the complementary subspace stays bounded as $K\to K_0$, so the factor $b$ makes that contribution vanish. The limit is $\rho\one\alpha$ with $\rho=(\sigma+\omega/(\tau j))^{-1}$. Thus simplicity persists on the closure, and $\rho$ has uniform positive lower and finite upper bounds.
+
+\topic{recover}{6. A linear bound from short blocks}
+At one node, write $D_0(z)=\det(I-z\calH)$, $N_0(z)=\alpha\operatorname{adj}(I-z\calH)\one$. The stationary sequence including the zeroth term 1 has generating function
+\[
+      \sum_{k\ge0} z^k\alpha \calH^k\one
+                   =\frac{N_0(z)}{D_0(z)} .
+\]
+Factor $D_0(z)=(1-\rho z)D_*(z)$. The continuous polynomial $D_*$ has no zero on $0\le z\le1/\rho$, by simplicity and spectral domination. Its modulus there is uniformly bounded below by compactness. Also
+\[
+       N_0(1/\rho)=D_*(1/\rho)\,\alpha\mathcal P_\rho\one ,
+\]
+where $\mathcal P_\rho$ is the spectral projection. The last scalar is positive, since the right Perron vector is strictly positive and a nonnegative left vector exists. It too is bounded below uniformly.
+
+\head{Comparing two records}
+Let $e$ denote the maximum discrepancy on the right of (1) before the factor $Cb^{1-p}$. Use superscripts to index the two candidates. The polynomial
+\[
+      N_0^{(1)}D_0^{(2)}-N_0^{(2)}D_0^{(1)}
+\]
+has degree at most $m+m'-1\le L$. Multiply the difference of the power series by the denominators. All polynomial coefficients are $O(e)$ by the first $L$ observations, the common zeroth term and bounded denominator coefficients. If $\rho_1\ge\rho_2$, evaluate at $1/\rho_1$. The lower bounds just proved give $1-\rho_2/\rho_1\le Ce$. Reversing the order when needed proves $|\rho_1-\rho_2|\le Ce$. No lower bound on the residues of other poles is used.
+
+Equation (4) now gives $|\zeta_1(b\omega_i)-\zeta_2(b\omega_i)|\le C b e$. By the bounded derivative of $F_2$ and (3),
+\[
+      \sup_{[-a_*,Y]}\big(|F_1-F_2|+|F'_1-F'_2|\big)
+            \le C b^{1-p}e .
+\]
+This holds also if the difference vanishes identically.
+
+\head{The reflected zero}
+Let $a_1\le a_2$. The ratio $-F_2(-x)/(a_2-x)$ has a uniform positive lower bound on $\inf a\le x\le a_2$ by (2), strict negativity and compactness, extending by $-F_2'(-a_2)$ at the endpoint. Here $\inf a>0$ is the class minimum. Evaluating at $a_1$ bounds $|a_1-a_2|$ by $C b^{1-p}e$. Uniform bounds on $F_2''$ allow the slope evaluation to move from $-a_1$ to $-a_2$. Formula (2) now proves (1).\sq
+
+
+\topic{timing}{7. Statistical cost on one record}
+Allow independent identically distributed additive errors on durations or on retained timestamps, independent of the process. Preserve event order. Exact data are included. The laws are known. For each frequency $s=\omega_i/\sigma$ assume uniform upper bounds on $\E e^{\pm2sE}$ for the signs used, and uniform positive lower bounds on the corresponding first exponential moments. A Gaussian of standard deviation at most $\sigma$ and mean zero satisfies this condition.
+
+Use each window of $k$ gaps, taking the exponential of $-s$ times the measured total duration. For gap errors divide by $(\E e^{-sE})^k$, and for timestamp errors by $\E e^{-sE}\E e^{sE}$. Multiply by $\sigma^{-k}$. Let $V_t$ be the result in the window starting at event $t$, and $I_t$ its entrance state. Conditional on the past through $I_t$ but before the first new error, the mean and second moment satisfy
+\[
+  \E_t V_t=a(I_t),\qquad a=\calH^k\one,\qquad
+  \E_t|V_t|^2\le C\sigma^{-2k}\sigma^k=C\sigma^{-k}.
+\]
+Indeed Section 5 bounds the normalized matrices at both $\omega_i$ and $2\omega_i$ uniformly. In particular $a$ is bounded. The variance cost of a short block is a single power $\sigma^{-k}$ in this estimate.
+
+\head{Dependence}
+Within each class $t\bmod(k+1)$ the variables $V_t-a(I_t)$ are martingale differences for successive starting histories. The unused gap separates the endpoint errors. For the other part $a(I_t)-\alpha a$ solve the Poisson equation on the zero-mean subspace with transition
+\[
+    P_r=r\tau K_0(I-(1-r\tau)K_0)^{-1}.
+\]
+There $(I-P_r)^{-1}=(I-(1-r\tau)K_0)(I-K_0+\one\alpha)^{-1}$. The right side is bounded uniformly by compactness and simplicity at one, even if entrance is periodic. Thus the sum of this second part is a bounded endpoint difference plus a sum of bounded martingale differences, by telescoping the solution at successive $I_t$.
+
+\head{Estimation}
+For $n\ge2L$ the vector of window averages has squared discrepancy at most $C/(n\sigma^L)$ in expectation. Fit the closest population vector at known $r,\sigma$ in the class, with known $\tau$ imposed when calibrated. One may minimize to within $n^{-1/2}$ on a countable dense subset. The triangle inequality and (1) give the stated risk. Bounded targets cover short records. On the same classes the bound holds for the affinity and for relative errors in retention, physical current $j/r$ and entropy production $j\log(v)/r$.\sq
+
+\topic{rates}{8. What the rate means}
+Put $\sigma=\max(r,\delta)$ for a known timing scale $0\le\delta\le1$ with the stated exponential moment bounds. The two columns give the factors multiplying $C/n$ in the risk, before truncation at a constant.
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & Calibrated retention & Unknown retention\\
+\midrule
+One state & $\sigma/r^2$ & $\sigma^3/r^4$\\
+At most two states & $\sigma^{-3}(\sigma/r)^{14}$ & $\sigma^{-3}(\sigma/r)^{22}$\\
+At most $M$ states & $\sigma^{-L}(\sigma/r)^{4M^2-2}$
+               & $\sigma^{-L}(\sigma/r)^{6M^2-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $\delta\le r$ all rows cost at most $r^{-L}$ with the appropriate $L$. The one-state exponents agree with the sharp orders in \TR\ for small Gaussian timing errors and for exact data on the common parameter classes. Some nonsmooth errors permit better rates than the present estimate. The constants in this note are uniform existence bounds and may be large. A bound on the event count does not prescribe a fixed observation time.
+
+\head{Why the calibration matters}
+With one state and forward and backward base rates $U,D$, the biased eigenvalue function is
+\[
+ F(u)=\tau(U-D)u+\frac{D\tau^2 u^2}{1+\tau u}.
+\]
+Holding $\tau(U-D)$ and $D\tau^2$ fixed while changing $\tau$ gives two different curves first separating at order three. At known $\tau$, fixing just $U-D$ gives separation at order two. Thus the two powers in (1) already occur for noiseless population transforms at a fixed frequency scale. This observation is about conditioning of the selected transforms. A minimax lower bound for the full experiment requires the separate information estimates in \TR.
+
+\head{Checks and limits}
+The companion script \texttt{verify\_stability.py} checks exact scalar collisions, the determinant degrees, the calibration factor and periodic examples. The zero-count argument and compactness are analytic. We have assumed the single-affinity symmetry, independent thinning of successive highs, bounded state count and a controlled positive drift. No estimate here extends to arbitrary unrecorded reverse-channel events away from this observation model.
+
+\topic{projection}{9. Preserving the rate with fewer outputs}
+The preceding proof used the full array. We can preserve the estimate with $J=2M^2+2M+3$ real linear measurements. This concerns the number of reported scalars. It still uses several frequencies, and the simpler full array may be preferable when $pL\le J$.
+
+\head{The direction set}
+Let $X$ consist of the arrays $x_{ik}=B_k(\omega_i)$ for all admissible models of size at most $M$ at arbitrary positive time scale and positive retention. Use the full model with unknown retention even for the calibrated comparison. This set is semialgebraic over the rationals by \FN, Sections 1 and 4, since the nodes are rational. We use
+\[
+                \dim X\le d=M^2+M+1 .                            \tag{5}
+\]
+Here is a reminder of the count. After conjugation by $P^{1/2}$ and orthogonal diagonalization of the transformed $Q$, write the matrices as $A,\Lambda,v^{-1}A^\top$. The field generated by $A$, the diagonal of $\Lambda$, $v$ and retention has at most $m^2+m+2$ generators satisfying the nontrivial equation $\det(vA+v\Lambda+A^\top)=0$. The transformed all-ones column is a unit null vector and hence algebraic over this field. Passage entries as functions of $s$ are algebraic over the same field with $s$ adjoined, by the contraction argument near $1/s=0$ in \FN. Specialization to any rational $s\ge0$ uses continuity after removing common factors of $s-s_0$ from the coefficients. Invariant rows are then algebraic by uniqueness. Thus each array has transcendence degree at most $d$. A semialgebraic set of larger dimension would have a projection containing an open set in more coordinates, contradicting this bound.
+
+Write $D_\ell$ for the diagonal map multiplying entry $(i,k)$ by $\ell^{-k}$. Consider
+\[
+ S=\left\{\left(\ell,\frac{D_\ell(x-y)}{\|D_\ell(x-y)\|}\right)
+           :\ 0<\ell\le1,\quad x,y\in X,\quad x\ne y\right\}.
+\]
+This semialgebraic set has dimension at most $2d+1$. Its limit directions at $\ell=0$ form a compact set $S_0$ of dimension at most $2d=J-1$, by the dimension bound on the frontier of a semialgebraic set. The observed array before normalization belongs to $X$, since changing the common frequency scale can be absorbed into all physical rates.
+
+\topic{choose}{10. A fixed compression and a confidence bound}
+For $t\in(0,1)$ set
+\[
+           L_t(z)=\sum_{i=1}^p\sum_{k=1}^L
+                         t^{(i-1)L+k-1} z_{ik}.
+\]
+At any $z\in S_0$ this is a nonzero polynomial. Hence the bad tuples $(t_1,\ldots,t_J)$, for which all $L_{t_j}$ vanish on the same $z\in S_0$, have dimension at most $J-1$. Indeed each fibre over $z$ is finite, and projection cannot increase semialgebraic dimension. Choose a tuple outside this compactly controlled exceptional set. The continuous norm of the resulting map $\mathcal L=(L_{t_1},\ldots,L_{t_J})$ has strictly positive minimum on $S_0$. By compactness there exist $c>0$ and $\ell_0>0$ such that
+\[
+   \|\mathcal L D_\ell(x-y)\|\ge c\|D_\ell(x-y)\|,
+                 \quad x,y\in X,\quad 0<\ell\le\ell_0 .
+\]
+One may take rational nodes $t_j$, $c$ and $\ell_0$ by continuity and shrinking the two constants. They can in principle be found by enumerating rational tuples and testing the displayed polynomial conditions by real quantifier elimination. No claim of efficient computation is made.
+
+Use $\ell=\min(\sigma,\ell_0)$ with $\ell_0\le1$. Then
+\[
+    \|D_\ell(x-y)\|\ge \|D_\sigma(x-y)\|,\qquad
+    \|D_\ell D_\sigma^{-1}\|\le\ell_0^{-L}.
+\]
+Thus (1) and the sampling rate persist with the $J$ entries of $\mathcal L D_\ell x$. The scaling is known, and does not involve an unknown retention probability. These outputs mix frequencies and lengths. The $J$ measurements in \FN\ use just one frequency apiece.
+
+\head{Confidence}
+For either design split into $B$ equal chunks with one discarded gap between chunks. The conditional second moment argument of Section 7 gives per-coordinate error at most $C\sigma^{-L/2}/\sqrt m$ with conditional probability at least $7/8$ on a chunk of $m\ge2L$ gaps. For each coordinate let $K$ count its failed chunks. Then $\E 4^K\le(11/8)^B$, so $\PP(K\ge B/2)\le(11/16)^B$. A union bound, coordinate medians and fitting give target accuracy $\xi\le1$ with failure probability at most $\alpha$ once $n\ge C\sigma^{-L} b^{2-2p}\xi^{-2}\log(2pLJ/\alpha)$.
+
+\head{Companion manuscripts}
+\FN\ J.~Qiu, \emph{Finite measurements and uniform stability for forward passages}, Sections 1--3, 5 and 7--8.
+\TR\ J.~Qiu, \emph{Timing resolution and sparse observation of forward passages}. Both are independent supplements dated 28 December 2026 to \href{https://doi.org/10.5281/zenodo.25628940}{\emph{What one forward turn can identify}, v3}.
+\end{document}

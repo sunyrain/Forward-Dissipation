@@ -1,0 +1,16 @@
+Same pair, same tick, maximum error <= 1/10
+q1, q2 99980001/299990000 24990001/124995000
+mu1, mu2 200000000/200009999 100000000/100004999
+mean difference in [ 0.000000004999500112 , 0.000000004999500113 ]
+reset bins : necessary >= 389645357852720245828960124107920644400162872682758021909346687073084682190472311039883022
+shared clock, ties only : sufficient <= 322942371272348
+retained independent offsets : sufficient <= 153615360342
+shared tie separation >= 0.0000000999900022
+dither probability threshold 6299740001/192000000000000000
+PASS finite clock and dither bounds
+Known eta=1/1000, q=1/4 versus q=1/2, latent means one
+opposite signs at endpoints enclosing a blind cutoff in [ 1.0030090641924695 , 1.0030090641924696 ]
+CDF difference at 1 in [ 0.00000073871951098 , 0.00000073871951099 ]
+mean cutoff : necessary >= 545451540531 sufficient <= 18324868236837
+cutoff at two : sufficient <= 1231772928
+PASS exact CDF enclosures and testing inequalities

@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Timing resolution and sparse observation of forward passages},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Timing resolution and sparse observation}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.09}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Timing resolution and sparse observation}{title}
+\noindent{\color{navy}\LARGE\bfseries Timing resolution and sparse observation\\of forward passages\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Statistical limits for one physical state}\hfill{\small 28 December 2026}\par
+\vspace{5pt}
+\noindent A counter records only a proportion $\eta$ of the first passages to new integer highs. Can the observed waiting times resolve the forward bias? Even in a one-state walk the answer depends on whether the instrument rounds each gap or reads a shared clock. If the retention probability and mean wait are unknown, one scheme can require exponentially more data than the other at the same tick size.
+
+\head{Main results.}
+Let $r$ be a known small scale, with $\eta/r$ in a fixed positive compact interval. Measure $n$ complete observed gaps in a fixed time unit. The mean wait is of order one. Let $\delta$ be the known size of the timing error or the tick spacing and put $b=\delta/r$. In the compact family of Section~1 the minimax squared error for affinity obeys
+\[
+ \mathcal R_n \asymp \min\{1,(n\calI)^{-1}\}
+\]
+for the instruments in the table. The two columns give $\calI$ up to constant factors. They hold both for known mean one and for an unknown mean. All statements are uniform for sufficiently small $r$ and $\delta$, without a restriction on their ratio.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Recording rule & Known $\eta$ & Unknown $\eta$\\ \midrule
+Exact gaps & $r$ & $r$\\
+Independent Gaussian errors on gaps & $r/(1+b)$ & $r/(1+b)^3$\\
+Independent Gaussian errors on timestamps & $r/(1+b)$ & $r/(1+b)^3$\\
+One shared clock, integer ticks & $r/(1+b)$ & $r/(1+b)^3$\\
+Uniform error on each gap & $r[1+\log(1+b)]/(1+b)$ & $r/(1+b)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For one-sided gamma timing errors the transition occurs at shape $1$ for known retention and shape $3$ for unknown retention. The extra logarithm at each transition is attainable by averaging empirical Laplace transforms across scales.
+
+\head{Rounding each gap separately.}
+With known retention its rate is the same as for a shared clock. With unknown retention its complete risk is described by an inverse function in Section~7. At fixed sufficiently small tick size the sample size for fixed separation has order $r^{-4}$ for the hardest pairs with known mean one. With an unknown mean there are pairs requiring order $\exp(c/r)$ up to powers of $r$. Section~2.1 gives a finite example with a certified sample-size ratio above $10^{75}$.
+
+\head{Scope.}
+These are restrictions of the finite-network observation model in \cite{FT}. They give lower bounds on any larger class containing the corresponding alternatives. The upper bounds, statistical procedures and calibration assumptions are specific to the experiments stated here.
+
+\medskip
+\noindent{\footnotesize\color{muted}Working supplement to \cite{FT}. Mathematical review is pending. OpenAI Codex assisted with the derivations, checks, writing and typesetting.\par}
+
+\topic{model}{1. Model, time unit and parameters}
+\noindent A single physical state has two marked Poisson channels, changing the count by $+1$ and $-1$. Start at a retained record. Retain each first passage to the next integer high independently with probability $\eta$, without stopping the walk at missed records. For a ratio $0<q<1$ and mean observed wait $\mu$ take the rates
+\[
+ u=\frac1{\mu\eta(1-q)},\qquad d=qu,\qquad
+ A=-\log q,\qquad \dot S=A(u-d)=\frac A{\mu\eta}.
+\]
+Entropy production is in units of Boltzmann's constant. The true waiting times are independent by the strong Markov property. Their transform solves $(u+d+s)F=u+dF^2$ with $F(0)=1$ by positive drift. Each visible gap is an independent geometric sum. Thus the visible gaps $Y_i$ are i.i.d., with
+\begin{equation}
+ B(s)=\EE e^{-sY_i}=\frac{\eta F(s)}{1-(1-\eta)F(s)},\qquad
+ \EE Y_i=\frac{1}{\eta(u-d)}=\mu .
+ \label{eq:lap}
+\end{equation}
+
+\head{A compact family.}
+Use a fixed external time unit and fixed nondegenerate closed positive intervals for $a,\tau,\kappa$. They are bounded away from zero and infinity. Put
+\begin{equation}
+ \eta=r\tau,\quad h=1-\eta,\quad \rho=ra,\quad
+ \lambda=\frac{1}{1+\rho h},\quad
+ q=\frac{a h^2}{\tau+a h},\qquad \mu=\frac{\lambda}{\kappa}.
+ \label{eq:chart}
+\end{equation}
+For small $r$ this is a regular parametrization. Indeed $a=q\tau/[h(h-q)]$ and $\kappa=\lambda/\mu$. In the experiment with unknown mean the three intervals form a product. For known mean one impose $\kappa=\lambda$ instead, allowing an ambient interval of rates containing a neighbourhood of one. For known retention fix $\tau$ at any point of its interval. One may take $a\in[1/4,5/4]$, $\tau\in[1,2]$ and $\kappa\in[1/2,2]$. With $\tau=1$ both $q=1/4,1/2$ belong to this family for all small $r$.
+
+\head{What is known.}
+The order $r$ and the instrument law are given in advance. Neither channel rate is given. Unknown mean means that no sample-dependent rescaling of the gaps is assumed. For a bounded-rate version divide all measured times and the error width by $r$, multiplying both rates by $r$. This is a single known change of units for the whole family. A fixed physical tick in that version corresponds to bounded $b$. A fixed tick in the mean-one version corresponds to $b\to\infty$.
+
+\head{Risk.}
+Write $\mathcal R_n=\inf_{\widehat A}\sup\EE(\widehat A-A)^2$. The infimum is over all functions of the stated data and the supremum is over the chosen family. Constants may depend on its intervals and the fixed error shape. They are independent of $n,r,\delta$ and of the known $\tau$. The same rates hold for relative squared error in $\dot S$ and, when retention is unknown, for squared error in $\tau$.
+
+\topic{spectral}{2. Separating a fast component from a slow one}
+\noindent The following exact density decomposition explains the parametrization in \eqref{eq:chart}. Uniformly on the specified compact sets, let
+\begin{align}
+ f(y)&=(1-\rho)\kappa e^{-\kappa y}+R(y),\qquad R(y)=W(y/r),\quad y\ge0,
+ \label{eq:density}\\
+ W(x)&=\frac{2q}{\pi\mu(1-q)}
+ \int_0^\pi\frac{\sin^2 v}{h^2+q-2h\sqrt q\cos v}\,e^{-x\omega(v)}\dd v,\nonumber\\
+ \omega(v)&=\frac{1+q-2\sqrt q\cos v}{\tau\mu(1-q)}.\nonumber
+\end{align}
+In particular $f$ is decreasing and convex. For any of $a,\tau,\kappa$ the first parameter derivatives of $W$ and its first two space derivatives are bounded by $Ce^{-cx}$, as are their mixed derivatives of these orders. The constants are uniform since $q$ stays away from both $0$ and $1$ and $h-\sqrt q$ stays positive.
+
+\head{Proof of the representation.}
+Track the distance below the running high. At zero a downward step has rate $d$ and absorption has rate $\eta u$. A missed record leaves this distance zero. At positive distance the rates towards and away from zero are $u,d$. For a return to zero, every upward move is paired with a downward move. Hence the return matrix element of the semigroup is unchanged by replacing the off-diagonal generator entries by $\sqrt{ud}$, by the exponential series of bounded matrices. The density is $\eta u\langle e_0,e^{-uyH}e_0\rangle$, with $H$ tridiagonal of diagonal $(q+\eta,1+q,1+q,\ldots)$ and off-diagonal $-\sqrt q$.
+
+The tail resolvent at its first coordinate is $m(z)=(1+q-z-qm(z))^{-1}$, with $m(z)\sim-1/z$. The corresponding resolvent for $H$ is $m(z)/(1-hm(z))$. On the band $z=1+q-2\sqrt q\cos v$, $0<v<\pi$, the upper boundary value of $m$ is $e^{\mathrm iv}/\sqrt q$. The imaginary part divided by $\pi$ gives the continuous measure after multiplying by $\dd z=2\sqrt q\sin v\dd v$. The only pole off the band is at $1+q-h-q/h$, with mass $1-q/h^2$ by the residue. The band edges have bounded resolvent, so there are no other masses. Equivalently, inversion on closed subintervals of the band and its complement leaves at most the two endpoints. Multiplying by $\eta u$ and converting the rates gives \eqref{eq:density}. \sq
+
+\head{Two identities.}
+The mass and first moment of the fast component are
+\begin{equation}
+ \int R(y)\dd y=ra,\qquad
+ m_1=\int y R(y)\dd y
+ =\frac{r^2a(\tau+ah)}{\kappa(1+rah)},\qquad
+ \partial_\tau m_1=\frac{r^2a}{\kappa(1+rah)^2}.
+ \label{eq:moment}
+\end{equation}
+These follow from total mass one and \eqref{eq:lap}. The derivative holds at fixed $a,\kappa$. In particular $\partial_\tau R$ has zero integral. Both the scale and the cancellation matter.
+
+\topic{certificate}{2.1. A finite comparison at the same tick size}
+\noindent Consider two simple hypotheses in \eqref{eq:chart}, with
+\[
+ r=10^{-4},\qquad a=1/2,\qquad \kappa=1,\qquad
+ \tau\in\{1,2\},\qquad \delta=1/20 .
+\]
+Their means differ by less than $5\cdot10^{-9}$, while $q_1/q_2>5/3$. Both slow densities are $(1-\rho)e^{-y}$ with $\rho=1/20000$. The bounds below require maximum testing error at most $1/10$. They compare the same two laws before recording.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Instrument & Type of bound & Number of gaps\\\midrule
+Rounding each gap down & Necessary & $>3.89\cdot10^{89}$\\
+One shared clock, counting ties & Sufficient & $322\,942\,371\,272\,348$\\
+Independent offsets, retained & Sufficient & $153\,615\,360\,342$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The necessary number in the first experiment exceeds the sufficient number in the second by a factor greater than $10^{75}$. These are bounds for this pair. The shared-clock calculation here assumes a uniform hidden initial phase.
+
+\head{Separate bins.}
+Put $c=19/100$ and $z=e^{-c\delta/r}=e^{-95}$. Squaring verifies $\omega(0)>c$ for both models, so fast survival at $j\delta$ is at most $\rho z^j$. The absolute bin probability differences are at most $\rho z$ in bin zero and $\rho z^j$ in bin $j\ge1$. Each denominator dominates $p_*e^{-j\delta}$ with $p_*=(1-\rho)\delta/(1+\delta)$. Thus the one-gap chi-square divergence is at most
+\[
+ U=\frac{\rho^2}{p_*}\left(z^2+\frac{z^2}{1-\delta-z^2}\right).
+\]
+Pinsker's inequality requires $n\ge 2(4/5)^2/U$. The checker uses the reciprocal of the exponential series through degree 300 as an upper bound for $z$.
+
+\head{A shared clock.}
+The tie probability integrates $f$ against $(1-y/\delta)_+$. The fast contribution equals $\rho-m_1/\delta$ up to a nonnegative remainder at most $\rho r z/(c\delta)$ by tail integration. Hence the separation exceeds $g=(\mu_2-\mu_1-\rho r z/c)/\delta$. The refresh probability in Section~8 is at least $p=(1-\rho)(1-2\delta)$ by summing the slow terms. Each tie probability is at most $v=\rho+\delta/2$. Thus the midpoint test has error at most $4v(1+2/p)/(ng^2)$.
+
+\head{Independent offsets.}
+Section~12 realizes additive uniform error by retaining the offsets. Put $t=r/2$. The probability of a reading below $t$ lies between $B_i+f_i'(0)t^3/(6\delta)$ and $B_i=f_i(0)t^2/(2\delta)$ by monotonicity and convexity of $f_i$. The lower endpoint for model 1 exceeds $B_2$ by $d>0$. A midpoint test on these two bounds has error at most $4B_1/(nd^2)$. All displayed sample comparisons are checked by \texttt{verify\_finite.py} using rational arithmetic.
+
+\topic{methods}{3. Statistical reductions and useful transforms}
+\noindent Write $H^2(P,Q)=\int(\sqrt p-\sqrt q)^2$. Then $\TV(P,Q)\le H(P,Q)$ and $H^2\le\chi^2(P,Q)=\int(p-q)^2/q$. For products $H^2(P^n,Q^n)\le nH^2(P,Q)$ by multiplying affinities $\int\sqrt{pq}$. On a one-dimensional parameter path, if $\int(\partial p)^2/p\le I$, the fundamental theorem of calculus and Cauchy--Schwarz on $\sqrt p$ give $H^2\le I|\Delta|^2/4$ for a parameter difference $\Delta$. All paths below have positive densities on a common support up to null sets.
+
+\head{Lower bounds.}
+When retention is known, vary $a$ at fixed $\tau$. Otherwise vary $\tau$ at fixed $a$. Take $\kappa$ fixed if the mean is unknown and $\kappa=\lambda$ in the calibrated experiment. The derivatives of $\lambda$ along these paths are $O(r)$ and $O(r^2)$ respectively. At $r=0$, $A=\log(1+\tau/a)$ and $r\dot S=\kappa A/\tau$. The derivatives of both targets along either path are bounded away from zero in absolute value, using $\log(1+x)>x/(1+x)$ for $x>0$. Continuity preserves the bounds. The parameters are in compact intervals and $r\dot S$ stays positive. Thus a path difference of order $\min\{1,(nI)^{-1/2}\}$ with small enough constant yields the claimed risk lower bound by testing the nearer of the two targets. Indeed maximum testing error is at least $(1-\TV)/2$. For exact gaps \eqref{eq:density} gives $I\le Cr$ directly, since $f(y)\ge c e^{-\kappa y}$ and the fast derivatives decay on scale $r$.
+
+\head{Upper bounds.}
+Use minimum distance to a vector of population statistics over the compact family. Scale each coordinate by its stated standard deviation bound with the common $1/\sqrt n$ removed. The fitted vector is within twice the empirical error of the true one. Thus its mean squared discrepancy in this norm is $O(1/n)$ for a fixed number of statistics. A countable dense search to within $1/\sqrt n$ gives the same conclusion. We give uniform inverse inequalities below, so this argument does not require independence between coordinates. Truncation to the parameter box bounds all risks by constants.
+
+\head{Short and long Laplace scales.}
+Write $L(t)=B(1/t)$. For $Br\le t\le\delta_0$ with $B$ sufficiently large and $\delta_0$ small, \eqref{eq:moment} gives
+\begin{align}
+ L(t)&=(1-ra)\frac{\kappa t}{1+\kappa t}+ra-m_1/t+O(r^3/t^2),\nonumber\\
+ \partial_a L(t)&=r[1+O(t+r/t)],\qquad \partial_\kappa L(t)=O(t),\nonumber\\
+ \partial_\tau L(t)&=-\frac{r^2 a}{\kappa t}[1+O(r+r/t)] .
+ \label{eq:interior}
+\end{align}
+All remainders in the first line hold with first parameter derivatives, by \eqref{eq:density} and the Taylor bound for the exponential. At $t=1$ the derivative in $\kappa$ is bounded below by a positive constant and the other two derivatives are $O(r),O(r^2)$ respectively.
+
+\topic{noise}{4. Independent duration errors}
+\noindent Suppose we observe $Z_i=Y_i+\delta E_i$, with errors independent of the gaps and one another. The errors are standard Gaussian, uniform on $[0,1]$, or gamma with density $x^{\gamma-1}e^{-x}/\Gamma(\gamma)$ on $x>0$, for a fixed $\gamma>0$. These are signed or one-sided readouts as specified, with no deletion or clipping. A known shift of every reading makes no difference.
+
+\head{Theorem 1.}
+For known retention put $j=1$ and for unknown retention put $j=2$. The squared risk is comparable to $\min\{1,1/(n\calI_j)\}$, where
+\begin{align}
+ \calI_j^{\rm Gaussian}&=\frac{r}{(1+b)^{2j-1}},\nonumber\\
+ \calI_j^{\rm gamma}&=\frac{r}{(1+b)^{\min(\gamma,2j-1)}}
+ \left[1+\ind_{\{\gamma=2j-1\}}\log(1+b)\right] .
+ \label{eq:gamma}
+\end{align}
+Use the gamma formula with $\gamma=1$ for uniform errors. Exact gaps give $\calI_j=r$. This also covers a centred uniform error after shifting the readings.
+
+\head{Lower bound for one-sided errors.}
+For $\delta\le r$ use the exact-gap lower bound and data processing. Otherwise let $k_\delta$ be the noise density. For $z>0$ the recorded density satisfies
+\[
+ p(z)=(f*k_\delta)(z)\ge c e^{-\kappa z}\min\{(z/\delta)^\gamma,1\}.
+\]
+Here and in the estimates for uniform noise take $\gamma=1$. For $j=1$ use $D=\partial_a$ at fixed $\kappa$ and for $j=2$ use $D=\partial_\tau$. The derivative of the slow part contributes at most $Cr^{2j}$ to $\int(Dp)^2/p$ by Cauchy--Schwarz through the convolution. A change in $\kappa$ of derivative $O(r^j)$ has the same bound since the exact Fisher integral in $\kappa$ is bounded by \eqref{eq:density}.
+
+Set $v=D R$. Then $|v(y)|\le Ce^{-cy/r}$ and $\int v=0$ for $j=2$. On $0<z\le r$ bound $|v*k_\delta|(z)\le C(z/\delta)^\gamma$. On $r\le z\le\delta$ we have
+\[
+ |v*k_\delta|(z)\le C r^j \delta^{-\gamma} z^{\gamma-j}.
+\]
+Indeed for $j=1$ integrate over $y\le z/2$ using the kernel bound there. For $j=2$ subtract $k_\delta(z)$ from $k_\delta(z-y)$ over the whole half-line and use the derivative bound $C\delta^{-\gamma}z^{\gamma-2}$ on $y\le z/2$. For either exponent the remaining tail is bounded by $Ce^{-cz/(2r)}(z/\delta)^\gamma$ up to a change of $c$. This also works up to the left limit at the upper endpoint of the uniform kernel.
+
+\topic{noise-lower}{5. Completing the information bounds}
+\noindent For gamma errors and $z\ge\delta$ the same split gives
+\[
+ |v*k_\delta|(z)\le C(r/\delta)^j e^{-c'z/\delta}.
+\]
+On $y\le z/2$ bound the kernel or its derivative by $C\delta^{-j}e^{-c'z/\delta}$. On $y>z/2$ absorb the exponential in $z/r$ into the bound. For uniform errors the corresponding upper-tail estimate is $C(r/\delta)e^{-c(z-\delta)/r}$ by direct integration. Its contribution to the information is at most $Cr^3/\delta^2$ for small $r$. Summing the three regions gives an upper bound, up to a constant, of
+\[
+ r^{\gamma+1}\delta^{-\gamma}+
+ r^{2j}\delta^{-\gamma}\int_r^\delta z^{\gamma-2j}\dd z+
+ r^{2j}\delta^{1-2j}.
+\]
+Here $\delta_0$ is small enough to make the gamma tail integrable after division by $p$. The displayed expression has exactly the order in \eqref{eq:gamma}, including the logarithm. This proves the lower risk bounds for one-sided errors.
+
+\head{Gaussian durations.}
+Let $K_y(z)$ be the normal density with mean $y$ and variance $\delta^2$. In the norm $\|v\|_{p^{-1}}^2=\int v^2/p$ for the recorded density, the bounds
+\begin{equation}
+ \|K_y\|_{p^{-1}}^2\le C e^{\kappa y}/\delta,\qquad
+ \|\partial_y K_y\|_{p^{-1}}^2\le C e^{\kappa y}/\delta^3
+ \label{eq:normal}
+\end{equation}
+follow by restricting $p=\int f(x)K_x\dd x$ to $x\in[y,y+\delta]$. Indeed $f(x)\ge ce^{-\kappa y}$ there. Use Jensen's inequality for the reciprocal of the average kernel. Completing the square gives $\int K_y^2/K_x=\exp((y-x)^2/\delta^2)\le e$ and inserting $(z-y)^2/\delta^4$ costs at most $C/\delta^2$ more.
+
+Integrate the first norm against $|v(y)|$ for $j=1$. For $j=2$ use $\int v=0$ to replace $K_y$ by $K_y-K_0$, then integrate the derivative bound over $[0,y]$. The resulting squared norms are at most $Cr^2/\delta$ and $Cr^4/\delta^3$. The slow part and the change in $\kappa$ are controlled as before. Together with data processing these prove the Gaussian lower bounds.
+
+\head{Why the boundary matters.}
+For one-sided errors the density of a very early reading is small. Integrating the squared change divided by that density creates the middle integral above. For Gaussian errors readings on both sides of zero remove this boundary. Estimating retention together with affinity removes the leading change of fast mass along the least informative paths. This changes the power of $z$ by two in the middle integral.
+
+\topic{estimators}{6. Estimators using several time scales}
+\noindent Put $M(x)=\EE e^{-xE}$ and $X_t=e^{-Z/t}/M(\delta/t)$. The empirical mean of $X_t$ estimates $L(t)$ without bias. For gamma errors $M(x)=(1+x)^{-\gamma}$, and for uniform errors $M(x)=(1-e^{-x})/x\asymp(1+x)^{-1}$. For $0<t\le u\le1$ in either one-sided case,
+\begin{equation}
+ |\Cov(X_t,X_u)|\le C t(1+\delta/u)^\gamma .
+ \label{eq:cov}
+\end{equation}
+Indeed $M$ decreases, $L(t)\le Ct$ and the product has gap factor $L(tu/(t+u))$. For Gaussian errors the bound is $C t$ whenever $\delta/t$ is bounded, with a constant depending on that bound. Always use $L(1)$ to estimate the slow rate jointly with the short-scale statistics. By \eqref{eq:interior},
+\begin{equation}
+ |\Delta\kappa|\le C\big(|\Delta L(1)|+r|\Delta a|+r^2|\Delta\tau|\big).
+ \label{eq:nuisance}
+\end{equation}
+Here $\Delta$ compares any two parameter points. All derivative estimates used in inverse inequalities can be integrated on the segment in the ambient rectangle. A derivative bounded below with fixed sign retains that bound along the segment.
+
+\head{Two scales proportional to $r$.}
+For sufficiently small fixed $c>0$, the statistics $L(cr)$ and $L(2cr)$ together with $L(1)$ suffice to estimate both unknowns. With $v=c,2c$,
+\[
+ \frac{L(vr)}{vr}=f(0)+v r f'(0)+O(v^2),\quad
+ f(0)=\frac1{\mu(1-q)},\qquad
+ r f'(0)=-\frac{q+\eta}{\mu^2\tau(1-q)^2}.
+\]
+The expansion holds in first parameter derivatives by the space derivative bounds in Section~2. The derivative at zero also follows from the first entry of $H$. At $r=0$ the two limiting coefficients are $\kappa(1+a/\tau)$ and $-\kappa^2a(\tau+a)/\tau^3$. At fixed $\kappa$ the inverse is Lipschitz. In fact if $x=a/\tau$ is read from the first coefficient then the second is $-\kappa^2x(1+x)/\tau$. All denominators stay away from zero. Taking the two-point difference quotient in $v$ adds an $O(c)$ error in first derivatives to this coefficient map. Consequently for small $c$ and then small $r$, absorption using \eqref{eq:nuisance} gives
+\[
+ |\Delta a|+|\Delta\tau|+|\Delta\kappa|
+ \le C\left(|\Delta L(1)|+
+ \frac{|\Delta L(cr)|+|\Delta L(2cr)|}{r}\right).
+\]
+This gives rate $r$ for $\calI$ at bounded $b$, including exact gaps. At large $b$ the one-sided bound \eqref{eq:cov} gives $\calI\gtrsim r/(1+b)^\gamma$, sufficient when $\gamma<2j-1$.
+
+\topic{log}{6.1. Recovering the critical logarithm}
+\noindent It remains to treat large $b$, with $B$ as in \eqref{eq:interior}. In what follows a sufficiently large fixed ratio $D>1$ is chosen first. If $b<BD$ the two short scales just used suffice. For $\gamma=2j-1$ set
+\[
+ J=\lfloor\log_D(b/B)\rfloor,\qquad t_i=\delta D^{-i},
+ \quad 1\le i\le J .
+\]
+For $\gamma>2j-1$ or Gaussian errors instead take just $J=1$ and $t_1=\delta/D$. Variances below refer to sample means of the corresponding one-gap statistics, multiplied by $n$.
+
+\head{Known retention.}
+Use $V=J^{-1}\sum_i L(t_i)$. Its empirical variance times $n$ is $O(\delta/J)$. At the critical exponent \eqref{eq:cov} bounds the covariance for $t\le u$ by $C\delta\,t/u$, summable along the geometric grid. For $J=1$ the bound holds with a constant depending on $D$. Equation \eqref{eq:interior} gives $\partial_a V\ge cr$ and $|\partial_\kappa V|\le C\delta/J$. Hence
+\[
+ r|\Delta a|\le C\big(|\Delta V|+(\delta/J)|\Delta L(1)|\big).
+\]
+The two terms give squared error $O(\delta/(nr^2 J))$.
+
+\head{Unknown retention.}
+Use $L(\delta)$ and $W_*=J^{-1}\sum_i t_i L(t_i)$. The first variance times $n$ is $O(\delta)$. The second is $O(\delta^3/J)$ since the covariance for $tX_t,uX_u$ at the critical exponent is at most $C\delta^3(t/u)^2$ for $t\le u$. With only one scale the same bound follows directly. Put $x=r|\Delta a|$, $y=r^2|\Delta\tau|$ and $z=|\Delta\kappa|$. By \eqref{eq:interior},
+\[
+ \begin{split}
+ x&\le C\big(|\Delta L(\delta)|+y/\delta+\delta z\big),\\
+ y&\le C\big(|\Delta W_*|+\delta x/(DJ)+\delta^2 z/(D^2J)\big).
+ \end{split}
+\]
+The constants here can be chosen independently of $D\ge2$, since the derivatives are uniform on the whole range, $\sum t_i\le2\delta/D$ and $\sum t_i^2\le2\delta^2/D^2$. Substitute \eqref{eq:nuisance}, first choosing $D$ large and then $\delta_0$ small. Absorbing the terms involving $y$ gives
+\[
+ y\le C\big(|\Delta W_*|+(\delta/J)|\Delta L(\delta)|
+                 +(\delta^2/J)|\Delta L(1)|\big).
+\]
+Thus the squared error in $\tau$ is $O(\delta^3/(nr^4J))$. The first inequality and \eqref{eq:nuisance} give the same or better bound for $a,\kappa$, using $J\le Cb^2$. These bounds prove Theorem~1, since at either critical exponent $J\asymp 1+\log(1+b)$ in this range. \sq
+
+\topic{digital}{7. Rounding each duration to an integer}
+\noindent Suppose the instrument restarts after each retained record and writes
+\[
+ K_i=\lfloor Y_i/\delta\rfloor .
+\]
+The origin of the bins is zero. An event $K_i<j$ includes the first $j$ bins $[0,\delta),\ldots,[(j-1)\delta,j\delta)$. The latent variables have densities. The recorded variables have atoms, including at zero, and these atoms enter all calculations.
+
+\head{Theorem 2.}
+With known retention the squared risk is comparable to $\min\{1,(1+b)/(nr)\}$. With unknown retention it is comparable to $\min\{1,1/(nr)\}$ for bounded $b$. For $b\ge B$ with $B$ a sufficiently large fixed constant the following formula holds. Define
+\begin{align*}
+ \beta_r(a,\tau,\kappa)&=\frac{\kappa}{\lambda\tau}
+                         \frac{1-\sqrt q}{1+\sqrt q},\\
+ \beta_*(u)&=
+ \begin{cases}
+ \beta_r(a_-,u,\kappa_+) &\text{unknown mean},\\
+ \beta_r(a_-,u,\lambda(a_-,u)) &\text{known mean one},
+ \end{cases}\\
+ L_b(d)&=b^{-1/2}\int_{\tau_-}^{\tau_-+d}e^{-b\beta_*(u)}\dd u,\\
+ \Psi(d)&=\frac r{\sqrt\delta} L_b(d)
+ +\ind_{\{\text{known mean one}\}}\,r^2 d .
+\end{align*}
+Subscripts $-,+$ denote interval endpoints. Uniformly over sample sizes the squared risk for each target in Section~1 is
+\begin{equation}
+ \mathcal R_n\asymp d_n^2,\qquad
+ d_n=\max\{0\le d\le\tau_+-\tau_-:\Psi(d)\le n^{-1/2}\}.
+ \label{eq:modulus}
+\end{equation}
+The integral retains the variation of the exponent with the parameter. Replacing it by a derivative at one endpoint can lose uniformity for finite separations.
+
+\head{A directly testable pair.}
+Take $a=a_-$ and $\tau=\tau_-,\tau_-+d$, for $0<d\le\tau_+-\tau_-$. Use $\kappa=\kappa_+$ for both when the mean is unknown, or $\kappa=\lambda$ in each when the mean is one. For any fixed maximum error below $1/2$ and above zero, the required sample size is comparable to $\Psi(d)^{-2}$. Since $-\beta_*'$ is bounded above and below by positive constants,
+\[
+ L_b(d)\asymp b^{-3/2}e^{-b\beta_*(\tau_-+d)}\min\{bd,1\}.
+\]
+For fixed $d>0$ the unknown-mean sample size is therefore of order $r^{-1}b^4 e^{2b\beta_*(\tau_-+d)}$. With known mean one it is the smaller, up to constants, of this expression using the calibrated exponent and $r^{-4}$. The crossover occurs at $b$ of order $\log(1/r)$.
+
+\topic{tail}{7.1. The fast tail and bounded tick ratios}
+\noindent Write $T(v)=\int_v^\infty W(x)\dd x$. The survival function is exactly
+\begin{equation}
+ S(t)=(1-ra)e^{-\kappa t}+rT(t/r),\qquad T(0)=a .
+ \label{eq:survival}
+\end{equation}
+The exponent $\beta_r$ in Theorem~2 is $\omega(0)$ from Section~2. At $r=0$ it equals
+\[
+ \frac{\kappa}{(\sqrt{\tau+a}+\sqrt a)^2}.
+\]
+It increases in $\kappa$ and decreases in $a,\tau$, with the indicated derivatives separated from zero on the compact set. The signs persist for small $r$, including both decreases after imposing $\kappa=\lambda$.
+
+\head{Uniform tail estimates.}
+For $v$ sufficiently large the following bounds hold throughout the parameter sets, with $\partial_\tau$ either at fixed $a,\kappa$ or at fixed $a$ with $\kappa=\lambda$.
+\begin{equation}
+ T(v)\asymp v^{-3/2}e^{-\beta_r v},\qquad
+ \partial_\tau T(v)\asymp v^{-1/2}e^{-\beta_r v},\qquad
+ |\nabla T(v)|\le C v^{-1/2}e^{-\beta_r v}.
+ \label{eq:tail}
+\end{equation}
+To see this, integrate the exponential in \eqref{eq:density}. In the resulting integral the factor multiplying $\sin^2 w\,e^{-v\omega(w)}$ is smooth and strictly positive. Also $\omega(w)-\beta_r$ is a positive multiple of $1-\cos w$ bounded above and below by constant multiples of $w^2$ on $[0,\pi]$. Integration on $[0,v^{-1/2}]$ gives the first lower bound and comparison with a Gaussian integral gives the upper bound. Differentiation produces the factor $-v\partial_\tau\omega(w)$ plus a bounded term relative to the original integrand. On a fixed small interval near zero $-\partial_\tau\omega$ stays positive. The complement is exponentially smaller, proving the second estimate and the gradient bound.
+
+\head{Bounded $b$.}
+For any fixed upper bound on $b$, use the probabilities $\PP(K<m)$ at $m=\lceil V/b\rceil+1,\lceil 2V/b\rceil+1$ with $V$ a large fixed constant, together with $m=\lceil 1/\delta\rceil+1$. The same proof applies if the CDF at $m\delta$ is averaged over $[(m-1)\delta,m\delta]$. The short arguments divided by $r$ then lie in $[V,V+2b]$ and $[2V,2V+2b]$ respectively.
+
+For each short probability the $a$ derivative divided by $r$ is between $1/2$ and $2$, for large $V$ and then small $r$, by \eqref{eq:survival}--\eqref{eq:tail}. The $\tau$ derivative divided by $r$ is negative. Its magnitude at the first argument is uniformly positive for fixed $V$. The second magnitude is at most one tenth the first, by the uniform exponential decay at the same parameters, choosing $V$ large enough. The scaled $\kappa$ derivatives are bounded by a constant depending on $V$.
+
+\topic{binproof}{7.2. A finite set of digital statistics}
+\noindent The derivative comparisons just given persist upon integration along a segment. Subtract the two scaled short differences after multiplying the second by the ratio of the integrated $a$ derivatives, which is between $1/4$ and $4$. This determines the $\tau$ difference up to a bounded multiple of $|\Delta\kappa|$, then the $a$ difference. For the long probability the $\kappa$ derivative is uniformly positive and the other derivatives are $O(r)$, so this last term is absorbed for small $r$. The short probabilities are $O(r)$, giving the upper risk bound at bounded $b$ by Section~3. The lower bound follows from exact gaps.
+
+\head{Large $b$.}
+Use $P_1,P_2,P_*$, the probabilities of a gap below $\delta,2\delta,t_*=\delta\lceil1/\delta\rceil$. Write $x=r|\Delta a|$, $z=|\Delta\kappa|$ and compare any two points. For the change in $T$ vary $\tau$ first, holding $a,\kappa$ fixed for an unknown mean, or following the calibrated curve at fixed $a$ otherwise. Let $L$ denote the absolute change in $T(b)$ during this step, and set $y=rL$. By \eqref{eq:tail},
+\[
+ L\ge c L_b(|\Delta\tau|),\qquad
+ |\Delta_\tau T(jb)|\le C e^{-c(j-1)b} L\quad (j\ge2).
+\]
+Here the second comparison integrates the ratio of the derivative bounds at identical parameter points along the indicated path. The remaining change in $T(jb)$ is bounded by $C e^{-cjb}(|\Delta a|+z)$, since for the calibrated path the remaining change in $\kappa$ is $O(r|\Delta a|)$.
+
+From \eqref{eq:survival} and the mean value theorem, with $\epsilon_B\to0$ as $B\to\infty$,
+\begin{align*}
+ x&\le C\big(|\Delta P_2|+\delta z+\epsilon_B(x+y)\big),\\
+ y&\le C\big(|\Delta P_1|+x+\delta z\big),\\
+ z&\le C\big(|\Delta P_*|+x+\epsilon_B y\big).
+\end{align*}
+In particular the long argument is an integer multiple of $\delta$ and is separated from zero. For large $B$ and small $\delta_0$, substitution gives
+\begin{equation}
+ z+\frac{x+y}{\sqrt\delta}\le C\left(
+ |\Delta P_*|+\frac{|\Delta P_1|+|\Delta P_2|}{\sqrt\delta}\right).
+ \label{eq:binmetric}
+\end{equation}
+When $\tau$ is known take $y=0$. The first digital rate follows from $P_1,P_2=O(\delta)$. For known mean one, $z+x\ge c r^2|\Delta\tau|$ since $\partial_\tau\lambda=r^2 a\lambda^2$ and $\partial_a\lambda=O(r)$. Thus in either calibration the right hand side controls $\Psi(|\Delta\tau|)$.
+
+\topic{binlower}{7.3. Inversion and matching digital lower bounds}
+\noindent The function $\Psi$ is increasing and convex with $\Psi(0)=0$. The minimum-distance estimate with the scaling in \eqref{eq:binmetric} gives $\EE\Psi(|\Delta\tau|)^2\le C/n$. If $d_n$ is interior, convexity gives $\Psi(d)\ge(d/d_n)/\sqrt n$ for $d\ge d_n$. Thus $\EE|\Delta\tau|^2\le C d_n^2$. The endpoint case follows by boundedness. Also $\Psi(d)\le C rd/\sqrt\delta$, so the bounds for $a,\kappa$ from \eqref{eq:binmetric} are at least as good, using the bounded parameter intervals.
+
+\head{A matching pair.}
+Take the two points specified in Theorem~2. The slow mass is identical. The rate difference is zero for unknown mean and $O(r^2d)$ for known mean. In the calibrated case the slow part contributes $O(r^4 d^2)$ to the chi-square upper bound by comparison with the unrounded exponential densities. Indeed the denominator dominates their slow part and the exponential rate ratio is uniformly near one, so integration of the squared density difference divided by the reference density costs at most a constant times the squared rate change.
+
+For the fast part $T(0)=a$ agrees. Thus the first-bin difference in fast mass has magnitude $rL$, with $L\asymp L_b(d)$ by \eqref{eq:tail}. The corresponding difference in bin $j\ge1$ has magnitude at most $CrL e^{-c(j-1)b}$ by differencing tails. Each full bin probability is at least $c\delta e^{-\kappa_+(j+1)\delta}$ from the slow term, using a common ambient upper rate. Summing the squared differences divided by these probabilities gives at most $Cr^2L^2/\delta$. Using $(u+v)^2\le 2u^2+2v^2$ proves
+\[
+ H^2\le\chi^2\le C\Psi(d)^2 .
+\]
+Choose $d$ a sufficiently small constant times $d_n$ and apply convexity and the two-point argument of Section~3. This proves \eqref{eq:modulus}. Conversely, for each pair \eqref{eq:binmetric} separates its probability vectors by at least $c\Psi(d)$ in the displayed norm. Comparing the empirical vector with these two predictions gives maximum error $O(1/(n\Psi(d)^2))$ by the second moment bound. This proves the testing assertion. \sq
+
+\head{How much does knowing the mean buy?}
+In the free-mean pair the entire slow exponential agrees, including its mass. The two latent means differ by order $r^2d$, from $\mu=\lambda/\kappa$. Independent rounding loses all information inside the first bin. Recovering that mean from the resulting counts can therefore be costly. Estimating an empirical average of rounded gaps and treating it as the exact mean of the latent gaps would omit this ambiguity. The matched pair is identifiable for each fixed small $r$ and $\delta$, despite the large sample cost.
+
+\topic{clocks}{8. One shared digital clock}
+\noindent Set $S_0=0$, $S_i=\sum_{j=1}^iY_j$ for this section. Observe the tick differences
+\begin{equation}
+ D_i=\left\lfloor\frac{S_i+\Phi}{\delta}\right\rfloor
+      -\left\lfloor\frac{S_{i-1}+\Phi}{\delta}\right\rfloor,\qquad
+ \Phi\sim{\rm Unif}[0,\delta)
+ \label{eq:clock}
+\end{equation}
+with a single independent hidden starting offset. Every retained event is recorded, including ties. This is equivalent to reporting all tick indices relative to the initial one. We do not observe the sub-tick phase at any time.
+
+\head{Theorem 3.}
+For the whole dependent record \eqref{eq:clock}, the squared risk is comparable to $\min\{1,(1+b)^{2j-1}/(nr)\}$, with $j=1$ for known retention and $j=2$ for unknown retention. This is the Gaussian rate in \eqref{eq:gamma}, also when the mean is unknown.
+
+\head{Upper bound.}
+The phases $U_i=(S_i+\Phi)\bmod\delta$ are uniform on $[0,\delta)$. Their transition density is bounded below by $c/\delta$ since the sum of $f(m\delta+v-u)$ over $m\ge1$ dominates a geometric series of slow terms. A fixed proportion of every transition can therefore be replaced by an independent uniform draw. For any event on a single tick difference with probability $p$, its indicator has lag-$k$ covariance bounded in absolute value by $C p(1-c)^{k-1}$ for $k\ge1$, by conditioning on the phase after the first observation and using these independent draws. Its empirical frequency has variance at most $Cp/n$.
+
+The probability $\PP(D_i<m)$ averages the CDF over $[(m-1)\delta,m\delta]$, so Section~7.1 applies at bounded $b$. For large $b$ use $p_0=\PP(D_i=0)$ and $p_1=\PP(D_i=1)$. They integrate $f$ against the triangular functions
+\[
+ (1-y/\delta)_+,\qquad (1-|1-y/\delta|)_+ ,
+\]
+respectively. Both are $O(\delta)$. The fast contributions are $ra-m_1/\delta$ and $m_1/\delta$ up to errors $O(r e^{-cb})$ in value and first derivatives. The slow contributions have derivatives in $a,\tau,\kappa$ of orders $O(r\delta),0,O(\delta)$ respectively. At fixed $\kappa$ this gives the following scaled derivative matrix by \eqref{eq:moment},
+\[
+ \begin{pmatrix}
+ r^{-1}\partial_a p_0 & (\delta/r^2)\partial_\tau p_0\\
+ r^{-1}\partial_a p_1 & (\delta/r^2)\partial_\tau p_1
+ \end{pmatrix}
+ =
+ \begin{pmatrix}1&-a/\kappa\\0&a/\kappa\end{pmatrix}
+ + O(\delta+b^{-1}+b e^{-cb}).
+\]
+Adding the two rows isolates the first column. The second row has a positive second entry uniformly. These properties also hold after integrating the leading matrix along a segment.
+
+\topic{filter}{8.1. Phase densities and zero runs}
+\noindent A third frequency $\PP(D_i<\lceil1/\delta\rceil+1)$ has $\kappa$ derivative bounded below and other derivatives of orders $O(r),O(r^2)$ as in Section~7.1. Combining this with the matrix estimate proves inverse control of $r|\Delta a|+(r^2/\delta)|\Delta\tau|$ by the two short discrepancies plus $C\delta$ times the long discrepancy, by absorption. If $\tau$ is given, retain just the first column. The variance bounds finish the upper argument.
+
+\head{Lower bound for the full path.}
+For bounded $b$ use data processing from exact gaps. Otherwise compare two points along one of the paths in Section~3. Write $\Delta$ for the absolute change of the varying coordinate, and $e_*=b^{-j}\Delta$ for use in this proof. In particular $|\Delta\kappa|\le Cr^j\Delta$. For a common history, let $\mu_i,\widetilde\mu_i$ be the two conditional densities of $U_i$, and set $d_i=\|\mu_i-\widetilde\mu_i\|_1$. The initial densities coincide and are uniform. Let $k_i$ count the trailing zero observations after step $i$, with $k_0=0$. The unnormalized kernel for observation $m\ge0$ is
+\[
+ K_m(u,v)=f(m\delta+v-u)\ind_{\{m\delta+v-u\ge0\}},
+ \qquad 0\le u,v<\delta .
+\]
+All histories have positive probability. Extend phase densities by zero outside $[0,\delta)$. Use $\TV_{\R}(g)$ for the total variation of a function on the real line, including its jumps at the endpoints.
+
+\head{After a positive reading.}
+For $m\ge1$ the normalized posterior is between $c/\delta$ and $C/\delta$, since $f(y)$ lies between fixed multiples of $e^{-\kappa y}$. It is decreasing in $v$ before extension. Hence its total variation is at most $C/\delta$, uniformly in the previous history and $m$. The initial uniform density satisfies the same bounds.
+
+\head{After $k$ zeros.}
+If $\mu$ starts with the preceding bounds, the unnormalized density after $k$ zeros is $(\mu*f^{*k})(v)$ on $[0,\delta)$ since the increments are positive. The probability of that run is bounded between
+\[
+ \frac{c^{k+1}\delta^k}{(k+1)!}
+ \quad\text{and}\quad
+ \frac{C^{k+1}\delta^k}{(k+1)!}
+\]
+by the volume of the simplex in the starting phase and the $k$ increments. In the convolution, $f^{*k}$ can be restricted to $[0,\delta]$, where its integral is at most $(C\delta)^k/k!$. Convolution bounds for the supremum and variation of $\mu$, restriction to the phase interval and normalization therefore give
+\begin{equation}
+ \|\mu_i\|_\infty+\TV_{\R}(\mu_i)\le C^{k_i+1}/\delta,\qquad
+ \PP(D_{i+1}=0\mid\text{history})\ge c^{k_i+1}\delta .
+ \label{eq:zero}
+\end{equation}
+The second bound uses the probability ratio for successive run lengths, absorbing $1/(k_i+2)$ into the exponential. Both estimates also hold for the other model.
+
+\topic{stability}{8.2. Sensitivity of the conditional phase}
+\noindent We use two bounds on the change in phase density. For some $C$ independent of the tick ratio and history,
+\begin{align}
+ d_i&\le C^{k+1}(d_{i-k}+e_*) &&\text{if }k=k_i\ge1,
+ \label{eq:run}\\
+ d_{i+1}&\le (C/b)d_i+C^{k_i+1}e_* &&\text{if }D_{i+1}\ge1 .
+ \label{eq:reset}
+\end{align}
+In particular, the second estimate prevents accumulation of phase uncertainty along a long string of positive readings.
+
+\head{A cancellation.}
+For any phase density $\mu$ after $k$ trailing zeros, convolving it with the difference of the two fast parts gives
+\begin{equation}
+ \|\mu*(R-\widetilde R)\|_1\le C^{k+1}\delta e_* .
+ \label{eq:filter-cancel}
+\end{equation}
+When $j=1$ this follows from $\int|R-\widetilde R|\le Cr\Delta$. When $j=2$ the fast mass $ra$ is identical, even along the calibrated curve. Subtract $\mu(v)$ from the translated $\mu(v-y)$ inside the convolution and use the translation bound $y\TV_{\R}(\mu)$ in $L^1$. The weighted integral $\int y|R-\widetilde R|\dd y$ is at most $Cr^2\Delta$ by Section~2, giving \eqref{eq:filter-cancel}.
+
+\head{Proof of \eqref{eq:run}.}
+The initial density discrepancy contributes at most $d_{i-k}(C\delta)^k/k!$ before normalization. Telescope the difference of the two $k$-fold convolutions. In each term convolve the differing factor first with the initial density, whose variation is $O(1/\delta)$. On $[0,\delta)$ this costs at most $C\delta e_*$ by \eqref{eq:filter-cancel} and the slow density bound $Cr^j\Delta$. The remaining $k-1$ increments cost at most $(C\delta)^{k-1}/(k-1)!$. Dividing twice the sum of these errors by the lower run probability proves the assertion, absorbing polynomial factors in $k$ into $C^{k+1}$.
+
+\head{Proof of \eqref{eq:reset}.}
+For $m\ge1$ and prior $\mu_i$, the slow kernel has mass $B_m\asymp\delta e^{-\kappa m\delta}$ and normalized density $\ell_\kappa(v)=e^{-\kappa v}/\int_0^\delta e^{-\kappa w}\dd w$ independent of the prior. Write the fast contribution as $A_m(v)=(\mu_i*R)(m\delta+v)$. The posterior is
+\[
+ \frac{\ell_\kappa+A_m/B_m}{1+\|A_m/B_m\|_1},\qquad
+ \|A_m/B_m\|_1\le (C/b)e^{-c(m-1)b}.
+\]
+The same bound multiplied by $C d_i$ controls the change of $A_m/B_m$ when just the prior changes, using the uniform integrated fast bound for any starting phase and the two-sided bounds for $B_m$.
+
+\topic{path}{8.3. Information in a complete clock record}
+\noindent Holding the prior fixed, the change in $\ell_\kappa$ costs $O(\delta r^j\Delta)$ in $L^1$. The logarithmic change of $B_m$ per unit parameter along the path is bounded by $Cr^j(1+m\delta)$. Multiplication by the exponentially small bound on $\|A_m/B_m\|_1$ absorbs this factor. For $m=1$ use \eqref{eq:filter-cancel} to bound the change of $A_m$ by $C^{k_i+1}\delta e_*$. For $m\ge2$ it costs at most $Cr\Delta e^{-c(m-1)b}$ by the fast derivative bound. After division by $B_m$ the exponential absorbs one further factor $1/b$ if $j=2$, reducing $c$ if necessary. Differentiating the quotient along the parameter path, or integrating the same bounds for its derivative, gives \eqref{eq:reset}.
+
+\head{One-step probabilities.}
+Let $p_m,\widetilde p_m$ be the predictive probabilities given a history with $k=k_i$ trailing zeros. We claim
+\begin{equation}
+ \sum_{m\ge0}\frac{|p_m-\widetilde p_m|^2}{\widetilde p_m}
+ \le C^{k+1}\delta(d_i^2+e_*^2).
+ \label{eq:prediction}
+\end{equation}
+For $m=0,1$ the numerator before squaring is bounded by $C\delta d_i+C^{k+1}\delta e_*$ by \eqref{eq:filter-cancel} and the slow bound. Apply \eqref{eq:zero} and $\widetilde p_1\ge c\delta$. For $m\ge2$ put $\kappa_{\min},\kappa_{\max}$ equal to the extreme rates along the path. The probability difference is at most
+\[
+ C\delta e^{-\kappa_{\min}m\delta}
+ \big[\delta d_i+r^j(1+m\delta)\Delta\big]
+ +Cr e^{-c(m-1)b}(d_i+\Delta).
+\]
+Indeed the prior enters the slow mass through $\int e^{\kappa u}\mu_i(u)\dd u$, so its change at fixed $\kappa$ gains a factor $\delta$ since both priors integrate to one. The fast term uses $y\ge(m-1)\delta$. Divide the square by $c\delta e^{-\kappa_{\max}m\delta}$. Since $2\kappa_{\min}-\kappa_{\max}$ is bounded below by a positive constant on these paths, summation gives \eqref{eq:prediction}, using $r^{2j}\le\delta b^{-2j}$.
+
+\head{Averaging.}
+For any history the chance of $k$ future zeros is at most $(C\delta)^k/k!$. Thus $\sup_i\EE L^{k_i}<\infty$ for every fixed $L\ge1$. Let $M_n=\max_{i\le n}\EE d_i^2$. By \eqref{eq:reset} and $d_0=0$,
+\[
+ \max_{i\le n}\EE[\ind_{\{k_i=0\}}d_i^2]\le C b^{-2}M_n+C e_*^2.
+\]
+Condition just before the final run, use \eqref{eq:run}, and sum the run lengths against $(CL\delta)^k/k!$. This yields $\max_{i\le n}\EE L^{k_i}d_i^2\le C_L(b^{-2}M_n+e_*^2)$. Taking $L=1$ first absorbs $M_n$ for large $b$. The chain rule for relative entropy and $\KL\le\chi^2$ in \eqref{eq:prediction} now bound full relative entropy by $Cn\delta e_*^2$. This is the claimed rate by Pinsker's inequality and Section~3. \sq
+
+\topic{timestamps}{9. Gaussian errors on actual timestamps}
+\noindent Suppose the data are $Z_i=S_i+\delta E_i$ for $0\le i\le n$, with $S_i$ as in Section~8, $E_i$ independent standard normals and no reordering of events. An arbitrary common origin can be added. Consecutive differences are correlated and may be negative. Neither negative differences nor ties are removed.
+
+\head{Theorem 4.}
+The risk is comparable to $\min\{1,(1+b)^{2j-1}/(nr)\}$ under either calibration. The same order holds if only the adjacent differences are available.
+
+\head{Upper bound.}
+Use $Z_{2k+1}-Z_{2k}$ for the available disjoint pairs. They are independent duration observations with Gaussian noise of standard deviation $\sqrt2\delta$. Apply Theorem~1, shrinking the admissible $\delta_0$ if needed.
+
+\head{A more informative experiment.}
+For the lower bound take a known common origin and extend the sequence to a multiple of five gaps. Give the observer all true timestamps at block endpoints, in addition to the four noisy internal timestamps of each block. Noisy endpoints can now be simulated by independent errors. Subtract the starting time of each block. The resulting experiment consists of independent blocks. We show that one such block has Fisher integral at most $C r^{2j}/\delta^{2j-1}$ on the paths of Section~3 when $\delta\ge r$. For smaller $\delta$ use the exact-gap bound.
+
+Fix one of the five gaps and set its duration to $y$. Let $H_y(s,w)$ denote the resulting density of the total $s$ and the four noisy internal times $w\in\R^4$, with the other four gaps still sampled from $f$. Put $t=s-y$. For $t>0$ change variables in the other gaps to $t u_i$, where $u_i\ge0$, $\sum_{i=1}^4u_i=1$. With $\dd u$ denoting ordinary measure on the first three coordinates of this simplex,
+\[
+ H_y(s,w)=\int t^3\prod_{i=1}^4 f(tu_i)\,
+     \phi_\delta\big(w-M(y,t,u)\big)\dd u .
+\]
+Here $\phi_\delta$ is the four-dimensional centred Gaussian density of covariance $\delta^2 I$ and $M$ consists of the first four partial sums in the original order. For $t\le0$ take $H_y=0$. At fixed $s,u$ the speed of $M$ in $y$ is at most two. Also $|f'(x)|/f(x)\le C(1+1/x)$ for $x>0$, by Section~2 and the slow lower bound, since $r^{-1}e^{-cx/r}\le C/x$. Hence the derivative of the integrand at fixed $s$ has magnitude at most the integrand times
+\[
+ C\left(1+t^{-1}+\delta^{-1}|w-M|/\delta\right).
+\]
+The factor $t^3$ rules out a boundary mass at $s=y$.
+
+\topic{block}{9.1. A smoothing estimate for the block}
+\noindent Let $p(s,w)=\int_0^\infty f(x)H_x(s,w)\dd x$ be the genuine block density. We claim
+\begin{equation}
+ \|H_y\|_{p^{-1}}^2\le C e^{\kappa y}/\delta,\qquad
+ \|\partial_y H_y\|_{p^{-1}}^2\le C e^{\kappa y}/\delta^3 .
+ \label{eq:block}
+\end{equation}
+At fixed $s>y$ restrict the denominator to $y\le x\le y+l$ with $l=\min(\delta,t/2)$. Then $f(x)\ge ce^{-\kappa y}$ and $s-x\in[t/2,t]$. By monotonicity the mixing factor $(s-x)^3\prod f((s-x)u_i)$ is at least one eighth of the factor at $y$. The corresponding Gaussian centres differ by at most $2\delta$.
+
+Use Cauchy--Schwarz in the common mixing measure $t^3\prod f(tu_i)\dd u$ to compare the squared numerator with this lower bound, then Jensen's inequality for the reciprocal of the kernel averaged over $x$. For each $u,x$ the integral over $w$ of the squared Gaussian kernel at $y$ divided by that at $x$ is bounded by $e^4$. Inserting $(|w-M|/\delta)^2$ changes only the constant by completing the square. Thus the squared norm for the derivative is bounded by
+\[
+ C e^{\kappa y}\int_0^\infty
+  \frac{f^{*4}(t)}{\min(\delta,t/2)}
+  \big(1+t^{-2}+\delta^{-2}\big)\dd t .
+\]
+For the undifferentiated norm omit the parenthesis. Since $f^{*4}(t)\le Ct^3$ for $t\le1$ and integrates to one, the bounds in \eqref{eq:block} follow by splitting at $\delta$ and $1$. In particular the apparent singularity $t^{-3}$ is integrable against this density. This is why five gaps suffice for this argument.
+
+\head{Applying the block estimate.}
+A parameter derivative of the joint block density is a sum of five terms $\int (Df)(y)H_y\dd y$, one for each possible frozen position in the differentiation of the product. The other four densities in that term are unchanged. For the slow part use conditional expectation of the one-gap score, or Cauchy--Schwarz through the kernel, for a squared norm $O(r^{2j})$. The additional $\kappa$ derivative in the mean-one experiment has the same order using the exact score. For the fast part use the first estimate of \eqref{eq:block} when $j=1$. For $j=2$ subtract $H_0$ by \eqref{eq:moment}, then use the second estimate integrated from zero to $y$. As in Section~5 this costs $O(r^{2j}/\delta^{2j-1})$ in squared norm. Sum the five contributions. The product bound for $\lceil n/5\rceil$ blocks proves Theorem~4. \sq
+
+\head{Instrument dependence.}
+Revealing block endpoints here is a lower-bound device. Differencing the raw observations and treating those differences as independent would give no such lower bound. Reordering the readings by their numerical values would also change the experiment.
+
+\topic{threshold}{10. One binary threshold can lose all information}
+\noindent This section fixes the two original ratios $q_-=1/4$, $q_+=1/2$, known retention $\eta$ and both latent means equal to one. These correspond to affinities $\log4$ and $\log2$. Suppose only $\ind_{\{Y\le t\}}$ is recorded. For all sufficiently small $\eta$ there is a unique threshold $t_\circ$ in $[1/2,3/2]$ at which their recorded distributions are exactly equal. Moreover
+\begin{equation}
+ t_\circ=1+3\eta+O(\eta^2),\qquad
+ |\PP_+(Y\le t)-\PP_-(Y\le t)|\asymp\eta|t-t_\circ|
+ \quad(1/2\le t\le3/2).
+ \label{eq:blind}
+\end{equation}
+Thus a binary cutoff at the known mean requires order $\eta^{-4}$ gaps for any fixed testing error in $(0,1/2)$. At $t_\circ$ no number suffices. For a fixed threshold in this interval other than one, the order is $\eta^{-2}$.
+
+\head{Proof.}
+Write $c_q=q/(1-q)$, $h=1-\eta$. Substitution in Section~2 gives
+\[
+ \lambda_q=1-\eta c_q/h,\qquad
+ \rho_q=\frac{\eta q}{h(h-q)}.
+\]
+On the stated interval $S_q(t)=(1-\rho_q)e^{-\lambda_q t}+O(e^{-c/\eta})$ with the same error order for its derivative. The log survival ratio $\log(S_+/S_-)$ has derivative $\lambda_- -\lambda_++O(e^{-c/\eta})\asymp\eta$ and its zero is within $O(e^{-c'/\eta})$ of
+\[
+ \frac{\log(1-\rho_-)-\log(1-\rho_+)}{\lambda_- -\lambda_+}.
+\]
+Indeed this quotient lies in the interior for small $\eta$ by the following expansion. One has
+\[
+ -\log(1-\rho_q)=c_q\eta+
+                (2c_q+\tfrac32 c_q^2)\eta^2+O(\eta^3).
+\]
+Consequently the displayed quotient is $1+[1+\tfrac32(c_++c_-)]\eta+O(\eta^2)=1+3\eta+O(\eta^2)$. The survival probabilities are uniformly away from zero and one, proving \eqref{eq:blind} by the mean value theorem. In particular
+\[
+ \PP_+(Y\le1)-\PP_-(Y\le1)\sim (2/e)\eta^2.
+\]
+Testing between two Bernoulli probabilities bounded away from zero and one costs order the inverse squared difference by the chi-square bound and the sample proportion. At $\eta=10^{-3}$ the rational checker locates a blind cutoff in $[1.0030090641924695,1.0030090641924696]$ and requires at least $545\,451\,540\,531$ observations at the mean cutoff for maximum error $1/10$. \sq
+
+\head{Two thresholds cure this cancellation.}
+Two fixed distinct cutoffs in the displayed interval cannot both be blind for small $\eta$. Full integer binning with width one retains the cutoff at two as well. There the CDF difference has order $\eta$, by the same exponential expansion. A timing specification should state which symbols are kept.
+
+\topic{coarse}{11. Coarse ticks and clock initialization}
+\head{Very coarse gap bins.}
+For the fixed pair in Section~10, take independent integer bins as in Section~7 and an arbitrary fixed $\delta_0>0$. Uniformly for $\delta\ge\delta_0$, even when $\delta$ diverges, the number of observations for fixed maximum testing error in $(0,1/2)$ is of order
+\begin{equation}
+ \frac{\exp(\lambda_+\delta)}{\min\{1,\eta^2\delta^2\}},
+ \qquad \lambda_+=1-\eta/(1-\eta).
+ \label{eq:coarse}
+\end{equation}
+This statement uses known retention, $\mu=1$ and the two specified simple hypotheses. The constants here may depend on $\delta_0$.
+
+For $\delta\ge2$, Section~10 applied to log survival shows
+\[
+ S_+(\delta)\asymp e^{-\lambda_+\delta},\qquad
+ S_+(\delta)-S_-(\delta)\asymp
+ e^{-\lambda_+\delta}\min\{1,\eta\delta\}.
+\]
+Indeed the log ratio is comparable to $\eta\delta$ on this range and the fast tails relative to slow survival are $O(e^{-c\delta/\eta})$. A count of nonzero readings achieves \eqref{eq:coarse} by its variance. Conversely each bin $k\ge1$ has plus probability at least $c e^{-\lambda_+ k\delta}$ and the absolute difference is at most $C e^{-\lambda_+ k\delta}\min\{1,\eta k\delta\}$ by differencing tails. Sum the squares divided by the plus probabilities, including bin zero whose probability is bounded below. The geometric series gives a one-observation chi-square bound of order at most the reciprocal in \eqref{eq:coarse}. For $\delta\in[\delta_0,2]$, use the threshold $\delta\lceil2/\delta\rceil\in[2,4]$ for the upper bound. The same bin estimates with constants depending on $\delta_0$ give the lower bound.
+
+\head{A synchronized shared clock.}
+Theorem~3 also holds for any given starting phase, including zero, or an independent arbitrary random phase. The lower bound even allows the phase to be reported. For the upper bound the phase chain converges to its uniform distribution at a geometric rate by Section~8. The short event probabilities conditional on any phase are bounded by $C(r+\delta)$ since $f$ is bounded. Thus their frequency biases relative to stationarity are $O((r+\delta)/n)$ and their variances are $O((r+\delta)/n)$ by the same contraction applied to conditional probabilities. The corresponding bounds for the long statistic are $O(1/n)$.
+
+For the lower bound, condition on the initial phase, and let $T$ be the first positive tick difference or the termination of the sample if no positive difference occurs. Its mean is uniformly bounded by the simplex estimate $\PP(T>k)\le(C\delta)^k/k!$. The exact-gap chi-square bound on the paths of Section~3 is $Cr\Delta^2$: the absolute density change is bounded by
+\[
+ C\Delta\left[r(1+y)e^{-\kappa_{\min}y}+e^{-cy/r}\right]
+\]
+and the denominator dominates $ce^{-\kappa_{\max}y}$.
+
+\topic{conclusions}{12. Calibration, design and scope}
+\noindent By the chain rule for the stopped exact gaps, the relative entropy through $T$ is at most $Cr\Delta^2\EE T$. Consequently the same bound holds for the recorded prefix jointly with the terminal phase. Splitting this last relative entropy by conditioning on the prefix and applying Pinsker's inequality bounds the expected squared distance of the terminal posterior densities by $Cr\Delta^2$ on prefixes ending in a positive reading. They satisfy the needed bounds of Section~8.1 regardless of the initial phase.
+
+To restart the comparison, sum the recursion in Section~8.3 over the remaining indices, with $d_0$ now the given terminal discrepancy and $k_0=0$. For a remaining record of length $m$ it gives
+\[
+ \sum_{i=0}^{m}\EE L^{k_i}d_i^2
+ \le C_L\left(d_0^2+b^{-2}\sum_{i=0}^{m-1}\EE d_i^2+m e_*^2\right).
+\]
+This follows by grouping final zero runs at their starting indices and summing $(CL\delta)^k/k!$. Absorb first with $L=1$. Averaging over the prefix and using \eqref{eq:prediction} shows that the full relative entropy is $O(r\Delta^2+n\delta e_*^2)$. The extra initial term is harmless for the two-point lower bound since $\Delta$ can be taken a small constant times $\min\{1,(n\calI_j)^{-1/2}\}$. This completes the extension.
+
+\head{A physical realization of uniform duration errors.}
+Before each independent rounding, add a fresh known random offset $U_i$ uniform on $[0,\delta)$ and record the offset and the bin. Reporting
+\[
+ \delta\lfloor(Y_i+U_i)/\delta\rfloor-U_i+\delta
+\]
+is equivalent, up to null endpoints, since its fractional position determines $U_i$. Given $Y_i$ its error is uniform on $[0,\delta]$ and independent of $Y_i$. Thus Theorem~1 gives a simple randomized alternative to repeated rounding with a fixed origin. Discarding the offsets changes the experiment.
+
+\head{What these results leave open.}
+The observation count is fixed in advance. The arguments assume a known resolution, known noise family and known order of retention. They do not treat a fixed-duration stopping rule, missed individual channel jumps, merged tied records, unknown error distributions or dependent thinning. An exact law can identify a parameter without yielding a usable uniform sample size over all small retention probabilities. The present upper bounds rely on independent renewal gaps before the specified instrument. Hidden phases in a general finite network require additional control.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{10.5281/zenodo.25628940}. The present one-state experiment uses the marked self channels and independent retention on page 6. The exact-law and sensitivity questions are discussed on pages 14 and 30.
+\end{thebibliography}
+\endgroup
+\end{document}
