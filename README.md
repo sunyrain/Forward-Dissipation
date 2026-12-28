@@ -15,6 +15,10 @@ Four working supplements by Jiangjie Qiu study observations of retained integer 
 
 For exact timing with at most two states, 15 adjacent-gap transforms give squared risk at most $C/(nr^2)$ on the full compact class. With locally constant forward rank and count period, 15 single-gap transforms suffice for $C/(nr)$. A matching lower bound holds on classes containing the specified homogeneous paths. The general joint optimum in precision and retention remains open.
 
+**[A rank change limits precision](research/2026-12-28/rank-change/Sparse-Jumps.pdf)** · [中文导读及两组检验](research/2026-12-28/rank-change/README.md)
+
+The uniform $C/(nr)$ bound fails even for families of strictly positive two-state networks of count period one with known mean gap and unknown retention. On two explicit curves the minimax squared risk is of order $\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}$ for a stationary sequence. Independent restarts from the same marginal replace the last term by $(nr^3)^{-1}$. Together with the preceding upper bound this gives the optimal order $1/(nr^2)$ for $n\ge r^{-3}$ on any stated two-state envelope containing those curves.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.

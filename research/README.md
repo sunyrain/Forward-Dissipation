@@ -8,6 +8,10 @@
 
 For exact timing with at most two states, 15 adjacent-gap transforms give squared risk at most $C/(nr^2)$ on the full compact class. With locally constant forward rank and count period, 15 single-gap transforms suffice for $C/(nr)$. A matching lower bound holds on classes containing the specified homogeneous paths. The general joint optimum in precision and retention remains open.
 
+**[A rank change limits precision](2026-12-28/rank-change/Sparse-Jumps.pdf)** · [中文导读及两组检验](2026-12-28/rank-change/README.md)
+
+The uniform $C/(nr)$ bound fails even for families of strictly positive two-state networks of count period one with known mean gap and unknown retention. On two explicit curves the minimax squared risk is of order $\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}$ for a stationary sequence. Independent restarts from the same marginal replace the last term by $(nr^3)^{-1}$. Together with the preceding upper bound this gives the optimal order $1/(nr^2)$ for $n\ge r^{-3}$ on any stated two-state envelope containing those curves.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

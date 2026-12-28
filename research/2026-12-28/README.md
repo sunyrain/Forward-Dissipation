@@ -9,6 +9,7 @@
 | [Lipschitz-Recovery.pdf](Lipschitz-Recovery.pdf) · [源文](Lipschitz-Recovery.tex) · [详细说明](STABILITY.md) | 有限状态，在可控误差下恢复三个目标 | 通过两个零点及导数给出稳定反演，精确计时和已知加性误差下均得到显式样本量幂次 |
 | [Clock-Offsets.pdf](Clock-Offsets.pdf) · [源文](Clock-Offsets.tex) · [偏移方案说明](OFFSETS.md) | 有限偏移档数和标签存储 | 给出两种可编程设置和随机偏移下一位标签的误差阶，适用条件分别列明 |
 | [Sparse-Two-State.pdf](two-state/Sparse-Two-State.pdf) · [源文](two-state/Sparse-Two-State.tex) · [两状态导读](two-state/README.md) | 至多两状态，精确计时，保留概率未知 | 15 个相邻双间隔测量给出 $C/(nr^2)$ 平方风险上界。正向矩阵秩和计数周期局部常值时，15 个单间隔测量给出 $C/(nr)$ |
+| [Sparse-Jumps.pdf](rank-change/Sparse-Jumps.pdf) · [源文](rank-change/Sparse-Jumps.tex) · [降秩例导读](rank-change/README.md) | 最优精度受什么限制 | 计数周期恒为一的严格正网络也会降秩。对含此例的两状态紧类，$n\ge r^{-3}$ 时平方风险最优阶是 $1/(nr^2)$ |
 
 ## 同样的刻度，计时方式能改变样本量的数量级
 

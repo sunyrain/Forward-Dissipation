@@ -1,0 +1,7 @@
+PASS positive physical rates, current, rank and passage iteration
+PASS coincident one-gap slopes and three frequency coefficients
+[-64.00086466627  -629180.4522326    1.77090186006]
+[-49.55361065705  -493056.7291426   1.122992428021]
+[-40.35924538601  -404379.7355078  0.7656594131543]
+determinant -11719.264852246
+absolute determinant error 8.021e-20

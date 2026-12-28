@@ -1,0 +1,14 @@
+PASS hidden rates and signed cancellation in Section 14
+PASS path 1 balance, generator, physical positivity, rank change
+PASS path 1 Riccati solution and first derivative for symbolic z
+PASS path 2 balance, generator, physical positivity, rank change
+PASS path 2 Riccati solution and first derivative for symbolic z
+PASS path 1 time normalization g(0)=1, g'(0)=0
+PASS path 2 time normalization g(0)=1, g'(0)=0
+PASS three-node certificate in Q(sqrt(17))
+matrix reduced modulo 101 at sqrt(17) -> 44
+84 75 35
+79 2 67
+14 72 24
+determinant modulo 101 = 89
+first mixed coefficient = 270215*sqrt(17)/1398894 + 454393/466298

@@ -8,6 +8,8 @@ This supplement studies exact times between independently retained forward passa
 
 [Related results on timing](../Timing-Resolution.pdf) · [Finite measurements](../Finite-Networks.pdf) · [General stability bound](../Lipschitz-Recovery.pdf) · [本组工作稿](../README.md)
 
+**Follow-up.** The [rank-change paper](../rank-change/Sparse-Jumps.pdf) proves that $C/(nr)$ cannot hold on every compact class and gives a matching lower bound for the two-gap result at $n\ge r^{-3}$ on classes containing its two curves. [中文导读](../rank-change/README.md)
+
 ## 中文导读
 
 研究目标是从同一条稀疏记录恢复亲和度、保留概率和电流。每次达到新整数最高位都以概率 $r\tau$ 独立保留，漏记不会使过程重置。$r>0$ 是已知设计尺度，$\tau$ 未知。实际速率为基准速率除以 $r$，电流为 $j/r$，亲和度为 $\log v$。论文界定的风险针对 $(v,\tau,j)$。物理电流的平方误差需再乘以 $r^{-2}$。没有把样本均值当作已知时间单位。

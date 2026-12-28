@@ -1,0 +1,549 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype,tikz}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={A rank change limits precision in sparse forward-passage records},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Sparse records near a change of rank}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.10}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\e}{\mathbf1}
+\newcommand{\MR}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\trans}{^{\!\top}}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Sparse records near a change of rank}{title}
+\noindent{\color{navy}\LARGE\bfseries A rank change limits precision\\in sparse forward-passage records\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+\head{Question.}
+A finite Markov counter has two hidden states. Every new integer high is kept independently with probability $r\tau$. The small design scale $r>0$ is known, the multiplier $\tau$ is unknown. Do exact durations and uniform positivity of all physical channels suffice to estimate the affinity with squared risk $O(1/(nr))$ from $n$ observed gaps?
+
+\head{Answer.}
+No. We exhibit a fixed compact class $\A$ of two analytic parameter curves. All physical rates stay strictly positive in base units, all other regularity conditions of Section~1 hold, and the count period stays one. The forward rate matrix has rank two for every positive curve parameter and rank one at zero. The mean gap is the same known number throughout.
+
+\head{Theorem 1.}
+For all sufficiently small $r>0$ and all $n\ge1$, minimax squared error on $\A$ satisfies
+\begin{align*}
+ \boxed{\displaystyle \MR_{\rm seq}(n,r)\asymp
+      \min\left\{1,\frac1{\sqrt{nr}},\frac1{nr^2}\right\}}&\quad
+       \text{consecutive gaps},\\[5pt]
+ \boxed{\displaystyle \MR_{\rm iid}(n,r)\asymp
+      \min\left\{1,\frac1{\sqrt{nr}},\frac1{nr^3}\right\}}&\quad
+       \text{independent one-gap draws}.
+\end{align*}
+These orders hold for the affinity $\log v$, the retention multiplier $\tau$, or the vector $(v,\tau,j)$ with base current $j$. The second experiment restarts from the stationary entrance law before every draw. Both lower bounds apply to every estimator using the indicated data.
+
+\head{Consequences.}
+At $n\asymp r^{-3}$, consecutive observations have risk of order $r$, ruling out a uniform order $r^2$ at that sample size. On any two-state compact envelope containing these curves, the consecutive lower bound matches the two-gap upper bound of \cite{S} for $n\ge r^{-3}$. On the example itself just three ordinary marginal transforms and one adjacent-pair transform suffice. When $n\ge r^{-5}$, independent draws have a further factor $1/r$ in risk.
+
+\head{Method.}
+At two distinct rank-one matrices the entire gap sequences have the same independent law. Along the two perturbations even the first changes of a limiting one-gap transform agree identically. The hidden entrance distribution after a short gap carries information that the following gap can reveal. The proof quantifies this effect by bounding the conditional likelihood of the complete record.
+
+\topic{model}{1. Model and experiments}
+\noindent In two physical states let $U,D,O$ give the rates of events changing an integer count by $+1,-1,0$. We include counted events returning to the same state and set $O_{ii}=0$. These are base rates. With $\e$ the all-ones column, put
+\[
+ Q=O-\diag((U+D+O)\e),\qquad G=U+Q+D.
+\]
+Write $\pi$ for the invariant probability row of $G$ and $j=\pi(U-D)\e$ for the base current. Single-affinity local balance means that there are a positive diagonal $P$ of trace one and $v>1$ with
+\[
+ PU=vD^\top P,\qquad PQ=Q^\top P .
+\]
+On our compact class every entry of $U,D$ and each off-diagonal entry of $O$ is bounded above and away from zero. So are $j,\tau,v-1$ and both entries of $P$. This implies bounded rates and uniform irreducibility. The count period, the gcd of nonzero closed-walk counts, is one because forward self events occur.
+
+\head{Recording rule.}
+Divide base rates by $r$. Record each first passage to the next integer high independently with probability $r\tau$. A missed high still advances the true record level. Begin at a retained event. Let $Y$ be a physical gap between retained events and use the equivalent data $X=Y/r$ in base time units. The observer knows $r$ and the model class. The hidden state at each event and the intervening missed counts are unobserved.
+
+For $s\ge0$ denote by $K_s$ the matrix Laplace transform of the first true passage to $+1$ in base time, with initial and final states indexing rows and columns. Positive drift makes $K_0$ stochastic. First-event conditioning and the strong Markov property give
+\begin{equation}
+ U+(Q-sI)K_s+D K_s^2=0 .\label{ric}
+\end{equation}
+Here $K_0$ has strictly positive entries because a direct forward event suffices. Write $\alpha K_0=\alpha$, $\alpha\e=1$. For $h=1-r\tau$ the retained transform is the geometric sum $rH_s$, where
+\begin{equation}
+ H_s=\tau K_s(I-hK_s)^{-1},\qquad
+ A(s)=\alpha H_s\e,\qquad B(s)=\alpha H_s^2\e .\label{AB}
+\end{equation}
+The starting entrance law is $\alpha$, also invariant for $rH_0$. Hence $rA(s)=\EE e^{-s X_1}$ and $r^2 B(s)=\EE e^{-s(X_1+X_2)}$ for consecutive gaps. At $r=0$ only the matrix formulas for $s>0$ are used.
+
+\head{Risk.}
+For each stated target take the infimum over estimators of the supremum of expected squared Euclidean error on $\A$. In the independent experiment each draw has exactly the stationary marginal above. Randomly reordering one dependent record defines a different experiment.
+
+\topic{curves}{2. Two explicit curves of positive networks}
+\noindent Let $b=\sqrt{17}$ and use a common parameter $0\le t\le t_0$, with $t_0>0$ fixed sufficiently small. Each curve has its own constants and derivatives. The variables $u,c,d,l,v,\tau$ are affine functions of $t$ with the following data. Dots refer to derivatives at zero.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Curve 1 & Curve 2\\
+\midrule
+$\kappa$ (constant) & $(b-3)/2$ & $3/4$\\
+$(u,c,d,l)$ at zero & $(1,2,0,2/9)$ & $(1,4/3,0,4/9)$\\
+$(v,\tau)$ at zero & $(9,1)$ & $(9,1)$\\
+$(\dot v,\dot\tau)$ & $(72,1)$ & $(0,0)$\\[2pt]
+$\dot u$ & $-(503+121b)/4$ & $-(225+55b)/2$\\
+$\dot c$ & $-(4777+1135b)/8$ & $1575+385b$\\
+$\dot d$ & $(2761+671b)/8$ & $(225+55b)/2$\\
+$\dot l$ & $(28961+7031b)/72$ & $-975-715b/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Calculation coordinates.}
+Define the unscaled working matrices
+\begin{equation}
+ \begin{gathered}
+ U^o=\begin{pmatrix}u&0\\c&d\end{pmatrix},\qquad
+ D^o=\frac1v\begin{pmatrix}u&\kappa c\\0&d\end{pmatrix},\\
+ Q^o=\begin{pmatrix}
+ -u(1+1/v)-\kappa(l+c/v)&\kappa l\\
+ l&-d(1+1/v)-c-l
+ \end{pmatrix} .
+ \end{gathered}\label{rates}
+\end{equation}
+Their sum $G^o$ annihilates $\e$. They satisfy both balance equations with the form $\diag(1,\kappa)$. Write
+\[
+ \pi^o=\frac{(G^o_{21},G^o_{12})}{G^o_{21}+G^o_{12}},\quad
+ j^o=\pi^o(U^o-D^o)\e,\qquad g=\frac{m}{\tau j^o},\qquad m=\frac89 .
+\]
+Multiply all three matrices by $g$. Direct substitution gives $j^o(0)=m$ and $\dot j^o(0)=-m\dot\tau$ on each curve, so $g(0)=1$ and $\dot g(0)=0$. In particular $g$ stays positive. This rescaling enforces $\tau j=m$ exactly. It does not change the first derivative of any rate at zero.
+
+For clarity the expression differentiated here is
+\[
+ j^o=\frac{G^o_{21}\{u-(u+\kappa c)/v\}
+                 +G^o_{12}(c+d-d/v)}{G^o_{21}+G^o_{12}} .
+\]
+The working basis makes the stationary entrance row at $t=0$ equal to $(1,0)$. To obtain physical rates we now apply a fixed similarity on each curve. Positivity below refers to these physical coordinates.
+
+\topic{positive}{3. Physical coordinates and the common endpoint law}
+\head{Realization.}
+Set
+\[
+ T=\frac1{\sqrt{101}}\begin{pmatrix}10&-1\\1&10\end{pmatrix},
+ \quad E=\diag(1,\sqrt\kappa),\quad w=TE\e,\quad
+ S=\diag(w)^{-1}TE .
+\]
+Then $w>0$, $S\e=\e$. The physical base matrices are $g S(U^o,D^o,Q^o)S^{-1}$, with the same operation applied to each. Since $S^\top \diag(w_i^2) S=E^2$, the physical balance form is $P=\diag(w_i^2)/\|w\|^2$. Similarity preserving $\e$ preserves the current after transforming the invariant row. Hence $j=g j^o=m/\tau$.
+
+At zero, $TEU^o E^{-1}T^\top$ is an outer product of the two strictly positive vectors $T(1,\sqrt\kappa c)^\top$ and $T(1,0)^\top$, since $0<\sqrt\kappa c<2$. The rotated reverse matrix is its transpose divided by $v$. The off-diagonal of the rotated zero-count matrix at zero is
+\[
+ \frac{10(Q^o_{11}-Q^o_{22})+99\sqrt\kappa l}{101}>0,
+\]
+as follows by substitution. The last diagonal similarity leaves all these signs unchanged. Continuity gives uniform strict positivity for small fixed $t_0$. Irreducibility and the remaining bounds of Section~1 follow. The rank change follows from $\det U=g^2ud$, positive for $t>0$ and zero at the endpoint.
+
+\head{A common law.}
+Use the working coordinates again. The symbol $K_s$ now denotes the similar matrix, so the scalar transforms are unchanged. At $t=0$ the forward matrix has zero second column. The passage kernel has the same property. Indeed in physical coordinates the last forward jump has the same distribution of its final state regardless of its origin, because the two positive rows of $U$ are proportional. In working coordinates this row is $(1,0)$. The full kernel is
+\begin{equation}
+ K_s=\begin{pmatrix}z&0\\ y&0\end{pmatrix},\qquad
+ y=\frac{c+lz}{s+C},\quad C=c+l,\quad
+ s=\frac{(1-z)(9-z)}{9z},\quad 0<z\le1 .
+ \label{endpoint}
+\end{equation}
+Substitution verifies \eqref{ric}. This solution tends to zero as $s\to\infty$, so it is the physical solution there by the implicit function theorem in $1/s$. Analyticity extends the identity to $s>0$ and then continuity to zero.
+
+Thus $\alpha=(1,0)$ and $A=z/(1-hz)$ at both endpoints. The final state law resets to $\alpha$ independently of the entrance and the duration. All consecutive stationary gaps therefore have the same product law on both models for every positive retention in the experiment.
+
+\topic{tangent}{4. A common derivative for the limiting transform}
+\noindent Write $A_i(s;r,t),B_i(s;r,t)$ for \eqref{AB} on curve $i$. At $r=0$, for every $s>0$, the directional derivatives agree exactly.
+\begin{equation}
+ \partial_t A_i(s;0,0)=
+ \frac{45+11\sqrt{17}}8\,
+ \frac{z(z-9)(3z-19)}{(z^2-9)(z+1)},\qquad i=1,2 .
+ \label{same}
+\end{equation}
+The target derivatives differ. The equality is a rational identity in $z$ on the full interval $(0,1)$. It will yield a statistical lower bound after estimates on the inverse transforms.
+
+\head{Verification by matrix differentiation.}
+All matrices in this section are in the working basis, including the scale $g$. Write $K=K_s|_{t=0}$ and $X=\partial_t K_s|_{t=0}$ temporarily, with $X_j$ denoting its $j$th column. Use
+\[
+ L=sI-Q-DK,\qquad W=\dot U+\dot Q K+\dot D K^2 .
+\]
+Differentiating \eqref{ric} gives $LX-DXK=W$. Since the second column of $K$ vanishes,
+\begin{equation}
+ X_2=L^{-1}W_2,\qquad X_1=(L-zD)^{-1}(W_1+yD X_2).
+ \label{lin}
+\end{equation}
+These inverses exist at large $s$. At zero they can be used directly as well. Indeed $L$ is invertible by direct substitution and $L^{-1}D$ has eigenvalues $0,1/9$. The entrance derivative is $\dot\alpha=(-w,w)$ with $w=X_{12}|_{s=0}$, by differentiation of $\alpha K_0=\alpha$ at $K_0=\e\alpha$.
+
+Put $R=(I-K)^{-1}$. At zero retention $H_s=\tau(R-I)$, so
+\begin{equation}
+ \partial_t A_i(s;0,0)
+ =\dot\tau\,\frac z{1-z}+\dot\alpha (R-I)\e+\alpha R X R\e .
+ \label{Ader}
+\end{equation}
+For direct substitution, $W_2=(0,\dot d)^\top$, $R_{11}=1/(1-z)$, $R_{21}=y/(1-z)$ and $R_{12}=0$, $R_{22}=1$. Using \eqref{endpoint} and \eqref{lin} in \eqref{Ader} and cancelling gives \eqref{same}. The calculation uses only rational arithmetic in $\mathbb Q(\sqrt{17})(z)$ and is reproduced by the companion script. Analyticity extends the equality from large $s$ to all $s>0$. Section~7 gives the required differentiability in the rates.
+
+\topic{three}{5. An exact three-frequency test}
+\noindent Use the three frequencies $s=(1-z)(9-z)/(9z)$ from $z=1/2,1/3,1/4$ in that order. Equivalently $s=17/18,52/27,35/12$. Write $\mathbf A_i,\mathbf B_i$ for the vectors of evaluations. At $(r,t)=(0,0)$ set
+\[
+ b_1=\partial_t\mathbf A_1=\partial_t\mathbf A_2,\quad
+ b_2=\tfrac12\partial_t^2(\mathbf A_1-\mathbf A_2),\quad
+ b_3=\partial_r\partial_t(\mathbf A_1-\mathbf A_2).
+\]
+Here $\partial_r H_s=-H_s^2$ at fixed base rates, since $\tau$ is fixed as $r$ varies. Thus $b_3=\partial_t(\mathbf B_2-\mathbf B_1)$. The three columns form an invertible matrix. An exact certificate reducing the entries modulo $101$ at $\sqrt{17}\mapsto44$ is
+\begin{equation}
+ [\, b_1\ \ b_2\ \ b_3\,]\ \longmapsto\
+ \begin{pmatrix}
+ 84&75&35\\79&2&67\\14&72&24
+ \end{pmatrix},
+ \qquad \det\equiv89\pmod{101}.
+ \label{cert}
+\end{equation}
+The denominators in the reduced field entries are prime to $101$ and $44^2\equiv17$. In particular the first entries of $b_1,b_3$ are both nonzero.
+
+\head{Reproduction formulas.}
+Let $U_i,Q_i,D_i$ temporarily denote Taylor coefficients of order $i$ on either single curve. Use the matrices $g(U^o,Q^o,D^o)$, including the quadratic term of $g$. With $K_s(t)=K+tX+t^2Y+O(t^3)$ the same column solve \eqref{lin} gives $Y$ with right side
+\[
+ U_2+Q_2 K+Q_1X+D_2 K^2+D_1(XK+KX)+D_0 X^2 .
+\]
+At $s=0$ let $w_1=X_{12}$ and $w_2=Y_{12}-w_1(X_{12}-X_{22})$. The entrance coefficients are $a_0=(1,0)$ and $a_i=(-w_i,w_i)$ for $i=1,2$. At each positive frequency use
+\[
+ T_0=R-I,\quad T_1=RXR+\dot\tau T_0,\quad
+ T_2=RYR+RXRXR+\dot\tau RXR .
+\]
+The coefficients needed for \eqref{cert} are
+\begin{align*}
+ [t^k]A(s;0,t)&=\sum_{i+j=k}a_i T_j\e,\quad k=1,2,\\
+ [t]B(s;0,t)&=(a_1T_0^2+a_0 T_1T_0+a_0 T_0T_1)\e .
+\end{align*}
+This specifies the entire finite calculation without rounding. An independent numerical calculation in physical coordinates gives determinant $-11719.264852246$ to the digits shown.
+
+\topic{inverse}{6. What can be recovered from a few averages}
+\noindent Use $\theta=(v,\tau,j)$ throughout. For two candidates in $\A$ let $E$ be the norm of the difference between their vectors $\mathbf A$. Let $E_+$ be the norm after adding $B$ at the first frequency. There is a common constant such that for sufficiently small fixed $r_0,t_0$, throughout $0<r\le r_0$,
+\begin{equation}
+ \|\Delta\theta\|\le C\min\{\sqrt E,E/r\},\qquad
+ \|\Delta\theta\|\le C E_+ .
+ \label{inv}
+\end{equation}
+
+\head{On the same curve.}
+The first component of $b_1$ is nonzero by \eqref{cert}. The mean value theorem bounds the difference of the curve parameters by $C E$. Both target maps have bounded derivatives and $E$ is bounded. This proves both assertions for such pairs.
+
+\head{Across curves.}
+Take parameters $t,u\ge0$ on curves 1 and 2 respectively. At equal parameter $t$ the difference of the two vectors is
+\[
+ \mathbf A_1(r,t)-\mathbf A_2(r,t)
+ = b_2 t^2+b_3 r t+O(t(t+r)^2)
+\]
+because the difference vanishes at $t=0$ for every $r$, and \eqref{same} cancels its linear term at zero. Subtract along curve 2 to obtain
+\[
+ \mathbf A_1(r,t)-\mathbf A_2(r,u)
+ = b_1(t-u)+b_2 t^2+b_3 r t
+ +O\big((t+u+r)(|t-u|+t^2+rt)\big).
+\]
+By \eqref{cert} a uniform lower bound follows after reducing $r_0,t_0$,
+\[
+ E\ge c(|t-u|+t^2+rt).
+\]
+The target on curve 2 is constant at the common endpoint value. Hence $\|\Delta\theta\|\le C t$, which proves the first assertion.
+
+For the second take only the first-frequency coordinates $(A,B)$. The derivatives along the two curves at $r=t=0$ have the same nonzero first component and different second components by \eqref{cert}. They are linearly independent. The difference of the two measurements at $t,u$ equals $t$ times the first derivative vector minus $u$ times the second, with error $O((t+u)(t+u+r))$. Thus $E_+\ge c(t+u)$, proving \eqref{inv}. \sq
+
+\head{Why the two-gap statistic matters.}
+The derivative with respect to $r$ of the one-gap transform supplies the same direction as the measured two-gap transform up to sign. The one-gap difference in that direction is reduced by a factor $r$ at nearby parameters. Only one value of $r$ is supplied to the estimators.
+
+\topic{analytic}{7. A uniform domain for the passage kernel}
+\noindent Work in physical state coordinates with base rates in time. All bounds below are uniform on the two short curves. Parameters can be extended to a small open neighbourhood of their common value $t=0$ in the parameter line, since every channel is strictly positive there.
+
+\head{Exponential tails.}
+For the unthinned count $N(x)$ at base time $x$, the exponential moment at $-a$ is a row sum of
+\[
+ \exp(x(e^{-a}U+Q+e^aD)).
+\]
+The Perron eigenvalue of the matrix in parentheses has value zero and derivative $-j$ at $a=0$, by simplicity and the invariant row formula. For one common small $a>0$ it is strictly negative uniformly. The associated positive right vector is bounded above and away from zero after normalization. Consequently $\EE e^{-aN(x)}\le C e^{-\delta x}$. If $S$ is the true passage time to $+1$, then $S>x$ implies $N(x)\le0$. This proves a uniform exponential tail for $S$.
+
+The number $L$ of marked events up to $S$ also has a uniform exponential tail. Split $\PP(L\ge n)$ at $S=\epsilon n$ and dominate the number of events up to $\epsilon n$ by a Poisson variable of mean at most $b\epsilon n$ with $b$ bounding the total rate. Choose $b\epsilon<1$. In particular $S+L$ has a positive exponential moment uniformly.
+
+\head{Parameter derivatives.}
+The stopped path likelihood ratio at nearby $t,t'$ is a product of jump rate ratios and an exponential of integrated exit rate differences. This includes counted self events. Its logarithm has absolute value bounded by $C|t-t'|(S+L)$, and derivatives of any fixed finite order have bounds $C_k(S+L)$. Differentiation under the stopped path law is therefore valid on a strip $\Re s\ge-2\delta_0$ for some $\delta_0>0$. The entries of $K_s$ are analytic in $s$ with uniformly bounded parameter derivatives there. The invariant row $\alpha$ depends smoothly on $t$ by simplicity.
+
+Using \eqref{ric} first with bounded $K_s$ and then with $K_s=O(1/s)$ gives
+\begin{equation}
+ K_s=U/s+O(|s|^{-2})
+ \quad (|s|\to\infty,\ \Re s\ge-2\delta_0).
+ \label{large}
+\end{equation}
+The same expansion holds after any of the finitely many parameter derivatives used below by differentiating both substitutions. This also proves the smoothness used for the positive frequencies in Sections~4--6.
+
+\topic{pole}{8. The moving pole and the fast density}
+\head{A simple pole.}
+At $s=0$ write $K=K_0$. The factorization
+\[
+ G=(Q+D+DK)(I-K)
+\]
+follows from \eqref{ric}. Therefore $\pi(Q+D+DK)=-j\alpha$, since this row is invariant for $K$ and its row sum is $-j$. Frequency differentiation of \eqref{ric} at zero, applied to $\e$, gives $(Q+D+DK)K'_0\e=\e$. For the simple eigenvalue $z_s$ of $K_s$ starting at one we obtain
+\[
+ z'_0=\alpha K'_0\e=-1/j.
+\]
+In particular $\EE Y=-r^2\alpha H'_0\e=1/(\tau j)=1/m$.
+
+The determinant of $I-hK_s$ has a simple zero at a real frequency $p=p(r,t)$ close to zero, determined by $h z_p=1$. Its expansion and the residue of $H_s$ are
+\begin{equation}
+ p=-mr+O(r^2),\qquad
+ R(r,t)=-\frac{\tau z_p}{h z'_p}\Pi_p,\qquad
+ R(0,t)=m\e\alpha ,
+ \label{res}
+\end{equation}
+where $\Pi_p$ is the eigenprojection. No other pole occurs on a common strip $\Re s\ge-\delta$ for small enough $\delta,r_0>0$. Indeed for $\Re s>0$ the row norm of $K_s$ is strictly below one. For purely imaginary $s\ne0$ the same strict inequality follows from the positive continuous direct-jump densities. At large modulus use \eqref{large}. Compactness away from the simple zero, followed by shrinking the strip, proves the claim.
+
+\head{Uniform inversion.}
+For a fixed $d>2\delta$ subtract
+\[
+ J(s)=H_s-\frac{R}{s-p}-\frac{\tau U-R}{s+d}.
+\]
+This function is holomorphic in the strip and $O((1+|s|)^{-2})$ there by \eqref{large} and cancellation at $p$, with the same bounds for parameter derivatives through order three. Compact bounds near $p$ follow by Cauchy's formula on a fixed small circle. Thus for $x\ge0$ the matrix
+\[
+ F(r,t,x)=(\tau U-R)e^{-dx}
+     +\frac1{2\pi}\int_{\R} e^{(-\delta+\ii y)x} J(-\delta+\ii y)\dd y
+\]
+and all these derivatives are $O(e^{-\delta x})$. Its Laplace transform is $H_s-R/(s-p)$ for $\Re s>0$ by Fubini and Cauchy's formula, closing to the right. In particular $F$ is defined smoothly through $r=0$.
+
+\topic{marginal}{9. Information in the stationary marginal}
+\noindent Let $W(x)$ be the matrix of base-time retained-gap densities, indexed by the starting and ending states. The preceding inversion and uniqueness of the Laplace transform give
+\begin{equation}
+ W(x)=r\{R e^{px}+F(r,t,x)\},\qquad
+ c r e^{px}\le \nu W(x)\e\le C r e^{px}
+ \label{density}
+\end{equation}
+for every probability row $\nu$. For the lower bound at large $x$ use $R\e\to m\e$ and the fast decay of $F$, with $|p|<\delta/2$. On any fixed bounded interval the event that the first jump is forward and retained has density at least $c r$. This proves the bound on the entire half-line.
+
+\head{Cancellation of slow terms.}
+Use $\Delta$ for curve 1 minus curve 2 at the \emph{same} $t$. Write $a=\alpha R\e$, $f(x)=\alpha F(r,t,x)\e$, and $\widehat f$ for its Laplace transform. Put $d_t=t(t+r)$. We claim
+\begin{equation}
+ |\Delta f(x)|\le C d_t e^{-\delta x},\qquad
+ |\Delta a|+|\Delta(p/r)|\le C r d_t .
+ \label{marg}
+\end{equation}
+Indeed $\Delta A(s;r,0)=0$ for every $r$. The simple pole has nonzero residue, so at $t=0$ the two poles, residues and scalar fast terms agree. At $r=0$, $p=0$ and $a=m$ for every $t$. By \eqref{same} and uniqueness of inversion, $\partial_t\Delta f(x)=0$ at $(0,0)$. Taylor expansion with the uniform derivative bounds of Section~8 gives the first inequality.
+
+For the second, $\Delta a$ vanishes on both axes. Its mixed derivative at the origin vanishes too. To see this use $\partial_r A=-B$ and
+\[
+ B-A^2=\alpha H_s(I-\e\alpha)H_s\e .
+\]
+At $r=0$ the right side is holomorphic at $s=0$, since $R=m\e\alpha$ kills the complementary projection on either side. Its $t$ derivative is holomorphic there as well. By \eqref{same} the difference $\partial_t\Delta(A^2)$ vanishes at $(0,0)$ for every $s>0$. Thus $\partial_t\partial_r\Delta A$ has no pole. In $A=a/(s-p)+\widehat f$ its simple-pole coefficient at that point is $\partial_t\partial_r\Delta a$, proving the assertion. Taylor expansion now gives $|\Delta a|\le C rt(r+t)$.
+
+Finally $A(0;r,t)=1/r$ for $r>0$, so $p/r=-a/(1-r\widehat f(0))$. This gives the other slow-term estimate in \eqref{marg}. \sq
+
+\topic{filter}{10. A conditional likelihood bound}
+\head{Stationary marginal.}
+Reduce $r_0$ so that $-5mr/4\le p\le-3mr/4$ and $5mr/4<\delta/2$. For $q(x)=\alpha W(x)\e$, \eqref{marg} gives
+\[
+ |\Delta q(x)|\le C r d_t
+ \big\{r(1+rx)e^{-3mrx/4}+e^{-\delta x}\big\}.
+\]
+Squaring, dividing by the lower bound in \eqref{density} and integrating yields
+\begin{equation}
+ \int_0^\infty\frac{|\Delta q(x)|^2}{\nu W_2(x)\e}\dd x
+       \le C r d_t^2\le C'(r t^4+r^3t^2)
+ \label{chi}
+\end{equation}
+for any probability row $\nu$ on curve 2. Here $W_i$ indexes the model. Taking $\nu=\alpha_2$ bounds the one-gap relative entropy via the chi-square divergence.
+
+\head{Filtering after one observed gap.}
+Inside each model put $P_\perp=I-\e\alpha$. For any probability row $\nu$ before an observation of duration $x$, the updated row satisfies
+\begin{equation}
+ \left\|\frac{\nu W(x)}{\nu W(x)\e}-\alpha\right\|
+       \le C t\,(r+e^{-\delta x/2}) .
+ \label{post}
+\end{equation}
+To prove this, at $t=0$ the rank-one reset in Section~3 gives $H_s P_\perp=0$ identically, hence $R P_\perp=F(x)P_\perp=0$. Also $R P_\perp=0$ at $r=0$ for every $t$ by \eqref{res}. Thus $\|R P_\perp\|\le Crt$ and $\|F(x)P_\perp\|\le C t e^{-\delta x}$ by smoothness. Divide the expression for $\nu W(x)P_\perp$ by the density in \eqref{density} to obtain \eqref{post}.
+
+In either model the dependence of the next density on its starting row obeys
+\begin{equation}
+ |\nu W(x)\e-q(x)|
+ \le C\|\nu-\alpha\| r\{r e^{px}+e^{-\delta x}\}.
+ \label{sensitivity}
+\end{equation}
+Indeed $(\nu-\alpha)R(0,t)\e=0$. The change of $R$ from its value at zero retention is $O(r)$, and the fast matrix has the stated exponential bound. The estimates apply to every starting distribution, including a posterior computed under the other law's observed history.
+
+\topic{record}{11. A lower bound for all estimators}
+\head{One complete record.}
+For the same observed history $(x_1,\ldots,x_{k-1})$, let $\nu_{i,k}$ be the conditional entrance row for the next gap computed under curve $i$. Both recursions start from their own $\alpha_i$. Under the law of curve 1, for both rows,
+\[
+ \EE_1\|\nu_{i,k}-\alpha_i\|^2\le C r t^2.
+\]
+The left side is zero for $k=1$. For $k\ge2$ use \eqref{post} for the immediately preceding gap and its conditional density bound $Cr$ under curve 1. The pointwise bound in \eqref{post} permits using this same expectation for the second filter.
+
+Let $p_{i,k}(x)=\nu_{i,k} W_i(x)\e$. Split the difference of these conditional densities into the two deviations from stationarity and the difference of the stationary marginals. By \eqref{chi}, \eqref{sensitivity} and the lower bound in \eqref{density},
+\[
+ \int_0^\infty\frac{(p_{1,k}-p_{2,k})^2}{p_{2,k}}\dd x
+ \le C r\big(d_t^2+
+       \|\nu_{1,k}-\alpha_1\|^2+\|\nu_{2,k}-\alpha_2\|^2\big).
+\]
+In particular a factor $r$ arises again when the conditional deviations are integrated. Taking expectations and using the relative entropy chain rule gives, for the two experiments,
+\begin{align}
+ \KL(P_{1,\rm seq}^{(n)},P_{2,\rm seq}^{(n)})
+   &\le C n(r t^4+r^2t^2),\notag\\
+ \KL(P_{1,\rm iid}^{(n)},P_{2,\rm iid}^{(n)})
+   &\le C n(r t^4+r^3t^2).\label{lowerKL}
+\end{align}
+The second inequality uses \eqref{chi} directly. Scaling the durations by the known $r$ leaves the comparisons unchanged.
+
+\head{Testing.}
+Use $k=2$ for consecutive gaps and $k=3$ for independent draws. Choose
+\[
+ t=c_0\min\{1,(nr)^{-1/4},(nr^k)^{-1/2}\}
+\]
+with a fixed positive $c_0\le t_0$ small enough. The two targets differ by at least $ct$ for each target in Theorem~1. The relative entropy bound gives total variation at most $1/2$ by Pinsker's inequality. Testing the nearer target yields maximum squared error at least $c't^2$ in expectation. This proves both lower bounds for the entire data, including all possible choices of statistics. \sq
+
+\topic{upper}{12. Matching upper bounds}
+\head{Window averages.}
+Estimate $A$ at the three nodes of Section~5 by averaging $r^{-1}e^{-s X_i}$. For consecutive gaps estimate also $B$ at the first node by averaging $r^{-2}e^{-s(X_i+X_{i+1})}$. In the independent experiment a one-gap coordinate has second moment $r^{-1}A(2s)=O(r^{-1})$.
+
+For the genuine sequence let $V_i$ be a window statistic of length $l\in\{1,2\}$, starting at the hidden state $I_i$ of a retained event. Given the history through that state, the mean is $a(I_i)$ for the uniformly bounded column $a=H_s^l\e$. The second moment is bounded by $C r^{-l}$ by applying the same formula at $2s$. Grouping the centred differences $V_i-a(I_i)$ by $i\bmod l$ gives martingale differences within each group. Their summed second moment is at most $C n r^{-l}$.
+
+For the conditional means, the entrance transition is $P_r=rH_0$. On columns of $\alpha$-mean zero,
+\[
+ (I-P_r)^{-1}=(I-hK_0)(I-K_0+\e\alpha)^{-1}.
+\]
+This follows by multiplication. The inverse on the right is uniformly bounded by compactness and simplicity at one. Thus the sum of $a(I_i)-\alpha a$ is a bounded endpoint difference plus a sum of bounded martingale differences by solving the Poisson equation and telescoping. The window averages have squared discrepancy at most $C/(nr^l)$ for $n\ge2l$. These bounds hold uniformly conditional on the starting history.
+
+\head{Fitting.}
+At known $r$ fit the closest vector of population values in the two curves. One may minimize to within $n^{-1/2}$ over a countable dense subset. The triangle inequality transfers the expected squared discrepancy bounds to the fitted population vector. With only $\mathbf A$, \eqref{inv} and Cauchy--Schwarz give
+\[
+ \EE\|\widehat\theta-\theta\|^2\le
+ C\min\{1,(nr)^{-1/2},(nr^3)^{-1}\}.
+\]
+This proves the upper bound for independent draws. With consecutive gaps one may also fit the four-coordinate vector including $B$. Its squared discrepancy is $O(1/(nr^2))$, so \eqref{inv} gives this bound for the risk. Use the four coordinates when $n\ge r^{-3}$, and only the three marginal coordinates otherwise. Bounded targets cover short records. This completes Theorem~1. \sq
+
+\topic{confidence}{13. Confidence levels and the role of ordering}
+\head{Corollary 2.}
+Let $n_*(\xi,\delta)$ be the minimum number of complete gaps for target error at most $\xi$ with failure probability at most $\delta$, uniformly on the two curves. For $0<\delta\le1/4$ and all sufficiently small $\xi>0$,
+\[
+ n_*(\xi,\delta)\asymp
+ \frac{\log(1/\delta)}{r\xi^4+r^k\xi^2},
+ \qquad
+ k=\begin{cases}
+  2&\text{consecutive observations},\\
+  3&\text{independent draws}.
+ \end{cases}
+\]
+Constants are independent of $r,\xi,\delta$ in the stated ranges.
+
+For the lower bound take $t$ a suitable fixed multiple of $\xi$ so the two target values are more than $2\xi$ apart. Data processing to the test decision requires relative entropy at least $(1-2\delta)\log((1-\delta)/\delta)$. Apply \eqref{lowerKL}.
+
+For the upper bound split into equal contiguous chunks, ignoring a possible remainder. Within each chunk use only complete windows. For any coordinate of length $l$ the conditional probability of an error larger than $C/\sqrt{m_0 r^l}$ in a chunk of $m_0\ge4$ gaps is at most $1/8$ by Section~12. If $N$ of $b$ chunks fail on that coordinate, successive conditioning gives $\EE 4^N\le(11/8)^b$. Therefore $\PP(N\ge b/2)\le(11/16)^b$. Taking $b$ a sufficiently large multiple of $\log(1/\delta)$, coordinate medians and a union bound guarantee the same accuracy on all coordinates. Apply the fits of Section~12, choosing the smaller sample requirement. It is within factor two of the displayed expression by \eqref{inv}. \sq
+
+\head{Interpretation.}
+For fixed small accuracy both experiments cost order $1/r$ at fixed confidence. On the example, the transition to quadratic dependence on the reciprocal accuracy occurs around $\xi=\sqrt r$ for consecutive observations, and around $\xi=r$ for independent draws. In the first experiment the joint transform can detect the first-order direction in Section~5 directly. In the second that direction is multiplied by $r$ in the one-gap law.
+
+The comparison concerns a stationary sequence versus fresh independent draws from its marginal. The first lower bound permits use of every dependence in the sequence. The second makes no assertion about the information in the unordered multiset of one dependent sequence.
+
+\head{Risk exponents.}
+With $n\asymp r^{-a}$, write the risk as order $r^{\beta}$. Larger $\beta$ gives faster decay. Both exponents vanish through $a=1$ and coincide until $a=3$.
+\begin{center}
+\begin{tikzpicture}[x=1.76cm,y=.72cm,font=\footnotesize]
+\draw[muted!22] (1,0) -- (1,4.3) (3,0) -- (3,4.3) (5,0) -- (5,4.3);
+\foreach \y in {1,2,3,4} {
+  \draw[muted!22] (0,\y) -- (6.2,\y);
+  \node[muted,left] at (0,\y) {\y};}
+\draw[muted,->] (0,0) -- (6.45,0) node[right] {$a$};
+\draw[muted,->] (0,0) -- (0,4.65) node[above] {$\beta$};
+\foreach \x in {0,1,2,3,4,5,6} \node[muted,below] at (\x,0) {\x};
+\draw[navy,line width=1.4pt] (0,0) -- (1,0) -- (3,1);
+\draw[sea,line width=1.5pt] (3,1) -- (6,4);
+\draw[navy,line width=1.35pt,dashed] (3,1) -- (5,2) -- (6,3);
+\fill[sea] (3,1) circle(1.8pt);
+\fill[navy] (5,2) circle(1.8pt);
+\node[sea,anchor=east,fill=white,inner sep=1pt] at (4.84,3.13) {Consecutive gaps};
+\node[navy,anchor=east,fill=white,inner sep=1pt] at (6.2,1.40) {Independent draws};
+\end{tikzpicture}
+\end{center}
+
+\topic{origin}{14. How the two curves were selected}
+\noindent The construction uses two different hidden relaxation rates behind the same scalar passage root. This section explains the choice of constants. The proof in Sections~2--5 uses the displayed coefficients directly.
+
+\head{A family of equal endpoint laws.}
+Take $v=9$, $u=1$, $d=0$ and write $l=q c$ in \eqref{rates}. Set
+\[
+ c=1+\frac{1}{9q},\qquad C=(1+q)c,\qquad
+ \lambda=C+\kappa q c^2 .
+\]
+Then \eqref{endpoint} holds for every $q>0,\kappa>0$ by substitution, and the other generator eigenvalue is $-\lambda$. Varying the hidden data leaves the scalar endpoint law unchanged. We want first-order changes of the visible transform to agree even when the forward determinant starts to vary.
+
+\head{Finding compatible directions.}
+In the first-order algebra, consider the following auxiliary quadratics in frequency
+\[
+ G_c(s)=s^2+s\left(\frac89+\frac{10c}9\right)
+                 +\frac{64c}{81}.
+\]
+For $q_1=1/9$ and $q_2=1/3$ the two factorizations are
+\[
+ \begin{split}
+ G_2(s)&=(s+(14+2\sqrt{17})/9)(s+(14-2\sqrt{17})/9),\\
+ G_{4/3}(s)&=(s+16/9)(s+16/27).
+ \end{split}
+\]
+Set $\lambda_1=(14+2\sqrt{17})/9$ and $\lambda_2=C_1=20/9$. The two rational functions $G_{c_i}(s)/((s+\lambda_i)(s+C_i))$ now have the same remaining denominator $s+20/9$ but different monic linear numerators. In fact the signed combination
+\[
+ \sum_{i=1}^2 \omega_i\frac{G_{c_i}(s)}{(s+\lambda_i)(s+C_i)}=1,
+ \qquad
+ \omega_i=(-1)^{i+1}\frac{\dot d_i\kappa_i l_i}{\lambda_i}
+\]
+holds with $\omega_1=(143+33\sqrt{17})/8$, $\omega_2=1-\omega_1$. This cancellation suggested trying these base points in \eqref{Ader}. It fixes $\kappa_1,\kappa_2$ through the displayed relation for $\lambda$.
+
+To obtain the actual directions, set $(\dot v_1,\dot\tau_1)=(72,1)$ and $(\dot v_2,\dot\tau_2)=(0,0)$. Solve the linear equations from matching \eqref{Ader} after replacing $s$ by the rational function of $z$ and clearing the common denominator. One convenient solution also has $\dot\lambda_1=\dot\lambda_2=0$ for the unscaled generators and $\dot u_2+\dot d_2=0$. This gives the table in Section~2. The method of finding the table is independent of its exact verification.
+
+\topic{limits}{15. Where the conclusion applies}
+\head{A limitation of compactness.}
+For two-state networks the example rules out a uniform bound $C/(nr)$ under the compact assumptions of \cite[Section~1]{S}. All physical channels used here stay strictly positive. At $t=0$ the two rows of $U$ become proportional even though there is no loss of connectivity or change of count period. This identifies a concrete obstruction to removing local rank constancy from the sharp one-gap result in \cite[Theorem~3]{S}. The role of changes of period alone, under a separate full-rank restriction, remains open here.
+
+For any larger two-state compact envelope containing $\A$, the consecutive lower bound persists. Combining it with the two-gap upper bound of \cite[Theorem~2 and Section~14]{S} gives
+\[
+ \MR_{\rm seq}(n,r)\asymp (nr^2)^{-1}\quad\text{when }n\ge r^{-3}.
+\]
+This claim for the larger envelope uses that companion upper bound. The rates on $\A$ are proved independently in the present paper. The intermediate regime on a general larger envelope is not settled by the two-curve calculation.
+
+\head{Unknown retention.}
+The construction changes $\tau$ between the two alternatives. It leaves the physical mean $9/8$ fixed. Thus giving the observer that mean preserves the lower bounds. Separate calibration of the true retention would distinguish these alternatives directly. We do not claim a lower bound of the same order in that experiment.
+
+\head{Verification.}
+The companion script \texttt{verify\_jumps.py} checks the balance equations, the endpoint positivity tests and rank change, the symbolic first derivative for all $z$, the normalization of time and the three-node certificate. The script uses exact arithmetic. A second script, \texttt{check\_trajectories.py}, computes numerical finite differences by solving directly for the physical kernels. The analytical density bounds, the conditional likelihood comparison and the uniform quantifiers require mathematical review. No empirical performance at a specified sample size is asserted.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Independent research supplement, 28 December 2026, Sections~1--2, 14 and 16. The underlying model and positive-retention identification question appear in \cite{Q}.
+\bibitem{Q} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{10.5281/zenodo.25628940}.
+\end{thebibliography}
+\endgroup
+\end{document}
