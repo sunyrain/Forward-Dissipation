@@ -1,0 +1,476 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Shortening forward-passage measurements by matrix reachability},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Shortening forward-passage measurements}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.28}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\II}{\mathcal I}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Shortening forward-passage measurements}{title}
+\noindent{\color{navy}\Large\bfseries Shortening forward-passage measurements\\by matrix reachability\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+
+\head{Question.}
+A counter with at most $M$ internal states misses a random fraction of its successive integer highs. Which lengths of observed blocks suffice for uniform Lipschitz recovery of affinity, retention and current? A general construction uses $2M-1$ gaps \cite{L}. Count periods give a different bound \cite{C}. Here we use the ordered products available when successive gaps are tested at different frequencies.
+
+\head{Main result.}
+On compact single-affinity families with nonsingular forward rate matrix, $M$ consecutive gaps suffice, even across changes of count period. The unknown retention is $r\tau$ and the physical rates are divided by the known $r$. For $n$ exact gaps the resulting squared risk for $(v,\tau,j)$ is at most
+\[
+                    C\min\{1,(nr^M)^{-1}\}.
+\]
+Here $\log v$ is the affinity and $j$ the base current. The proof also gives a length of $2M-2$ for unrestricted ranks when $M\ge4$, with shorter bounds for many pairs of limits. These are sufficient lengths. Their optimality for general $M$ remains open.
+
+\head{Mechanism.}
+For a matrix family admitting a full return under analytic continuation, the span reached by products normally grows by at least two dimensions per step. A step adding only one direction forces stabilization by the following step. We prove this statement for the quadratic passage equation. Reduction along an analytic arc makes it applicable even when the original word vectors become arbitrarily ill-conditioned.
+
+\head{Reading guide.}
+Sections~1--4 give the model, comparison criteria and analytic reduction. Sections~5--9 prove the growth assertion and its two applications. Sections~10--11 settle the full-return condition needed for the rank theorem. The final sections discuss measurement, risk and checks.
+
+\topic{model}{1. The counter and the measurements}
+\noindent We use the envelope of \cite{S}. In $m\le M$ states, let $U_0,D_0,O$ be nonnegative matrices of base rates for count increments $+1,-1,0$. Counted self events are allowed and $O_{ii}=0$. Write
+\[
+ Q=O-\diag((U_0+D_0+O)\ee),\quad
+ G=U_0+Q+D_0,\quad \pi G=0,\quad j=\pi(U_0-D_0)\ee .
+\]
+Here $\ee$ is the ones column, $G$ is irreducible and $\pi$ is its stationary probability. For a positive diagonal probability matrix $P$ require
+\[
+ PU_0=vD_0^\top P,\qquad PQ=Q^\top P .
+\]
+Fix $0<\eps<1<R$. Individual rates are bounded by $R$ and every nonempty proper directed cut has total outgoing rate at least $\eps$. Require
+\[
+ P_{ii},j\ge\eps,\quad 1+\eps\le v\le R,\quad
+ \eps\le\tau\le R,\quad 0\le r\le\frac{\eps}{2R(1+\eps)} .
+\]
+Then $h=1-r\tau$ has $h\sqrt v>1$ uniformly. Use the disjoint union over sizes, with compact subfamilies allowed. The count period $d$ is the gcd of the absolute nonzero closed-walk counts. Some closed count is nonzero by positive drift and reversibility of the graph. Path counts from a reference state give phases modulo $d$, and every phase occurs. In particular $d\le m$.
+
+\head{Passage and retention.}
+For $r>0$ divide rates by $r$. Keep each first passage to a successive integer high independently with probability $r\tau$. The known scale $r$ is common to the two candidates. Start a block at an event in stationarity. Let $K_s$ be the base-time matrix of first-passage transforms from level zero to one. By \cite[Sections~1, 3]{S},
+\[
+ U_0+(Q-sI)K_s+D_0 K_s^2=0,\qquad
+ \alpha K_0=\alpha,\qquad H_s=\tau K_s(I-hK_s)^{-1}.
+\]
+Use the unique substochastic solution at $s\ge0$ and its unique stationary probability $\alpha$ at zero. For positive frequencies define
+\[
+ C_k(s_1,\ldots,s_k)=\alpha H_{s_1}\cdots H_{s_k}\ee
+       =r^{-k}\EE\exp\{-\textstyle\sum_{i=1}^k s_iY_i/r\}.
+\]
+The $Y_i$ are consecutive retained gaps. At $r=0$ use only the matrix formula. All comparisons include that limit.
+
+\topic{main}{2. Sufficient lengths}
+\head{Theorem 1.}
+Write $\theta=(v,\tau,j)$. On any compact family as in Section~1, take one of the following lengths $L$.
+\begin{enumerate}
+\item If $U_0$ is nonsingular throughout the family, take $L=M$.
+\item With arbitrary ranks take $L=2M-2$ when $M\ge4$.
+\end{enumerate}
+For any $N=1+2M\,2^{2M^2}$ distinct positive rational numbers forming a grid $\mathcal G$, there is a finite constant $C$ such that
+\begin{equation}
+ \|\Delta\theta\|\le C\max_{\mathbf s\in\mathcal G^L}
+                         |\Delta C_L(\mathbf s)|.                 \label{main}
+\end{equation}
+The same conclusion holds at $J=2M^2+2M+3$ positive $L$-tuples with all $JL$ entries algebraically independent over $\mathbb Q$, by Section~12. Constants can depend on the family and design. The nonsingularity assumption includes every limiting model.
+
+\head{A comparison rule.}
+More generally, consider every pair of models in the compact family at common $r$ whose physical one-gap functions coincide on $s>0$. Denote their sizes and periods by $m_i,d_i$. It suffices that $L$ meet at least one applicable bound below for each such pair. The choice may differ across pairs.
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition at the pair & Sufficient lower bound on $L$\\
+\midrule
+Arbitrary & $d_1+d_2$\\
+Model one has a full return & $\lceil m_1/2\rceil+d_2+1$\\
+Both have a common full return & $\lceil(m_1+m_2)/2\rceil$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indices may be interchanged. The first row uses the quotient method of \cite{C}. Our definition of full return requires $U_0$ invertible and a regular continuation to the chart in Section~5. A common full return uses one path for both. Every model with $m=d$ has a full return. For coincident one-gap functions, if $m_1=d_1$ and the second model has any full return, a common one exists.
+
+The first two rows already give part 2 except when both periods equal $M$. That pair has a common full return. Indeed if just one period equals $M$, then $\lceil M/2\rceil+M\le2M-2$ for $M\ge4$. The proof of part 1 uses an additional continuation argument in Section~11.
+
+\topic{arc}{3. A regular arc and the order of the error}
+\noindent Assume \eqref{main} fails. Take a violating sequence converging to a pair at fixed sizes, with nonzero target difference and grid discrepancy $o(\|\Delta\theta\|)$. There is a real analytic arc, with parameter $t$ tending to zero from above, in the ambient envelope with the same limiting pair and the same failure. Indeed the model constraints, the target and the finite grid are semialgebraic by Section~1 and uniqueness. Adjoin the ratio of the grid discrepancy to the nonzero target norm and apply Nash curve selection at this pair with ratio zero \cite{N}. This argument only uses the original compact family to select the limiting pair. No semialgebraicity of that family is required.
+
+The coordinates of the two models extend as convergent series at zero. At fixed $s>0$, so do the passage matrices, by the invertible derivative in \cite[Sections~3, 7]{S}. The same holds at $s=0$ for $K_0,\alpha$. Thus $\|\Delta\theta\|$ has order $t^b$ for some integer $b\ge0$. Call a scalar discrepancy controlled if it is $O(t^{b+1})$. All grid discrepancies are controlled.
+
+\head{Grid propagation.}
+In any one frequency, keeping the others fixed and regular, a nonconstant difference of two words has at most $N-1$ preimages of any value on a common regular initial domain. Indeed clearing the two denominators contributes a polynomial of degree at most $2M$ by the adjugate formula. The two matrix equations use at most $2M^2$ quadratics. At generic levels solutions counted on the graph are isolated and nonsingular, by the matrix derivatives and avoidance of critical values. B\'ezout and then Rouch\'e give the bound \cite[Section~6]{S}.
+
+For clarity, the bound propagates an $O(t^{b+1})$ estimate at $N$ grid points to every fixed compact subset of a connected initial frequency chart. If $M_f(a)$ denotes the maximum on a disk of radius $a$, Jensen applied to $f-z$ and averaged over $|z|=M_f(a)$, followed by the Poisson bound, gives $M_f(2a)\le3^{5(N-1)}M_f(a)$ on disks of radius $4a$. Dividing by a violating disk maximum gives a nonzero normal-family limit vanishing at all $N$ nodes, impossible by Rouch\'e. Apply this successively in each variable, using a connected neighborhood of the positive nodes and desired positive arguments.
+
+\topic{continuation}{4. Shortening words and reading an eigenvalue}
+\noindent Once controlled on an initial open set, a difference of scalar words is controlled on any fixed common chain of regular continuation charts. Its Taylor coefficients through degree $b$ vanish there by analytic continuation. The arguments may follow different paths, provided the path for each argument is common to both models. Uniform bounds hold on compact targets.
+
+\head{All shorter words.}
+If the limiting $r$ is positive, set trailing frequencies to zero and multiply by $r$ for each removed letter. At a zero limit, write $\psi(g)$ for the simple Perron eigenvalue of $e^{-g}U_0+Q+e^gD_0$. On a fixed small disk the physical $H_s$ has just one simple pole at
+\[
+ p=\psi(-\log h)=-r\tau j+O(r^2)
+\]
+by \cite[Section~7]{S}. Set $g_L=C_L\prod_i(s_i-p)$. This is holomorphic in the polydisk with $g_L(0)=(-p/r)^L$, using $-p/r=\tau j$ at zero. Shrink the disk so $g_L$ is bounded away from zero in both models. Control on the product of boundary circles gives control of $\Delta(1/C_L)$ throughout, by the maximum principle. Evaluating at $s_1=p_1$ and the other boundary arguments gives control of $\Delta p$. Hence $\Delta g_L$ is controlled, as is $\Delta(-p/r)$ by taking the positive root at the origin. Repeat the boundary argument multiplying only by the trailing pole factors and put these arguments at zero. This yields $(-p/r)^{L-k} C_k$ for $k<L$. Thus every shorter block is controlled, including its regular continuations.
+
+\head{The leading root.}
+For $s>0$ let $z=e^g$ with $\psi(g)=s$, $g<0$. The simple positive leading eigenvalue of $H_+(s)=H_s$ is
+\[
+             \rho(s)=\frac{\tau z}{1-hz}.
+\]
+Its projector $\Pi$ has $\alpha\Pi\ee>0$. These facts follow by exponential tilting and simplicity of the Perron direction \cite[Section~3]{S}. Once $\Delta\rho(s)$ is controlled for all sufficiently small fixed $s>0$, the target is controlled as well. We give the argument next to specify the role of the unknown retention.
+
+\topic{read}{Two zeros and a phase quotient}
+\head{From the root to the target.}
+Define $F(u)=\psi(-\log(1+\tau u))$ on $u>-1/\tau$. It has inverse near zero given by $u=1/\rho(s)-r$ on the positive side. Hence the analytic coefficients through degree $b$ of the two inverse functions agree near $s=0$ when the root differences are controlled. Inversion is regular since $F'(0)=\tau j>0$. The coefficients of $F$ through the same degree then agree near zero and along the common real domain at the limits.
+
+By transposition with $P$, $\psi(g)=\psi(\log v-g)$. Its strict convexity follows from the nonzero closed count \cite{FT}. Thus the other zero of $F$ is at $-a=-(1-1/v)/\tau$, with $F'(-a)=-v\tau j$. First the limiting second zeros agree, since the closer one lies in the common domain. Then simplicity gives agreement of their coefficients through degree $b$. Use
+\[
+   v=-F'(-a)/F'(0),\qquad \tau=(1-1/v)/a,\qquad j=F'(0)/\tau
+\]
+as in \cite{L}. This contradicts the definition of $b$.
+
+\head{The primary circuit.}
+We recall the input of \cite[Sections~3--4, 7]{C}, with the physical and returning branches denoted $+,-$. For a limit of period $d$, the passage matrix has $d$ simple peripheral roots $z\omega$, $\omega^d=1$. The other generalized eigenspaces form its interior. A circuit around the real edge $\psi((\log v)/2)$ exchanges the peripheral roots for $(v/z)\omega$ and preserves the interior action.
+
+Here is the phase description at the limit. The $d$ positive phase restrictions of the exchanged tilted vector, each extended by zero off its phase, are independent columns $V$. The phase restrictions of the physical left Perron row pair positively with the corresponding columns. Normalizing these rows gives $WV=I$ and $\ker W$ equal to the interior. In these coordinates the returning $K_-$ on the columns is $(v/z)$ times a cyclic shift, using the common unnormalized phase restrictions for $V$. Thus $H_- V=-VY$ with $Y=(\tau/h)(I-K_{-,q}^{-1}/h)^{-1}$ entrywise nonnegative and of positive diagonal. The subscript $q$ denotes the action in the phase basis.
+
+\topic{quotient}{The quotient comparison near a moving period}
+\noindent At zero the returned scalar $\alpha H_-(0)\ee=-\alpha VYW\ee$ is negative since $\alpha$ annihilates the interior. The physical scalar is positive or has a pole. The edge is therefore its first real obstruction to meromorphic continuation leftwards. The physical scalar germs coincide at the two limits by Sections~3--4, hence the edges coincide.
+
+For every sufficiently small fixed $s>0$, the same primary circuit works for both limits and persists along the arcs. Specifically, there is an invariant space $\II_s$ of dimension $m-d$ on which the two branches agree, with $d$ the \emph{limiting} period. To recall why, the pencil
+\[
+ M_s(x)=U_0+(Q-sI)x+D_0x^2
+       =-(L_s-xD_0)(xI-K_s),\qquad L_s=sI-Q-D_0K_s
+\]
+separates the interior from the exchanged pairs. At each reference point integrate $-x^i M_s(x)^{-1}(L_{\rm ref}-xD_0^{\rm ref})$ for $i=0,1$ around the interior with factor $1/(2\pi\mathrm i)$. Independent columns and their images at the reference point continue to give the physical interior basis and its image. These do not change around the edge. The remaining simple pairs resolve in the square root of the edge coordinate by phase rotation and the nondegenerate minimum of $\psi$. Their vectors stay complementary on a small circle and the return segment by the phase pairing above. Fixed regular charts therefore persist under perturbations. This is the local construction in \cite[Section~7]{C}.
+
+Put $\ell=\alpha(H_+-H_-)$. It kills $\II_s$ and at the limit
+\[
+ H_+-H_-=(H_+V+VY)W\ge0,\qquad \ell\Pi\ee>0 .
+\]
+The last inequality uses the strictly positive right Perron direction and $\alpha V>0$ entrywise. Thus $m_k=\ell H_+^k\ee$ has a realization on the $d$-dimensional quotient with a nonvanishing leading coefficient. Control of $\Delta m_k$ through $k=d_1+d_2-1$ suffices to control $\Delta\rho$ by the following polynomial argument. Since $m_k$ uses $k+1$ letters this proves the first comparison bound.
+
+\topic{full}{5. Full returns and normalized letters}
+\head{Polynomial argument.}
+For $m_k=yA^k x$ in dimension $q$ write
+\[
+ \sum_{k\ge0}m_k u^k=\frac{N(u)}{D(u)},\qquad
+ D(u)=\det(I-uA),\quad N(u)=y\operatorname{adj}(I-uA)x .
+\]
+When the matrices, rows and columns stay bounded, control of the differences through $k=q_1+q_2-1$ controls every coefficient of $N_1D_2-N_2D_1$, by multiplying out the power series. Suppose the leading positive eigenvalue $\rho$ is simple, has maximal modulus, and $y\Pi x\ne0$ in the limit. Write $D=(1-u\rho)D_*$. Then $D_*$ is bounded away from zero on $0\le u\le1/\rho$ near the limit, and $N(1/\rho)=D_*(1/\rho)y\Pi x$. Evaluate at $1/\max(\rho_1,\rho_2)$ to obtain control of $\Delta\rho$. This applies to the preceding quotient and to the physical moments with the original row $\alpha$.
+
+\head{Definition of full return.}
+Suppose $U_0$ is invertible, hence so is $D_0$. At positive infinity the physical kernel has $K_s=U_0/s+O(s^{-2})$. Let $J_s$ denote the small solution of the reversed equation with $U_0,D_0$ swapped. A full return is a continuation of the physical germ on a fixed regular path to the chart
+\[
+          K_s^{\rm all}=J_s^{-1},\qquad
+          H_s^{\rm all}=\tau(J_s-hI)^{-1},\quad
+          J_s=D_0/s+O(s^{-2}) .
+\]
+Use the coordinate $1/s$ at the endpoint for $H$. The path is required to persist on a neighborhood of the model, jointly analytic in the rates on each fixed chart. Section~10 verifies this condition in the applications.
+
+\head{The useful normalization.}
+Set $U=hU_0$, $D=D_0/h$, $C=U+Q+D$, $L_0=U-D$ and $T=hH/\tau$. Then $K=hK_s=T(I+T)^{-1}$ satisfies $U+(Q-sI)K+DK^2=0$. Consequently
+\begin{equation}
+                 (sI-C)T(I+T)=U+L_0 T.               \label{quad}
+\end{equation}
+
+\topic{growth}{6. A growth lemma for quadratic matrix families}
+\noindent The two infinity expansions are
+\begin{align}
+ T_+(s)&=U/s+(Q+U)U/s^2+O(s^{-3}),\notag\\
+ T_{\rm all}(s)&=-I-D/s-(Q+D)D/s^2+O(s^{-3}).          \label{inf}
+\end{align}
+In fact $\widehat T=-I-T_{\rm all}$ obeys \eqref{quad} with $U,D$ interchanged. This follows by substitution, or by using the reversed small kernel $J_s/h$.
+
+\head{Lemma 2.}
+Let $E$ be a complex vector space of dimension $n$ generated from $e\ne0$ by words in a holomorphic family $T(s)$ at positive frequencies. Assume \eqref{quad}, invertible $U,D$ and the two charts \eqref{inf} related by analytic continuation. Let $F_k$ span words of length at most $k$ applied to $e$, with $F_0=\C e$. If $Qe\in F_1$, then
+\[
+                F_{\lceil n/2\rceil}=E .
+\]
+The proof uses no positivity or detailed balance in this reduced space.
+
+\head{First step.}
+Suppose $V=F_j$, $W=F_{j+1}=V+\C w$ with $w\notin V$ and $W\ne E$. We show that $F_{j+2}=E$. Write $p:E\to E/W$, $R=pQ|_V$, and
+\[
+                    T|_V=A+w f,\qquad A:V\to V,\ \ f:V\to\C .
+\]
+The dependence on $s$ is understood. Since $TV\subset W$ throughout continuation, both expansions imply
+\[
+       UV,DV,(Q+U)UV,(Q+D)DV\subset W.
+\]
+The subspace $UV$ has codimension one in $W$. Thus $p(Q+U)|_W$ has rank at most one. Its restriction to $V$ equals $R$. The same holds for $p(Q+D)|_W$.
+
+Projecting \eqref{quad} on $V$ gives
+\begin{equation}
+ R A(I+A)+(pCw) f A = z(s) f,\quad
+ z(s)=p(sI-C)T w-pCw-pL_0w .                        \label{proj}
+\end{equation}
+Indeed $T^2|_V=A^2+w f A+(Tw) f$. We now prove that $pUW,pDW,pQW$ are all contained in one common line.
+
+\topic{line}{The common line}
+\head{Case $R\ne0$.}
+The vectors $p(Q+U)w,p(Q+D)w$ both lie in $\im R$. Take $w$ generic in $W$. In detail, near physical infinity $T,I+T$ are invertible by \eqref{inf}, and $TV$ and $(I+T)V$ are hyperplanes of $W$. Choosing $w$ outside both hyperplanes and $V$ at one such frequency makes $A,I+A$ invertible there. They stay invertible off isolated points. Also $f$ is nonzero off isolated points since $TV$ cannot always be contained in $V$. We can thus use all three conditions on one open set.
+
+If $pCw\notin\im R$, project \eqref{proj} modulo $\im R$. It follows that $f A$ is proportional to $f$. In \eqref{proj} the right side after moving the second term has row space in $\C f$. Multiplying by $[A(I+A)]^{-1}$ preserves this row space, so $\ker R=\ker f$. On the same open set $T$ preserves this fixed kernel, and hence does so everywhere on the positive axis. As $Qe\in F_1$, the case $R\ne0$ forces $j\ge1$. Thus $e\in F_{j-1}\subset\ker f$, contradicting generation of $E$. We have proved $pCw\in\im R$. Taking linear combinations gives the claim for $pUw,pDw,pQw$.
+
+\head{Case $R=0$.}
+On the physical branch write
+\[
+       (sI-Q-U)T=U+D K T,\qquad K=T(I+T)^{-1}.
+\]
+Let $T_a$ be the first coefficient in $T=\sum_{a\ge1}s^{-a}T_a$ mapping $V$ outside $V$. Such a coefficient exists by generation. All earlier coefficients, including those of $K$ of orders below $a$, preserve $V$. Thus the term of order $a$ in $D K T$ maps $V$ into $W$, because both factors $K,T$ start at order one. Since every $T_i V\subset W$, we get $p(Q+U)T_a V=0$. As $p(Q+U)V=0$, this implies $p(Q+U)w=0$. The same proof with $\widehat T$ gives $p(Q+D)w=0$.
+
+In either case choose $\xi\ne0$ with $pUW,pDW,pQW\subset\C\xi$. These images cannot all vanish. Otherwise $W$ would be invariant under the coefficients of the physical expansion by \eqref{quad}, and hence under $T$.
+
+\topic{terminal}{7. The next step reaches the entire space}
+\noindent Identify $E/W$ with a fixed complement of $W$ and use $p$ for projection. Let primes denote the lower right blocks on that complement. By \eqref{proj}, since $f\ne0$ generically, $p(sI-C)T W\subset\C\xi$. Hence
+\[
+ q(s)=(sI-C')^{-1}\xi,\qquad p T w=\gamma(s)q(s).
+\]
+The coefficient $\gamma$ is generically nonzero, since otherwise $W$ is invariant. Thus $F_{j+2}=W+\spann\{C'^i\xi:i\ge0\}$ by expansion at infinity. Apply \eqref{quad} to $w$ and substitute $Tw=\gamma q+u$ with $u\in W$. We obtain
+\begin{equation}
+              (sI-C')p T q=L_0' q+a(s)\xi                       \label{second}
+\end{equation}
+because $p(sI-C)T u,p(sI-C)T w,p L_0 u,pUw$ are multiples of $\xi$, as is $pC$ on $W$. This identity modulo $\C\xi$ continues to both charts. For $\widehat T$ replace $L_0'$ by $-L_0'$ since $(sI-C')q=\xi$.
+
+\head{Induction.}
+Set $E_k=W+\spann\{\xi,\ldots,C'^k\xi\}$ and $E_{-1}=W$. We claim $U,D$ preserve $E_k$ for $k\ge0$. Suppose the claim holds at all earlier nonnegative indices. Each of $U,D,Q$ maps $E_i$ to $E_{i+1}$ for $-1\le i<k$, using $Q=C-U-D$.
+
+Take the coefficient of $s^{-k-1}$ in \eqref{second} on the physical chart, modulo $pE_k$. In $s pT q$ the first term is $U'C'^k\xi$. Every other term is $pT_a C'^{k+1-a}\xi$ with $2\le a\le k+1$. The coefficient $T_a$ is a sum of words in $U,D,Q$ of length $a$ ending in $U$, directly by the expansion of \eqref{quad}. The first applied $U$ preserves $E_{k+1-a}$ and the remaining letters raise the index by at most one each, giving membership in $pE_k$. The terms of $C'pT q$ are treated identically, with one extra raise by $C'$.
+
+\noindent Thus $D'C'^k\xi=(U'-L_0')C'^k\xi\in pE_k$. The reversed chart gives $U'C'^k\xi\in pE_k$. This includes $k=0$, when both lower-order sums are empty. The induction is complete. At stabilization $F_{j+2}$ is invariant under $C,U,D$ and hence $Q,T$. It equals $E$.
+
+If the last strict growth is step $k\ge2$, each of the first $k-2$ steps adds at least two directions. Thus $n\ge1+2(k-2)+2=2k-1$, proving Lemma~2. The cases $k\le1$ are immediate. \sq
+
+\topic{arcmod}{8. Taking a limit without losing small directions}
+
+\head{Why a limiting span alone is insufficient.}
+Independent columns can approach the same vector. To get bounded coefficients in the short-word reduction we take the limit on a module over the arc of Section~3. Work first with one model admitting a full return, or with a direct sum admitting a common full return and having identical $\tau$ at each $t$. Denote the ambient dimension by $n$ and the stacked ones column by $e$.
+
+Let $\OO=\C\{t\}$ be the ring of convergent power series at zero and form the $\OO$-span $\LL\subset\OO^n$ of all columns $T(s_1)\cdots T(s_k)e$ at arbitrary fixed positive frequencies, including $e$. The positive words in $H$ give the same module, since their scaling factor is a common unit. The ring is a discrete valuation ring, so $\LL$ is free of finite rank $n'\le n$. Choose a basis matrix $B$ and a meromorphic left inverse $B^-$ using a nonzero maximal minor. For every positive frequency,
+\[
+           T B=B B^- T B,\qquad B^- T B\in\OO^{n'\times n'} .
+\]
+The matrix equality and the vanishing of all negative Laurent coefficients in $t$ persist on each common continuation chart by the identity theorem. Indeed a fixed power of $t$ clears the inverse minor, leaving jointly holomorphic entries. This applies also at the two infinity charts with coordinate $1/s$, since the letters $T$ are regular at their centers. Coefficient extraction in $1/s$ now respects $\LL$. In particular $U,D,(Q+U)U$ all preserve $\LL$ by \eqref{inf}.
+
+\topic{reduce}{A uniformly bounded word reduction}
+\noindent Invertibility of the limiting counted matrices makes $U,D$ units on $\LL$, since their ambient characteristic polynomials have unit constant term. Cayley--Hamilton expresses their inverses as polynomials over $\OO$. Thus $Q$ preserves $\LL$ as well.
+
+On $E=\LL/t\LL$ the reduced matrices still have the two analytic charts and satisfy \eqref{quad}. They generate $E$ from the class of $e$ by construction. The assumption $Qe\in F_1$ in Lemma~2 follows from
+\[
+                Qe=-Ue/h-hDe .
+\]
+Here $h$ is common, and $Ue,De$ belong after reduction to $F_1$ by the two expansions and analytic continuation of the reduced first-letter span. The reduction of $e$ cannot vanish since $\LL\subset\OO^n$ and $e$ has unit entries.
+
+Apply Lemma~2 to obtain a basis of $E$ from independent words of length at most $\lceil n'/2\rceil$. The lifted columns have unit determinant in a basis of $\LL$, so they are an $\OO$-basis of $\LL$. Every fixed longer word in $H$ applied to $e$ is consequently a linear combination of those short $H$-words with coefficients analytic and bounded at zero. The words defining the basis have fixed positive frequencies. The bound on each coefficient may depend on the chosen arc and word.
+
+\head{Two full returns on the same path.}
+The one-letter discrepancy on that path at infinity controls $\Delta(\tau/h)$, since $\alpha H^{\rm all}\ee$ there equals $-\tau/h$. Hence $\Delta\tau$ is controlled at common $r$. Replace the second model's $\tau$ by the first along the arc. All fixed positive-frequency words of bounded length change by a controlled amount. The target discrepancy retains its nonzero order $b$ and the return paths persist. The rates are unchanged, so the displayed $Qe$ identity now holds on the direct sum with the common new $h$.
+
+Apply the reduction with $n=m_1+m_2$. Testing lifted words against $(\alpha_1,-\alpha_2)$ controls every fixed positive-frequency discrepancy if $L\ge\lceil n/2\rceil$. In particular the original physical moments at a single frequency satisfy the hypotheses of Section~5. This gives control of the leading root, hence the contradiction in Section~4. It proves the third comparison bound.
+
+\topic{mixed}{9. Comparing a full return to a partial return}
+\noindent Assume only model one admits a full return. Its full-return path need not be available to model two. Use the single-model reduction in Section~8 with $j_0=\lceil m_1/2\rceil$. Choose an $\OO$-basis of short columns $B_1$ of length at most $j_0$, including $\ee_1$ as its first column. This is possible because the class of $\ee_1$ is nonzero. Let $B_2$ list the columns given by the \emph{same} positive words applied to $\ee_2$. We use the original $H$ in each model and keep its own $\tau$.
+
+For fixed small $s>0$ set $A_i=H_{i,+}(s)$ and $\ell_i=\alpha_i(H_{i,+}-H_{i,-})(s)$ on the common primary circuit. There is an analytic coefficient matrix $R$ with $A_1B_1=B_1R$. Put
+\[
+                  Z=A_2 B_2-B_2R .
+\]
+If $L\ge j_0+d_2+1$, the observable word discrepancies give
+\[
+ \ell_1 B_1-\ell_2 B_2=O(t^{b+1}),\qquad
+ \ell_2 A_2^k Z=O(t^{b+1})\quad(0\le k<d_2).
+\]
+Indeed subtract $\ell_1 A_1^k(A_1 B_1-B_1R)=0$ for the second estimate. The longest word then has $1+(d_2-1)+1+j_0$ letters, with the first argument continued independently. The coefficients of $R$ remain bounded by the single-model reduction.
+
+\head{Only one quotient is needed.}
+Since $\ell_2$ annihilates the invariant interior, Cayley--Hamilton on its $d_2$-dimensional quotient extends the second estimate to all fixed $k$. The quotient matrix is bounded by use of a local analytic basis. For any $p\ge1$,
+\[
+            A_2^p B_2=B_2R^p+
+                     \sum_{k=0}^{p-1} A_2^k Z R^{p-1-k}.
+\]
+Compare with $A_1^p B_1=B_1R^p$, apply the respective rows and take first columns. This controls $\Delta m_p$ for all fixed $p$, including $p=0$ by the first estimate. Sections~4--5 now give the contradiction, proving the second comparison bound.
+
+\topic{slots}{10. Finding a full return}
+\noindent Suppose $U_0$ is invertible. A nonzero permutation term in its determinant selects cycles of positive forward edges. Each cycle length is a multiple of $d$, so $m=kd$ with $k$ an integer. If $d=m$, invertibility follows even without assuming it. Indeed the $m$ phases are singletons, and $K_s$ has $m$ nonzero eigenvalues, so $U_0=L_sK_s$ is invertible by the passage factorization.
+
+\head{Folding the pencil.}
+For a nonzero complex variable $x$, put
+\[
+    \Phi_s(x)=\det(sI-Q-U_0/x-xD_0),\qquad
+    X=x^d,\quad V=v^d,\quad y=X+V/X.
+\]
+Count phases give invariance under $x\mapsto x\omega$ for $\omega^d=1$, by diagonal conjugation. Balance gives invariance under $x\mapsto v/x$ by transposition. Hence $\Phi_s(x)$ is a polynomial in $y$ of degree $k$ with constant nonzero leading coefficient. Indeed it is Laurent in $X$ with extreme coefficients $\det(-D_0),\det(-U_0)$. The paired powers $X^a+V^a X^{-a}$ are monic polynomials in $y$ for $a\ge1$.
+
+Take a large positive regular base point. For each distinct algebraic root $y_i(s)$ there is one pair of $X$ roots with product $V$. One is small and one large at positive infinity. To see this, the $2m$ pencil roots are the eigenvalues of
+\[
+       \mathcal A_s=
+       \begin{pmatrix}
+           0&I\\
+           -D_0^{-1}U_0&D_0^{-1}(sI-Q)
+       \end{pmatrix}.
+\]
+The small invariant graph has columns $\binom I{K_s}$ and the large one has columns $\binom{J_s}I$, by the two quadratics. The graphs are complementary near infinity. Thus all the small $x$ roots are $O(s^{-1})$ and all large ones have inverses of that order. Each selected $X$ represents all its $d$ roots $x$. There is no need to label the individual $d$th roots within such a group. Repeated algebraic roots are always taken with their full multiplicities.
+
+\topic{flip}{Simultaneous exchange for up to three phase groups}
+\head{Permuting the roots.}
+Outside a finite exceptional set in the $s$-plane the distinct $y_i$ and their pairs can be continued, with loops permuting the pairs and possibly interchanging the two members. Use square-free parts to locate exceptional values when there are permanent multiplicities. No constant $y$ can be a root since $\Phi_s(x)$ is monic in $s$ for fixed $x$.
+
+The primary edge circuit changes just the primary small selection to its large partner. This is the cluster of the $d$ peripheral directions. In particular it is a simple $y$ root at a regular base point. At the edge no other pair can meet a fold $X^2=V$: all $x$ of modulus $\sqrt v$ there are peripheral by the passage factorization and the equality case of the tilted Perron bound. Other pair collisions away from the fold can permute their labels on that loop. We explain the sign argument carefully below.
+
+\head{Removing permutations at the edge.}
+The edge circuit need not fix the other individual labels. It preserves their small selections as a set, by the interior contour. When $k\le3$, there are at most two such other labels. If they are interchanged by the edge loop, it acts on them as a pure permutation in the small/large labeling, while swapping the primary pair. We will include this possibility in the proof.
+
+\head{Invariant small selections are impossible.}
+Take any orbit of labels under all loops. If the set of its small $X$ roots were preserved by every loop, their product would be single-valued. It is holomorphic outside the exceptional set and bounded near every finite exceptional point. Indeed $X^k\Phi_s(x)$ is polynomial in $X$ with constant nonzero leading and constant terms. The singularities are removable. At infinity the product tends to zero, since the small branches are those of the physical graph, uniformly near $1/s=0$. Liouville's theorem gives a contradiction.
+
+For a singleton orbit this forces a loop swapping its members. For an orbit of two labels, some loop must swap both selections within this orbit, possibly permuting the labels. In fact an action moving exactly one selection and permuting the two labels has square moving both. If it fixes both labels, conjugate it by a label exchange and compose. These arguments concern the restriction to that orbit. We next verify simultaneous exchange on the entire set.
+
+\topic{group}{Completing the exchange and obtaining regular charts}
+\head{Lemma 3.}
+For invertible $U_0$ with $k=m/d\le3$, there exists a full return.
+
+\head{Proof.}
+If the edge loop fixes every label, it exchanges the primary pair alone. Conjugating gives the individual exchanges on its entire orbit. On the remaining at most two labels the preceding argument gives simultaneous exchange if transitive. For two singleton orbits, each sign projection is onto. A subgroup of $(\mathbb Z/2)^2$ with both projections onto contains $(1,1)$. Thus we can exchange the remaining selections, correcting any changes on the primary orbit.
+
+Suppose instead the edge loop fixes the primary label and exchanges the remaining two labels without changing their small selections. If the primary label is a singleton orbit, first exchange both other selections. Compose with the edge loop if necessary to change the primary sign.
+
+The remaining case has three transitive labels. Conjugates of the edge loop give involutions fixing each specified label, changing its sign and transposing the other two. On those other two the signs change together or neither changes. If any conjugate changes both we are done. Otherwise take $g_1,g_2$ fixing labels 1 and 2 respectively and changing only the fixed sign. The product $g_1g_2g_1$ changes all three signs: in succession the original labels whose signs are changed are $1,3,2$. This completes the permutation argument.
+
+\head{Regularity of the path.}
+Continue the selected $m$-plane of $\mathcal A_s$ by spectral contours isolating whole clusters of roots, including their algebraic multiplicities. It is initially the physical graph. The top projection on that plane is invertible except at isolated points along continuation, since its determinant in analytic frames is initially nonzero. Make small detours there and at poles of $H$. The resulting graph gives the continued $K$, ending on the large graph with $K=J_s^{-1}$. On the resulting fixed compact path the separation and projection conditions persist under perturbation. At the endpoint the entire large group has been selected, which remains true nearby. The reversed small equation is regular at infinity in the variable $1/s$ and gives the required chart for $H$. Thus the exchange is a full return as defined in Section~5. \sq
+
+\topic{pair}{11. Combining paths and finishing the theorem}
+\head{Two coincident scalar germs.}
+Suppose $m_1=d_1$ and model two has a full return. At the first model $k_1=1$, so there are only two possible end selections at the large positive base point: the physical graph and the full return. Follow a full path of model two, using small joint detours to avoid exceptional points for both. The two one-letter germs were equal, hence their continuations agree. At infinity the second returns $-\tau_2/h_2$ and the first could only give zero or $-\tau_1/h_1$. It must also be on the full return. The graph construction of Section~10 and regularity of the second path give the required common charts. If necessary start and finish the path at a larger positive base point by extending it within the two regular charts at infinity.
+
+\head{The rank theorem.}
+Consider a limiting pair in the nonsingular class of Theorem~1. If $d_1+d_2\le M$, the quotient comparison suffices. Otherwise, after relabeling $d_1>M/2$. The divisibility $d_1\mid m_1$ gives $m_1=d_1$. If
+\[
+                       \lceil m_1/2\rceil +d_2+1\le M ,
+\]
+the mixed comparison suffices. In the remaining case
+\[
+                    d_2\ge M-\lceil m_1/2\rceil\ge\lfloor M/2\rfloor.
+\]
+For $M\ge2$ this implies $m_2/d_2\le3$. The same conclusion holds directly for $M=1$. Lemma~3 and the preceding common-path argument give the two-model comparison with length $\lceil(m_1+m_2)/2\rceil\le M$. This proves part 1. Part 2 now follows as explained in Section~2. \sq
+
+\head{Which singular limits are covered at length $M$?}
+For example, suppose every limiting model either has $d=m$ or has $d\le\lfloor M/2\rfloor-1$. Then the first row applies to two low periods, the third to two full periods and the second to the remaining pairs. The low-period models may have singular $U_0$ of varying rank. More generally the comparison rule uses only pairs with coincident one-gap functions. It does not require a uniform lower bound on a residue for every secondary eigenvalue.
+
+\topic{measurement}{12. A small design and a consecutive record}
+\head{Removing the grid.}
+We use the direction argument of \cite[Section~11]{C}. Enlarge $\mathcal G$ for this argument to $1+4M\,2^{4M^2}$ distinct positive rational numbers. Let $X$ be the unscaled length-$L$ transform array on $\mathcal G^L$ over all positive time scales and positive retentions. It is semialgebraic over $\mathbb Q$. Its dimension is at most $p=M^2+M+1$. Indeed after conjugation by $P^{1/2}$ and orthogonal diagonalization of the transformed $Q$, the matrices have the form $A,\Lambda,A^\top/v$. These entries, $v$ and retention have at most $m^2+m+2$ generators subject to
+\[
+                        \det(vA+v\Lambda+A^\top)=0.
+\]
+The transformed initial column is a unit vector in a simple kernel. The small solution of the conjugated passage equation in $1/s$ is algebraic over the generated field with $s$ adjoined, by its invertible derivative at infinity. Continuing the polynomial relations along $s>0$ and removing common coefficient factors before specialization gives algebraicity at every rational $s\ge0$, including the stationary row by simplicity. A larger-dimensional semialgebraic image would have a projection containing an open set in more than $p$ coordinates.
+
+Normalize differences of unscaled functions by their nonzero grid norm. A zero grid difference vanishes throughout by Section~3. The closure $S$ of the normalized grid vectors has dimension at most $2p$. These vectors determine a continuous family of holomorphic limits near the positive frequency domain with grid norm one. Indeed all kernels are holomorphic for $\Re s>0$ by their probability representation. For a difference of two normalized functions use four terms in Section~3, with valence bound $4M\,2^{4M^2}$. Thus convergence on the enlarged grid implies locally uniform convergence throughout the positive domain and uniqueness of every limit.
+
+\head{Scaling.}
+For $r>0$ the matrix array in Section~1 is a common scalar multiple $r^{-L}$ of an array in $X$, since the rate scale can be absorbed in the transform arguments. Any comparison of norms on normalized unscaled differences therefore applies without change and extends to $r=0$ by continuity. This argument concerns the same length in all measurements.
+
+\topic{risk}{Choosing the nodes and estimating the parameters}
+\noindent The graph of evaluation at positive real frequencies on the compact direction set $S$ is semialgebraic over $\mathbb Q$ by taking the closure of the original graph within this open frequency domain. The zero set of each normalized limit has dimension at most $L-1$ by analyticity and its grid norm one. Therefore the bad $J$-tuples of frequency lists at which some common limit vanishes have dimension at most
+\[
+                  2p+J(L-1)<JL,\qquad J=2p+1 .
+\]
+They lie in the zero set of a nonzero rational polynomial. Algebraic independence excludes it and compactness gives a positive lower bound on the largest observed absolute value across the direction set. This proves the design claim in Theorem~1. It also gives an open neighborhood of admissible designs, with no certified rounding radius here.
+
+\head{Statistical consequence.}
+For exact consecutive observations form the normalized exponentials of Section~1 on each sliding window at the chosen nodes. For a fixed positive frequency $s$, the row sums of $H_s$ are uniformly bounded because $\|K_s\|_\infty\le 3MR/(3MR+s)$. Consequently each window has conditional second moment $O(r^{-L})$ using doubled frequencies.
+
+For completeness, split starting indices into residue classes modulo $L$ to get disjoint windows within each class. Subtracting the conditional mean given the initial state produces martingale differences with that second-moment bound. The conditional means are uniformly bounded functions $a$ of the starting state. For the entrance chain at each successive retained event,
+\[
+ P_r=r\tau K_0(I-hK_0)^{-1},\qquad
+ (I-P_r)^{-1}=(I-hK_0)(I-K_0+\ee\alpha)^{-1}
+\]
+on the $\alpha$-centered subspace. The latter inverse is uniformly bounded by simplicity at one and compactness. The Poisson equation for $a-\ee\alpha a$ thus gives a bounded endpoint term and bounded martingale differences over all consecutive starts. This includes an arbitrary initial state for the record.
+
+For $n\ge2L$, averaging yields mean square at most $C/(nr^L)$. Minimum distance fitting on the compact family at known $r$, with \eqref{main}, gives the same order for $\theta$. A bounded constant estimate covers small $nr^L$. The rate also holds for $\log v$ and $j\log v$. Physical current and dissipation have an additional factor $1/r$ before squaring.
+
+\topic{checks}{13. Checks and scope}
+\head{Last two steps of the lemma.}
+The last two strict steps of Lemma~2 can both have growth one. Here is an algebraic example illustrating why the count keeps those steps. Take $\omega^2+\omega+1=0$ with $\omega\ne1$, $\kappa=1/3$, $s=x^{-1}+\kappa x$ and
+\[
+ U=\begin{pmatrix}\omega&0&0\\1&1&0\\0&1&\kappa\omega\end{pmatrix},
+\quad D=\begin{pmatrix}\kappa\omega^2&0&0\\0&\kappa&0\\0&1&\omega^2\end{pmatrix},
+\quad Q=-E_{32}.
+\]
+Here $E_{32}$ is the matrix unit. Put $a,b,c$ equal respectively to $u x/(1-u x)$ for $u=\omega,1,\kappa\omega$. Then
+\[
+ T=\begin{pmatrix}a&0&0\\p&b&0\\0&q&c\end{pmatrix},\quad
+ p=\frac{1+a+a(1+a)}{(s-C_{22})(1+a+b)-(L_0)_{22}},\quad
+ q=\frac{1+a+b}{s-C_{33}} .
+\]
+Substitution gives \eqref{quad} and the two charts at $x=0,\infty$. The two branches are reached by continuation around a simple branch point of $s(x)$, with isolated poles avoided. For $e$ the first coordinate vector and frequencies on a regular interval near physical infinity the dimensions are $1,2,3$ since $T_{31}=0$ and $(T^2)_{31}=pq\ne0$ generically. The proof of the lemma works unchanged on such an interval. This complex example concerns the linear algebra alone.
+
+\head{Reproducible checks.}
+The script \texttt{verify\_periods.py} tests this example over $\mathbb Q(\omega)(x)$, checks nine orders of both infinity expansions for noncommuting rational matrices and enumerates all signed permutation subgroups on up to three labels. Exactly $1,2,21$ subgroups respectively satisfy the primary action and orbit conditions with label one designated primary. All contain a simultaneous exchange. The script also tests the length comparisons through $M=300$. These finite tests do not establish the analytic continuation or arc argument.
+
+\topic{limits}{A change of period and the open case}
+\head{A family covered by the rank theorem.}
+Take $M\ge3$ and a cyclic shift $S$ on $M$ states. Let $U_0(t)=\diag(u_i)S+tI$ where $u_i>0$, $D_0=U_0^\top/v$, $v>1$, $P=I/M$ and $O=0$. Take $0\le t\le t_0<\min_i u_i$. Invertibility follows by factoring out $\diag(u_i)S$ and using the geometric series. The period is $M$ at zero and one on the positive part. The ring current at zero is positive: the constant edge flux $J$ satisfies $\pi_i-\pi_{i+1}/v=J/u_i$, giving $J\sum_i 1/u_i=1-1/v$. The added self events increase current by $t(1-1/v)$. With a fixed positive $\tau$, an appropriate envelope therefore exists. The case of unequal $u_i$ allows a genuine hidden phase effect. The same conclusion holds on a sufficiently small compact neighborhood in the admissible rates.
+
+\head{Limits.}
+For general rank changes the first chart can lose invertibility of $U$, and exchanging a group of peripheral roots can leave some interior roots untouched. Section~8 uses both a determinant bounded away from zero and a complete return. We do not infer the $M$-gap conclusion for all singular limits. Nor do the growth lemma or the complex example give statistical lower bounds. The model assumes exact event timing, independent retention of successive highs and one affinity.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{doi.org/10.5281/zenodo.25628940}. Passage spectrum and the tilted current.
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026, Sections~1, 3, 6--8.
+\bibitem{L} J. Qiu. \emph{Lipschitz recovery from finitely many forward-passage transforms}. Research supplement, 28 December 2026, Sections~2, 5--7.
+\bibitem{C} J. Qiu. \emph{Short blocks for a finite hidden counter}. Independent working supplement, 28 December 2026. Phase quotient, stable continuation and finite designs.
+\bibitem{N} J. F. Fernando. \emph{On a Nash curve selection lemma through finitely many points}. Rev. Mat. Iberoam. 41 (2025), 1201--1252. Classical curve selection recalled on p.~1201. \href{https://doi.org/10.4171/RMI/1554}{doi.org/10.4171/RMI/1554}.
+\end{thebibliography}
+\endgroup
+\end{document}

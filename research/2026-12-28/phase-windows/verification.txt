@@ -1,0 +1,14 @@
+Phase windows | exact finite checks | SymPy 1.14.0
+shortest-length test through 15 steps: 136968 cases, 136525 strict decreases
+walk series through 9 steps: 3292 words
+forward and reverse matrix expansions through 9 steps, 32 twisted matrix units passed
+full matrix replacements: 376 products, 7968 reinterpolated error terms
+standard monomials on 906 exact finite window sets
+p, m, H, L, 2m-1
+32 33 26 55 65
+64 65 30 63 129
+128 129 34 71 257
+256 257 38 79 513
+512 513 42 87 1025
+1024 1025 46 95 2049
+All exact finite checks passed.

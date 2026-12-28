@@ -1,0 +1,451 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Short transform words on periodic forward counters},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Periodic forward counters}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.39}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\II}{\mathcal I}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diagb}{\operatorname{diag}}
+\newcommand{\loc}{\mathcal M}
+\newcommand{\Id}{I}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\st}{\mathsf{T}}
+\newcommand{\costW}{\mathfrak b}
+\newcommand{\gset}{\mathcal G}
+\newcommand{\aAlg}{\mathcal A}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\tot}{\mathsf T}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Short transform words on periodic forward counters}{title}
+\noindent{\color{navy}\Large\bfseries Short transform words on periodic\\forward counters\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Review pending. OpenAI Codex assisted with derivations, checks and typesetting.}
+
+
+\head{Question.}
+A counter may have many latent states but admit exact aggregation at a limiting parameter. Can that limit still certify short observations for nearby systems that cease to aggregate, change rank or acquire another count period?
+
+\head{Result.}
+Suppose the aggregate has $d$ phases, $q$ extra internal states and primitive rate period $p\mid d$. Record at each phase its total exit rate in the aggregate and the product of rates along the next edge in the two directions. Suppose there are $K$ different such pairs. For fixed $K$ the sufficient number of successive exact gaps for uniform Lipschitz recovery of affinity, retention scale and current in a neighborhood is
+\[
+                     O\big(q+(d/p)\log(2p)\big).
+\]
+Thus for $p=d$ only logarithmically many gaps are needed in addition to the cost of the extra states. A concrete example with $65$ states requires at most $63$ gaps by the formula below. The constants in the inverse estimate can depend on the family and measurement design.
+
+\head{Method.}
+Two expansions of the transform encode walks in opposite directions. We replace long monotone segments by single coefficients. Keeping the first step of each segment makes every error walk shorter after redundant steps are removed. Polynomial interpolation on the phase windows then gives matrix units. A separate argument transfers these bounds through singular limits by tracking simple factors of the limiting representation.
+
+\head{Scope.}
+The model is the single-affinity, independent-retention counter of \cite{FT,S}. We give sufficient lengths. The result does not establish optimality or a bound by the number of states on every compact family.
+
+\topic{model}{1. The counter and the measurements}
+\noindent We use the envelope of \cite{S}. In $m\le M$ states, let $U_0,D_0,O$ be nonnegative matrices of base rates for count increments $+1,-1,0$. Counted self events are allowed and $O_{ii}=0$. Write
+\[
+ Q=O-\diag((U_0+D_0+O)\ee),\quad
+ G=U_0+Q+D_0,\quad \pi G=0,\quad j=\pi(U_0-D_0)\ee .
+\]
+Here $\ee$ is the ones column, $G$ is irreducible and $\pi$ is its stationary probability. For a positive diagonal probability matrix $P$ require
+\[
+ PU_0=vD_0^\top P,\qquad PQ=Q^\top P .
+\]
+Fix $0<\eps<1<R$. Individual rates are bounded by $R$ and every nonempty proper directed cut has total outgoing rate at least $\eps$. Require
+\[
+ P_{ii},j\ge\eps,\quad 1+\eps\le v\le R,\quad
+ \eps\le\tau\le R,\quad 0\le r\le\frac{\eps}{2R(1+\eps)} .
+\]
+Then $h=1-r\tau$ has $h\sqrt v>1$ uniformly. Use the disjoint union over sizes, with compact subfamilies allowed. The count period $d$ is the gcd of the absolute nonzero closed-walk counts. Some closed count is nonzero by positive drift and reversibility of the graph. Path counts from a reference state give phases modulo $d$, and every phase occurs. In particular $d\le m$.
+
+\head{Passage and retention.}
+For $r>0$ divide rates by $r$. Keep each first passage to a successive integer high independently with probability $r\tau$. The known scale $r$ is common to the two candidates. Start a block at an event in stationarity. Let $K^0_s$ be the base-time matrix of first-passage transforms from level zero to one. By \cite[Sections~1, 3]{S},
+\[
+ U_0+(Q-sI)K_s^0+D_0 (K_s^0)^2=0,\qquad
+ \alpha K^0_0=\alpha,\qquad H_s=\tau K_s^0(I-hK_s^0)^{-1}.
+\]
+Use the unique substochastic solution at $s\ge0$ and its unique stationary probability $\alpha$ at zero. For positive frequencies define
+\[
+ C_k(s_1,\ldots,s_k)=\alpha H_{s_1}\cdots H_{s_k}\ee
+       =r^{-k}\EE\exp\{-\textstyle\sum_{i=1}^k s_iY_i/r\}.
+\]
+The $Y_i$ are consecutive retained gaps. At $r=0$ use only the matrix formula. All comparisons include that limit.
+
+\topic{aggregation}{2. The length for an aggregated base}
+\noindent At a base model suppose $U_0\ee$ and $D_0\ee$ are each constant within every phase. Let $f_i,b_i$ be those respective values in phase $i$ with cyclic indices. These values are strictly positive. Indeed each forward step across a phase boundary appears in a closed walk of positive count, and the corresponding reverse edges have positive rates. In the case $d=1$ the same assertion follows from positive current and balance.
+
+Let $q=m-d$ and let $p$ be the least period of the list $(f_i,b_i)$. Define the phase data and the number of distinct values by
+\[
+         c_i=f_i b_{i+1},\qquad q_i=-(f_i+b_i),\qquad
+         K=\#\{(c_i,q_i):1\le i\le p\}.
+\]
+The data have the same least period $p$. Indeed if a shift by $l$ preserves both entries, then
+\[
+                     f_{i+1}=-q_{i+1}-c_i/f_i .
+\]
+Each update is strictly increasing on the positive half-line. If $f_{i+l}>f_i$ the strict inequality propagates forward, including through successive shifts by $l$, contradicting periodicity. The reverse inequality is equally impossible. This also recovers the period of $b_i$.
+
+\head{Per-model formula.}
+When $p=1$ put $H=0$. Otherwise $K\ge2$. Set
+\[
+ \sigma=\lfloor\log_2 p\rfloor,\qquad
+ D_*=\lfloor(K-1)\log_K p\rfloor,\qquad
+ H=\min\{p-1,\ 6+\sigma+3D_*\}.
+\]
+If the values $c_i$ alone distinguish the distinct pairs, replace $3D_*$ by $2D_*$. Define
+\begin{equation}
+                       \costW=q+(d/p)(H+1).                    \label{cost}
+\end{equation}
+The symbol $H$ without an argument is a length, distinct from the letter $H_s$. These numbers depend only on the base model.
+
+\topic{theorem}{Uniform recovery near the base set}
+\head{Theorem 1.}
+For any compact set of aggregated base models as in Section~2, there is a compact relative neighborhood in the full envelope on which, at a common $r$ and with $\theta=(v,\tau,j)$,
+\begin{align}
+ L&=2\max_{\rm base}\costW-1,\qquad J=2M^2+2M+3,\notag\\
+ \|\Delta\theta\|&\le C\max_{1\le h\le J}|\Delta C_L(\mathbf s_h)|.  \label{estimate}
+\end{align}
+The $JL$ positive entries of the tuples may be chosen algebraically independent over $\mathbb Q$. Alternatively take the maximum on all ordered words of length $L$ over a grid of $1+2M\,2^{2M^2}$ distinct positive rational nodes. The maximum of $\costW$ exists since it takes finitely many integer values.
+
+Here and below the neighborhood may include arbitrary perturbations permitted by Section~1. It does not have to preserve the rate pairs, an aggregated partition, rank or count period. A compact base set at $r=0$ suffices for all sufficiently small $r$ in a suitable neighborhood.
+
+\head{Comparison.}
+Since $H\le p-1$, this length never exceeds $2M-1$. The formula at a single base model is at most $m$ when
+\[
+                 q\le d-2(d/p)(H+1)+1 .
+\]
+For instance, $K=2$, $p=d=64$, $q=1$ give $H\le30$ and $L\le63$. For $K=2$, $p=d=1024$, $q=1$ one obtains $H\le46$ and $L\le95$. These statements concern theoretical lengths at exact frequencies. They do not bound the design condition number.
+
+\head{Relationship to other bounds.}
+The nonsingular result of \cite{G}, the direct span test of \cite{T}, and the count-period comparisons in \cite{C} can be shorter. The localization argument in \cite{P} treats phasewise heterogeneity, which vanishes under the aggregation assumption used here.
+
+\topic{active}{3. The active cyclic matrices}
+\noindent The phase-constant columns form a $d$-dimensional space $E$ invariant under $U_0,D_0,Q$. For $Q$ this follows from phase conservation of zero steps and $G\ee=0$. Its orthogonal complement for the $P$ metric is invariant as well by the two balance equations. Both spaces are preserved by the physical passage transforms. This follows first by their expansion at large $s$ and then on the positive axis by analyticity.
+
+On $E$ let $S$ act by $(Sx)_i=x_{i+1}$ and use
+\[
+       U=\diag(h f_i)S,\qquad D=\diag(b_i/h)S^{-1},\qquad
+       Q=\diag(q_i),\qquad UD=\diag(c_i).
+\]
+Here and through Section~7 the symbol $Q$ denotes its restriction. The normalized passage matrix $X=hK^0_s|_E$ and letter $T_s=hH_s|_E/\tau$ satisfy
+\begin{equation}
+         sX=U+QX+DX^2,\qquad T_s=X(I-X)^{-1}.                \label{pass}
+\end{equation}
+
+\head{Two expansions.}
+At physical infinity $X=U/s+O(s^{-2})$. On the return across the real edge, $\widehat T_s=-I-T_s^-$ has precisely the expansion in \eqref{pass} with $U,D$ interchanged. Indeed on $E$ there is one state per phase and the counted matrices are invertible. All the roots switch together on the primary circuit, so the returned passage matrix is the inverse of the small solution of the reversed equation \cite[Sections~4--5, 10]{G}. The reversed small solution is obtained near infinity from the implicit equation in $1/s$.
+
+A word has one letter for each positive-frequency transform factor. A matrix has cost at most $k$ on $E$ if it is in the complex linear span of the restrictions of words of length at most $k$, including the identity. Each coefficient of either $T_s$ or $\widehat T_s$ at its infinity chart has cost at most one. Any linear functional killing the original span kills the analytic continuation and its coefficients. Only the active restriction at the base is needed for this argument.
+
+\topic{coefficients}{Walks encoded by a single letter}
+\noindent Read matrix products from the initial row to the terminal column. A factor $U$ makes a step $+1$, $D$ makes a step $-1$ and $Q$ makes a stay. For the moment unroll the cyclic indices onto $\mathbb Z$ with the initial position labeled zero. Weights at a visited position $a$ are the entries of the respective factors at phase $i+a$ if the walk starts in row $i$.
+
+\head{Lemma 1.}
+For $n\ge1$, the coefficient $T_n$ of $s^{-n}$ in $T_s$ is a sum of walks with $n$ steps, each with strictly positive total displacement and a final $+1$ step. The all-forward walk $U^n$ occurs once. Every other walk includes a stay or a backward step. The reversed coefficient $\widehat T_n$ has the same properties with all signs reversed.
+
+\head{Proof.}
+In the expansion of $X$, the order-one term is $U$. The coefficient of higher order follows from $QX$ and $DX^2$ in \eqref{pass}. Every resulting walk has displacement one and ends with $U$ by induction. The expansion $T_s=\sum_{k\ge1}X^k$ concatenates such walks. The all-forward term requires every factor to have order one. This proves the lemma on both charts. \sq
+
+\head{Local data as diagonal matrices.}
+In particular $U,D$ have cost one and $T_2=QU+U^2$, so
+\[
+                UD=\diag(c_i),\qquad
+                (T_2-U^2)D=\diag(q_i c_i)
+\]
+have costs at most two and three respectively. Choose a real $\gamma$ so that
+\[
+                            g_i=c_i+\gamma q_i c_i
+\]
+distinguishes distinct pairs $(c_i,q_i)$. This is possible since $c_i>0$ and only finitely many slopes are excluded. The diagonal $Z=\diag(g_i)$ has cost three, or two if $c_i$ already distinguishes the pairs and $\gamma=0$ is used. Thus at a visited position the scalar data $c_i,q_i$ can be read from the value of $g_i$.
+
+\topic{interpolation}{4. Interpolation on cyclic windows}
+\noindent For integers $a\le0\le b$ a window beginning in row $i$ is the tuple
+\[
+                         (g_{i+a},\ldots,g_{i+b}).
+\]
+Repeated positions modulo the cycle are allowed. There are at most $p$ different tuples. We now bound the degree and the number of variables needed to prescribe arbitrary values on them. We assume $p\ge2$ until the factor argument, so $K\ge2$.
+
+\head{Lemma 2.}
+Every complex-valued function on the set of windows is a linear combination of monomials, each of total degree at most $D_*$ and using at most $\sigma$ variables.
+
+\head{Proof.}
+Order monomials by total degree with a lexicographic tie break. Scan in increasing order, retaining a monomial when its vector of evaluations is independent of the preceding ones. These retained vectors form a basis, since polynomials separate any finite set of points by interpolation.
+
+The retained set is closed under taking divisors. If a monomial is skipped, its evaluations are a linear combination of strictly earlier evaluations, and multiplying by another monomial preserves the strict order. Also every exponent is less than $K$, since in each variable the product of the $K$ linear factors given by its possible symbols vanishes on the set.
+
+Let $a_1,\ldots,a_l$ be the positive exponents of a retained monomial. All its divisors were retained, so
+\[
+                2^l\le \prod_{j=1}^{l}(a_j+1)\le p.
+\]
+Concavity of $\log(1+x)$ on $[0,K-1]$ gives
+\[
+   \frac{\log K}{K-1}\sum_j a_j
+           \le\sum_j\log(1+a_j)\le\log p.
+\]
+Taking integer parts proves the bounds. \sq
+
+\head{Use in a path.}
+To apply a monomial, multiply at each chosen position by the corresponding power of $Z$ at one visit. This costs at most $3D_*$ in total and splits a walk into at most $\sigma$ additional pieces. The length of the window has disappeared from this estimate.
+
+\topic{walks}{5. Shortest walks through an interval}
+\noindent Work on the unrolled integer line. A walk from zero visiting the two endpoints $a\le0\le b$ and ending at $x\in[a,b]$ has length at least
+\begin{equation}
+                            N=2(b-a)-|x| .                        \label{N}
+\end{equation}
+For $x\ge0$ one shortest walk visits $a$, then $b$, then $x$. For $x<0$ use the opposite order. This follows by comparing the sums of the three distances in the two possible orders. Delete any zero-length segments.
+
+A shortest walk has no stays and at most three monotone segments. In the case of a strictly positive endpoint, a shortest walk with two turns must have signs $-,+,-$ on the three successive segments. For a strictly negative endpoint those signs are reversed. Indeed, any shortest walk has to realize the lower bound for one of the two orders of the extreme visits, and each piece between successive prescribed visits must itself be shortest.
+
+\head{An elementary weight identity.}
+Fix a shortest walk for a specified endpoint and visited interval. For any walk with those same data, the ratio of its weight to the shortest walk's weight depends only on the local data $q_{i+j}$ and $c_{i+j}$ at positions within that interval. The denominator is nonzero by positivity of the rates.
+
+To see this, the difference between the numbers of right and left crossings of each particular edge $\{j,j+1\}$ is fixed by the starting and ending points, even if the walk has wound around the cycle after projection. Extra matched pairs of crossings contribute $c_{i+j}$. Each stay contributes $q_{i+j}$. Thus all remaining scalar factors can be read from the window. This reasoning also permits additional multipliers $g_{i+j}$ at any visits.
+
+\head{Canonical choice.}
+For each triple $(a,b,x)$ fix one of the shortest walks just described. Let $B(a,b,x)$ denote its matrix product. For a function $\phi$ on this interval's windows write $Z(\phi)$ for the diagonal of its evaluations in the different starting rows.
+
+\topic{compression}{6. Replacing the monotone segments}
+\head{Lemma 3.}
+Every matrix $Z(\phi) B(a,b,x)$ has cost at most $6+\sigma+3D_*$. The final term may be replaced by $2D_*$ when $\gamma=0$ in Section~3.
+
+\head{Proof.}
+Induct on the shortest length $N$ in \eqref{N}, with a bound that is independent of $N$. At $N=0$ use Lemma~2 directly. At any larger length it suffices by linearity to treat one of its retained monomials. Choose one visit to each position used by that monomial, and insert the required powers of $Z$.
+
+Retain the first step of each nonempty monotone segment exactly as $U$ or $D$. Split the remainder of the segment at each inserted power. Replace each remaining nonempty forward piece of length $n$ by $T_n$, and each backward piece by $\widehat T_n$. There are at most three exact first steps and at most $3+\sigma$ replacement pieces. This gives the required cost bound, including the inserted powers.
+
+In the expansion the desired product occurs from the all-monotone choices with coefficient one. Consider any other selection of walks in Lemma~1. It has length $N$ when diagonal insertions are treated as scalar weights. It may visit a different interval $[a',b']$ and end at a different position $x'$. We claim that its shortest length for those new data is strictly smaller than $N$.
+
+A stay suffices for the claim. If there are no stays, a changed segment contains a step opposite to its prescribed direction. The segment still begins in the prescribed direction by the retained first step, and ends in that direction by Lemma~1. It therefore has at least two internal turns. The original turns between segments persist as well. If the prescribed walk has any turn, the changed walk has at least three and cannot be shortest.
+
+If the prescribed walk was monotone, every selected piece has net displacement strictly in the prescribed direction. The full displacement is nonzero with that sign. A walk with two or more turns beginning and ending in that direction cannot be shortest by Section~5. This proves the strict decrease in all cases.
+
+\topic{matrix}{7. Matrix units on the cyclic sectors}
+\noindent By the weight identity, every error matrix is a scalar window function on $[a',b']$ multiplying $B(a',b',x')$. This includes the insertions at their actual positions in the changed walk. The induction hypothesis applies to this new function by a fresh interpolation on its own interval. All error matrices therefore have the same cost bound, and subtraction proves Lemma~3. \sq
+
+\head{Why keep a first step?}
+The walk with one left step followed by three right steps is an order-four contribution to the physical coefficient $T_4$. It is shortest for its visited interval $[-1,2]$ and final position $2$. Keeping the initial forward step of a prescribed forward segment prevents this problem.
+
+\head{Cyclic decomposition.}
+The restrictions of all letters commute with $S^p$. For each $(d/p)$-th root of unity $\omega$, the corresponding space
+\[
+              E_\omega=\{x:x_{i+p}=\omega x_i\}
+\]
+has dimension $p$. The phase-constant space is the direct sum of these spaces over $\mathbb C$.
+
+Fix two indices $a,b$ modulo $p$ and choose an integer $n\ge p-1$ with $n\equiv b-a\bmod p$. Use a monotone forward path of length $n$. Its window contains at least one entire primitive period. Since $g_i$ has least period $p$, the window determines its starting index modulo $p$. Take $\phi$ equal to the indicator of $a$ as starting index. On each $E_\omega$, the matrix $Z(\phi)U^n$ is a nonzero multiple of the matrix unit with row $a$ and column $b$, using the first $p$ coordinates. By Lemma~3 these units all lie in the span through the stated length.
+
+Thus each $E_\omega$ is simple for the physical letters, meaning it has no proper nonzero common invariant subspace. From any nonzero column, words through length $H$ span the entire sector, and dually for any nonzero row. The alternative bound $p-1$ in $H$ follows from strict dimension growth until stabilization. For $p=1$ each sector is already one-dimensional, so $H=0$ without interpolation.
+
+\topic{factors}{8. A length bound from simple factors}
+\noindent We state a general finite-dimensional argument for a family of matrices indexed by arbitrary letters. A simple factor is a nonzero invariant quotient having no proper nonzero invariant subspace. Use a chain of invariant subspaces with simple successive quotients. For such a factor $V$, let $h(V)$ bound the number of letters needed to generate $V$ from any one nonzero vector, and its dual from any one nonzero row. One may always use $\dim V-1$, since a stabilized span is invariant. The dual is simple by the annihilator correspondence.
+
+\head{Lemma 4.}
+If a set of vectors generates a nonzero representation under the letters, then words of length at most
+\begin{equation}
+                          \sum_V (h(V)+1)-1                      \label{budget}
+\end{equation}
+applied to that set suffice, summing over its simple factors with multiplicity. The same holds for a generating set of rows under right multiplication.
+
+\head{Proof.}
+For one factor this follows from the assumption. Otherwise let $E'$ be the penultimate space of the chain and $V$ the top quotient. If $F_j$ is the span generated through length $j$, then $F_{h(V)}$ maps onto $V$.
+
+The space $F_{h(V)+1}\cap E'$ generates all of $E'$. Indeed if it generates $Y\subset E'$, any letter sends $F_{h(V)}$ into $F_{h(V)}+Y$, by subtracting from its image an element of $F_{h(V)}$ with the same image in $V$. Hence $F_{h(V)}+Y$ is invariant and contains the original generators, so it is the full representation. Intersect with $E'$ and use $F_{h(V)}\cap E'\subset Y$ to conclude $Y=E'$. Induction on $E'$ proves \eqref{budget}. For rows use the reversed dual chain. \sq
+
+In our base system the $d/p$ active simple factors contribute $(d/p)(H+1)$ to the sum. The remaining invariant space has dimension $q$ and hence contributes at most $q$. Thus the full sum is bounded by \eqref{cost}.
+
+\topic{lattice}{9. Singular changes of the generated space}
+\noindent Consider an analytic arc of models at fixed ambient size $m$, with base at $t=0$. The entries of each physical letter $H_s$ at a fixed positive frequency and of $\alpha$ are analytic in $t$ near zero by \cite[Sections~3, 7]{S}. Use $\OO=\C\{t\}$, the discrete valuation ring of convergent power series. Form the module $\LL\subset\OO^m$ generated over $\OO$ by \emph{all} word columns applied to $\ee$, including the empty word. Each letter preserves $\LL$.
+
+\head{Lemma 5.}
+On reduction modulo $t\LL$ the simple factors of the induced representation occur among the simple factors of the ambient letters at $t=0$, with no increase in multiplicity. The analogous statement holds for the row module generated from $\alpha$.
+
+\head{Proof.}
+Choose an $\OO$-basis $v_1,\ldots,v_m$ of the ambient free module in which $\LL$ has basis $t^{k_i}v_i$ for $1\le i\le l$, with $0\le k_1\le\cdots\le k_l$. This is the elementary divisor form over a discrete valuation ring. Write $(A_{ij})$ for any letter in the ambient basis. For $j\le l$ we have $A_{ij}=0$ if $i>l$ and, for $i\le l$,
+\[
+                           t^{k_j-k_i}A_{ij}\in\OO .
+\]
+Thus the ambient matrices at zero preserve the spaces spanned by the $v_i(0)$ up to each successive exponent level. On $\LL/t\LL$ the matrices are block lower triangular in the increasing exponent order. Their diagonal blocks are exactly the corresponding successive ambient quotients, since entries of equal exponent are unchanged.
+
+Refine the diagonal blocks into simple factors. The same multiset occurs inside the ambient representation, by uniqueness of composition factors. The row statement follows on transposing the letters. \sq
+
+\head{Uniqueness used here.}
+For completeness, two distinct maximal proper invariant subspaces $A,B$ have $A+B$ equal to the full space. The quotients $A/(A\cap B)$ and $B/(A\cap B)$ are the full space modulo $B$ and $A$, respectively. Induction on dimension gives uniqueness by comparing both chains through the intersection.
+
+\topic{uniform}{10. Lifting the estimate to a neighborhood}
+\noindent Let $b_*=\max_{\rm base}\costW$. Suppose that no compact relative neighborhood admits \eqref{estimate} on the full rational grid. In the compact ambient envelope take a sequence of closed neighborhoods shrinking to the base set. On each, choose a pair with nonzero target difference and with the ratio of maximum grid discrepancy to target distance tending to zero. Pass to a subsequence at fixed respective sizes with limits in the base set.
+
+The graph of this ratio in the ambient envelope is semialgebraic by the unique substochastic passage solution, the stationary probabilities and the finite grid. Analytic curve selection at the limiting pair with ratio zero gives a violating arc approaching this pair. The arc need not stay in the compact base set. Let $a$ be the order of the target difference along this arc. Call a discrepancy controlled if it is $O(t^{a+1})$. All words at fixed positive frequencies through length $L$ have controlled scalar discrepancies, by the grid and shorter-word argument of Section~11.
+
+\head{Module bases on opposite sides.}
+Apply Lemmas~4 and 5 to the first model's column module and the second model's row module. Words of length through $b_*-1$ acting on the generators suffice modulo $t$ times each module. Select a basis among their reductions. These lifted words form an $\OO$-basis since their change-of-basis determinant is a unit. Both generators have nonzero reduction by their ambient normalizations. We may include the empty word first on both sides.
+
+Let $X_i$ be the columns evaluated using the first list in model $i$, and $Y_i$ the rows from the second list in that model. Set $B_i=Y_i X_i$. For each fixed $s>0$ there are analytic matrices $R,S$ such that
+\[
+                         H_{s,1}X_1=X_1R,\qquad
+                         Y_2H_{s,2}=S Y_2 .
+\]
+They are bounded at the origin by the module-basis property. The entries of $B_1-B_2$ and of $B_1R-SB_2$ are controlled because they are discrepancies of words through length $2(b_*-1)+1=L$.
+
+\topic{root}{A leading eigenvalue and two scalar zeros}
+\noindent Telescoping now controls $B_1R^k-S^kB_2$ for every fixed $k\ge0$. Its first entry compares $\alpha H_s^k\ee$ between the two models. This includes all fixed powers at the same positive frequency.
+
+\head{Reading the leading root.}
+The generating function $\sum_{k\ge0}\alpha H_s^k\ee\,u^k=N(u)/D(u)$ has $D(u)=\det(I-uH_s)$ and numerator of degree at most $m-1$. The preceding moment comparison therefore controls the coefficients of $N_1D_2-N_2D_1$. The leading positive eigenvalue $\rho(s)$ is simple and its spectral projector $\Pi$ has $\alpha\Pi\ee>0$ by \cite{S}. Thus $D(u)=(1-u\rho)D_*(u)$ with $D_*$ bounded away from zero on $[0,1/\rho]$ near the limit, and $N(1/\rho)=D_*(1/\rho)\alpha\Pi\ee$. Evaluation at the reciprocal of the larger root controls $\Delta\rho(s)$.
+
+\head{Reading the parameters.}
+We use the inversion in \cite{L}. Let $\psi(g)$ be the tilted Perron eigenvalue of $e^{-g}U_0+Q+e^gD_0$ on the full model. The local inverse of $s\mapsto1/\rho(s)-r$ is
+\[
+                       F(u)=\psi(-\log(1+\tau u)).
+\]
+All Taylor coefficients in the arc parameter through order $a$ agree for the two inverses and therefore for $F$ near zero. Continue these equalities on the common real domain. The two zeros of $F$ are $0$ and $-z=-(1-1/v)/\tau$ by transposition symmetry and strict convexity. Their slopes are $\tau j$ and $-v\tau j$, respectively. The closer of the two limiting second zeros is in the common domain, so the limiting zeros agree. Simplicity gives agreement through order $a$. Consequently so do
+\[
+                v=-F'(-z)/F'(0),\qquad
+                \tau=(1-1/v)/z,\qquad j=F'(0)/\tau .
+\]
+This contradicts the choice of $a$ and proves the full-grid estimate. \sq
+
+\topic{propagation}{11. Analytic and design inputs}
+\noindent We specify the previously established tools used to pass from the grid to short words. In one positive frequency, with all other arguments fixed, a nonconstant difference of two scalar words has valence at most $2M\,2^{2M^2}$ on a common connected initial holomorphic domain \cite[Section~6]{S}. Clearing the two adjugate denominators contributes degree at most $2M$ in the two passage matrices. The remaining at most $2M^2$ equations are quadratic. The regular graph gives isolated solutions for generic levels, allowing the B\'ezout count, followed by Rouch\'e at exceptional levels. The bounded-valence propagation lemma in that reference controls the difference from one more node on compact subsets. Applying it successively in the arguments gives control at all fixed positive frequencies.
+
+\head{Shorter words.}
+At positive limiting $r$, continue trailing arguments to zero and multiply by $r$ for each one removed. At a zero limit the physical letter has a single simple pole near zero at $\xi=\psi(-\log h)=-r\tau j+O(r^2)$. The function
+\[
+                         C_L(\mathbf s)\prod_i(s_i-\xi)
+\]
+is regular in a small polydisk and equals $(-\xi/r)^L$ at its center, with the positive limit used at $r=0$. Shrink the polydisk so these functions are bounded away from zero.
+
+The controlled coefficients of the two scalar words through arc order $a$ continue to the product of boundary circles. There the difference of their reciprocals is controlled, hence also inside by the maximum principle. Set one argument at the first pole, keeping the rest on the boundary. This controls the pole difference, then the pole-cleared functions and the difference of $-\xi/r$ by the positive root at the center. Multiply only by the trailing pole factors and set those arguments to zero after boundary comparison. The resulting shorter words times the known powers of $-\xi/r$ are controlled, as in \cite[Sections~3--4]{G}. The equality for an identically zero retention scale follows by continuity.
+
+\topic{design}{Reducing the design and controlling risk}
+\head{Finite design.}
+The direction comparison in \cite[Section~11]{C} replaces the full grid by the $J$ tuples of Theorem~1. Briefly, the normalized difference directions of unscaled transforms have a compact semialgebraic parameter set of dimension at most $2(M^2+M+1)$. The dimension bound uses simultaneous metric conjugation, diagonalization of the symmetric zero-step block and the generator's zero-eigenvalue relation. The four-term bounded-valence estimate on an enlarged auxiliary grid makes evaluation continuous on the closure of those directions.
+
+Each normalized analytic function has a zero set of dimension at most $L-1$ in the positive domain. Thus the simultaneous bad $J$-tuples have dimension at most $2(M^2+M+1)+J(L-1)<JL$. This bad set is contained in a proper algebraic hypersurface over the rationals. Compactness gives uniform norm comparison at the indicated independent coordinates. The common rescaling by $r^{-L}$ has no effect on directions, and the comparison extends to zero by continuity.
+
+\head{Statistical consequence.}
+For $n$ exact successive retained gaps and $r>0$ the squared risk for $\theta$ is at most $C\min\{1,(nr^L)^{-1}\}$. Indeed each exponential window in Section~1 after multiplication by $r^{-L}$ has bounded conditional mean and conditional second moment $O(r^{-L})$, using doubled positive frequencies for the latter. Subtracting conditional means and splitting starts by residue modulo $L$ gives martingale differences along each disjoint list.
+
+The remaining averages involve bounded functions of the entrance chain $P_r=r\tau K_0^0(I-hK_0^0)^{-1}$. On the centered space the inverse of $I-P_r$ equals $(I-hK_0^0)(I-K_0^0+\ee\alpha)^{-1}$, uniformly bounded by simplicity and compactness. The Poisson equation gives a bounded endpoint term and bounded martingale differences. The averaged measurements therefore have mean square error $O(1/(nr^L))$ for $n\ge2L$. Use minimum distance fitting on the compact neighborhood and a bounded constant estimate for small $nr^L$ \cite[Section~12]{G}.
+
+\topic{example}{12. A family with two phase symbols}
+\noindent Take $p=2^k$, $k\ge1$. Prescribe $c_i=1$ and totals $-q_i$ equal to three or four according to the parity of the number of ones in the binary expansion of $i-1$, for $1\le i\le p$. The two halves of the word are complementary, so the least cyclic period is $p$. Indeed a smaller least period would divide $p/2$. Repeat the word any positive number of times to give $d$ phases.
+
+\head{Realizing positive rates.}
+The maps $x\mapsto-q_i-1/x$ take $[2,4]$ into itself and are contractions with constant at most $1/4$. Iterating over a period gives a unique periodic solution of $f_{i+1}=-q_{i+1}-1/f_i$ in that interval. Set $b_i=1/f_{i-1}$. Thus $f_i b_{i+1}=1$ and the required totals hold. Take
+\[
+          v=\left(\prod_{i=1}^p f_i^2\right)^{1/p},\qquad
+          P_{i+1,i+1}/P_{ii}=f_i^2/v ,
+\]
+normalizing the masses to sum to one. These formulas give detailed balance in the required single-affinity form, $v>1$ and strictly positive current since $f_i-b_i\ge 3/2$.
+
+\head{Adding an extra state.}
+Split one phase into two copies, dividing all incoming counted rates equally between them and leaving their outgoing totals unchanged. Divide the original metric mass equally and include a symmetric uncounted edge between the copies. This preserves the balance identities, exact aggregation and count period. The forward matrix is singular because the two new rows agree.
+
+Take $\tau=1$ and a suitable envelope at $r=0$. Theorem~1 also permits perturbations outside aggregation. For example add $t\,\diag(1,\ldots,m)$ to the forward matrix and adjust the reverse matrix by balance. The determinant has nonzero leading coefficient as a polynomial in $t$, so the forward matrix has full rank at sufficiently small positive $t$, and counted self events reduce the period to one. The bound continues to hold for arbitrary admissible perturbations in the neighborhood.
+
+\topic{lengths}{Explicit lengths and a refinement}
+\noindent For one extra state and a single primitive word of length $p=d$, two symbols give $D_*=\sigma$. Using $H=\min\{p-1,6+4\sigma\}$ yields the following comparisons. All entries are sufficient lengths, and the last column uses \cite{L}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{rrrrr}
+\toprule
+$p=d$ & $m$ & $H$ & Theorem~1 & $2m-1$\\
+\midrule
+32 & 33 & 26 & 55 & 65\\
+64 & 65 & 30 & 63 & 129\\
+128 & 129 & 34 & 71 & 257\\
+256 & 257 & 38 & 79 & 513\\
+512 & 513 & 42 & 87 & 1025\\
+1024 & 1025 & 46 & 95 & 2049\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Separating the two entries.}
+One can interpolate in the two coordinates $c_i$ and $q_i c_i$ separately. Let $K_1,K_2$ be their respective numbers of values. For $p>1$ put
+\[
+          W=\max_{j\in\{1,2\}:K_j>1}
+                      \frac{(j+1)(K_j-1)}{\log_2 K_j}.
+\]
+The term $3D_*$ in $H$ may be replaced by $\lfloor W\log_2 p\rfloor$ whenever this gives an improvement. In fact use two variables per visited position in Lemma~2. A retained monomial has at most $\sigma$ nonzero exponents, so at most that many positions require insertions. For a positive exponent $a$ on a coordinate of type $j$, the cost is at most
+\[
+                   (j+1)a\le W\log_2(1+a).
+\]
+Sum and use the divisor bound. Lemma~3 uses only the resulting total insertion cost and number of positions. The two coordinate values still determine the phase data since $c_i>0$.
+
+\topic{checks}{13. Checks and scope}
+\head{Reproduction.}
+Run \texttt{python -B verify\_windows.py} with SymPy installed. The script checks the strict shortest-length decrease in 136968 cases through 15 steps, the interpolation cost over 906 finite window sets, and exact matrix identities for small cycles. It recomputes 376 full matrix replacements, including the actual positions of the inserted powers on the changed walks. It verifies that the 7968 error terms have well-defined multipliers on the shorter windows. It also verifies the displayed length calculations. The checks concern finite instances. The arguments for arbitrary lengths, analytic continuation and statistical stability are given in the text or taken from the cited supplements.
+
+\head{Limits.}
+When $p=1$ or the number of symbols grows quickly, the general formula may give only the prior bound $2M-1$. A large difference between $m$ and $d$ can also make the phase result unattractive. We make no universal claim of $m$ gaps in the singular setting. The model uses known time scaling and independent retention with exact observation times. This result does not cover quantized time, timing noise, multiple affinities or arbitrary missed-event mechanisms.
+
+\head{Dependencies.}
+The cyclic expansion is justified by the full return on the phase-constant restriction \cite{G}. Sections~4--10 prove the interpolation, path reduction, simple-factor and arc arguments used here. The continuation, inversion and finite-design tools recalled in Sections~10--11 rely on \cite{FT,S,L,C,G}. These working results and this supplemental manuscript await independent mathematical review.
+
+\topic{refs}{Related work}
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{doi.org/10.5281/zenodo.25628940}. Passage spectrum and the tilted current.
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026, Sections~1, 3, 6--8.
+\bibitem{L} J. Qiu. \emph{Lipschitz recovery from finitely many forward-passage transforms}. Research supplement, 28 December 2026, Sections~2, 5--7.
+\bibitem{C} J. Qiu. \emph{Short blocks for a finite hidden counter}. Independent working supplement, 28 December 2026. Phase quotient, stable continuation and finite designs.
+\bibitem{G} J. Qiu. \emph{Shortening forward-passage measurements by matrix reachability}. Independent research supplement, 28 December 2026. Analytic comparison and the nonsingular case.
+\bibitem{T} J. Qiu. \emph{Three-gap recovery across changes of rank and count period}. Independent research supplement, 28 December 2026. Partial spans and rectangular comparison.
+\bibitem{P} J. Qiu. \emph{Localizing deviations from phase aggregation in singular forward counters}. Independent research supplement, 28 December 2026. A complementary result when aggregation fails.
+\end{thebibliography}
+\endgroup
+\end{document}

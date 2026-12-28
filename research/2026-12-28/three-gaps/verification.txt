@@ -1,0 +1,19 @@
+Prime 1000003
+m     tested d      full columns and rows before U; pair rank d
+ 1    1 through  1                      OK
+ 2    1 through  2                      OK
+ 3    1 through  3                      OK
+ 4    1 through  4                      OK
+ 5    1 through  5                      OK
+ 6    1 through  6                      OK
+ 7    1 through  7                      OK
+ 8    1 through  8                      OK
+ 9    1 through  9                      OK
+10    1 through 10                      OK
+11    1 through 11                      OK
+12    1 through 12                      OK
+13    1 through 13                      OK
+14    1 through 14                      OK
+15    1 through 15                      OK
+16    1 through 16                      OK
+Directed binary cycles q=2..10 at nu=2: all nonzero lists OK

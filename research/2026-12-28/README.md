@@ -15,6 +15,11 @@
 | [Decoupling.pdf](decoupled/Decoupling.pdf) · [源文](decoupled/Decoupling.tex) · [中文导读与复算](decoupled/README.md) | 补齐上述双状态解耦极限 | 至多两状态单间隔反演有统一 $1/2$ 阶 Hölder 界。定理 3 的全参数族中，连续记录最优平方风险阶为 $\min\{1,(nr)^{-1/2},(nr^2)^{-1}\}$，独立重启为 $\min\{1,(nr)^{-1/2}\}$ |
 | [Mixed-Limits.pdf](mixed/Mixed-Limits.pdf) · [源文](mixed/Mixed-Limits.tex) · [中文导读与复算](mixed/README.md) | 两个局部稳定模型族能否合并 | 分别有 Lipschitz 反演的两个指定邻域，合并后最优指数恰为 $2/3$。连续记录的最优平方风险阶为 $\min\{1,(nr)^{-2/3},(nr^2)^{-1}\}$ |
 | [Period-Blocks.pdf](cycles/Period-Blocks.pdf) · [源文](cycles/Period-Blocks.tex) · [中文导读与复算](cycles/README.md) | 多状态模型的连续观测长度 | 计数周期含极限至多 $D$，未校准时长度 $2D$ 足够，已校准时 $2D-1$ 足够。固定周期 $d$ 时分别降至 $d+1,d$，若再有 $\operatorname{rank}U=d$，两者均为 $d$ |
+| [General-Periods.pdf](general-periods/General-Periods.pdf) · [源文](general-periods/General-Periods.tex) · [中文导读与复算](general-periods/README.md) | 跨周期的统一上界 | 至多 $M$ 状态、保留参数未知，正向矩阵始终可逆时 $L=M$ 足够。允许奇异矩阵时，对 $M\ge4$ 有 $L=2M-2$ |
+| [Two-Gaps.pdf](rings/Two-Gaps.pdf) · [源文](rings/Two-Gaps.tex) · [中文导读与复算](rings/README.md) | 任意大小的泛型有向环 | 每个固定 $m\ge2$ 的合格紧基准集都有全模型邻域，使两间隔 Lipschitz 反演成立，允许周期由 $m$ 降为一 |
+| [Three-Gaps.pdf](three-gaps/Three-Gaps.pdf) · [源文](three-gaps/Three-Gaps.tex) · [中文导读与复算](three-gaps/README.md) | 秩与周期可同时跳变 | 两侧张成条件下三间隔足够。含至少一条正向边，且正向边与零计数边组成强连通图时，条件在固定支撑上泛型成立 |
+| [Phase-Localization.pdf](localization/Phase-Localization.pdf) · [源文](localization/Phase-Localization.tex) · [中文导读与复算](localization/README.md) | 少数相位含多个状态 | 至少有一个单状态相位，有相内速率总量差异，额外 $q$ 个状态集中在 $b$ 个连续相位时，$L=2q+10b+11$ 足够。正向块均秩一时降至 $2q+2b+13$ |
+| [Phase-Windows.pdf](phase-windows/Phase-Windows.pdf) · [源文](phase-windows/Phase-Windows.tex) · [中文导读与复算](phase-windows/README.md) | 相内总量一致的可聚合基准 | 相位速率表最小周期为 $d$，局部标记种数固定时 $L=O(q+\log d)$。速率表有更短周期时另有公式 |
 
 ## 同样的刻度，计时方式能改变样本量的数量级
 

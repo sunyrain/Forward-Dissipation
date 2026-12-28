@@ -1,0 +1,17 @@
+Prime 1000003
+m   A B   forward  reverse  m^2  elimination
+ 2  OK OK      4        4    4       OK
+ 3  OK OK      9        9    9       OK
+ 4  OK OK     16       16   16       OK
+ 5  OK OK     25       25   25       OK
+ 6  OK OK     36       36   36       OK
+ 7  OK OK     49       49   49       OK
+ 8  OK OK     64       64   64       OK
+ 9  OK OK     81       81   81       OK
+10  OK OK    100      100  100       OK
+11  OK OK    121      121  121       OK
+12  OK OK    144      144  144       OK
+13  OK OK    169      169  169       OK
+14  OK OK    196      196  196       OK
+15  OK OK    225      225  225       OK
+16  OK OK    256      256  256       OK

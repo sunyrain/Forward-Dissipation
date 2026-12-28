@@ -1,0 +1,16 @@
+Phase localization | exact finite checks | SymPy 1.14.0
+skip        m=7 d=6 rank=6  orders=[2, 1, 1, 1, 1, 1]  squares=5  support={2: -1/16}
+rank_two    m=8 d=6 rank=7  orders=[1, 2, 1, 1, 1, 1]  squares=5  support={1: -1/4, 3: -1/16}
+opposite    m=8 d=6 rank=6  orders=[2, 1, 1, 2, 1, 1]  squares=4  support={2: -1/16, 5: -1/16}
+aggregate   m=7 d=6 rank=6  orders=[1, 1, 1, 1, 1, 1]  squares=6  support={}
+pure        m=7 d=6 rank=6  orders=[1, 1, 1, 1, 1, 1]  squares=5  support={1: -413/32, 2: -1/80}
+irregular   m=8 d=6 rank=7  orders=[1, 1, 1, 1, 1, 1]  squares=4  support={1: -128881471/1996000, 2: -2778176709/542912000, 3: -1585413/15968000}
+return skip        interior exponent=1  physical/returned quadratic and three powers passed
+return rank_two    interior exponent=2  physical/returned quadratic and three powers passed
+return opposite    interior exponent=1  physical/returned quadratic and three powers passed
+return aggregate   interior exponent=1  physical/returned quadratic and three powers passed
+return pure        interior exponent=1  physical/returned quadratic and three powers passed
+return irregular   interior exponent=2  physical/returned quadratic and three powers passed
+compressed inverses and two-frequency segment profiles: 119 supports
+cyclic support and order tests: 8177 supports, 8030 aperiodic
+All exact finite checks passed.

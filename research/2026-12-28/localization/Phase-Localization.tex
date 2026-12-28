@@ -1,0 +1,597 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Localizing deviations from phase aggregation in singular forward counters},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Singular forward counters}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.39}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\II}{\mathcal I}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diagb}{\operatorname{diag}}
+\newcommand{\loc}{\mathcal M}
+\newcommand{\Id}{I}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\st}{\mathsf{T}}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Singular forward counters}{title}
+\noindent{\color{navy}\Large\bfseries Localizing deviations from phase aggregation\\in singular forward counters\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Review pending. OpenAI Codex assisted with derivations, checks and typesetting.}
+
+
+\head{Question.}
+A finite-state counter advances through $d$ phases before a full phase cycle repeats. What happens when a few phases contain extra states, the forward rate matrix is singular and both rank and period may change under perturbation?
+
+\head{A length independent of the period.}
+Let $m=d+q$ be the number of states. Suppose all nonsingleton phases occur in $b$ consecutive phases, at least one phase is a singleton, and the forward or backward total rate varies within some phase. Then a neighborhood in the full admissible model admits uniform Lipschitz recovery of affinity, retention scale and current from
+\[
+                            2q+10b+11
+\]
+successive exact gaps. If every forward phase block has rank one, $2q+2b+13$ suffice. In particular $17$ suffice for one extra state, independently of $d$. These are upper bounds, useful for long cycles. Nearby admissible models may change rank and count period.
+
+\head{Mechanism.}
+A continued transform gives a projection even when the forward matrix is nilpotent. A short polynomial in the resulting matrices vanishes away from deviations from phase aggregation. Positive squares prevent total cancellation. One then tests the localized vectors at different frequencies. A second construction treats separated groups of extra states by recovering the cyclic distances between the supported phases.
+
+\head{Scope.}
+The stability argument uses the rectangular comparison in \cite{T}. The new work concerns its deterministic span inputs. We do not prove that $m$ gaps suffice on every singular compact family. Exact aggregation and some periodic arrangements remain outside the new bounds.
+
+\topic{model}{1. The counter and the measurements}
+\noindent We use the envelope of \cite{S}. In $m\le M$ states, let $U_0,D_0,O$ be nonnegative matrices of base rates for count increments $+1,-1,0$. Counted self events are allowed and $O_{ii}=0$. Write
+\[
+ Q=O-\diag((U_0+D_0+O)\ee),\quad
+ G=U_0+Q+D_0,\quad \pi G=0,\quad j=\pi(U_0-D_0)\ee .
+\]
+Here $\ee$ is the ones column, $G$ is irreducible and $\pi$ is its stationary probability. For a positive diagonal probability matrix $P$ require
+\[
+ PU_0=vD_0^\top P,\qquad PQ=Q^\top P .
+\]
+Fix $0<\eps<1<R$. Individual rates are bounded by $R$ and every nonempty proper directed cut has total outgoing rate at least $\eps$. Require
+\[
+ P_{ii},j\ge\eps,\quad 1+\eps\le v\le R,\quad
+ \eps\le\tau\le R,\quad 0\le r\le\frac{\eps}{2R(1+\eps)} .
+\]
+Then $h=1-r\tau$ has $h\sqrt v>1$ uniformly. Use the disjoint union over sizes, with compact subfamilies allowed. The count period $d$ is the gcd of the absolute nonzero closed-walk counts. Some closed count is nonzero by positive drift and reversibility of the graph. Path counts from a reference state give phases modulo $d$, and every phase occurs. In particular $d\le m$.
+
+\head{Passage and retention.}
+For $r>0$ divide rates by $r$. Keep each first passage to a successive integer high independently with probability $r\tau$. The known scale $r$ is common to the two candidates. Start a block at an event in stationarity. Let $K^0_s$ be the base-time matrix of first-passage transforms from level zero to one. By \cite[Sections~1, 3]{S},
+\[
+ U_0+(Q-sI)K_s^0+D_0 (K_s^0)^2=0,\qquad
+ \alpha K^0_0=\alpha,\qquad H_s=\tau K_s^0(I-hK_s^0)^{-1}.
+\]
+Use the unique substochastic solution at $s\ge0$ and its unique stationary probability $\alpha$ at zero. For positive frequencies define
+\[
+ C_k(s_1,\ldots,s_k)=\alpha H_{s_1}\cdots H_{s_k}\ee
+       =r^{-k}\EE\exp\{-\textstyle\sum_{i=1}^k s_iY_i/r\}.
+\]
+The $Y_i$ are consecutive retained gaps. At $r=0$ use only the matrix formula. All comparisons include that limit.
+
+\topic{main}{2. A geometric sufficient condition}
+\noindent At a base model let $n_i$ be the population of phase $i$, $1\le i\le d$. Use cyclic indices for phase data. Write $q=m-d=\sum_i(n_i-1)$. We assume
+\begin{itemize}
+\item $q>0$ and at least one phase is a singleton,
+\item at least one of $U_0\ee,D_0\ee$ is nonconstant within a phase.
+\end{itemize}
+The second condition excludes exact aggregation of all the forward and reverse totals by phase. Put $\nu$ equal to the longest run of successive nonsingleton phases. Thus $1\le\nu<d$ and $\nu\le q$. A frequency word is a product of letters $H_s$ at arbitrary fixed positive arguments. Its length counts the factors.
+
+\head{Theorem 1.}
+Let a compact set of base models in Section~1 satisfy the preceding assumptions. Suppose all their nonsingleton phases fit in a cyclic interval of at most $b$ phases in each model, with $b$ common. Put $q_0=\max q$ over the base models, with the maximum understood over the finitely many possible values. There is a compact relative neighborhood in the full envelope on which, at common $r$ and for $\theta=(v,\tau,j)$,
+\begin{equation}
+ \|\Delta\theta\|\le C\max_{1\le i\le J}|\Delta C_L(\mathbf s_i)|,\qquad
+ J=2M^2+2M+3,\qquad L=2q_0+10b+11 .                          \label{lip}
+\end{equation}
+If every block of $U_0$ from a phase to the next has rank one at the base models, one may take $L=2q_0+2b+13$. In particular the latter condition is automatic for $q=1$.
+
+The $JL$ positive coordinates in \eqref{lip} can be chosen algebraically independent over $\mathbb Q$. Alternatively take the maximum over all ordered words on a grid of $1+2M\,2^{2M^2}$ distinct positive rational nodes. Constants may depend on the compact neighborhood and design. A compact base at $r=0$ suffices for an assertion throughout small positive retentions, by relative openness and compactness.
+
+\topic{sharp}{Lengths for scattered phases}
+\head{Theorem 2.}
+The following per-model numbers $a$ can be used in place of the uniform intervals in Theorem~1. Section~7 constructs an explicit nonempty set $\SSS$ of supported phases. Write $p=|\SSS|$ and let $B$ be the shortest cyclic interval length containing $\SSS$, including both endpoints. Then
+\[
+        p\le 2q,\qquad B\le b+1
+\]
+when a covering interval of length $b$ for all nonsingletons is available. The distance from one phase to another is measured forward around the cycle. Call $\SSS$ aperiodic if no nonzero cyclic shift preserves the set.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Base model & Always & Also if $\SSS$ is aperiodic\\
+\midrule
+Arbitrary ranks & $q+4\nu+B+4$ & $q+(4\nu+8)p-1$\\
+Rank-one blocks & $q+B+5$ & $q+7p-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choose any applicable entry as $a$, independently at each base model. On a compact relative neighborhood of the compact base set, $L=1+2\max a$ suffices for \eqref{lip}. The first column implies Theorem~1. Thus, for example, one extra state and a phase with unequal totals give a sufficient length of $17$ even if a positive cycle requires an uncounted step.
+
+\head{Size comparison.}
+The arbitrary-rank bound of Theorem~1 is at most $m$ at a single base size when $d\ge q+10b+11$. For aperiodic $\SSS$, an alternative bound is $16q^2+34q-1$, using $\nu\le q$, without any restriction on the distance between the nonsingleton phases. With rank-one blocks this last bound becomes $30q-1$. The general $2M-1$ construction \cite{L}, the count-period comparisons \cite{C} and the direct span test \cite{T} remain useful when shorter.
+
+\head{What varies.}
+Here and below a base model can include a particular $r$. The conditions may disappear at nearby points. The proof takes only lower bounds for finite-dimensional spans at the base, so no analytic continuation through a changing period is needed for the span calculations.
+
+\topic{criterion}{3. From word spans to Lipschitz recovery}
+\noindent For $s>0$ set
+\[
+       F_s=\tau(sI-Q-D_0 K_s^0-hU_0)^{-1}.
+\]
+Then $H_s=F_s U_0$. The inverse exists by strict row diagonal dominance, and the identity follows by factoring off $I-hK^0_s$ using the passage equation. For each $k\ge1$ let $x_k$ and $a_k$ be the respective span dimensions of
+\begin{equation}
+ H_{s_1}\cdots H_{s_l}\ee,\qquad
+ \alpha H_{s_1}\cdots H_{s_{l-1}} F_{s_l},
+ \qquad 1\le l\le k,\quad s_i>0 .                               \label{spans}
+\end{equation}
+The row in this test stops before the last $U_0$. In particular the rank of the measured rows $\alpha H_{s_1}\cdots H_{s_l}$ gives a lower bound for $a_k$.
+
+\head{Span criterion \cite[Section~9]{T}.}
+If at each base model there is some $k\ge1$ with $x_k,a_k\ge l_0$, the number $a=k+m-l_0$ can be used in Theorem~2. Indeed the finite minors witnessing these inequalities at fixed positive arguments remain nonzero in a neighborhood. The union of these open sets contains a compact relative neighborhood of the compact base set. On it use
+\[
+        b_X=\min_{1\le j\le m}(j+m-x_j),\qquad
+        b_A=\min_{1\le j\le m}(j+m-a_j).
+\]
+Both are at most $\max a$, also when a chosen $k$ exceeds $m$, since $x_1,a_1\ge1$. The comparison of \cite{T} applies if $L\ge1+b_{X,1}+b_{A,2}$ for all candidate pairs, so $1+2\max a$ works.
+
+\head{Using an empty word.}
+For lower bounds on the column rank and on the measured row rank, one may include the empty word. For $r>0$ this follows by letting $s\downarrow0$ in $rH_s\ee$ and $\alpha rH_s$. At $r=0$ the simple Perron pole gives the same conclusion after multiplication by $s/(\tau j)$. All the spans under consideration are closed.
+
+\topic{transfer}{Why a lower bound at the base suffices}
+\noindent We recall the comparison behind the criterion to specify its stability content. On a violating sequence of pairs the positive-grid error divided by the nonzero target error tends to zero. The ambient algebraic constraints, the substochastic quadratic characterization and uniqueness allow analytic curve selection at the limiting pair. On this arc write $t$ for its parameter and $t^a$ for the order of the target difference, using $a$ here just for the order. All fixed shorter positive words have discrepancies $O(t^{a+1})$, by the bounded-valence grid propagation and the movable-pole argument of \cite[Sections~4, 9]{T}.
+
+For the first model take the span of all columns of \eqref{spans} over $\C\{t\}$, a free module of rank $\le m_1$ preserved by the letters. Its reduction modulo $t$ times the module has dimension through length $j$ at least $x_j$ at the limit, since ambient evaluation factors through that reduction. Once growth stops the span is invariant. Thus there is a module basis $X_1$ of words through length $b_{X,1}$. For model two take the analogous row module using \eqref{spans}, preserved by right multiplication by $U_{0,2} F_{s,2}$. Obtain basis rows $A_2$ through length $b_{A,2}$. Evaluate the same respective word lists in both models.
+
+For $i=1,2$ put $B_i=A_i U_{0,i} X_i$. There are bounded analytic matrices $R,S$ with
+\[
+ H_{s,1}X_1=X_1R,\qquad A_2 U_{0,2} F_{s,2}=S A_2 .
+\]
+Measurements give $B_1-B_2$ and $B_1R-SB_2$ of order $O(t^{a+1})$. Telescoping gives the same for $B_1R^j-S^j B_2$ at every fixed $j$. These entries are moments with positive end words. The rational generating function of those moments isolates the leading simple eigenvalue $\rho(s)$ of $H_s$. Its local inverse in the coordinate $1/\rho-r$ is the tilted Perron eigenvalue at $-\log(1+\tau u)$. Its two zeros and slopes determine the three targets, yielding a contradiction \cite[Sections~4--5]{G}. The $J$-tuple formulation uses the normalized difference argument of \cite[Section~11]{C}. These analytic and design inputs are used from the cited working supplements.
+
+\topic{phase}{4. The physical phase coordinates}
+\noindent Work at one base model. Relabel the phase blocks by $1,\ldots,d$ in forward order. Use the normalized matrices
+\[
+ U=h U_0,\quad D=D_0/h,\quad c=1/(h^2v),\quad
+ K=K_s=hK_s^0,\quad T=T_s=hH_s/\tau .
+\]
+Thus $D=c P^{-1}U^\top P$, $T=K(I-K)^{-1}$ and
+\begin{equation}
+       L_s=sI-Q-DK,\qquad L_s K=U,\qquad
+       L_s=sI-Q-D L_s^{-1}U.                                  \label{L}
+\end{equation}
+We use \eqref{L} at large positive $s$ where the physical solutions are regular in $1/s$ after removing the leading power of $s$. In particular $K=U/s+O(s^{-2})$ and $s L_s^{-1}=I+O(s^{-1})$. Both $Q$ and $L_s$ are self-adjoint in the $P$ inner product. For the latter, the last equation in \eqref{L} has a unique solution near $L_s/s=I$ by the implicit function theorem, and it is preserved by the adjoint.
+
+\head{Notation.}
+Write $U_i,K_i$ for the blocks from phase $i$ to phase $i+1$ with rows indexed by $i$. Write $D_{i+1}$ for the reverse block. We use $P_i,Q_i,L_{s,i}$ for the diagonal phase blocks. Here block subscripts are cyclic in $1,\ldots,d$, with $U_0,D_0$ reserved for the unscaled matrices.
+
+\head{Left weights.}
+Let $\lambda>0$ be the positive Perron root of $K$ and $\eta$ a left Perron row. Its phase masses $a_i(s)$ are all positive. Normalize
+\[
+      \eta_i=a_i(s)\beta_i(s),\quad \beta_i(s)\ee_i=1,\qquad
+      \beta_i(s) K_i=p_i(s)\beta_{i+1}(s),\quad
+      p_i(s)=\lambda a_{i+1}(s)/a_i(s).
+\]
+Here $\ee_i$ denotes the ones column on a phase. Starting at a singleton, each $\beta_i(s)$ is obtained by multiplying consecutive $K$ blocks and normalizing the row sum. This also gives the phase restrictions of $d\alpha$ at $s=0$.
+
+\topic{limitrows}{The limits of the phase rows}
+\noindent Since every $K$ block is analytic at $1/s=0$, each normalized row is meromorphic there and bounded on the positive ray. It is therefore regular. The $p_i(s)=\beta_i(s)K_i\ee_{i+1}$ are positive and $O(s^{-1})$. In particular each has a finite, strictly positive integer order of vanishing at infinity. Set
+\[
+ \beta_i=\lim_{s\to\infty}\beta_i(s),\quad
+ u_i=\lim_{s\to\infty}s p_i(s),\quad
+ g_i=\beta_i P_i^{-1}\beta_i^\top,\quad
+ w_i=P_i^{-1}\beta_i^\top/g_i .
+\]
+Then $\beta_i w_i=1$, $g_i>0$ and
+\begin{equation}
+       \beta_i U_i=u_i\beta_{i+1},\qquad
+       D_{i+1}w_i=r_{i+1} w_{i+1},\qquad
+       r_{i+1}= c u_i g_{i+1}/g_i .                             \label{dual}
+\end{equation}
+These identities follow by taking the first coefficient in the phase equation and transposing with the metric. Some $u_i$ may be zero. No inverse of the forward rate matrix occurs.
+
+\head{Two positivity facts.}
+First, $\alpha_i w_i>0$. Every point with positive limiting $\beta_i$ mass can be reached in the corresponding number of forward passages from the singleton, so it has positive mass for $\beta_i(0)=d\alpha_i$. Second,
+\begin{equation}
+                              z_i:=U_i w_{i+1}\ne0 .             \label{nonzero}
+\end{equation}
+Indeed $K_i=L_{s,i}^{-1}U_i$ with $L_{s,i}^{-1}$ nonnegative for large positive $s$, by the Neumann series after a fixed scalar shift. Thus $\beta_{i+1}(s)$ belongs to the convex hull of the normalized nonzero rows of $U_i$. This closed hull also contains its limit. Some positive component of $\beta_{i+1}$ therefore meets a positive entry of $U_i$, proving \eqref{nonzero}.
+
+Write $\mathcal P$ for the block-diagonal projection with blocks $w_i\beta_i$, and $\mathcal D=D\mathcal P$. The projection is orthogonal for the metric $P$. By \eqref{dual}, $\mathcal D=\mathcal P D\mathcal P$ and $\mathcal P U=\mathcal P U\mathcal P$.
+
+\topic{return}{5. A return chart at singular rates}
+\noindent We use the primary continuation of \cite[Sections~3--4, 7]{C}. At a fixed $s>0$ the $d$ peripheral roots of $K$ are $\lambda\omega$, $\omega^d=1$. A circuit around the real spectral edge replaces this set by $\mu\omega$ with $\mu=1/(c\lambda)$, preserving the interior action. The corresponding branches are written $K^-,T^-$, with $T^-=K^-(I-K^-)^{-1}$. This superscript refers to a return by analytic continuation.
+
+For the present base models the interior is particularly simple. The block-diagonal decomposition by phase gives an invariant space
+\[
+                 \II_s=\bigoplus_i\ker\beta_i(s).
+\]
+The action of $K$ on it is nilpotent of index at most $\nu$, since each step moves one phase backwards on columns and a singleton contributes zero dimension. On the quotient the weights $p_i(s)$ form a positive cyclic shift. Thus there are exactly $d$ nonzero eigenvalues. The same interior is unchanged by the primary circuit.
+
+\head{Returning to large positive frequencies.}
+The changed directions are the phase restrictions of the strictly positive right tilted vector at $\mu$. They pair positively with the physical left phase rows, so they remain complementary to $\II_s$ along the return for positive $s$. The returning nonzero eigenvalues have modulus $\mu>1$, so $T^-$ has no pole there. The passage discussion uses only the continuation at a fixed model. No uniform choice of a return path as rank or period changes is needed.
+
+\head{A formula controlling the phases.}
+The positive returning column can be taken proportional to
+\begin{equation}
+           w^\sharp=(I-c\lambda K)^{-1} L_s^{-1}P^{-1}\eta^\top .
+                                                                    \label{sharp}
+\end{equation}
+Indeed, $\eta K=\lambda\eta$ and self-adjointness of $L_s$ give
+\[
+             D L_s^{-1}P^{-1}\eta^\top=c\lambda P^{-1}\eta^\top .
+\]
+Use the factorization $U+(Q-sI)x+D x^2=-(L_s-xD)(xI-K)$ at $x=\mu$ to prove \eqref{sharp}. The formula gives a nonnegative nonzero column at large $s$, hence the positive tilted direction by irreducibility.
+
+\topic{rescale}{Rescaling the returning column}
+\noindent It is important that $\lambda$ and the phase masses may have different scales at infinity. For each phase put $\widetilde w_i(s)=(s/a_i(s))w_i^\sharp$. Expanding \eqref{sharp}, the summand with $k\ge0$ powers of $K$ is
+\[
+ c^k\!\left(\prod_{\ell=i}^{i+k-1}p_\ell(s)\right)
+ K_i\cdots K_{i+k-1}\,s L_{s,i+k}^{-1}P_{i+k}^{-1}\beta_{i+k}(s)^\top .
+\]
+An empty product acts as the identity. The scalar factor comes from telescoping the successive phase masses. This is a convergent analytic expansion at $1/s=0$, since each additional $p_\ell(s)K_\ell$ is $O(s^{-2})$. Its limit is $P_i^{-1}\beta_i^\top$.
+
+Set
+\[
+  g_i(s)=\beta_i(s)\widetilde w_i(s),\qquad
+  w_i(s)=\widetilde w_i(s)/g_i(s),\qquad
+  \mathcal P_s=\bigoplus_i w_i(s)\beta_i(s).
+\]
+Then $g_i(s)\to g_i$, $w_i(s)\to w_i$ and $\mathcal P_s\to\mathcal P$. In the returning phase coordinates $w_i(s)$, the inverse of $K^-$ on the returned directions has a reverse shift with entries
+\begin{equation}
+                y_{i+1}(s)= c\, p_i(s) g_{i+1}(s)/g_i(s)
+                     \quad\text{in row }i+1,\text{ column }i.     \label{y}
+\end{equation}
+Indeed the unnormalized returned phase columns $w_i^\sharp$ carry the forward weight $\mu$, and their rescaling gives \eqref{y} on inversion.
+
+Let $Y_s$ denote this reverse shift extended by zero on $\II_s$. It is analytic at $1/s=0$ and $sY_s\to\mathcal D$. Each weight has positive integer order at infinity and positive leading coefficient, whether or not $r_{i+1}$ vanishes. For every integer $a\ge\nu$,
+\begin{equation}
+              Z_a(s):=(-T^-)^a=(I-Y_s)^{-a}\mathcal P_s .          \label{powers}
+\end{equation}
+The power kills the nilpotent interior and gives the displayed inverse power on the returned coordinates.
+
+\topic{words}{6. Counting letters}
+\noindent Say a matrix has cost at most $k$ if it belongs to the complex linear span of words of length at most $k$ in the physical letters $T_s$ at positive frequencies, including the identity. These letters are a common scalar rescaling of $H_s$ at this model. Costs add under products and take the maximum under sums. Complex and real span dimensions agree for the original real words.
+
+A continued letter also has cost one. Every linear functional vanishing on the physical letters vanishes on the continuation by the identity theorem. Coefficient extraction and limits in regular local coordinates preserve a fixed cost bound since the spaces are finite dimensional. We use continuation only to prove membership in a finite-dimensional span at the base model.
+
+\head{Physical coefficients.}
+The first three coefficients in
+\[
+      K=T(I+T)^{-1}= U/s+A/s^2+B_3/s^3+O(s^{-4})
+\]
+are
+\[
+                         A=QU,\qquad B_3=Q^2U+D U^2.
+\]
+This follows recursively from $sK=U+QK+DK^2$. Since $T=O(s^{-1})$, the series $T-T^2+T^3$ suffices to obtain them. Their costs are at most $1,2,3$, respectively.
+
+\head{Returning coefficients.}
+For $j=0,1,2$ the limits
+\[
+       \lim_{s\to+\infty}s^j Z_\nu(s)(-I-T^-)^j
+             =\begin{cases}
+                \mathcal P,&j=0,\\
+                \mathcal D^j,&j=1,2
+               \end{cases}
+\]
+follow from \eqref{powers}. On the returned directions the extra factor is $Y_s(I-Y_s)^{-1}$. These three costs are at most $\nu,\nu+1,\nu+2$. In particular the square of $\mathcal D$ can use a single power killing the interior.
+
+\head{Using the cost.}
+At the end of a calculation, applying a cost-$k$ matrix to $\ee$ or applying $\alpha$ to that matrix gives a member of the corresponding column or measured row span through length $k$ when $k\ge1$, by Section~3. Coefficients may depend on the base model.
+
+\topic{poly}{7. An operator supported near the extra states}
+\head{Construction.}
+Form the matrix
+\begin{equation}
+       \loc=\mathcal P\left[A\mathcal D A-
+           (B_3-\mathcal D U^2)\mathcal D U\right]\mathcal P.       \label{M}
+\end{equation}
+It has cost at most $3\nu+5$. The first product uses both outer projections. The right projection may be omitted for the term with $B_3$ since $\mathcal D U\mathcal P=\mathcal D U$. For the last term both outer projections can be dropped. This gives the stated bound.
+
+\head{The support.}
+The only possible nonzero blocks are
+\[
+             \loc_{i,i+1}=m_i w_i\beta_{i+1}.
+\]
+Indeed each summand has one net forward step and the outer projections select the displayed rows and columns. Direct multiplication with $z_i=U_i w_{i+1}$ gives
+\begin{align}
+  m_i=r_{i+1}\big[&(\beta_i Q_i z_i)^2-u_i\beta_i Q_i^2 z_i\notag\\
+                  &-u_i\beta_i(D_i-\mathcal D_i) U_{i-1}z_i\big],\label{mi}
+\end{align}
+where $\mathcal D_i=r_i w_i\beta_{i-1}$ denotes its reverse block. Let $\SSS=\{i:m_i\ne0\}$. In particular $\SSS$ contains no index with $u_i=0$.
+
+\head{A sign at aligned phases.}
+Call a phase aligned if $z_i=u_i w_i$. Every singleton is aligned. At an aligned phase $u_i>0$ by \eqref{nonzero}. Write $\|x\|_{P_i}^2=x^\top P_i x$ for real vectors in the phase and $\bar q_i=\beta_i Q_i w_i$. Then
+\begin{align}
+ m_i=-r_{i+1}u_i^2 g_i\big[&
+      \|(Q_i-\bar q_i I)w_i\|_{P_i}^2 \notag\\
+      &+c\|z_{i-1}-u_{i-1}w_{i-1}\|_{P_{i-1}}^2\big].          \label{squares}
+\end{align}
+The two squares come from different phases. A proof is given next.
+
+\topic{squares}{Noncancellation and aggregation}
+\noindent Since $\beta_i=g_i w_i^\top P_i$ and $Q_i$ is self-adjoint in this metric,
+\[
+ \beta_i Q_i^2w_i-\bar q_i^2
+           =g_i\|(Q_i-\bar q_i I)w_i\|_{P_i}^2 .
+\]
+Also $D_i=cP_i^{-1}U_{i-1}^\top P_{i-1}$. Consequently
+\begin{align*}
+ \beta_i(D_i-\mathcal D_i)z_{i-1}
+  &=c g_i\|z_{i-1}\|_{P_{i-1}}^2-r_i u_{i-1}\\
+  &=c g_i\|z_{i-1}-u_{i-1}w_{i-1}\|_{P_{i-1}}^2 ,
+\end{align*}
+where the last equality uses orthogonal projection onto $w_{i-1}$. Substituting $z_i=u_i w_i$ in \eqref{mi} gives \eqref{squares}.
+
+\head{Vanishing is equivalent to exact aggregation.}
+If $\loc=0$, start at a singleton. Formula \eqref{squares} at an aligned phase forces its predecessor to be aligned and $Q_iw_i$ to be parallel to $w_i$. Going around the cycle gives both conclusions everywhere. Thus the span of the $w_i$, extended by zero outside their phases, is invariant under $Q,U,D$ and the irreducible generator $G$. This span contains a nonnegative nonzero vector. Applying $\exp(tG)$ to it and sending $t\to\infty$ shows that $\ee$ is in the span. The normalization $\beta_i w_i=1$ implies $w_i=\ee_i$. Both forward and reverse totals are then constant within each phase.
+
+Conversely, suppose both totals are constant in each phase. Their phasewise values are positive since successive forward passages visit every phase, and balance gives the reverse edges. The probability rows proportional to $\ee_i^\top P_i$ satisfy the first equation of \eqref{dual}, with $u_i$ the forward total in the normalized units. Starting at the singleton determines the rows successively, so these are the $\beta_i$. Hence $w_i=\ee_i$, all phases are aligned and $Q_iw_i$ is parallel to $w_i$ by $G\ee=0$. Formula \eqref{squares} gives $\loc=0$.
+
+\topic{interval}{8. Measuring across an interval}
+\noindent Under Theorem~2 the support is nonempty. If phases $i-1$ and $i$ are both singletons, \eqref{squares} gives $m_i=0$. Thus $p\le2q$ and a consecutive interval of $b$ nonsingleton or intervening phases covers $\SSS$ after extension by at most one phase to its right.
+
+\head{Propagation across the complement.}
+After cyclic relabeling let $\SSS\subset\{1,\ldots,B\}$, with both endpoints in the support. The column $\loc\ee=\sum_{i\in\SSS}m_iw_i$ uses the zero extensions. Vary $s$ in the family
+\[
+                         Z_\nu(s)\loc\ee .
+\]
+For the output rows test with $\beta_j$, $B\le j\le d$. By \eqref{powers}, the power series giving each output is a sum over the reverse shift paths, with coefficient $\binom{\nu+k-1}{k}$ for $k$ steps. In row $j$ the unique shortest path to a supported input terminates at phase $B$. The scalar factors at its two ends tend to one apart from $m_B$. Each further step multiplies by a weight $y_\ell(s)$ vanishing to strictly positive order. Thus the leading coefficient is nonzero and the orders of the $d-B+1$ tested coordinates are strictly increasing with $j$.
+
+Functions with distinct orders at infinity are linearly independent. Hence the span of the displayed columns has dimension at least $d-B+1$. This argument permits different integer orders on different links.
+
+\head{Rows.}
+The row $\alpha\loc$ has support $\SSS+1$, with nonzero multiples $m_i\alpha_i w_i$ of $\beta_{i+1}$. Use $\alpha\loc Z_\nu(s)$ and test columns $w_j$ along the complementary interval, starting at the first supported phase and moving backwards. The nearest supported row is then fixed for $d-B+1$ consecutive tests. The increasing orders give the same rank bound.
+
+The cost is at most $4\nu+5$ in both cases. Section~3 gives
+\[
+            a=(4\nu+5)+m-(d-B+1)=q+4\nu+B+4 .
+\]
+This proves the first entry of Theorem~2.
+
+\topic{separation}{9. Separating scattered support}
+\noindent For the second column of the table take
+\[
+                \mathcal N=\mathcal D\loc\mathcal D .
+\]
+Its nonzero blocks go from row phase $i+1$ to column phase $i$ for $i\in\SSS$. They are $n_i' w_{i+1}\beta_i$ with $n_i'=m_i r_{i+1}^2\ne0$. As the outer projections of \eqref{M} may both be dropped here,
+\[
+ \mathcal N=\mathcal D A\mathcal D A\mathcal D
+     -\mathcal D B_3\mathcal D U\mathcal D
+     +\mathcal D^2 U^2\mathcal D U\mathcal D .
+\]
+The cost is at most $3\nu+7$ by Section~6.
+
+Use the factorization $\mathcal N=J_0 \Lambda L_0$, where $J_0$ has columns $w_{i+1}$, $L_0$ has rows $\beta_i$ and $\Lambda$ has diagonal $n_i'$ in support order. We claim that if $\SSS$ is aperiodic the unital algebra generated by
+\begin{equation}
+              G_a(s)=\Lambda L_0 Z_a(s) J_0 ,
+      \qquad a=\nu,\nu+1,\quad s>0\ \text{large}                 \label{G}
+\end{equation}
+is the full $p$-dimensional matrix algebra, meaning all $p$ by $p$ matrices.
+
+\head{Leading entries.}
+For each $i\in\SSS$, let $i^-$ be the preceding support index in cyclic order. Let $l_i$ be the strictly positive forward distance from $i^-$ to $i$, taken as $d$ when $p=1$. In row $i$ of \eqref{G}, the nearest input is at phase $i^-+1$. It occurs in column $i^-$ at reverse path length $k_i=l_i-1$. Write $e_i'$ for the order at infinity of the product of the $k_i$ weights along that path, with order zero for an empty path.
+
+All other inputs in this row have higher order, by the positivity of every weight order. The leading coefficients are nonzero, since $n_i'\ne0$ and each end pairing tends to one. The only dependence of that leading coefficient on $a$ is the factor $\binom{a+k_i-1}{k_i}$.
+
+\topic{diagonal}{Reading the ordinary distances}
+\noindent Let $S$ be the permutation with its nonzero entry in row $i$ at column $i^-$. The preceding calculation gives, for some nonzero $c_i'$ independent of $a$,
+\[
+        G_a(s)=\diag(s^{-e_i'})
+                \left[\diag\left(c_i'\binom{a+k_i-1}{k_i}\right) S
+                        +O(s^{-1})\right].
+\]
+In particular $G_\nu(s)$ is invertible for large $s$ and its inverse belongs to the algebra by Cayley--Hamilton. The leading row factors cancel in the quotient
+\[
+      G_\nu(s)^{-1}G_{\nu+1}(s)\longrightarrow
+                 S^{-1}\diag\big((\nu+k_i)/\nu\big) S .
+\]
+Thus the ordinary distances are recovered even though the weight orders can be different. The algebra is a closed vector space. If it contains a diagonal matrix $E$, it contains $S^{-1}E S$ by taking the limit of $G_\nu(s)^{-1} E G_\nu(s)$.
+
+\head{Why aperiodicity suffices.}
+The cyclic translates of the diagonal of the $l_i$ distinguish any two support indices. Otherwise the cyclic list of distances would have a strictly smaller shift period, giving a nonzero translation preserving $\SSS$ by summing the distances in that shorter period. By polynomial interpolation the algebra contains every diagonal matrix unit. Sandwich a large-$s$ generator between the units at $i$ and $i^-$ to get a nonzero multiple of the matrix unit from $i$ to $i^-$. Products give every matrix unit, proving the claim.
+
+\head{Consequence for vector generation.}
+Starting from any nonzero $p$-vector, products of at most $p-1$ generators, including the empty product, span the whole space. Indeed each strict step adds at least one dimension, and equality at any step makes the span invariant under the entire algebra. The same assertion holds for rows. For $p=1$ the empty product suffices.
+
+\topic{lift}{10. Lifting the compressed products}
+\head{Columns.}
+The starting column $\mathcal N\ee=J_0\Lambda L_0\ee$ is nonzero. Left multiplication by $\mathcal N Z_a(s)$ acts on its $J_0$ coordinates by $G_a(s)$. Consequently the column span after at most $p-1$ such multiplications contains every individual column of $J_0$.
+
+Apply $Z_\nu(s)$ to any one of these columns and vary $s$. Testing its output on all phases as in Section~8, with just one supported input, now gives $d$ distinct orders. Thus the column rank reaches at least $d$.
+
+\head{Rows.}
+The starting row $\alpha\mathcal N$ is nonzero since $\alpha_{i+1}w_{i+1}>0$ for each $i\in\SSS$ by Section~4. In the $L_0$ coordinates, right multiplication by $Z_a(s)\mathcal N$ acts by
+\[
+                    L_0 Z_a(s) J_0\Lambda
+                     =\Lambda^{-1}G_a(s)\Lambda .
+\]
+These matrices also generate the full algebra, so the row span contains every row of $L_0$. Right multiplication of one such row by $Z_\nu(s)$ and variation of $s$ give at least $d$ independent directions, again by distinct orders.
+
+\head{Cost.}
+The initial operation costs $3\nu+7$. Each compressed step costs at most $4\nu+8$, including its continued letter power. The last power costs $\nu$. Therefore the length bound for both spans is
+\[
+         k=(3\nu+7)+(p-1)(4\nu+8)+\nu=(4\nu+8)p-1 .
+\]
+Since $m-d=q$, Section~3 gives $a=q+(4\nu+8)p-1$. This proves the second arbitrary-rank entry of Theorem~2.
+
+\head{Optional matrix test.}
+Even when the support has a shorter period, it suffices to exhibit finitely many of the matrices \eqref{G} generating the full algebra. In that version the distance test can be omitted, and the same length follows. The geometric aperiodicity argument has the advantage that no conditioning estimate for the compressed matrices is needed.
+
+\topic{rankone}{11. Forward blocks of rank one}
+\noindent Suppose each $U_i$ has rank one. Each normalized row of $U_i$ with nonzero mass equals $\beta_{i+1}$ by the convex-hull argument in Section~4. In particular $\beta_i(s)=\beta_i$ throughout the physical interval, $\alpha_i=\beta_i/d$, and
+\[
+                     \II_s=\ker U=\ker\mathcal P
+\]
+is independent of $s$. Pass to the fixed quotient by this kernel with coordinate rows $\beta_i$ and representatives $w_i$. Denote induced matrices by bars. All physical and continued letters preserve the kernel, with zero action there. Thus any column rank proved in the quotient gives a lower bound for the original one, by projection. Measured rows on the quotient lift to the original rows since $\alpha$ annihilates the kernel.
+
+\head{A shorter construction.}
+The physical matrices $U,A,B_3$ induce the first three coefficients of $\overline K$ with costs $1,2,3$. The coefficient of $1/s$ in $-I-\overline T^-$ gives $\overline{\mathcal D}$ with cost one, because the quotient has no interior. The operator
+\[
+  \overline\loc=\overline A\,\overline{\mathcal D}\,\overline A
+       -(\overline B_3-\overline{\mathcal D}\,\overline U^2)
+                        \overline{\mathcal D}\,\overline U
+\]
+is precisely \eqref{M} on this quotient, since each factor there preserves the kernel and the induced projection is the identity. Its cost is at most five.
+
+Here $\overline K$ is the forward cyclic shift with weights $p_i(s)$. Each weight vanishes to positive order at infinity. Use $I+\overline T=(I-\overline K)^{-1}$ for propagation. The interval argument of Section~8 applies in the opposite orientation. Starting with $\overline\loc$ on the right or left gives at least $d-B+1$ directions after one further letter, by the same distinct orders. Thus $k=6$ and $a=q+B+5$.
+
+\topic{compressed}{The shorter scattered-phase calculation}
+\noindent Use $\overline\loc$ directly in place of $\mathcal N$ in the scattered-phase proof, again in the opposite orientation. Its rows have support $\SSS$ and its columns have support $\SSS+1$. Let $J_1$ insert coordinates at $\SSS$ and let $L_1$ read them at $\SSS+1$ in the corresponding order. Put $\Lambda_1=\diag(m_i)_{i\in\SSS}$ and $V_s=I+\overline T$. Then $\overline\loc=J_1\Lambda_1 L_1$. The compressed letters are
+\[
+                      \Lambda_1 L_1 V_s^a J_1,\qquad a=1,2 .
+\]
+In row $i$, the nearest supported input is the next support index, at distance one less than the forward support gap from $i$. The asymptotics of Section~9 hold with this successor permutation and the weights $p_i(s)$. Thus aperiodicity again gives the full algebra. Starting with a cost-five matrix, using at most $p-1$ steps of cost seven, then applying $V_s$ gives $d$ directions on each side through length
+\[
+                         k=5+7(p-1)+1=7p-1 .
+\]
+This proves the remaining entry and finishes Theorems~1--2. \sq
+
+\head{An improvement when the support is periodic.}
+The length $k=7p-1$ continues to work in the rank-one case if the cyclic list of functions $p_i(s)$ has no smaller period, even when $\SSS$ is periodic. We prove this because missing phase information in the pattern of nonzero coefficients need not prevent recovery.
+
+Allow the same-cost compressed matrices $\Lambda_1 L_1 V_s V_t J_1$ at two different positive arguments as well. Write $G_s=\Lambda_1 L_1 V_s J_1$. In the following calculation indices are unrolled through an interval, and
+\[
+                         P_{a:b}(s)=\prod_{k=a}^b p_k(s)
+\]
+denotes a scalar product, equal to one for an empty interval. The symbol $P_{a:b}$ is unrelated to the metric $P$.
+
+\topic{prefix}{12. Recovering the profiles between supports}
+\noindent Let $j$ be the next support index after $i$, strictly forward. The equation $y=V_s v$ means $y_a=v_a+p_a(s)y_{a+1}$. If $x=\Lambda_1 L_1 y$, iterating this equation gives
+\begin{equation}
+  \frac{x_i}{m_i P_{i+1:j-1}(s)}-\frac{p_j(s)x_j}{m_j}
+                     =\sum_{a=i+1}^j\frac{v_a}{P_{a:j-1}(s)} .    \label{segment}
+\end{equation}
+For $v=J_1 z$ the right side is just $z_j$. Hence the left side describes $G_s^{-1}$ acting on $x$. The inverse lies in the algebra.
+
+For a second argument $t$, put $v=V_t J_1 G_t^{-1} w$. Then $v_{i+1}=w_i/m_i$ and all source coordinates strictly between $i$ and $j$ vanish. Thus $v_a=w_i/(m_i P_{i+1:a-1}(t))$ through $a=j$. It follows from \eqref{segment} that
+\[
+   W(s,t)=G_s^{-1}\Lambda_1 L_1 V_s V_t J_1 G_t^{-1}
+\]
+is a weighted permutation matrix, with entry in row $j$ and column $i$ given by
+\[
+          \frac1{m_i}\sum_{a=i+1}^j
+          \frac1{P_{a:j-1}(s)P_{i+1:a-1}(t)} .
+\]
+In particular $W(s,s)$ is invertible. All cyclic translations of any diagonal in the algebra also lie there, by conjugation with $W(s,s)$.
+
+\head{Reading one segment.}
+The diagonal of $W(s,s)^{-1}W(s,t)$ at $i$ equals
+\[
+           \frac1{j-i}\sum_{a=i+1}^j
+                      \frac{P_{i+1:a-1}(s)}{P_{i+1:a-1}(t)} .
+\]
+The ordinary lengths $j-i$ are already available as a diagonal by the leading quotient in Section~9, independently of aperiodicity. The next step reads the individual weights.
+
+\topic{positions}{Recovering individual weights}
+\noindent Consider two segments giving the same diagonal value for every $s,t$ and having the same length. Let $t\to+\infty$ with $s$ fixed. The term with the longest prefix dominates all shorter terms, since every added factor has positive order at infinity. Equality of the expressions forces the same order and proportional longest-prefix functions of $s$. The proportionality is one because $p_i(0)=h$ for every $i$. Subtracting that term and repeating recovers all prefix functions. Taking ratios then gives the individual weights at positions strictly inside the segment.
+
+The support positions themselves can be included. The off-diagonal shift term in $G_s^{-1}$ in \eqref{segment} is obtained by dividing row $j$ of $W(s,s)$ by $j-i$, using the translated length diagonal. Its subtraction leaves the diagonal with entries $-p_j(s)/m_j$. The statement also holds when $p=1$, where both contributions are in a single entry. Evaluating by a limit at $s=0$ gives $-h/m_j$ and thus the diagonal of the support weights by inversion and multiplication.
+
+If two support indices cannot be separated by these diagonals and their translates, then all successive segments from those indices have the same lengths and the same ordered weights. The resulting nonzero rotation preserves the whole list of functions $p_i(s)$, contrary to the assumption. Therefore diagonal interpolation again gives every diagonal matrix unit, and $W(s,s)$ connects them all. The same generation and cost calculation as in Section~11 applies. \sq
+
+\head{What the extra argument uses.}
+The proof uses only the normalized block ranks, the common value $p_i(0)=h$ and the strictly positive orders at infinity. In particular a weight can begin at order two or higher because an extra internal step is necessary. No assumption on an open gap of a periodic spectral problem is used.
+
+\topic{examples}{13. Singular examples}
+\noindent In the first three examples take $d\ge5$, $r=0$, $\tau=1$, $v=4$ and a uniform metric $P$. Complete reverse counted rates by $D_0=U_0^\top/4$. Ordinary singleton links have unit forward rate. All phase indices below are cyclic. Each construction contains a cycle of count $d$ and respects the phase labels, so its period is $d$. The rate graphs are irreducible. The current is strictly positive by the paired-flux inequality \cite[Section~3]{T}, since that cycle has nonzero affinity.
+
+\head{One compulsory uncounted link.}
+Replace phase 1 by two states $a,b$. The incoming forward link from $d$ ends at $a$, and the outgoing forward link to 2 starts at $b$, both at rate one. Join $a,b$ in both directions at rate one without counting. Then $U$ is nilpotent and all its phase blocks have rank one. The limiting phase row at 1 is concentrated at $a$, and $w_1,z_1$ are the unit columns at $a,b$ respectively. We have $u_1=0$, and the only nonzero support coefficient is $m_2=-1/16$ by \eqref{squares}. Thus $B=1$ and the sharper interval formula gives $L=15$ for every $d$.
+
+\head{A compulsory link and a block of rank two.}
+Replace phases 1 and 2 by two states each, labeled $a,b$ in both phases. From $d$ enter $1a$, use the identity as the forward block from phase 1 to phase 2, and leave only $2b$ to phase 3. Each listed link has unit rate. Include a symmetric uncounted link of unit rate in each doubled phase. Then $U$ is nilpotent with rank $d+1$ and $\nu=q=2$. The two limiting rows are both concentrated at $a$. The supported coefficients are $m_1=-1/4$ and $m_3=-1/16$. In particular $B=3$, giving $a=17$ in the table and $L=35$. The bound is independent of the length of the ordinary part of the cycle.
+
+\topic{boundary}{Separated deviations and an excluded case}
+\head{A periodic support with distinguishable gaps.}
+For even $d\ge6$ make two opposite copies of the first doubled phase above. Use uncounted symmetric rates one in the first pair and two in the second pair. Then $p=2$ and the two supported phases are opposite, so the support is periodic. But the functions $p_i(s)$ are different at the two doubled phases. Both have order two at infinity, and their leading coefficients are one and two by $A=QU$. All the other weights have order one. Thus Section~12 gives $k=13$, $a=15$, $L=31$, independently of the separation.
+
+\head{Rank and period changes.}
+In any of the preceding examples add $t\,\diag(1,2,\ldots,m)$ to the forward rates and adjust the reverse rates by balance, leaving the zero edges unchanged. For all sufficiently small $t>0$ the rank is full, since the determinant polynomial has nonzero leading coefficient and isolated zeros. The counted self events give period one. The neighborhood conclusion applies to arbitrary pairs near the base, including pairs on this path. The same holds with $r$ tending to zero.
+
+\head{Exact aggregation.}
+For a different doubling of phase 1, split its incoming rate equally between two states, both of which have outgoing rate one. Give the two states equal half shares of the original phase mass in $P$ and retain all other masses. Add a symmetric internal uncounted edge. The completed reverse rate has the same total $1/v$ at each state, just as the forward total is one. The model is exactly aggregated and $\loc=0$. At the base its observed phase totals reduce to an elementary scalar law. This does not provide a certificate for a full neighborhood allowing arbitrary perturbations, and neither localization bound is asserted there.
+
+\head{Limits of the results.}
+The exponent in a sufficient statistical rate is not a lower bound. The estimates above can be conservative at small periods. A direct span calculation may be much better. In particular the order of the longest uniform block over all singular compact families is still open between the known constructions and the necessary lengths.
+
+\topic{risk}{14. Statistical consequence and checks}
+\noindent For $n$ exact consecutive retained gaps, the squared risk for $(v,\tau,j)$ on the indicated compact neighborhood is at most
+\[
+                       C\min\{1,(nr^L)^{-1}\}.
+\]
+This is the bounded-transform argument of \cite[Section~12]{G}. At a fixed positive design tuple use the exponential window in Section~1 scaled by $r^{-L}$. Its conditional mean is bounded uniformly because the row sums of each $H_s$ are bounded on the compact envelope, and doubling the frequencies gives conditional second moment $O(r^{-L})$.
+
+Split window starts into residue classes modulo $L$. Subtracting the means conditional on the starting states gives martingale differences within each class. For the remaining sum over consecutive starts use the retained entrance chain
+\[
+                    P_r=r\tau K_0^0(I-hK_0^0)^{-1}.
+\]
+On the $\alpha$-centered space the inverse of $I-P_r$ is $(I-hK_0^0)(I-K_0^0+\ee\alpha)^{-1}$, bounded by simplicity and compactness. The Poisson equation leaves a bounded endpoint term and bounded martingale differences. Thus averages have mean square error $O(1/(nr^L))$ for $n\ge2L$. Minimum distance fitting and \eqref{lip} give the assertion, using a bounded constant fit when $nr^L$ is small. The model assumes independent retention and known $r>0$.
+
+\head{Reproduction.}
+Run \texttt{python -B verify\_localization.py} with SymPy installed. The checks use exact arithmetic for the coefficient identities, the localization examples, the singular return rescaling on finite phase cycles, the compressed resolvent calculation and the cyclic support tests. For a separate exact check of the return formula the script prescribes $L_s$ and solves for $Q$, without imposing stochastic signs in that check. Analytic continuation, uniform statistical stability and the theorem for arbitrary sizes rely on the stated proofs and cited inputs.
+
+\topic{dependencies}{Scope of the cited inputs}
+\noindent The model and physical passage branch are those of \cite{FT,S}. The primary return on each fixed positive-frequency chart is taken from \cite{C}. The proof of the phase rescaling at large frequency, the operator \eqref{M} and the span estimates of Sections~4--12 are given here. The stability criterion in Section~3 uses the working supplements \cite{G,T} and the design reduction in \cite{C}. Those results and this manuscript await independent mathematical review. No statistical optimality, practical node condition number or finite-precision timing theorem is claimed here.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{doi.org/10.5281/zenodo.25628940}. Passage spectrum and the tilted current.
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026, Sections~1, 3, 6--8.
+\bibitem{L} J. Qiu. \emph{Lipschitz recovery from finitely many forward-passage transforms}. Research supplement, 28 December 2026, Sections~2, 5--7.
+\bibitem{C} J. Qiu. \emph{Short blocks for a finite hidden counter}. Independent working supplement, 28 December 2026. Phase quotient, stable continuation and finite designs.
+\bibitem{G} J. Qiu. \emph{Shortening forward-passage measurements by matrix reachability}. Independent research supplement, 28 December 2026. Analytic comparison and the nonsingular case.
+\bibitem{T} J. Qiu. \emph{Three-gap recovery across changes of rank and count period}. Independent research supplement, 28 December 2026. Partial spans and rectangular comparison.
+\end{thebibliography}
+\endgroup
+\end{document}

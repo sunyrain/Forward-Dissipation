@@ -1,0 +1,529 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Two-gap recovery near generic driven rings of arbitrary size},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Two-gap recovery near driven rings}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.23}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\II}{\mathcal I}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\Y}{\mathsf Y}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\WW}{\mathsf W}
+\newcommand{\XX}{\mathsf X}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Two-gap recovery near driven rings}{title}
+\noindent{\color{navy}\Large\bfseries Two-gap recovery near generic driven rings\\of arbitrary size\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+
+
+\head{Result.}
+For each $m\ge2$, consider a ring with $m$ hidden states and positive clockwise and counterclockwise rates. A counter increases by one at each clockwise jump and decreases by one on each opposite jump. Only a fraction $r\tau$ of successive integer highs is recorded. The scale $r$ is known and $\tau$ is unknown.
+
+We give a nonempty Zariski open condition on the ring rates. Near any compact set of such rings with positive affinity, two adjacent gaps suffice for uniform Lipschitz recovery of the affinity, retention factor and base current from finitely many fixed Laplace measurements. Nearby models may contain additional edges or counted self events. Their count periods can drop from $m$ to one. The dimension bound $m$ is fixed in each assertion.
+
+\head{Statistical consequence.}
+With base rates divided by $r$ and $n$ consecutive exact gaps, the squared risk is bounded by
+\[
+                       C\min\{1,(nr^2)^{-1}\}.
+\]
+The exponent two is independent of $m$. The constant and the required frequency design can depend on $m$ and the compact family.
+
+\head{Method.}
+The joint transform supplies a row and a column curve in common coordinates. Their continued poles determine a tilted generator. Two linear systems then recover both counted rate matrices in those coordinates. The main algebraic point is to prove generic injectivity of these systems for every ring size. The proof uses residues of scalar continued fractions, followed by two finite limiting arguments and a triangular elimination.
+
+\head{Scope.}
+The theorem covers neighborhoods of the specified rings. It leaves open a two-gap estimate on the entire finite-state envelope. We make no claim that two gaps are necessary near these rings.
+
+\topic{model}{1. Rates and records}
+\noindent We use the single-affinity model in \cite{FT,S}. Let $U_0,D_0,O$ be nonnegative matrices in $m$ states for count increments $1,-1,0$. Counted self events are allowed and $O_{ii}=0$. With $\ee$ the ones column put
+\[
+ Q=O-\diag((U_0+D_0+O)\ee),\quad G=U_0+Q+D_0 .
+\]
+The internal generator $G$ is irreducible with stationary probability $\pi$. A positive diagonal probability matrix $P$ satisfies
+\[
+ PU_0=vD_0^\top P,\qquad PQ=Q^\top P,\qquad
+ v>1,\qquad j=\pi(U_0-D_0)\ee>0 .
+\]
+The log affinity is $\log v$. For $r>0$ divide the base rates by $r$ and retain each first passage to a successive integer high independently with probability $r\tau$. Take the known $r$ small enough that $h=1-r\tau$ has $h\sqrt v>1$ throughout the compact family of interest. At $r=0$ use the analytic formulas below as limiting data.
+
+\head{Passage kernel.}
+The base-time transform matrix of the first passage from zero to one is the unique substochastic solution at $s\ge0$ of
+\[
+              U_0+(Q-sI)K^0_s+D_0(K^0_s)^2=0 .
+\]
+The stochastic $K^0_0$ has a unique stationary probability $\alpha$. The scalar and two-gap observations at positive frequencies are
+\begin{align}
+ H_s&=\tau K^0_s(I-hK^0_s)^{-1},\notag\\
+ A(s)&=\alpha H_s\ee=r^{-1}\EE e^{-sY_1/r},\notag\\
+ B(s,t)&=\alpha H_s H_t\ee
+          =r^{-2}\EE e^{-(sY_1+tY_2)/r}.                  \label{obs}
+\end{align}
+These identities use the geometric sum over true records and initialization at a retained event in stationarity. The gaps $Y_1,Y_2$ are in physical time. An arbitrary initial state can be used for estimation on one long record, as specified in Section~12. The rate bounds, lower cut sums, positive drift and lower bounds on $P_{ii}$ of \cite{S} can all be imposed uniformly near each compact reference set considered here.
+
+\topic{theorem}{2. Ring neighborhoods and the theorem}
+\noindent On a reference ring the indices $1,\ldots,m$ are cyclic, the shift is $(Sx)_i=x_{i+1}$ and
+\[
+ U_0=\diag(u_i)S,\qquad D_0=\diag(d_i)S^{-1},\qquad O=0 ,
+ \qquad u_i,d_i>0.
+\]
+Even for $m=2$ the two counts mark distinct events. The diagonal balance equations $P_{ii}u_i=v P_{i+1,i+1}d_{i+1}$ give
+\[
+                 v^m=\frac{\prod_i u_i}{\prod_i d_i}.
+\]
+For $v>1$ the current is positive. Indeed $\pi_i u_i-\pi_{i+1}d_{i+1}$ is constant in $i$, and a nonpositive value contradicts the product inequality. The entrance distribution is uniform, since every passage increments the state by one modulo $m$.
+
+\head{Theorem 1.}
+For every fixed $m\ge2$ the conditions of Section~3 hold on a nonempty Zariski open subset of the $2m$ rate variables. In particular they hold on an open dense subset of the positive rings with $v>1$.
+
+Let $\mathcal K$ be any compact set of these positive rings satisfying all the conditions, with $\tau$ in a compact subinterval of $(0,\infty)$. There are a neighborhood of $\mathcal K$ in the $m$-state model of Section~1, a number $r_0>0$ and a finite $C$ such that, for $0\le r\le r_0$ common to both candidates in that neighborhood,
+\begin{equation}
+ \|\Delta(v,\tau,j)\|\le
+           C\max_{1\le a\le J}|\Delta B(s_a,t_a)|,\qquad
+ J=2m^2+2m+3 .                                         \label{lip}
+\end{equation}
+Use any positive pairs whose $2J$ coordinates are algebraically independent over $\mathbb Q$, or all ordered pairs on a grid of $1+2m\,2^{2m^2}$ distinct positive rational frequencies. The constants may depend on the design.
+
+The neighborhood permits all admissible perturbations at the fixed size. For example, a small positive counted self rate with its balanced opposite changes the gcd of nonzero closed counts from $m$ to one. The theorem also bounds errors in $\log v$ and $j\log v$ by the same data discrepancy.
+
+\topic{tests}{3. Algebraic conditions at the reference rings}
+\noindent All tests here are made at $h=1$. Use the ring notation of Section~2.
+
+\head{Test A.}
+The eigenvalues $p$ of $G$ are simple. For each, take $w(p)=\operatorname{adj}(pI-G)\ee_1$, where $\ee_1$ is the first coordinate vector. Require all entries nonzero and
+\[
+    \sum_i w_i(p)\ne0,\qquad \sum_i 1/w_i(p)\ne0 .
+\]
+The columns $(1/w_i(p))_{i=1}^m$ for the different $p$ must be independent.
+
+\head{Test B.}
+Define
+\[
+ M_i(s)=\begin{pmatrix}0&u_i\\-d_i&s+u_i+d_i\end{pmatrix},
+ \quad R_i(s)=M_i(s)M_{i-1}(s)\cdots M_{i+1}(s)
+\]
+with exactly $m$ factors. The common discriminant
+$\Delta_*(s)=(\tr R_i(s))^2-4\det R_i(s)$ and each lower left entry $(R_i)_{21}$ must have only simple zeros. Their degrees are $2m$ and $m-1$, respectively.
+
+\head{Test C.}
+Let $K=K^0_s$ be the branch small at infinity, $T=K(I-K)^{-1}$ and $\alpha=\ee^\top/m$. For every constant complex matrix $N$ require
+\begin{equation}
+ \left.
+ \begin{aligned}
+      N\ee&=N U_0\ee=0,\\
+      \alpha(I+T)N K\ee&=0\quad\text{as a germ at infinity}
+ \end{aligned}\right\}
+ \quad\Longrightarrow\quad N=0 .                         \label{tensor}
+\end{equation}
+Repeat this test with $U_0,D_0$ exchanged, keeping the same $\alpha$ and using the reversed small solution. One can relabel states in reverse cyclic order for the second test. The small solutions exist by the implicit function theorem in $1/s$, regardless of the sign of the auxiliary drift. Injectivity can be certified by finding $m^2$ independent linear equations in the entries of $N$ using finitely many series coefficients and the two vector constraints.
+
+Sections~4--6 prove sufficiency. Sections~7--10 prove that the tests are generically satisfied.
+
+\topic{ring}{4. Which poles identify the generator?}
+\noindent On a ring the small passage solution is $K=\diag(k_i)S$, with
+\[
+   k_i=\frac{u_i}{s+u_i+d_i-d_i k_{i-1}},\qquad
+   K^m=c(s)I,\qquad c(s)=\prod_i k_i .
+\]
+These equations follow either from the state increment or by recursion at infinity. The fractional maps have matrices $M_i$. Their composition $R_i$ fixes $k_i$. Thus all entries are meromorphic on the common two-sheeted curve given by $\sqrt{\Delta_*}$. Indeed the fixed-point equation is
+\[
+ (R_i)_{21}k_i^2+((R_i)_{22}-(R_i)_{11})k_i-(R_i)_{12}=0 .
+\]
+The second sheet near infinity comes from the inverse of the reversed small solution $J_s=D_0/s+O(s^{-2})$. Its diagonal weights grow at infinity, and its matrix $T$ tends to $-I$. Thus the two sheets are distinct, and $\alpha T\ee$ is nonrational since it has different limits on them.
+
+\head{Product equation.}
+For $x\ne0$ the determinant
+\[
+ \det(sI-Q-U_0/x-xD_0)
+        =P_*(s)-(\textstyle\prod_i u_i)x^{-m}
+                    -(\textstyle\prod_i d_i)x^m
+\]
+has the stated form by count phases and the two extreme determinant terms. Here $P_*$ is monic of degree $m$. An eigenvalue $x$ of $K$ gives a null vector in this pencil by the passage equation. Consequently the two products $c=x^m$ satisfy
+\[
+           (\textstyle\prod d_i)c^2-P_*(s)c+\textstyle\prod u_i=0 .
+\]
+One product is small and the other large near infinity, so this quadratic gives the same two-sheeted field as the fixed points. In particular $c$ is finite and nonzero at every finite place. At an eigenvalue $p$ of $G$ the products are $1,v^m$, distinct. The point is unramified and $c-1$ vanishes simply on the first of those two local sheets by simplicity of $p$.
+
+\topic{residues}{A double-pole test}
+\noindent On the sheet $c(p)=1$ one has
+\[
+                     k_i(p)=\frac{w_i(p)}{w_{i+1}(p)} .
+\]
+To check this, solve the pencil along $x^m=c(s)$ with $x(p)=1$. The simple null vector continues locally with all entries nonzero. The weights $x w_i/w_{i+1}$ satisfy the same fractions, and their product selects the sheet. Thus $K$ is regular here. Its simple eigenvalue through one has right direction $w$ and left row $(1/w_1,\ldots,1/w_m)$. Its spectral projection is their outer product divided by $m$.
+
+In particular $T=K(I-K)^{-1}$ has a simple pole with residue a nonzero multiple of this projection. Test A gives all of the following properties.
+\begin{itemize}
+\item The residues of $T\ee$ at these $m$ places are independent since the $w(p)$ are right eigenvectors at distinct eigenvalues.
+\item The residues of $\alpha T$ are independent by the reciprocal-column condition.
+\item The scalar $\alpha T^2\ee$ has a double pole at every such place, with nonzero leading coefficient.
+\end{itemize}
+
+\head{Excluding other poles.}
+Away from ramification, each $k_i$ has at most a simple pole at a finite point by the fixed-point equation and Test B. If $k_i$ has a pole, $k_{i+1}$ vanishes there by the fraction. Every contiguous product of fewer than $m$ weights thus has at most a simple pole, since only the last pole can remain unpaired. When $c\ne1$, both $T$ and $T^2$ are linear combinations of $I,K,\ldots,K^{m-1}$ with coefficients regular in $c$. This follows by expanding $(I-K)^{-1}=(I+\cdots+K^{m-1})/(1-c)$ and reducing by $K^m=cI$. Hence there is no other double pole at any unramified finite place.
+
+The scalar one-gap germ at $h=1$ determines the quadratic field since it is nonrational. For two reference rings with identical one- and two-gap germs and identical $\tau$, the double-pole test therefore identifies exactly the same places over the eigenvalues of their generators. Both poles and matrix directions will be compared on regular circles around those places.
+
+\topic{comparison}{5. Stability of the pole reconstruction}
+\noindent Suppose \eqref{lip} fails on every sufficiently small neighborhood and range of $r$ in the grid version. Choose a sequence of pairs approaching two reference rings in $\mathcal K$, with common $r\to0$ and maximum grid difference $\eta=o(\|\Delta(v,\tau,j)\|)$ for nonzero target differences. We call a discrepancy controlled if it is $O(\eta)$ along this sequence, with constants allowed to depend on the limiting pair.
+
+\head{Continuation from the grid.}
+We use the two-gap propagation and pole cancellation of \cite[Sections~6--7]{S}, valid at every fixed size. In one frequency the scalar difference has valence at most $2m\,2^{2m^2}$ on a regular initial domain. This follows by clearing the adjugate denominators and using B\'ezout for the quadratic passage equations. The uniform disk growth estimate for bounded valence and the extra grid point propagate control to fixed chains of regular disks. The two arguments can be continued independently, using a common path for the two models in each argument.
+
+In particular $A$ is controlled at fixed positive frequencies, even though $r$ may vanish. To recall the cancellation, near zero the physical $H$ has just one possible pole $p_*=-r\tau j+O(r^2)$, simple. Then $(s-p_*)(t-p_*)B(s,t)$ is holomorphic and bounded away from zero on a fixed small bidisk. Its value at the origin is $(-p_*/r)^2$, with $-p_*/r=\tau j$ at zero. Boundary comparison of $1/B$ and the maximum principle control $\Delta p_*$, then the pole-cleared function and $\Delta(-p_*/r)$. For fixed positive $s$, evaluation of $(t-p_*)B(s,t)$ at $t=0$ gives $(-p_*/r)A(s)$ by continuity. This proves the reduction.
+
+The two limiting one-gap germs thus agree. Each generates its own quadratic field by Section~4, so these fields coincide as fields of germs. A common path continues them to the other chart at infinity, where $A$ tends to $-\tau/h$. We justify stability of this continuation next.
+
+\topic{charts}{Common charts and the unknown retention}
+\noindent Consider the companion matrix
+\[
+       \mathcal A_s=\begin{pmatrix}0&I\\
+              -D_0^{-1}U_0&D_0^{-1}(sI-Q)
+                 \end{pmatrix}.
+\]
+Near positive infinity its small and large invariant graphs have columns $\binom I{K_s^0}$ and $\binom{J_s}I$ by the two passage quadratics. On the limiting rings the selected $m$ roots at a regular point have one common $m$th power $c(s)$. The remaining roots have the other $m$th power. Away from the finitely many coincident products these groups are separated. Cluster projections along a path are defined by contour integrals of the resolvent. The top projection of the selected plane is invertible off isolated points, since it is initially invertible. Take small detours at these points and at poles of the transforms. On the remaining compact chain the contours and graph charts persist for both models under small perturbations.
+
+At a large positive base point the continued graph on the second sheet is the entire large group. The chart at infinity therefore persists in $1/s$ by the small reversed equation, even if a perturbed model has period one. In this chart
+\[
+                H^{\rm all}_s=\tau(J_s-hI)^{-1}.
+\]
+Comparison at its center controls $\Delta(\tau/h)$ and hence $\Delta\tau$ at common $r$. The limiting retention factors agree. This proves all the hypotheses for the double-pole comparison at the end of Section~4.
+
+\head{Normalization along the sequence.}
+In each candidate use
+\[
+ U=hU_0,\quad D=D_0/h,\quad C=Q+U+D,\quad K=hK_s^0,
+ \quad T=hH/\tau=K(I-K)^{-1}.
+\]
+Both normalized scalar words $\alpha T_s\ee$ and $\alpha T_sT_t\ee$ have controlled differences on the common regular charts. A comparison of their analytic coefficients at infinity or their contour integrals on any fixed regular circle costs $O(\eta)$ by uniform propagation. These are deterministic consequences of the positive grid. No experimental evaluation at nonpositive or complex frequencies is assumed.
+
+\topic{coordinates}{Coordinates from pairs of gaps}
+\noindent Write $X_s=T_s\ee$ and $Y_s=\alpha T_s$. By Section~4 the limiting columns and rows each span dimension $m$ already on the positive domain. A linear dependence there would persist at every continued residue. Choose positive $a_1,\ldots,a_m$ and $t_1,\ldots,t_m$ so that the cross matrix
+\[
+                   B_*=[Y_{a_i} X_{t_j}]_{i,j=1}^m
+\]
+is invertible at the first limit. It is the same at the second. In each candidate use the ordered basis with columns $X_{t_j}$, suppressing the change of coordinates in notation. Then
+\[
+ \begin{split}
+    Y_s&=[\alpha T_sT_{t_j}\ee]_j,\qquad
+    X_s=B_*^{-1}[\alpha T_{a_i}T_s\ee]_i,\\
+    \alpha&=[\alpha T_{t_j}\ee]_j,\qquad
+    \ee=B_*^{-1}[\alpha T_{a_i}\ee]_i .
+ \end{split}
+\]
+All differences on the left are controlled. Here $\ee$ now denotes the coordinate column of the original ones vector.
+
+\head{Recovering $C$.}
+For each matched place above $p$, use a common contour in the charts of Section~4. On its disk the chosen graph is regular at both limits, since the $k_i(p)$ are finite and the two product groups are distinct. The same is true nearby for $K$. The determinant of $I-K$ has just one simple zero $p'$ in this disk, by continuity of the simple zero. If $Kw=w$ then the normalized passage equation gives $Cw=p'w$. The nonzero residue of $X_s$ spans this eigenvector direction by the adjugate formula. These facts persist because the residue at the limit is nonzero.
+
+Integrating $X_s$ and $sX_s$ around each circle, divided by $2\pi\mathrm i$, gives controlled columns $x_{p'}$ and $p'x_{p'}$. All the $x_{p'}$ together remain a basis since the residues at each limit were independent. The matrix $C$ sends the first list to the second. Its discrepancy is therefore controlled in the chosen coordinates.
+
+\topic{linear}{6. The two linear systems}
+\noindent Let $\widehat T=-I-T^{\rm all}$. The small matrices $T,\widehat T$ have the expansions
+\[
+ \begin{split}
+ T_s &= U/s+(Q+U)U/s^2+O(s^{-3}),\\
+ \widehat T_s &= D/s+(Q+D)D/s^2+O(s^{-3}) .
+ \end{split}
+\]
+The reversed formula follows from $\widehat T=(J_s/h)(I-J_s/h)^{-1}$. Thus $U\ee,D\ee$ are controlled from the two column curves. Their next coefficients and the known $C$ also give control of
+\[
+            DU\ee=C U\ee-(Q+U)U\ee,\qquad
+            UD\ee=C D\ee-(Q+D)D\ee .
+\]
+
+\head{A linear unknown.}
+The normalized passage equation gives
+\[
+       (sI-C)T=U-DK,\qquad (I+T)K=T .
+\]
+Indeed $(sI-Q)T=U(I+T)+DKT$ and $KT=T-K$. The inverse $M_D=D^{-1}$ consequently solves
+\begin{align}
+ (\alpha+Y_s) M_D\{U\ee-(sI-C)X_s\}&=\alpha X_s,\notag\\
+ M_D D\ee=\ee,\qquad M_D DU\ee&=U\ee .                    \label{system}
+\end{align}
+Every coefficient and right hand side in this linear system has a controlled discrepancy at fixed positive frequencies. At the reference ring its homogeneous equations are exactly Test C with $N$ the matrix increment multiplied on the right by $D$. Since $D$ is invertible, a finite list of sufficiently large positive frequencies gives full column rank. Use such a list for the first limit. The resulting system has a bounded left inverse nearby. Subtracting \eqref{system} for the two candidates proves control of $\Delta D^{-1}$ since both true inverses stay bounded.
+
+Apply the same argument to $\widehat T$ with $U,D$ exchanged, retaining $\alpha$ and $\ee$ in the same coordinates. The reversed Test C gives control of $U^{-1}$. Thus $U_0,D_0,Q$ are controlled in those coordinates. By balance,
+\[
+            v=h^{-2}(\det U/\det D)^{1/m}.
+\]
+The row solving $\pi G=0,\ \pi\ee=1$ varies regularly by simplicity, so $j$ is controlled as well. This contradicts the choice of sequence in Section~5.
+
+\topic{generic}{7. Why the conditions are generic}
+\noindent We prove nonvanishing of polynomial tests. For that purpose it is enough to exhibit rates anywhere in the real coefficient space. Some witnesses below have negative drift. They are used only to test polynomial identities and the small solution at infinity. The final nonvanishing conditions will be imposed on the positive open set with $v>1$.
+
+\head{Test A.}
+The distinct-root condition is polynomial nonvanishing. The other exclusions are also polynomial after clearing denominators, taking the product over roots and squaring the alternating determinant. To give a witness set $u_i=0$ temporarily, $d_1=\cdots=d_{m-1}=1$ and $d_m=\nu$ near but different from one. The characteristic equation is
+\[
+                        (1+s)^{m-1}(1+s/\nu)=1 .
+\]
+The roots remain simple by the case $\nu=1$. Left and right eigenvectors have no zero entries by the cyclic equations, so the prescribed adjugate column is nonzero. Up to a factor the reciprocal entries of each right vector are
+\[
+                  1,\ 1+s,\ \ldots,\ (1+s)^{m-1}
+\]
+in cyclic order starting at index $m$. Their columns form a Vandermonde matrix. Neither their sum nor the sum of the original entries vanishes, since a nontrivial $m$th root $1+s$ of unity would force $\nu=1$. This proves nonvanishing.
+
+\head{Test B.}
+Take distinct positive $d_i$ and $u_i=\varepsilon a_i$ with $a_i>0$. At $\varepsilon=0$ the trace polynomial is $\prod_i(s+d_i)$ and $(R_i)_{21}=-d_{i+1}\prod_{j\ne i+1}(s+d_j)$. Their zeros are simple. For sufficiently small positive $\varepsilon$, each of $\tr R_i\pm2\sqrt{\prod u_i d_i}$ has simple zeros, and the two have no common zero. Test B follows.
+
+\head{Test C.}
+The linear equations in \eqref{tensor} from successive coefficients at infinity have polynomial entries in the rates. The small solution is obtained recursively starting at order $1/s$. Thus it suffices to prove that one finite full-rank minor exists for a single witness at each $m$. The witness for the reversed test may be different. The product of the resulting nonzero polynomials remains nonzero.
+
+\topic{pole}{8. Residue equations for Test C}
+\noindent Assume to the contrary that the forward Test C always fails. Use two positive parameters $\varepsilon,t$ and the rates
+\[
+ c_i=i^2,\quad d_i=1+t c_i,\quad
+ u_i=\varepsilon a_i,\quad a_i=\mathbf 1_{\{i=1\}}+t .
+\]
+The $c_i$ are distinct and so are the cyclic differences $\delta_i=c_i-c_{i-1}$. Take $\varepsilon\to0$ first at fixed small $t$, then $t\to0$. Choose a nonzero matrix $N$ in the kernel of \eqref{tensor}. Reindex and normalize it by
+\[
+             \XX_{ij}=N_{i+1,j},\qquad \|\XX\|_{\rm F}=1.
+\]
+Then $\XX\ee=\XX a=0$. Define
+\[
+              f_i=1+\sum_{\ell=1}^{m-1}
+                          k_i k_{i-1}\cdots k_{i-\ell+1}.
+\]
+Since $I+T=(I-K)^{-1}$, entry $i+1$ of $\alpha(I+T)$ equals $f_i/[m(1-c(s))]$. Thus the scalar kernel condition is
+\begin{equation}
+                          \sum_{i,j} f_i\XX_{ij}k_j=0 .           \label{scalar}
+\end{equation}
+By Test B for these rates the quadratic curve is irreducible. Equation \eqref{scalar} holds on both sheets by continuation.
+
+\head{A local parameter.}
+Fix an index $i$ and choose $b$ from $i,i-1,\ldots,i-(m-2)$ in cyclic order. We construct a place with $k_i$ infinite and $s$ near $-d_b$. Write $w=1/k_i$. The next weight is
+\[
+       k_{i+1}=\frac{u_{i+1}w}{(s+u_{i+1}+d_{i+1})w-d_{i+1}}.
+\]
+Compute forward from this weight up to $k_{b-1}$ using the fractions of Section~4. These values are regular and $O(\varepsilon)$ near $w=0,\ s=-d_b$, since the corresponding $d_j$ are distinct from $d_b$. The list starts with $i+1$ and ends before $b$ in cyclic order.
+
+\topic{limit1}{The first limit}
+\noindent Starting with $1/k_i=w$, compute backwards down to $k_b$ by
+\[
+          k_j=\frac{s+u_{j+1}+d_{j+1}-u_{j+1}/k_{j+1}}{d_{j+1}} .
+\]
+For $j=b,\ldots,i-1$ these weights have nonzero limits at $(\varepsilon,w,s)=(0,0,-d_b)$, equal to
+\[
+                        H_{b,j}=1-d_b/d_{j+1}.
+\]
+The backwards list is empty if $b=i$. The matching equation
+$s+u_b+d_b-d_b k_{b-1}-u_b/k_b=0$ is regular, with $s$ derivative one there. Use $1/k_b=w$ when $b=i$. This constructs $s$ as a holomorphic function of $w,\varepsilon$. For positive small $\varepsilon$ the resulting points lie on the same irreducible fixed-point curve. Indeed the composition matrix cannot be scalar at any $s$, since that would give a multiple zero of its discriminant. Thus $s$ cannot stay fixed as $w$ varies.
+
+At $w=0$ only $k_i$ is singular. Products involving $k_i k_{i+1}$ have this factor replaced by $-u_{i+1}/d_{i+1}$, which tends to zero. Only $f_i$ can have a pole. Its coefficient of $w^{-1}$ is $f_{i-1}$ evaluated at zero, since the longest term of $f_{i-1}$ ends at $k_{i+1}=0$. For fixed $b$, define
+\[
+        F_b^b=1,\qquad F_{j+1}^b=1+H_{b,j} F_j^b
+                        \quad (j=b,\ldots,i-1).
+\]
+Then $f_{i-1}(0)\to F_i^b$ as $\varepsilon\to0$. This is nonzero for small $t$, since it tends to one. The $w^{-2}$ term of \eqref{scalar} forces $\XX_{ii}=0$ for every $i$. Further, at $w=0$ each $f_j$, $j\ne i$, tends to $F_{j+1}^b$ for $b\le j<i$ in the indicated cyclic list, and to one elsewhere. These limits follow termwise, including the products crossing $k_i k_{i+1}$.
+
+\topic{second}{9. A second-order condition}
+\noindent At fixed $t$ pass to a subsequence as $\varepsilon\to0$, keeping the notation $\XX$ for the norm-one limit. The $w^{-1}$ coefficient of \eqref{scalar} at $b=i$ gives $\sum_j\XX_{ji}=0$ since the backwards list is empty. The other $w^{-1}$ equations, after subtracting this column sum, are
+\begin{equation}
+        \sum_{j=b}^{i-1} H_{b,j}
+                     (F_i^b\XX_{ij}+F_j^b\XX_{ji})=0.          \label{first}
+\end{equation}
+Here and below the sum takes the forward cyclic list from $b$ to $i-1$. Its length ranges from 1 through $m-2$. When $m=2$ the zero diagonal and zero column sums already contradict the normalization. Assume henceforth $m\ge3$.
+
+Write $\Y_{ij}(t)=d_i\XX_{ij}$. At each fixed $m$ the recurrence gives
+\[
+ \begin{split}
+ H_{b,j}/t&= c_{j+1}-c_b+O(t),\\
+ \frac{d_b F_j^b}{d_j}&=1-t^2(c_j-c_b)\delta_j+O(t^3).
+ \end{split}
+\]
+For the second line use $F_{j-1}^b=1+t(c_{j-1}-c_b)+O(t^2)$ when $j\ne b$. Then
+$F_j^b=1+t(c_j-c_b)-t^2(c_j-c_b)(\delta_j+c_b)+O(t^3)$, which yields the displayed expansion, also valid at $j=b$.
+
+Multiply \eqref{first} by $d_b/t$. For each $i$, in order of increasing list length the coefficients $H_{b,j}/t$ form a triangular array with nonzero limiting diagonal $c_{b+1}-c_b$. It follows that
+\[
+                  \Y_{ij}(t)+\Y_{ji}(t)=O(t^2)
+\]
+for all distinct indices: the missing ordered pair $j=i+1$ is covered by the reversed pair. Extract a subsequence as $t\to0$ such that $\Y(t)\to\Y$ and $(\Y(t)+\Y(t)^\top)/t^2\to B$. The limiting $\Y$ is nonzero and skew-symmetric. Also $\Y\ee=0$ and $\Y\ee_1=0$ by the two right constraints.
+
+\topic{symmetry}{A finite difference identity}
+\noindent Define symmetric arrays with zero diagonal by
+\[
+ \Gamma_{ij}=B_{ij}-(c_i\delta_i-c_j\delta_j)\Y_{ij},
+ \qquad \Z_{ij}=(\delta_j-\delta_i)\Y_{ij}.
+\]
+Multiplying \eqref{first} by $d_b/t^3$ and passing to the limit gives
+\begin{equation}
+   \sum_{j=b}^{i-1}(c_{j+1}-c_b)\Gamma_{ij}
+       =c_b\sum_{j=b}^{i-1}(c_{j+1}-c_b)\Z_{ij}.             \label{firstdiff}
+\end{equation}
+In particular the product of the $O(t)$ variation of $H_{b,j}/t$ with the bounded symmetric sums divided by $t^2$ does not contribute.
+
+\head{Inverting the triangular sums.}
+For fixed $i$ let $G_b=\sum_{j=b}^{i-1}(c_{j+1}-c_b)\Z_{ij}$ with $G_i=0$. Subtract the equation for $b+1$ from \eqref{firstdiff} and divide by $c_{b+1}-c_b$. This gives
+\[
+     \sum_{j=b}^{i-1}\Gamma_{ij}
+           =c_b\sum_{j=b}^{i-1}\Z_{ij}-G_{b+1}.
+\]
+Taking the next difference yields
+\[
+      \Gamma_{ib}=c_b\Z_{ib}
+         +(c_b-c_{b+2})\sum_{j=b+1}^{i-1}\Z_{ij},
+\]
+with an empty sum at $b=i-1$. For two nonadjacent distinct indices $i,a$, apply this in both orders and use symmetry. The result is
+\begin{equation}
+ \begin{split}
+ (c_i-c_a)\Z_{ia}
+    ={}&(c_a-c_{a+2})\sum_{j=a+1}^{i-1}\Z_{ij}\\
+       &-(c_i-c_{i+2})\sum_{j=i+1}^{a-1}\Z_{aj}.
+ \end{split}                                                   \label{symmetry}
+\end{equation}
+The two sums run on the two complementary open arcs of the ring. We next use the zero first row and the zero row sums of $\Y$ to finish the argument.
+
+\topic{eliminate}{10. Triangular elimination on the ring}
+\noindent For $m=3$, a skew matrix with zero first column and zero row sums already vanishes. Suppose $m\ge4$. The first row and column of $\Z$ vanish. Put $i=1$ in \eqref{symmetry}, with $3\le a\le m-1$, to obtain
+\[
+                    \sum_{j=1}^{a-1}\Z_{aj}=0 .
+\]
+The same is true for $a=2$. To include the missing row $a=m$, set $R_i=\sum_{j=i}^{m-1}\Z_{mj}$ with ordinary linear indices. In \eqref{symmetry} for $a=m$ the first cyclic sum vanishes by the identities just proved. Thus
+\[
+           (c_i-c_m)R_i=(c_{i+2}-c_m)R_{i+1},
+                          \qquad 2\le i\le m-2.
+\]
+It follows that $R_{m-2}=0$, then $R_2=0$. Consequently
+\begin{equation}
+             \sum_{j=1}^{a-1}\Z_{aj}=0\qquad(2\le a\le m).       \label{lower}
+\end{equation}
+
+\head{Induction.}
+Suppose all rows with index below $i$ vanish, starting at $i=2$. For $a$ decreasing from $m$ to $i+3$ use \eqref{symmetry}. The first sum is zero by the induction hypothesis and the entries already eliminated to the right in the same row. The second sum is $-\Z_{ai}$ by \eqref{lower}. Therefore
+\[
+                       (c_{i+2}-c_a)\Z_{ia}=0 .
+\]
+The coefficient is nonzero, so these entries vanish. If $i+1\le m$, equation \eqref{lower} at row $i+1$ gives $\Z_{i,i+1}=0$. The only remaining possible nonzero entry in row $i$ is at $i+2$ if that index exists. The same support statement holds for $\Y$ since all $\delta_i$ are distinct. The ordinary row sum of $\Y$ is zero, so its last possible entry also vanishes. This proves the induction, contradicting $\Y\ne0$.
+
+Thus a finite injectivity minor exists. Reversing the ring labeling gives the corresponding assertion for the second test. By Section~7 both tests and the spectral conditions hold on a common nonempty Zariski open set. This completes the genericity argument. \sq
+
+\topic{checks}{11. Exact examples and verification}
+\noindent The genericity proof makes no claim about the size of a certifying minor. Here is a reproducible family of examples. For $2\le m\le16$ take
+\[
+                u_i=3i^2,\qquad d_{i+1}=i^2,\quad 1\le i\le m ,
+\]
+with cyclic indexing. Then $v=3$ and $P=I/m$. At these rings the script \texttt{verify\_two\_gaps.py} verifies all three tests by integer arithmetic modulo the prime $1\,000\,003$. A nonzero minor modulo the prime certifies its nonvanishing in characteristic zero.
+
+\head{Spectral tests.}
+The script computes the characteristic polynomial and a column of the adjugate by the Faddeev--LeVerrier recurrence. All divisions in that recurrence are by integers below the prime. Working modulo the characteristic polynomial, the products $\prod_{j\ne i} w_j$ represent the reciprocal coordinates up to a common invertible factor. The rank of their coefficient matrix tests independence because the evaluation matrix at distinct characteristic roots is Vandermonde. Polynomial gcd tests check the other exclusions. Direct multiplication of the $2\times2$ polynomial matrices tests the transfer discriminant and each lower left polynomial.
+
+\head{Linear tests.}
+In the coordinate $x=1/s$ the recurrence
+\[
+ k_i=x u_i-x(u_i+d_i)k_i+x d_i k_{i-1}k_i
+\]
+gives the coefficients recursively. Use $b=m\alpha(I-K)^{-1}$, with $b_{i+1}=1+b_i k_i$. In every example the coefficients at orders $1$ through $2m^2$ of $bN K\ee$ alone give rank $m^2$ for the forward and reversed tests. This is stronger than what the proof requires. At $m=16$ each of these two ranks is $256$.
+
+The script also assembles \eqref{firstdiff} on skew $\Y$ and symmetric zero-diagonal $\Gamma$, imposing the first-column and row-sum constraints. For $3\le m\le16$ it verifies full column rank $m(m-1)$. The case $m=2$ needs only the skew constraint on the first column. These computations illustrate the finite arguments and do not certify stability constants, continuation paths or arbitrary sizes by extrapolation.
+
+\topic{risk}{12. Ordinary pairs and statistical cost}
+\head{Small designs.}
+The compression lemma of \cite[Section~13]{S} for two-gap differences applies at any state bound, independently of the two-state inversion theorem there. We recall the dimension argument. Use a larger auxiliary rational grid with $1+4m\,2^{4m^2}$ nodes to propagate differences of normalized differences, which have four terms. Divide each difference of unscaled pair arrays by its nonzero grid norm. If the grid difference is zero it vanishes everywhere by Section~5.
+
+The individual arrays are semialgebraic and have dimension at most $p=m^2+m+1$. Indeed conjugating by $P^{1/2}$ and diagonalizing the symmetric part from $Q$ gives matrices $A_0,\Lambda,A_0^\top/v$, with $\Lambda$ diagonal. Together with $v$ and retention these have at most $m^2+m+2$ entries subject to
+\[
+              \det(vA_0+v\Lambda+A_0^\top)=0 .
+\]
+The transformed ones vector is a unit vector in a simple kernel. The conjugated small solution is algebraic over the generated field with $s$ adjoined by its regular polynomial equation near infinity. Continue the algebraic relations and remove common factors before specializing to rational frequencies, including zero. This gives the dimension bound by projection. Time scaling is absorbed into the rates.
+
+The closure of the normalized grid differences has dimension at most $2p$ and determines a compact family of holomorphic limits by the four-term propagation bound. Evaluation on the positive quadrant is semialgebraic over $\mathbb Q$ by taking the closure of the evaluation graph. Each nonzero limit has real zero set of dimension at most one by analyticity. Thus the bad lists of $J$ pairs have dimension at most $2p+J<2J$ and lie in the zero set of a nonzero rational polynomial. Algebraically independent coordinates avoid them. Compactness gives a uniform positive minimum of the largest observed absolute value on the normalized family.
+
+Scaling pair differences by $r^{-2}$ preserves the comparison of norms. Extend to $r=0$ by continuity. This proves the small-design version. An explicit choice is $\exp(1/\sqrt{p_i})/3$ for consecutive primes $p_i$ filling the $2J$ slots, by Lindemann--Weierstrass as in \cite{S}.
+
+\topic{record}{One record and the limits of the theorem}
+\head{Corollary.}
+On a compact subfamily of the neighborhood in Theorem~1, for $n$ exact consecutive gaps and $0<r\le r_0$, there is an estimator with
+\[
+       \sup \EE\|\widehat\theta-\theta\|^2
+               \le C\min\{1,(nr^2)^{-1}\},\qquad \theta=(v,\tau,j).
+\]
+The supremum includes arbitrary initial states at the starting event.
+
+Use the normalized exponential in \eqref{obs} on each adjacent pair. At fixed positive frequency $s$, first-event conditioning gives $\|K_s^0\|_\infty\le b/(b+s)$ for a common upper rate bound $b$. Thus the conditional mean is bounded, and using twice the frequencies gives a conditional second moment at most $Cr^{-2}$. Split start indices by parity. After subtracting the conditional mean at the starting state the summands within each class are martingale differences. For the bounded conditional means use the entrance chain transition matrix
+\[
+ P_r=r\tau K_0^0(I-hK_0^0)^{-1},\qquad
+ (I-P_r)^{-1}=(I-hK_0^0)(I-K_0^0+\ee\alpha)^{-1}
+\]
+on the $\alpha$-centered subspace. Its uniform inverse bound follows by compactness and simplicity at one. The Poisson equation gives a bounded endpoint term and bounded martingale differences for the centered means over all consecutive starts. Averaging and fitting by minimum distance at the known $r$ proves the bound by Theorem~1. One may use a measurable approximate minimum over a countable dense set. A bounded constant estimator covers small $nr^2$. \sq
+
+\head{What is being estimated.}
+The rates in Section~6 are compared in data-dependent common coordinates. Hidden state labels need not be recovered. The conclusion gives the same squared-risk order for $\log v$ and $j\log v$. To estimate physical current or dissipation one must divide by $r$ before squaring errors.
+
+The two-gap condition in this paper can fail at highly symmetric rings. It is a sufficient test. Its failure alone gives no obstruction to recovery, and the upper bound gives no lower bound for one gap. No safety margin for rounded frequencies, noisy timestamps or nonindependent retention is established here.
+
+\topic{scope}{How to check a proposed reference family}
+\noindent For a specific ring rate list, the following steps separate the algebraic tests from statistical implementation.
+\begin{enumerate}
+\item Check the positive product inequality and the single-affinity convention in Section~2. Specify the allowed range of $\tau$ independently of $r$.
+\item Apply Tests A and B. For exact rational inputs these can be evaluated by polynomial arithmetic without choosing numerical eigenvectors. The test on the adjugate column deliberately fixes one column for a simple sufficient condition.
+\item Check Test C in both directions. Append the two vector constraints if the scalar equations alone do not reach full rank. A rank defect in a finite truncation is inconclusive unless all higher terms have also been accounted for.
+\item For a compact set of rings passing the tests, Theorem~1 provides a common neighborhood and small-retention range. It does not compute either radius. The measurement nodes can be fixed without fitting any rate. The inverse used in the proof includes analytic continuations that need not be performed by the estimator.
+\end{enumerate}
+
+\head{Relation to earlier supplements.}
+The model and the passage equation come from \cite{FT}. We use the two-variable sampling, pole cancellation and direction arguments of \cite{S}. The two-gap estimate there concerns at most two states or compact families restricted to period one. A general comparison using longer equal-frequency words is available in \cite{L}. The current argument uses a two-frequency factorization and a pair of linear inverse problems to handle neighborhoods of large-period rings.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{doi.org/10.5281/zenodo.25628940}. First-passage spectrum and geometric retention.
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026, Sections~1, 3, 6--7, 13--14.
+\bibitem{L} J. Qiu. \emph{Lipschitz recovery from finitely many forward-passage transforms}. Research supplement, 28 December 2026, Sections~5--7.
+\end{thebibliography}
+\endgroup
+\end{document}

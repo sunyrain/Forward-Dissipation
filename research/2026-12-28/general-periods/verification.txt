@@ -1,0 +1,7 @@
+SymPy 1.14.0
+Quadratic and opposite infinity charts, noncommuting matrices: orders 1..9 OK
+Terminal one-dimensional steps, exact complex example: 1 -> 2 -> 3 OK
+Signed permutations k=1: 2 subgroups, 1 with edge action, 1 meeting all hypotheses, all pass
+Signed permutations k=2: 10 subgroups, 3 with edge action, 2 meeting all hypotheses, all pass
+Signed permutations k=3: 98 subgroups, 28 with edge action, 21 meeting all hypotheses, all pass
+Sufficient-length arithmetic: all period pairs at M = 1..300 OK

@@ -39,6 +39,17 @@ The two specified neighborhoods each have a Lipschitz one-gap inverse. Their uni
 
 For arbitrary hidden size, the count periods can control the required block length. Periods bounded by $D$ including limits give a sufficient length $2D$ with unknown retention and $2D-1$ with calibration. A fixed period $d$ gives $d+1$ and $d$ respectively, or $d$ for both if the forward matrix has rank $d$. The proof also treats families with several locally constant periods and gives finite designs and risk bounds.
 
+**[Observation length across changing periods](research/2026-12-28/general-periods/General-Periods.pdf)** · [中文导读与复算](research/2026-12-28/general-periods/README.md)
+
+With unknown retention, a block of $M$ consecutive gaps suffices on compact families of at most $M$ states whose forward matrices remain invertible. With arbitrary ranks, $2M-2$ suffices for $M\ge4$. The estimates are Lipschitz on the specified rate envelope. Four further working drafts separate the following settings.
+
+- [Two gaps near generic driven rings](research/2026-12-28/rings/Two-Gaps.pdf) cover every fixed size and allow the period to drop to one.
+- [Three gaps across rank and period changes](research/2026-12-28/three-gaps/Three-Gaps.pdf) suffice under a pair of span tests. These hold generically for every strongly connected support made of forward and zero-count edges with at least one forward edge.
+- [Extra states in few phases](research/2026-12-28/localization/Phase-Localization.pdf) give lengths independent of the total period under the stated localization and unequal-rate conditions.
+- [Phase windows at an aggregated base](research/2026-12-28/phase-windows/Phase-Windows.pdf) give a logarithmic dependence on period for fixed alphabet size and a primitive list of phase rates.
+
+Each folder contains the source, a Chinese guide and a reproducible check. The lengths are sufficient bounds. Independent mathematical review is pending.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.

@@ -1,0 +1,408 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Three-gap recovery across changes of rank and count period},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Three-gap recovery across rank changes}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.20}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\II}{\mathcal I}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\vv}{\mathbf v}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Three-gap recovery across rank changes}{title}
+\noindent{\color{navy}\Large\bfseries Three-gap recovery across changes\\of rank and count period\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+
+
+\head{Question.}
+Does a singular forward rate matrix necessarily force long observation blocks for stable estimation from sparse records? In a finite-state counter, only a fraction $r\tau$ of successive integer highs is retained. We use exact gap times at known scale $r$ and unknown $\tau$.
+
+\head{Result.}
+A pair of span conditions gives uniform Lipschitz recovery of the affinity, retention factor and base current from three consecutive gaps. The conditions allow all forward ranks from one to the state count. They persist under small perturbations even when the rank increases or the count period decreases.
+
+For any fixed support on which the forward and zero-count edges together form a strongly connected graph with at least one forward edge, the span conditions are generic in the single-affinity rate parameters. For each state count $m$ and each $1\le d\le m$ this includes neighborhoods of rank-$d$ examples with count period $d$. The generic statement is relative to each such fixed support.
+
+\head{What makes the comparison stable.}
+The observed pair matrix can be singular. We factor off the last forward jump and test the spanning condition before that jump. A three-gap matrix then allows left multiplication for one candidate and right multiplication for the other in well-conditioned bases. The resulting rectangular matrix identity generates longer words without inverting a forward rate matrix or a matrix of pair observations.
+
+\head{Sampling.}
+For $n$ exact consecutive gaps and base rates divided by $r$, the corresponding squared-risk bound is
+\[
+                     C\min\{1,(nr^3)^{-1}\}.
+\]
+This is a sufficient rate. Two or even one gap may suffice on particular families. The proof leaves open the unrestricted problem at models where the span conditions degenerate.
+
+\topic{model}{1. The counter and the measurements}
+\noindent We use the envelope of \cite{S}. In $m\le M$ states, let $U_0,D_0,O$ be nonnegative matrices of base rates for count increments $+1,-1,0$. Counted self events are allowed and $O_{ii}=0$. Write
+\[
+ Q=O-\diag((U_0+D_0+O)\ee),\quad
+ G=U_0+Q+D_0,\quad \pi G=0,\quad j=\pi(U_0-D_0)\ee .
+\]
+Here $\ee$ is the ones column, $G$ is irreducible and $\pi$ is its stationary probability. For a positive diagonal probability matrix $P$ require
+\[
+ PU_0=vD_0^\top P,\qquad PQ=Q^\top P .
+\]
+Fix $0<\eps<1<R$. Individual rates are bounded by $R$ and every nonempty proper directed cut has total outgoing rate at least $\eps$. Require
+\[
+ P_{ii},j\ge\eps,\quad 1+\eps\le v\le R,\quad
+ \eps\le\tau\le R,\quad 0\le r\le\frac{\eps}{2R(1+\eps)} .
+\]
+Then $h=1-r\tau$ has $h\sqrt v>1$ uniformly. Use the disjoint union over sizes, with compact subfamilies allowed. The count period $d$ is the gcd of the absolute nonzero closed-walk counts. Some closed count is nonzero by positive drift and reversibility of the graph. Path counts from a reference state give phases modulo $d$, and every phase occurs. In particular $d\le m$.
+
+\head{Passage and retention.}
+For $r>0$ divide rates by $r$. Keep each first passage to a successive integer high independently with probability $r\tau$. The known scale $r$ is common to the two candidates. Start a block at an event in stationarity. Let $K_s$ be the base-time matrix of first-passage transforms from level zero to one. By \cite[Sections~1, 3]{S},
+\[
+ U_0+(Q-sI)K_s+D_0 K_s^2=0,\qquad
+ \alpha K_0=\alpha,\qquad H_s=\tau K_s(I-hK_s)^{-1}.
+\]
+Use the unique substochastic solution at $s\ge0$ and its unique stationary probability $\alpha$ at zero. For positive frequencies define
+\[
+ C_k(s_1,\ldots,s_k)=\alpha H_{s_1}\cdots H_{s_k}\ee
+       =r^{-k}\EE\exp\{-\textstyle\sum_{i=1}^k s_iY_i/r\}.
+\]
+The $Y_i$ are consecutive retained gaps. At $r=0$ use only the matrix formula. All comparisons include that limit.
+
+\topic{span}{2. Spans before and after the last jump}
+\noindent For $s>0$ set
+\begin{equation}
+     F_s=\tau(sI-Q-D_0 K_s-hU_0)^{-1},\qquad
+     X_s=H_s\ee,\qquad A_s=\alpha F_s .                        \label{span}
+\end{equation}
+The matrix inside the inverse has nonpositive off-diagonal entries and row sums at least $s$, since $K_s\ee\le\ee$. It is invertible. The passage equation yields
+\[
+        H_s=F_s U_0,\qquad \alpha H_s=A_s U_0 .
+\]
+Indeed, with $L_s=sI-Q-D_0 K_s$ one has $L_s K_s=U_0$ and $L_s-hU_0=L_s(I-hK_s)$. This also explains the location of the test row $A_s$: it precedes the last forward multiplication.
+
+\head{Theorem 1.}
+Suppose in a compact family of Section~1 each model satisfies
+\begin{equation}
+             \dim\spann\{X_s:s>0\}
+            =\dim\spann\{A_s:s>0\}=m .                         \label{full}
+\end{equation}
+Then for $\theta=(v,\tau,j)$ two models in this family at the same $r$ obey
+\begin{equation}
+          \|\Delta\theta\|
+              \le C\max_{1\le i\le J}|\Delta C_3(\mathbf s_i)|,
+        \qquad J=2M^2+2M+3,                                  \label{lip}
+\end{equation}
+where the $3J$ entries of the positive triples are algebraically independent over $\mathbb Q$. One may also use all ordered triples on a grid of $1+2M\,2^{2M^2}$ distinct positive rational nodes. The constant can depend on the compact family and the design. The two models may have different sizes.
+
+Condition \eqref{full} is open. At a compact set of base parameters it suffices to check it at $r=0$. A compact neighborhood in the admissible family then satisfies the same condition for all sufficiently small $r$ by finite nonsingular minors and continuity. Neither the ranks nor the count periods have to stay fixed in that neighborhood. On the other hand, even when \eqref{full} holds, the measured rows $\alpha H_s$ span precisely $\rk U_0$ dimensions, possibly far below $m$.
+
+\topic{support}{3. A genericity theorem for fixed supports}
+\noindent Choose a directed set of forward edges, including possible self edges, and a set of undirected zero-count edges. Use positive entries of $U_0$ precisely on the forward edges. Parameterize the zero edges by positive symmetric conductances $c_{ij}$ with $O_{ij}=c_{ij}/P_{ii}$. Complete the model by
+\[
+                         D_0=v^{-1}P^{-1}U_0^\top P .
+\]
+Thus the positive parameters are the forward rates, the zero-edge conductances, the positive probability diagonal $P$, the factor $v>1$ and $\tau>0$.
+
+\head{Theorem 2.}
+Suppose the graph with forward edges and both directions of the zero edges is strongly connected and at least one forward edge occurs. At $r=0$, condition \eqref{full} holds on an open dense subset of the parameter domain just defined. The exceptional set is contained in a proper algebraic hypersurface in the independent parameters. Every compact set in the good subset has a neighborhood for which the assertion of Theorem~1 holds, allowing additional edges compatible with Section~1.
+
+\head{Positivity of current.}
+The model has $j>0$ on this entire connected domain. To see this, pair each forward edge with its reverse count edge and each zero edge with its reverse. For the stationary fluxes $a,b$ of a pair use $(a-b)\log(a/b)\ge0$. The sum equals $j\log v$, as the logarithms from the potential $\log(\pi_i/P_{ii})$ cancel by stationarity. The graph contains a directed cycle with at least one forward edge and otherwise forward or zero edges. The product of the flux ratios on this cycle exceeds one, so some summand is positive.
+
+\head{Every count period occurs.}
+For $1\le d\le m$ take a directed forward cycle on $d$ vertices, with the self edge allowed at $d=1$. Connect the other $m-d$ vertices by zero-edge trees to the cycle. The rank of $U_0$ is $d$. The count period is $d$, since the cyclic phase extends constantly along each attached tree and the forward cycle itself realizes $d$. This family meets the support hypothesis. Near each good member, small counted self events can give period one. Adding a small positive multiple of the identity to $U_0$ makes it nonsingular for all sufficiently small positive choices. The reverse rates are updated by the same balance equation.
+
+\topic{comparison}{4. A rectangular comparison of three-gap matrices}
+\noindent Begin with the full grid. If \eqref{lip} fails, there is a sequence of pairs approaching two limiting models of the compact family, at fixed respective sizes $m_1,m_2$, with maximal grid discrepancy $\eta=o(\|\Delta\theta\|)$ and nonzero target discrepancies. Use $O(\eta)$ along that sequence, allowing constants to depend on the limits.
+
+\head{One frequency at a time.}
+For arbitrary fixed positive frequencies the three-gap differences are $O(\eta)$. This follows from the propagation lemma in \cite[Section~6]{S}. With the other arguments fixed, each term has numerator and denominator degrees at most $M$ in the passage entries. A nonconstant difference has at most $2M\,2^{2M^2}$ preimages of any value on a connected initial holomorphic frequency domain, by B\'ezout on the cleared numerator and the quadratic passage equations. Generic preimages are isolated by nonsingularity of the passage derivative off isolated points. The bound at exceptional levels follows by Rouch\'e. The disk growth estimate for bounded valence propagates the grid bound successively in each of the three coordinates.
+
+For the pair discrepancies we can also integrate out an argument even at the limiting retention zero. We give the details to keep track of the scaling. The physical $H_s$ near zero has a simple pole at
+\[
+                   p=\psi(-\log h)=-r\tau j+O(r^2)
+\]
+when $r$ is small, where $\psi(g)$ is the Perron eigenvalue of $e^{-g}U_0+Q+e^gD_0$ \cite[Section~7]{S}. If $r$ tends to zero, multiply $C_3$ by $\prod_{\ell=1}^3(s_\ell-p)$. The result is holomorphic on a fixed small polydisk. At the origin it equals $(-p/r)^3$, using $\tau j$ for $-p/r$ at zero. It stays bounded away from zero there and on a smaller polydisk. Propagation to the product of boundary circles controls the discrepancy of $1/C_3$ there, and hence inside by the maximum principle. Put the first frequency at the first model's $p$ while keeping the other two on the boundary. This gives $\Delta p=O(\eta)$ and hence controls the pole-cleared functions and $\Delta(-p/r)$.
+
+\topic{matrices}{Two factorizations of the middle observation}
+\noindent For two fixed positive arguments multiply the triple by the last pole factor and evaluate the last argument at zero after boundary comparison. This gives $(-p/r)C_2$ by continuity. At positive limiting $r$ simply use $rC_3(s,t,0)=C_2(s,t)$. Thus all fixed positive pair differences are $O(\eta)$.
+
+\head{Choose different bases on the two sides.}
+By \eqref{full} choose $m_1$ positive arguments $t_j$ giving independent $X_{t_j}$ at limit one, and $m_2$ positive arguments $a_i$ giving independent $A_{a_i}$ at limit two. For each candidate $b=1,2$ define the matrices
+\[
+ X_b=[H_{b,t_j}\ee_b]_j,\qquad
+ A_b=[\alpha_b F_{b,a_i}]_i .
+\]
+The first list consists of columns, the second of rows. The square matrices $X_1,A_2$ have uniformly bounded inverses along the sequence. Write $U_b$ for candidate $b$'s unscaled $U_0$. Form the $m_2$ by $m_1$ matrices
+\[
+          B_b=A_b U_b X_b,\qquad
+          C_b(s)=A_b U_b F_{b,s} U_b X_b .
+\]
+Their entries are pair and triple measurements. For each fixed $s>0$ put
+\[
+     R=X_1^{-1} H_{1,s} X_1,\qquad
+     S=A_2 U_2 F_{2,s} A_2^{-1} .
+\]
+Then $C_1(s)=B_1R$ and $C_2(s)=S B_2$. Consequently
+\begin{equation}
+          B_1 R^k-S^k B_2=O(\eta)\qquad(k\ge0\text{ fixed}).    \label{telescope}
+\end{equation}
+Indeed $B_1-B_2$ and $B_1R-SB_1$ are $O(\eta)$ and the powers in any fixed finite range stay bounded. No inverse of either pair matrix is used.
+
+The entries on the left of \eqref{telescope} are precisely differences of
+\[
+                  \alpha H_{a_i} H_s^k H_{t_j}\ee ,
+\]
+since $(U_bF_{b,s})^k U_b=U_b H_{b,s}^k$. The two end frequencies stay fixed as $k$ increases.
+
+\topic{root}{5. Reading the leading passage root}
+\noindent For each fixed $s>0$ the leading positive eigenvalue $\rho(s)$ of $H_s$ is simple. It is $\tau z/(1-hz)$, with $z=e^g$ given by $\psi(g)=s$, $g<0$. This follows by exponential tilting of the first passage \cite[Sections~1, 3]{S}. The corresponding right vector is strictly positive and a left vector can be taken nonnegative and nonzero. At every positive argument $H_t\ee$ is strictly positive because passage occurs almost surely. Hence in the scalar sequence just obtained the spectral coefficient at $\rho$ is positive at both limits.
+
+\head{Polynomial comparison.}
+Fix any one pair of end frequencies and write the sequence as $m_k=yH_s^k x$. Its generating function is
+\[
+ \sum_{k\ge0}m_k w^k=\frac{N(w)}{D(w)},\quad
+ D(w)=\det(I-wH_s),\quad N(w)=y\operatorname{adj}(I-wH_s)x .
+\]
+By \eqref{telescope}, all coefficients of $N_1D_2-N_2D_1$ are $O(\eta)$, since its degree is at most $m_1+m_2-1$. Factor $D=(1-\rho w)D_*$. Simplicity and spectral domination bound $|D_*|$ away from zero on $[0,1/\rho]$ along the sequence. At $w=1/\rho$ the numerator is $D_*(1/\rho)$ times the positive spectral coefficient. Evaluating the controlled polynomial at $1/\max(\rho_1,\rho_2)$ gives $\Delta\rho(s)=O(\eta)$.
+
+\head{From roots to the target.}
+We use the positive-frequency comparison of \cite[Sections~2--6]{L}. In that argument the observed quantities after the polynomial comparison are
+\[
+           \zeta(s)=1/\rho(s)-r,\qquad
+           f(u)=\psi(-\log(1+\tau u)),\qquad f(\zeta(s))=s .
+\]
+For unknown retention, control of $\zeta$ at $3M^2$ fixed distinct positive frequencies implies control of the parameters at the same order. We recall the reason on the next page. All these frequencies are available in \eqref{telescope}.
+
+\topic{zeros}{Two simple zeros}
+\noindent Balance implies $\psi(g)=\psi(\log v-g)$ by transposition. Convexity and $\psi'(0)=-j$ show that $f$ increases on $[0,\infty)$ and has exactly two zeros in its domain $u>-1/\tau$. The second zero is $-a$ and
+\[
+       a=(1-1/v)/\tau,\qquad
+       f'(0)=\tau j,\qquad f'(-a)=-v\tau j .
+\]
+The zero and slope information therefore suffices to recover $v,\tau,j$ by smooth operations.
+
+Work on a complex neighborhood of $[-\min(a_1,a_2),Y]$, where $Y$ bounds the relevant $\zeta(s)$. A uniform width along the sequence follows by simplicity of the tilted eigenvalue on this compact segment. With $w=1+\tau u$, the polynomial
+\[
+           \det\big(w^2 U_0+w(Q-xI)+D_0\big)
+\]
+vanishes at $x=f(u)$. Its coefficient of $x^j$ has $u$-degree at most $2m-j$, also after a constant translation of $x$. The resultant in $x$ of the first polynomial and a translated second one has degree at most $3m_1m_2$ in $u$, since every determinant term uses coefficient indices summing to $m_1m_2$. For all but finitely many translations the resultant is nonzero by evaluation at $u=0$. Thus a nonconstant difference $f_1-f_2$ has valence at most $3M^2$ by perturbing the translation and applying Rouch\'e.
+
+At the $3M^2$ points $\zeta_1(s)$ the difference is $O(\eta)$ by bounded derivatives and the control of $\Delta\rho$. The nodes stay separated and distinct from the common zero at the origin. Uniform disk propagation as in Section~4, now with that extra zero, controls the function and its derivative on the segment. Normalizing a hypothetical violating sequence would give a nonzero limit vanishing at the distinct limiting nodes and zero. Finally, on $0<x<a$, the ratio $-f(-x)/(a-x)$ is strictly positive. It stays uniformly positive for $x\ge\inf a>0$ up to $x=a$ by simplicity and compactness. Comparing at the closer second zero controls $\Delta a$, and bounded second derivatives allow the slopes to move to the respective zeros. This contradicts the chosen sequence and proves the grid assertion.
+
+\topic{pure}{6. The forward-only limit}
+\noindent Fix a support as in Theorem~2. Temporarily put $D_0=0$ and keep $h=1$. This is a limit as $v\to\infty$ at fixed $U_0,O,P$. For this section use $G=Q+U_0$ and denote its stationary probability by $\pi$. The graph assumption makes $G$ irreducible. With $u=U_0\ee$,
+\[
+      F_s=\tau(sI-G)^{-1},\qquad
+      X_s=\tau(sI-G)^{-1}u,\qquad
+      \alpha=\frac{\pi U_0}{\pi u}.
+\]
+Indeed some forward event occurs almost surely from every state, by irreducibility and a positive forward edge. The killed generator $Q$ has $-Q$ invertible, and $K_0=(-Q)^{-1}U_0$. Then $\pi U_0=-\pi Q$ proves invariance of the displayed row. The one-eigenspace of $K_0$ on the right equals the kernel of $G$, of dimension one. Stochasticity excludes a Jordan block at one.
+
+Expanding at positive infinity shows that the two tests \eqref{full} reduce to the nonsingularity of
+\begin{equation}
+      [u,Gu,\ldots,G^{m-1}u],\qquad
+      \begin{bmatrix}
+        \pi U_0\\ \pi U_0 G\\ \vdots\\ \pi U_0G^{m-1}
+      \end{bmatrix}.                                         \label{control}
+\end{equation}
+Here the determinant of the first matrix is a polynomial in the entries of $G,u$. It becomes rational in the support parameters through the positive $P_{ii}$. The second is also rational since $\pi$ solves a simple normalized linear system.
+
+\head{Two separate existence questions.}
+We first show that the first determinant is nontrivial on every allowed support. The reversed graph then gives the second determinant by time reversal. The two witness choices need not agree. Nonvanishing of each rational function on a dense open subset of the positive support parameterization gives simultaneous nonvanishing on a dense open subset. We only take this limit to establish a nonzero analytic minor. No infinite affinity is included in Theorem~1.
+
+\topic{witness}{7. A directed cycle and incoming trees}
+\noindent Choose a directed simple cycle containing a forward edge and otherwise using forward or zero edges. It exists by strong connectivity. For each vertex off the cycle choose one outgoing edge decreasing its directed distance to the cycle. The selected edges give a directed cycle with incoming trees.
+
+\head{Cycle rates.}
+Initially retain only the selected edges and use no opposite events. We justify approximation by allowed zero rates below. Number the cycle vertices $1,\ldots,q$ in order. Write $c_i\in\{0,1\}$ for the count of the selected edge and $\lambda_i$ for its rate. Then $u_i=c_i\lambda_i$. A single-vertex cycle has a positive counted self event and already passes the column test.
+
+For $q\ge2$ choose $\lambda_1=\cdots=\lambda_{q-1}=1$ and $\lambda_q=\nu>0$ near one. The generator has characteristic equation
+\[
+              (1+s)^{q-1}(1+s/\nu)=1 .
+\]
+All roots are simple near $\nu=1$. For a left eigenrow $y$ at $s$, set $z_i=\lambda_i y_i$. The equations are $z_{i-1}=(1+s/\lambda_i)z_i$ cyclically. Thus $z_q\ne0$, and with $x=1+s$ the pairing with $u$ satisfies
+\[
+       \frac{yu}{z_q}=c_q+\sum_{i=1}^{q-1}c_i x^{-i}.
+\]
+Here $x\ne0$. This Laurent polynomial is nonzero at one. Each of its finitely many nonzero roots can occur in the characteristic equation for at most one positive $\nu$, since $x\ne1$ at such a root. Avoid those values. Every left eigenrow then pairs nontrivially with $u$. In this eigenbasis the first matrix in \eqref{control} is a nonsingular diagonal matrix times a Vandermonde matrix.
+
+\head{Adjoining a vertex.}
+Suppose the existing column test holds with simple eigenvalues. Add a vertex having just one edge to an existing vertex $i$, at rate $b>0$ and with count $c\in\{0,1\}$. The augmented generator and column are
+\[
+              \begin{pmatrix}G&0\\ b\ee_i^\top&-b\end{pmatrix},
+                   \qquad \binom{u}{bc},
+\]
+where $\ee_i$ denotes the $i$th coordinate vector.
+
+\topic{orientation}{Completing the support construction}
+\noindent The old resolvent column $(sI-G)^{-1}u$ is unchanged in its original components. Its new component is
+\[
+          \frac{b}{s+b}\big(c+\ee_i^\top(sI-G)^{-1}u\big).
+\]
+The factor in parentheses is nonzero as a rational function. For $c=1$ use its limit at infinity. For $c=0$ an identically zero function would annihilate the entire previous column span. Choose $-b$ off the old spectrum and away from those finitely many zeros. The new component then has an independent pole. This proves the column test with simple eigenvalues on the enlarged graph. Attach all vertices in order of increasing distance to the cycle.
+
+\head{Realizing the zero edges.}
+The selected zero edges form an undirected forest. The only directed cycle in the selected graph contains a forward edge, and every vertex has one outgoing edge. In particular a selected zero edge and its opposite cannot both be selected. Choose integers $a_i$ on each forest component so that $a_i=a_j+1$ along each selected zero edge $i\to j$. At $0<\delta<1$ use probabilities $P_{ii}$ proportional to $\delta^{a_i}$. On a selected zero edge of chosen rate $\lambda_i$ set the conductance equal to $P_{ii}\lambda_i$. Its opposite then has rate $\delta\lambda_i$. Give every unselected undirected zero edge conductance $\delta P_{ii}P_{jj}$. The corresponding two rates both tend to zero. Keep the selected forward rates and give the other forward edges positive rates tending to zero.
+
+At $D_0=0$ this approximates the chosen directed graph while keeping all required support entries positive and all zero-edge balance equations exact. The column determinant stays nonzero by continuity. This construction also applies when the chosen cycle consists of two opposite edges of different count types, or is a single counted self event.
+
+The auxiliary probabilities can approach zero during the witness construction. They are fixed at positive values before taking a model of finite affinity. Uniform constants on neighborhoods in Theorem~1 are used only after that choice.
+
+\topic{reverse}{8. Time reversal and finite affinity}
+\noindent At $D_0=0$ let $\Pi=\diag(\pi_i)$. Define the reversed generator and marked matrix by
+\[
+              G^*=\Pi^{-1}G^\top\Pi,\qquad
+              U^*=\Pi^{-1}U_0^\top\Pi .
+\]
+For the reversed construction we call the reversed marked edges forward edges. This is an involution between two auxiliary parameter spaces. The reversed generator is conservative, with the same stationary probability. The reversed zero matrix $\Pi^{-1}O^\top\Pi$ is reversible for a probability diagonal proportional to $\Pi^2P^{-1}$. Applying this transformation twice restores $P$ after normalization. The reversed support is again strongly connected and contains a forward edge.
+
+The identity
+\[
+            \big(\pi U_0 G^k\big)^\top
+                           =\Pi(G^*)^k U^*\ee
+\]
+shows that the second determinant in \eqref{control} is nonzero at a forward parameter whenever the column test holds at its reverse. Section~7 gives such a reverse. Thus both rational determinants are nontrivial and they are simultaneously nonzero on a dense open set.
+
+\head{Returning to finite $v$.}
+Fix one simultaneous witness. At $D_0=0$ the derivative of the passage equation in its matrix argument is $X\mapsto(Q-sI)X$, invertible also at zero. For large finite $v$ the passage matrices at the selected frequencies and at zero are continuous at this witness. Indeed their substochastic solutions converge by compactness and uniqueness at the limit. The stationary row also converges by simplicity. The two full spans thus persist at some finite $v>1$, at $r=0$.
+
+In the positive finite parameter domain the passage matrices and stationary row are real analytic locally by the simple entrance eigenvalue and invertible passage derivative \cite[Sections~3, 7]{S}. The positive parameters of Section~3 form a connected domain, using simplex coordinates for $P$. Fix a list of positive frequencies for each nonsingular minor at the witness. Their determinant product is a nontrivial real analytic function on this connected domain. Its zero set has empty interior. The function is semialgebraic by the polynomial passage equations and uniqueness. Its zero set has strictly smaller dimension and lies in a proper algebraic hypersurface. Failure of \eqref{full} is contained there. This proves Theorem~2. \sq
+
+\topic{partial}{9. Partial spans and longer blocks}
+\noindent The rectangular argument also yields a rank-sensitive bound if one of the single-letter spans is too small. At a particular model, let $x_k$ and $a_k$ be the dimensions of the column and row spaces generated respectively by
+\[
+ H_{s_1}\cdots H_{s_\ell}\ee,\qquad
+ \alpha H_{s_1}\cdots H_{s_{\ell-1}}F_{s_\ell},
+ \qquad 1\le\ell\le k,\ \ s_i>0.
+\]
+In particular $x_1,a_1$ are the dimensions in \eqref{full}. Put
+\[
+        b_X=\min_{1\le k\le m}(k+m-x_k),\qquad
+        b_A=\min_{1\le k\le m}(k+m-a_k).
+\]
+These numbers are between one and $m$.
+
+\head{Proposition 3.}
+On a compact family as in Section~1 it suffices to use length $L$ if every pair in that family at common $r$ satisfies
+\begin{equation}
+          L\ge1+\min\{b_{X,1}+b_{A,2},\ b_{X,2}+b_{A,1}\}.     \label{length}
+\end{equation}
+Use \eqref{lip} with $L$-tuples in place of triples and the same number $J$. The general $2M-1$ bound of \cite{L} remains available separately. For example if the one-letter dimensions are at least $m-c$ and $m-a$ respectively throughout the family, length $c+a+3$ suffices.
+
+\head{Why reaching a small span can still help.}
+We give the details since a disappearing direction may require large coefficients in a poorly chosen basis. If the grid bound fails, take a violating sequence converging at fixed sizes. The ratio of the maximum grid error to the nonzero target norm tends to zero. Its graph in the ambient model envelope is semialgebraic by the passage equations and uniqueness. Use analytic curve selection at the limiting pair and ratio zero \cite{N}, with an arc parameter $t$ tending to zero from above. This need not be an arc in the original compact family. Only the span dimensions at the limiting pair are used. The propagation of Section~4 holds on the arc, including the shorter blocks, by multiplying by all relevant pole factors on a polydisk of dimension $L$.
+
+\topic{module}{Handling directions that vanish in the limit}
+\noindent For model one use the module over $\C\{t\}$ generated by all columns defining $x_k$ at all lengths. These columns are analytic at the arc origin. The module is free of rank at most $m_1$, since the ring of convergent power series in one variable is a discrete valuation ring. Left multiplication by $H_s$ preserves it, for any fixed positive $s$. Reduce the module modulo $t$ times itself.
+
+The reduced columns through length $k$ span at least $x_k$ dimensions, since evaluation at $t=0$ in the ambient space factors through this reduction. As long as they do not span the reduced module, each next step adds at least one dimension. Indeed equality for one step gives invariance under all the reduced $H_s$, hence stabilization. Thus the reduced space is generated by columns through length $b_{X,1}$. Choose a basis among them. The lifted columns $X_1$ form a module basis, since the change-of-basis determinant is a unit. In particular
+\[
+                         H_{1,s} X_1=X_1 R
+\]
+with a coefficient matrix analytic in $t$. The matrix $X_1$ need not be square.
+
+Use model two with the analogous module of rows defining $a_k$. Right multiplication by $U_2 F_{2,s}$ preserves it, since the factor $F$ ending each row is thereby completed to $H$. The same argument gives basis rows $A_2$ of length at most $b_{A,2}$, with
+\[
+                        A_2 U_2 F_{2,s}=S A_2
+\]
+and analytic $S$. Relabel the models as needed to use the smaller sum in \eqref{length}. Use the same frequency lists on the other sides to form $X_2$ and $A_1$. Then $B_b$ and $C_b(s)$ of Section~4 involve blocks of length at most $L$. Equation \eqref{telescope} and the leading-root comparison go through unchanged, using the bounded $R,S$ in place of inverse formulas. The longer end words still pair positively with the leading spectral projection, since any fixed product of the positive-frequency passage transforms sends a strictly positive column to a strictly positive column. This proves Proposition~3 for the grid. \sq
+
+\topic{design}{10. Fixed measurements and risk}
+\head{Compression.}
+The grid can be replaced by $J$ ordinary $L$-tuples by the direction argument of \cite[Section~11]{C}. Briefly, work first with all unscaled positive-retention arrays and arbitrary time scale. Normalize their differences by a nonzero grid norm, using an auxiliary grid of $1+4M\,2^{4M^2}$ rational nodes for comparisons involving four terms. Conjugating by $P^{1/2}$ and diagonalizing the resulting symmetric $Q$ gives $A,\Lambda,A^\top/v$ with $\Lambda$ diagonal. These entries, $v$ and retention have at most $m^2+m+2$ parameters subject to $\det(vA+v\Lambda+A^\top)=0$. The transformed ones vector is a unit vector in a simple kernel. Passage entries at rational frequencies are algebraic over the parameter field by the small solution at infinity and polynomial continuation. Hence the individual grid arrays have dimension at most $p=M^2+M+1$.
+
+The closed set of normalized grid differences has dimension at most $2p$. Its points give unique holomorphic limits on the positive domain by the four-term propagation bound, and joint evaluation is semialgebraic over $\mathbb Q$ by graph closure. Each limit has grid norm one, so its real zero set has dimension at most $L-1$. The bad lists of $J$ nodes therefore have dimension at most $2p+J(L-1)<JL$. Algebraic independence excludes them. Compactness gives a positive minimum of the largest observed absolute value. Scaling by $r^{-L}$ preserves the comparison, which extends to $r=0$ by continuity.
+
+\head{A single exact record.}
+The estimator and dependence argument of \cite[Section~7]{L} apply with unequal frequencies. Use all windows of $L$ consecutive gaps, scaled as in Section~1. At a fixed positive node the row sums of $H$ are uniformly bounded by first-event conditioning. Doubling frequencies gives conditional second moment $O(r^{-L})$ for each window. In each starting-index class modulo $L$, subtraction of the conditional mean at the entrance state gives martingale differences. For the bounded means the transition $P_r=r\tau K_0(I-hK_0)^{-1}$ has
+\[
+         (I-P_r)^{-1}=(I-hK_0)(I-K_0+\ee\alpha)^{-1}
+\]
+on the centered subspace. This operator is uniformly bounded by simplicity at one and compactness.
+
+\topic{checks}{11. Risk and exact finite tests}
+\noindent The Poisson equation for the centered conditional means consequently gives bounded martingale differences and a bounded endpoint term, for an arbitrary starting state at the initial event. Averaging over the windows and using a minimum-distance fit on the compact family yields
+\[
+             \sup\EE\|\widehat\theta-\theta\|^2
+                          \le C\min\{1,(nr^L)^{-1}\}.
+\]
+Here $n$ is the number of consecutive observed gaps, $r>0$ is known and $L=3$ under Theorem~1. A countable dense approximate fit suffices. For short records use a fixed bounded estimate. The statistical cost is in event count. Observation time is random. The same squared-risk order holds for $\log v$ and $j\log v$. Estimating physical current or dissipation requires rescaling by $1/r$ before squaring errors.
+
+\head{Examples.}
+Use $1\le d\le m$ and active states $1,\ldots,d$. From active state $i$ to the next cyclic state give rate $3i^2$ to the positive event and rate $i^2$ to its opposite. Attach each remaining vertex $k$ by a zero edge to active vertex $1+((k-d-1)\bmod d)$. Give the outward edge rate one and the return edge rate $10m+k$. Then $v=3$ and $P$ is proportional to the diagonal with active weights one and leaf weights $1/(10m+k)$. The entrance row is uniform on active states and zero on the others.
+
+Use $\tau=1$ and $r=0$. The series of $K,F$ in $1/s$ start with $K_1=U_0$, $F_1=I$, and satisfy
+\[
+ \begin{split}
+ K_{n+1}&=QK_n+D_0\sum_{j=1}^{n-1}K_j K_{n-j},\\
+ F_{n+1}&=(Q+U_0)F_n+D_0\sum_{j=1}^{n-1}K_j F_{n-j}.
+ \end{split}
+\]
+For $m=1,\ldots,16$ the first $2m$ coefficients certify both spans for all $136$ pairs $(m,d)$ by reduction modulo $1\,000\,003$. In each example the corresponding matrix of pair coefficients has rank precisely $d$. The script \texttt{verify\_three\_gaps.py} also checks the directed-cycle determinant for all nonzero binary marking patterns on lengths two through ten at $\nu=2$.
+
+\topic{limits}{12. Limits of the span criterion}
+\head{Exceptional parameters on a good support.}
+On a homogeneous ring with constant forward and backward row sums the measured times reduce to those of a homogeneous walk. All the columns $X_s$ are proportional to $\ee$, so \eqref{full} fails for $m>1$. The underlying target can still be recovered by the scalar formulas of \cite{S}. Theorem~2 is a genericity statement and does not remove such degeneracies from an arbitrary compact family.
+
+\head{A support outside Theorem~2.}
+Take two states with a positive counted self event at state one and a positive forward edge from state two to state one, with no other forward or zero edges. Add the balanced opposite events. The full internal chain is irreducible. Every forward passage ends in state one, so $K_s$ and $U_0$ have zero second column and $\alpha=(1,0)$. The matrix inverted in \eqref{span} is lower triangular. Thus $\alpha F_s$ always has zero second entry. Even the test before the last forward jump cannot have full span here. Its failure gives no lower bound on the necessary observation length.
+
+\head{What remains.}
+The estimates use exact timing, independent detection of successive integer highs and the single-affinity relation. They do not supply numerical conditioning constants, a certified rounding tolerance for the frequencies or a matching lower bound at length three. The finite examples check ranks on specified families. The proof of genericity and the uniform observation bounds are analytic.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{doi.org/10.5281/zenodo.25628940}.
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026, Sections~1, 3, 6--7 and 13.
+\bibitem{L} J. Qiu. \emph{Lipschitz recovery from finitely many forward-passage transforms}. Research supplement, 28 December 2026, Sections~2--7.
+\bibitem{C} J. Qiu. \emph{Short blocks for a finite hidden counter}. Independent working supplement, 28 December 2026, Sections~6, 11--12.
+\bibitem{N} J. F. Fernando. \emph{On a Nash curve selection lemma through finitely many points}. Rev. Mat. Iberoam. 41 (2025), 1201--1252. Classical curve selection recalled on p.~1201. \href{https://doi.org/10.4171/RMI/1554}{doi.org/10.4171/RMI/1554}.
+\end{thebibliography}
+\endgroup
+\end{document}
