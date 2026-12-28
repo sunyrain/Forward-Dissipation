@@ -1,0 +1,12 @@
+PASS exact alternating product, rank-three coefficient map and determinant
+PASS exact high-frequency and local-balance identities
+PASS exact switched eigenbasis and bilinear correction
+PASS exact common-eigenrow inversion and opposite slopes
+PASS alternating zero U: mu=-1, j=850/1103, v=4, h=9/10
+PASS alternating zero D: mu=-1, j=13/14, v=4, h=9/10
+PASS alternating generic: mu=-1, j=50/51, v=4, h=1
+PASS alternating constant row sums: mu=-1, j=3/4, v=4, h=1
+PASS broken alternation: mu=-47/50, j=48005397/45821000, v=5, h=9/10
+PASS broken homogeneous: mu=-9/10, j=1607571/1913824, v=7, h=9/10
+PASS broken alternation: mu=-49997/50000, j=49998000005000399997/46873958320833500000, v=5, h=9/10
+PASS broken homogeneous: mu=-9999/10000, j=1714178571814328571/1999914998800024000, v=7, h=9/10

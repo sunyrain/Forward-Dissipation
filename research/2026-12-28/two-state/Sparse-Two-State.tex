@@ -1,0 +1,630 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Sparse forward passages with two hidden states},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Sparse passages with hidden states}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\sq}{\hfill$\square$}
+\newcommand{\supd}{\mathrm d}
+\linespread{1.10}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Del}{\Delta}
+\begin{document}
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\pdfbookmark[0]{Sparse forward passages}{title}
+\noindent{\color{navy}\LARGE\bfseries Sparse forward passages\\with two hidden states\par}
+\vspace{5pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Mathematical review pending. OpenAI Codex assisted with derivations, checks, writing and typesetting.}
+
+\head{Question.}
+A counter retains an unknown fraction $r\tau$ of the successive integer highs of a continuous-time Markov process. We observe the exact gaps $Y_i$ between retained events. On the compact single-affinity classes of Section~1 with at most two states, how much information survives in one gap or in two adjacent gaps as $r$ decreases?
+
+\head{Results.}
+The known design scale is $r>0$. Physical rates are base rates divided by $r$. We estimate $\theta=(v,\tau,j)$, where $\log v$ is affinity and $j$ is base current. No mean duration or true rate is supplied. For $n$ consecutive gaps and all sufficiently small $r$, the following uniform squared-error bounds hold.
+\begin{center}
+\begin{tabular}{@{}p{.34\linewidth}p{.27\linewidth}p{.30\linewidth}@{}}
+\toprule
+Stationary transforms & Number of values & Squared risk at most\\
+\midrule
+One gap & 15 & $C\min\{1,(nr)^{-1/D}\}$\\[3pt]
+Two adjacent gaps & 15 & $C\min\{1,(nr^2)^{-1}\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $D=2^{2340}$ is a conservative existence bound. For fixed small accuracy the first line has the optimal power of $r$ on classes containing a simple alternating subfamily. The second line improves the precision dependence and uses different measurements. Section~16 gives the sharper one-gap rate $C/(nr)$ for compact two-state families with locally constant forward-matrix rank and count period. We do not settle the joint optimum in precision and retention. The second bound extends to any fixed state bound $M$ if every limit network has count period one, using $2M^2+2M+3$ values.
+
+\head{Relation to earlier work.}
+The two-state identification theorem in \cite{FT} concerns a positive retention and an exact one-gap law. We extend separation to a limiting transform at zero retention. The finite-network arguments of \cite{F,L} use lengths up to $2M-1$. For two states the Lipschitz estimate there has squared risk of order $1/(nr^3)$ at exact resolution. We use the two frequencies of a joint law separately. Continuing just one frequency yields a left eigenvector measurement. Near alternating networks a different continuation and four matrix coefficients are needed.
+
+\head{Scope.}
+These are statistical existence results. Constants can depend on the envelope and the design. The estimators fit stationary expectations to real positive-frequency data. Analytic continuation occurs only in the proofs.
+
+\topic{model}{1. Rates, entrance law and observation}
+\noindent In $m\le M$ states use nonnegative base rates $U,D,O$ for steps of count $+1,-1,0$. Counted self events are allowed and $O_{ii}=0$. With $\ind$ the all-ones column put
+\[
+ Q=O-\diag((U+D+O)\ind),\qquad G=U+Q+D,\qquad
+ \pi G=0,\quad j=\pi(U-D)\ind .
+\]
+The generator $G$ is irreducible and $\pi$ is its invariant probability. Single-affinity local balance means that for some positive diagonal $P$ of trace one,
+\[
+ PU=vD^\top P,\qquad PQ=Q^\top P,\qquad v>1.
+\]
+The count period $d$ is the gcd of nonzero closed-walk counts. We require $j>0$, so some such count exists. Otherwise all counts would be potential differences by reversal, with zero stationary mean.
+
+\head{Envelope.}
+Fix $0<\eps<1<R$. Base rates are bounded above by $R$, each $P_{ii}$ is at least $\eps$, $1+\eps\le v\le R$, $\eps\le\tau\le R$ and $j\ge\eps$. Across each nonempty proper directed cut the sum of outgoing rates is at least $\eps$. These constraints are compact at each size. We allow arbitrary closed subfamilies and compare different sizes. Take
+\[
+ 0\le r\le r_0\le \frac{\eps}{2R(1+\eps)},\qquad h=1-r\tau.
+\]
+Then $h\ge1/2$, $hv\ge1+\eps/2$ and $h\sqrt v\ge(2+\eps)/(2\sqrt{1+\eps})>1$. Thus the pole at $z=1/h$ stays away from the folding edge $z=\sqrt v$. Zero is a limit parameter only. All envelope conditions hold also at zero.
+
+\head{Passage kernel.}
+In base time let $K_s(i,k)$ be the Laplace transform at $s$ of the first passage from level zero to $+1$ with final state $k$ given start $i$. For $s\ge0$ this is the unique substochastic solution of
+\begin{equation}
+ U+(Q-sI)K_s+D K_s^2=0 . \label{ric}
+\end{equation}
+For any such solution $K$, the columns of $K^{1-\ell}$ at levels $\ell\le1$ are bounded $s$-harmonic functions with boundary $I$. Stopping at passage or time $t$ and letting $t$ increase proves uniqueness, since positive drift gives almost sure passage. In particular $K_0$ is stochastic. Its eigenvalue one is simple (Section~3), with invariant probability row $\alpha$. Uniqueness and compactness give continuity of $K_s,\alpha$ in rates, including at $s=0$.
+
+\head{Thinning and time.}
+The true record levels are consecutive positive integers regardless of detection. Each record is kept independently with probability $r\tau$. Start at a retained record in event stationarity, so its state has law $\alpha$. The geometric sum of passage kernels at physical frequency $s/r$ is $rH_s$ where
+\[
+ H_s=\tau K_s(I-hK_s)^{-1}.
+\]
+In particular $\alpha rH_0=\alpha$. Starting at an ordinary clock time would select a different first interval.
+
+\topic{results}{2. Two inverse estimates}
+\noindent For positive base frequencies define
+\begin{align}
+ A(s)&=\alpha H_s\ind=r^{-1}\EE e^{-sY_1/r},\notag\\
+ B(s,t)&=\alpha H_s H_t\ind=r^{-2}\EE e^{-(sY_1+tY_2)/r}.\label{obs}
+\end{align}
+The matrix formulas extend continuously to $r=0$ at every such frequency. Indeed first-event conditioning gives $\|K_s\|_\infty\le b/(b+s)$ with $b=3MR$. Write $\Delta$ for a difference between two candidate values at the same $r$. A fixed frequency never depends on a fitted rate.
+
+\head{Theorem 1.}
+For $M=2$ and any $15$ positive numbers $s_i$ algebraically independent over $\mathbb Q$,
+\[
+ \|\Delta\theta\| \le C\left(\max_{1\le i\le 15}|\Delta A(s_i)|\right)^{1/D},
+ \qquad D=2^{2340}.
+\]
+This holds throughout Section~1 including $r=0$. The proof is in Sections~4--5.
+
+\head{Theorem 2.}
+Suppose either $M\le2$, with arbitrary count periods, or $M$ is fixed and we restrict to a compact family all of whose count periods are one. Set $J=2M^2+2M+3$. For any positive pairs $(s_i,t_i)$ whose $2J$ coordinates are algebraically independent over $\mathbb Q$ there is $C>0$ such that
+\begin{equation}
+ \|\Delta\theta\|\le C\max_{1\le i\le J}|\Delta B(s_i,t_i)|,\qquad
+ 0\le r\le r_0. \label{lip}
+\end{equation}
+The two candidates may have different sizes. The estimate also holds using all pairs on a square grid of $1+2M\,2^{2M^2}$ distinct fixed positive rational frequencies. Sections~6--12 prove the grid estimate. Section~13 reduces the design.
+
+\head{Explicit designs.}
+List the required coordinates in order as $e^{1/\sqrt{p_i}}/3$ for successive primes $p_i$. Distinct prime classes are independent modulo rational squares, hence independent sign changes in the multiquadratic field show rational linear independence of $1/\sqrt{p_i}$. Distinct monomials have distinct algebraic exponents. Lindemann--Weierstrass gives the assertion \cite{LW}. Almost every list works. Section~13 also gives a neighbourhood of valid two-gap lists. We have no certified rounding radius.
+
+\head{Interpretation.}
+Both estimates apply to $\log v$ and the scaled dissipation $j\log v$ by boundedness. The physical current and dissipation are $j/r$ and $j\log v/r$ respectively. The retention is $r\tau$. Errors in physical units must be rescaled accordingly.
+
+\topic{passage}{3. The passage branches}
+\noindent We use the unthinned passage analysis of \cite[pp.~6--9]{FT}. We recall the inputs to specify exactly what is continued. Write $a_0=\log v$. Let $\psi(g)$ be the Perron eigenvalue of $e^{-g}U+Q+e^gD$ with a positive right vector $h_g$. Transposition with $P$ gives $\psi(g)=\psi(a_0-g)$. The eigenvalue is real analytic and strictly convex, with $\psi''>0$ by the nonzero closed count. We have
+\[
+ \psi(0)=\psi(a_0)=0,\quad \psi'(0)=-j,\quad
+ s_*=\psi(a_0/2)<0.
+\]
+For $s>s_*$ let $z=e^g$ on the solution $g<a_0/2$ of $\psi(g)=s$.
+
+\head{Spectral facts used below.}
+Exponential tilting at passage makes $K_s/z$ similar to a stochastic matrix. Its peripheral roots are the simple $d$th roots of unity, so $d\le m$. In particular the physical root $z$ is simple. With $L_s=sI-Q-DK_s$ and $M_s(x)=U+(Q-sI)x+Dx^2$, one has
+\begin{equation}
+ M_s(x)=-(L_s-xD)(xI-K_s),\qquad
+ L_s^{-1}D=v^{-1}(PL_s)^{-1}K_s^\top(PL_s). \label{factor}
+\end{equation}
+Here $PL_s$ is symmetric and $L_s$ is invertible. These facts apply also at $s_*$. A small circuit about $s_*$ continued back to $s>s_*$ replaces all peripheral roots $z\omega$ by $(v/z)\omega$ and keeps the action on the interior generalized eigenspaces. The interior basis can be taken locally analytic by integrating $M_s(x)^{-1}$ around the interior roots, as in \cite[p.~8]{FT}. The exchanged directions come from the phase restrictions of $h_{a_0-g}$. This construction allows singular $U$ and transient entrance states.
+
+\head{Physical and returning scalars.}
+Use $+$ for the physical germ and $-$ for this return. For $r>0$, $A_+(0)=1/r$. For every $r\ge0$,
+\begin{equation}
+ a_+(s)=1/A_+(s),\qquad a_+(0)=r,\qquad a_+'(0)=1/(\tau j).\label{mean}
+\end{equation}
+Indeed the physical eigenvalue of $H$ is $\rho_+=\tau z/(1-hz)$. The left and right eigenvectors at zero are $\alpha,\ind$. In the scalar projection the leading eigenprojector has coefficient one with derivative zero, and the other term has zero value and derivative by the two complementary projections. This also gives \eqref{mean} at $r=0$ by cancellation of the simple pole. The mean gap is $1/(\tau j)$ for positive $r$.
+
+On return, write $b_l=\alpha_l h_{a_0}$ where $\alpha_l$ conditions $\alpha$ on count phase $l$ modulo $d$. Then $u_k=d^{-1}\sum_{l=1}^d b_l/b_{l+k}$, $u_d=1$ and $u_k\ge1$ by \cite[p.~8]{FT}. We have
+\[
+ A_-(0)=\tau\,\frac{\sum_{k=1}^d h^{k-1}v^k u_k}{1-(hv)^d}<0 .
+\]
+This rational identity extends to $h=1$. Thus $s_*$ is the first real obstruction to meromorphic continuation going left from zero. Otherwise the scalar germ would be even in the local square root and the two zero-frequency values would agree.
+
+\topic{scalar}{4. Separation at zero retention}
+\noindent For $r>0$ the one-gap law identifies $v,r\tau$ when $M\le2$ by \cite[Theorem~2]{FT}. The mean gives $j$. We need separation for $A$ also at $r=0$, since a compactness argument on the positive face alone would lose a power of $r$. We check the changes in the argument of \cite[pp.~15--18]{FT}. Throughout this section $h=1$.
+
+\head{Reading $\tau$ at infinity.}
+In one state, or with $U$ of rank one, the common row space of $K_s$ is spanned by $\alpha$ by \eqref{factor}. The period is one and $A=\tau z/(1-z)$. The determinant
+\[
+ F(s,x)=\det(sI-Q-U/z-zD),\qquad x=z+v/z,
+\]
+is invariant under reciprocity and linear in $x$ in this case. Thus $x$ is rational in $s$. The real circuit exchanges the two scalar germs and its return tends to $-\tau$ at positive infinity.
+
+In two states with full rank, $F$ is a conic of degree two in $x$. At a regular base point one root from each reciprocal pair specifies the matrix germ by the associated null directions. Switching both choices gives $K^{\rm all}=J_s^{-1}$ near infinity, where the downward kernel $J_s$ solves \eqref{ric} with $D,U$ exchanged and $J_s=D/s+O(s^{-2})$. Thus the scalar after a full switch is $\tau\alpha(J_s-I)^{-1}\ind\to-\tau$, different from the original limit zero.
+
+\head{Which switch is intrinsic?}
+At period two the real circuit switches both and the next page gives exactly two scalar germs. At period one the circuit flips only the first pair and is visible by Section~3. If $F$ is irreducible over $\mathbb C(s)$ a pair exchange exists. Conjugating gives the other flip. The choices form the square $\mathbb F_2^2$ with all translations and the bit exchange. Scalar identifications are cosets of an exchange-invariant subgroup, which if nontrivial would contain $(1,1)$, contradicting the full-switch limit. The full flip is then the unique nonidentity permutation commuting with the entire scalar group.
+
+If $F$ splits, its two factors are affine. We use the Hermitian pencil argument of \cite[pp.~16--17]{FT}, independent of thinning. If $P^{1/2}UP^{-1/2}$ is symmetric the matrices commute in the transformed coordinates, and the scalar only sees the first pair, with two endpoints. Otherwise the two eigenvalue lines are strictly ordered on $[-2,2]$ in $x/\sqrt v$, with nonzero slopes. Their low endpoints are strictly ordered and so are their high endpoints. Each interval has an unshared endpoint, so the two flips act independently on choices. With two scalar germs only the first flip acts, since the full flip is visible. With four the group is abelian. The product of the two distinct local permutations at four endpoints is the full flip. With three endpoints the shared middle one effects it. Thus in all two-germ cases the real circuit suffices, and in all four-germ cases the scalar group identifies the full switch from its continuation paths.
+
+\topic{alternate}{4.1. Resolving alternation}
+\noindent We now know $\tau$ and hence $j$ by \eqref{mean}. When $d=1$, the formula $A_-(0)=\tau v/(1-v)$ determines $v$. In two states $d=2$ forces every jump to switch state and to be counted, by the phase assignment modulo two. Write $u_i,w_i$ for the forward and backward rates from state $i$. They are all positive by reversal and a nonzero closed count. Set
+\[
+ X=(u_1+u_2)/2,\quad Y=(w_1+w_2)/2,\quad m_0=X+Y,\quad
+ U_0=\sqrt{u_1u_2},\quad W=\sqrt{w_1w_2}.
+\]
+Then $v=U_0/W$. The entrance row is uniform. Write $x_i$ for the off-diagonal entries of $K_s$, $p=x_1x_2$ and $l=(x_1+x_2)/2$. From $(s+u_i+w_i)x_i=u_i+w_i p$ one obtains
+\[
+ p+v^2/p=1+v^2+s(s+2m_0)/W^2,\quad
+ A=\tau(l+p)/(1-p),\quad Z=\frac{A}{\tau+A}=\frac{l+p}{1+l}.
+\]
+Since the real circuit is visible this scalar generates the quadratic extension. Its simple branch points are $-m_0\pm H,-m_0\pm K$ where
+\[
+ H^2=m_0^2-(U_0-W)^2,\qquad K^2=m_0^2-(U_0+W)^2 .
+\]
+Here $H>K\ge0$. At $K=0$ the double point disappears and both rate pairs are homogeneous by equality in arithmetic--geometric mean. The scalar then gives the same return formula as for period one. Otherwise the four points determine $m_0,H,K$ and hence $v$.
+
+\head{Could four such points come from period one?}
+Section~4 leaves only rank one. Such a rival would require $ZZ^\star=V$ for its affinity factor $V$, where star denotes the other branch. Since $x_i\sim u_i/s$ and $x_i^\star\sim s/w_{3-i}$, we get $Z\sim X/s$, $Z^\star\sim s/Y$ and $V=X/Y$. The rank-one determinant would give $Z+V/Z=N/L$ with $N$ monic quadratic and $L$ linear of leading coefficient $X/V$. The two pairs of roots of $N\pm2\sqrt V L$ have sums differing by $4X/\sqrt V$. Thus $2X/\sqrt V=H\pm K$ for one sign. Using $H^2-K^2=4U_0 W$ would give
+\[
+ m_0^2-U_0^2-W^2=XY+U_0^2 W^2/(XY).
+\]
+But the left side minus the right is
+\[
+ (X^2-U_0^2)+(Y^2-W^2)+XY-U_0^2W^2/(XY)>0
+\]
+when $K>0$. This completes separation at the zero face. \sq
+
+\topic{finite}{5. A finite one-gap bound}
+\head{Field of definition.}
+We give the count from \cite[Section~4]{F} since it also controls Section~13. After conjugation by $P^{1/2}$ and orthogonal diagonalization of the new $Q$, the matrices become $A_0,\Lambda,v^{-1}A_0^\top$ with $\Lambda$ diagonal. Then
+\[
+ \det(v A_0+v\Lambda+A_0^\top)=0 .
+\]
+This is a nontrivial polynomial equation. The real field generated over $\mathbb Q$ by the entries of $A_0$, the diagonal, $v$ and one further scalar has transcendence degree at most $d_M=M^2+M+1$. The transformed $\ind$ is a unit null vector of the indicated matrix, hence algebraic over this field since the kernel is simple.
+
+The transformed $K_s$ is algebraic over the same field with $s$ adjoined. Indeed at $x=1/s$ near zero its equation $Z=x(A_0+\Lambda Z+v^{-1}A_0^\top Z^2)$ is a contraction on a fixed ball about zero. Its unique small solution has semialgebraic graph by real quantifier elimination, so each coordinate satisfies a nontrivial polynomial identity. Analyticity propagates it along the positive axis. At rational $s\ge0$ remove any common factor of $s-s_0$ before specialization at $s_0$. Continuity then gives algebraic entries and the transformed $\alpha$ is algebraic by uniqueness and normalization.
+
+\head{Fifteen values.}
+Use the additional scalar $r\tau$ at positive $r$ and compare $rA$, or use $\tau$ at zero and compare $A$. If the targets differ, the scalar difference is nonzero as a germ by Section~4. Its minimal polynomial over the combined field with $s$ adjoined has nonzero constant coefficient. After clearing denominators every coincidence forces a root of that nonzero coefficient polynomial. Thus all coincident nodes would be algebraic over a field of transcendence degree at most $2d_2=14$, excluding the stated list.
+
+\head{Error bound.}
+Lift each of two candidates by $K_0,\alpha$, the substochastic $K_i=K_{s_i}$ and columns $u_i=H_{s_i}\ind$ satisfying
+\[
+ u_i=\tau K_i\ind+(1-r\tau)K_i u_i.
+\]
+The first-event bound in Section~2 gives unique uniformly bounded columns even at zero. Include the envelope, the equations for $\pi,P,j$ and \eqref{ric}. All constraints have degree at most four. The shared $r$ and the two copies use at most
+\[
+ N=1+2[4M^2+2M+3+15(M^2+M)]=227\qquad (M=2)
+\]
+coordinates, omitting the zero diagonal of $O$. On this compact semialgebraic set, $f=\sum_i(\Delta(\alpha u_i))^2$ and $g=\|\Delta\theta\|^2$ have degree at most four, and $f=0$ implies $g=0$. Theorem~1 of \cite{BMN} gives $g^D\le C f$ with $D=32^{2(N+7)}=2^{2340}$, increasing any smaller exponent by boundedness. Taking the maximum constant over size pairs proves Theorem~1. \sq
+
+\topic{valence}{6. Sampling and continuation with bounded valence}
+\noindent We now prove the two-gap assertion independently of the one-gap separation argument. On analytic branches consider scalar differences of $A,B$, their reciprocals where defined, and
+\[
+ C(s,t)=B(s,t)-A(s)A(t),\qquad
+ q(s,t)=\frac{C(s,t)}{A(s)A(t)} .
+\]
+Frequency arguments can be continued separately. With other arguments fixed and regular, each term is a rational function of $K_s$ with numerator and denominator degrees at most $m$, by the adjugate formula. Coefficients may be arbitrary constants.
+
+\head{Valence lemma.}
+On any connected open set of a common holomorphic continuation with a single frequency coordinate, a nonconstant linear combination of $k$ such terms in one frequency has at most
+\[
+ V_k=kM\,2^{kM^2}
+\]
+preimages of any value, counted with multiplicities. Indeed for a generic value, clearing denominators gives one polynomial of degree at most $kM$ and the $m_i^2$ equations \eqref{ric} per matrix, all of degree at most two in $s$ and the matrix entries. The Jacobian in each matrix is invertible except at isolated points, since at physical infinity it is $-sI+O(1)$ as a linear map. This persists as a nonzero analytic determinant on continuation. Avoid these points, exceptional denominators, any isolated poles of matrix coordinates, and critical values of the scalar. Each preimage then gives a nonsingular isolated solution of the square system. The product-of-degrees bound follows from B\'ezout, or by perturbing to a generic projective intersection while preserving any finite selection of the nonsingular solutions. Rouch\'e's theorem gives the same bound at exceptional levels. The argument works also in the chart $1/s$ by avoiding the centre, and across removable singularities.
+
+\head{Propagation lemma.}
+Suppose a fixed chain of regular coordinate disks continues a family of differences from a positive interval to a compact target. If $V_k+1$ distinct fixed nodes in the interval have absolute values at most $e$, then the differences and any fixed number of derivatives on the target are $O(e)$. Use a connected regular neighbourhood containing the interval and its nodes on the initial sheet. The chain and this neighbourhood must work for the entire family.
+
+For completeness, put $M_f(t)=\max_{|w-w_0|\le t}|f(w)|$ on a disk of radius $4t$. As in \cite[Section~4]{L}, Jensen's formula for $f-z$ between $t$ and $3t$, averaged over $|z|=M_f(t)$, bounds the circular mean of $\log^+(|f|/M_f(t))$ at $3t$ by $V_k\log3$. The Poisson bound gives $M_f(2t)\le3^{5V_k}M_f(t)$. Constants satisfy the bound too. This propagates a local maximum bound along finite overlapping disks, shrinking steps and using coordinate changes as needed.
+
+\topic{pole}{7. Obtaining one-gap values from pairs}
+\noindent To bound the initial maximum by the node values, suppose the ratio were unbounded and normalize by that maximum on a small closed disk in the initial neighbourhood. The growth bound gives a locally uniformly convergent subsequence, by normality. Its limit has maximum one on that disk and vanishes at all nodes. The same preimage count holds throughout the initial neighbourhood, since distinct points there have distinct frequency coordinates. Rouch\'e excludes such a limit. Cauchy estimates give derivative bounds. This proves the propagation lemma. Applying it first at each fixed node of the second argument and then at each continued value of the first gives the product version. The constants are uniform because the valence bound and disks are uniform.
+
+\head{Reduction for the grid.}
+Take $V_2+1$ distinct fixed positive frequencies and all ordered pairs. Let $e$ be the largest discrepancy of $B$ on these pairs. We work along arbitrary sequences of pairs of models converging at fixed respective sizes and common $r\to r_*$. All $O(e)$ bounds below are local along this sequence, with constants allowed to depend on the limit pair. For $r_*>0$, $H$ is regular through zero on both physical branches. Propagation gives $\Delta A(s)=r\Delta B(s,0)=O(e)$ at the nodes.
+
+\head{A moving pole.}
+For $r_*=0$, choose a common small disk around zero. The physical $K_s$ is jointly analytic near zero in $s$ and the rate entries, by \eqref{factor}. Indeed the derivative of \eqref{ric} is $X\mapsto-L_sX+DXK_s$, invertible at zero since the spectral radius of $X\mapsto L_0^{-1}DXK_0$ is $1/v$. There is just one possible pole of $H$ there, simple and at
+\[
+ p=\psi(-\log h)=-r\tau j+O(r^2).
+\]
+Here the other roots of $K_0$ are separated from one, including at a periodic limit. For each model
+\[
+ g(s,t)=(s-p)(t-p)B(s,t)
+\]
+is analytic on the bidisk and at $r=0$ has $g(0,0)=(\tau j)^2$ by the leading spectral projection. Take the disk small enough that $g$ stays bounded away from zero for both sequences. The equality $g(0,0)=(p/r)^2$ for $r>0$ follows from $B(0,0)=r^{-2}$.
+
+Propagate $\Delta B$ to the product of boundary circles along common regular paths, avoiding the limiting pole. There $\Delta(1/B)=O(e)$, hence the same holds throughout by the maximum principle. Evaluating at $(p_1,t)$ for a fixed boundary $t$ and using $1/B_2=(s-p_2)(t-p_2)/g_2$ gives $|\Delta p|=O(e)$. Thus $\Delta g=O(e)$ on the boundary product and inside. Taking the negative square root at $(0,0)$ gives $\Delta(p/r)=O(e)$, with $p/r=-\tau j$ at zero.
+
+\topic{paths}{8. Common continuation paths}
+\noindent At a positive node $s$, put $g_s(t)=(t-p)B(s,t)$. Propagation to the boundary circle and the preceding bound on $\Delta p$ give $\Delta g_s(0)=O(e)$. Since $A(s)=-g_s(0)/(p/r)$ by continuity also at zero, $\Delta A(s)=O(e)$ at all nodes. This concludes the reduction. Positive node values of $A$ stay bounded above and away from zero, so the same comparison holds for $1/A,C,q$ on their grids. In particular, analytic continuation of these quantities never requires estimating the pole experimentally.
+
+\head{Contradiction setup.}
+If the grid inequality failed on the claimed compact family, take a sequence with $e=o(\|\Delta\theta\|)$ and nonzero target differences. Extract a convergent pair as above. Since $e\to0$, the limiting $A$ germs agree by Section~6 and the reduction. They have the same edge $s_*$ by Section~3. We describe common paths for comparing the two physical branches and their returns. At a period-one limit we always use the primary return. At an alternating limit we return by flipping \emph{both} pairs, even when a nearby member has period one.
+
+\head{Period-one limit.}
+Closed walks realizing gcd one persist under small perturbations, so all nearby members still have period one. For real $s>s_*$, \eqref{factor} makes the derivative in Section~7 invertible since $z^2/v<1$. Near the edge the interior contours in Section~3 can be fixed at the limiting rates, with a fixed invertible choice of basis columns, and then used for nearby rates. In detail, integrating
+\[
+ -\frac{1}{2\pi i}\,x^k M_s(x)^{-1}(L_{\rm ref}-xD_{\rm ref})\,\mathrm dx,\qquad k=0,1,
+\]
+around the interior roots, with reference matrices fixed at the limiting edge, gives a basis and its image after selecting independent columns. At the reference point these integrals give the interior projection and its product with $K$. On the nearby physical branch the first range lies in the interior space and the second equals $K$ times the first by \eqref{factor}. The complementary direction comes from the simple Perron eigenvector of the tilted matrix. The nondegenerate minimum gives an analytic square-root coordinate with a continuously moving edge. This supplies fixed regular disks along a small circle around the limiting edge. On the return segment use the same interior construction locally with the exchanged Perron vector. It is complementary because the physical nonnegative left Perron vector annihilates the interior and pairs positively with that vector.
+
+\head{Paths through poles.}
+The rational functions of the continued matrices used in Section~6 have only isolated exceptional points on these paths. Choose small detours in regular matrix charts around their union for the limit pair. Uniform continuity then gives a common finite chain of disks for nearby pairs. Normalized quantities at zero are handled separately below.
+
+\topic{one}{9. Stable return charts and a common eigenrow}
+\head{Alternating chart for later use.}
+At an alternating limit the folded quadratic in $x=z+v/z$ has roots
+\[
+ x=\pm\sqrt{(1+v)^2+s(s+2m_0)/W^2}
+\]
+by Section~4.1. At the edge these roots are $2\sqrt v,-2\sqrt v$, distinct with nonzero derivatives. A sufficiently small fixed circle around the edge therefore flips both reciprocal pairs for all nearby models. It can be chosen simultaneously with the circle of Section~8 for a period-one limit. At the alternating edge the two exchanged directions are independent, since the pair of phase directions spans both states. Along the real return to positive infinity, the limit matrix near each finite point equals the inverse of the downward kernel $J_s$. Indeed the two switched roots have reciprocals equal to the two selected downward roots by the reversed quadratic. The positive folded root stays strictly above $2\sqrt v$ for real $s>s_*$, separating all four roots. Their directions agree. At the limit these are the two distinct roots of an off-diagonal downward kernel. Near the edge, the directions can also be chosen continuously on the circle by the two simple folded roots and their quadratic resolutions. This proves stability of this circuit and its return on compact real segments by perturbation. Near infinity use $1/s$ and the analytic solution $J_s=D/s+O(s^{-2})$. The regular returning matrix there is $H_-=\tau(J_s-hI)^{-1}$. Thus the full return is available for all sufficiently near models, regardless of their own period.
+
+\head{Normalization near zero.}
+Use subscripts $+,-$ for the chosen charts, and write
+\[
+ A_i=\alpha H_i\ind,\quad a_i=1/A_i,\quad
+ q_{ij}(s,t)=\alpha\frac{H_i(s)}{A_i(s)}\frac{H_j(t)}{A_j(t)}\ind-1 .
+\]
+On a fixed small zero disk the physical $H_+/A_+$ and $a_+$ are holomorphic even when $r\to0$, by cancellation of the pole in Section~7. At the limit return $A_-(0)<0$ by Section~3. The returning matrix and both normalizations are regular there. Section~6 gives $O(e)$ differences of $a_i,q_{ij}$ and their first derivatives in these charts.
+
+\head{A left eigenvector from two branches.}
+Now let both limits have period one. Off isolated poles the two matrices $H_+,H_-$ agree on the invariant interior space of codimension one. Thus $\alpha(H_+-H_-)$ is a common left eigenrow for the two exchanged eigenvalues $\rho_i=\tau z_i/(1-hz_i)$, $z_+=z,\ z_-=v/z$, wherever that row is nonzero. Its pairing with $\ind$ is $A_+-A_-$, nonzero as a germ by Section~3. Consequently
+\[
+ \rho_i=\frac{\alpha(H_+-H_-)H_i\ind}{A_+-A_-}.
+\]
+The first frequency in the numerator follows the physical and returning paths in turn. The second follows whichever path defines $H_i$. This is where the joint law enters.
+
+\topic{moments}{10. Reciprocal slopes and full-return coefficients}
+\head{Recovering the parameters at period one.}
+In terms of regular quantities define
+\begin{equation}
+ T_i(s)=a_i(s)\frac{a_-(s)-a_+(s)}
+ {a_-(s)(1+q_{+i}(s,s))-a_+(s)(1+q_{-i}(s,s))}. \label{Ti}
+\end{equation}
+If the chosen circuit flips just the primary root, Section~9 gives $T_i=1/\rho_i$. At zero $\alpha$ is a common left eigenrow and $q_{ij}(0,t)=0$ for both first arguments. The denominator at zero is $-(1-1/v)/\tau$, uniformly separated from zero. With $P_+=1/\rho_+$ and $P_-=1/\rho_-$ we have, by differentiating $\psi(\log z)=s$,
+\begin{align}
+ P_+(0)&=r,& P_-(0)&=r-(1-1/v)/\tau,\notag\\
+ P_+'(0)&=1/(\tau j),& P_-'(0)&=-1/(v\tau j).\label{slopes}
+\end{align}
+Thus $v=-P_+'(0)/P_-'(0)$, $\tau=(1-1/v)/(r-P_-(0))$ and $j=1/(\tau P_+'(0))$. All operations have bounded derivatives on this range. Sections~8--9 give $\|\Delta\theta\|=O(e)$ for two period-one limits, contradicting the chosen sequence. This completes that case at all sizes.
+
+\head{Two alternating limits.}
+For the rest of this section suppose both limits alternate. Both nearby models use the full circuit. At positive infinity $A_-\to-\tau/h$ so $\Delta\tau=O(e)$ by propagation to infinity. Equation~\eqref{mean} gives $\Delta j=O(e)$. We must recover $v$. Use in each model the basis $(\ind,f)$ with $f=(2\alpha_2,-2\alpha_1)^\top$. Thus $\alpha=(1,0)$ in these coordinates and
+\[
+ K_0=\diag(1,\mu),\quad \mu\to-1,\qquad
+ U=\begin{pmatrix}u&b\\c&d_0\end{pmatrix},\quad
+ D=\begin{pmatrix}w&x\\y&z_0\end{pmatrix},\quad
+ Q=\begin{pmatrix}-u-w&l\\-c-y&F\end{pmatrix}.
+\]
+Here $d_0,z_0$ are entries, unrelated to the period and passage root. The basis and its inverse stay bounded. Put $U_2=QU+hU^2$, $D_2=QD+D^2/h$. At infinity
+\[
+ \frac{H_+}{\tau}=\frac{U}{s}+\frac{U_2}{s^2}+O(s^{-3}),\qquad
+ -\frac{h^2}{\tau}\left(H_-+\frac{\tau}{h}I\right)
+   =\frac{D}{s}+\frac{D_2}{s^2}+O(s^{-3}).
+\]
+Indeed \eqref{ric} gives $K_s=U/s+QU/s^2+O(s^{-3})$ and its downward counterpart gives $J_s=D/s+QD/s^2+O(s^{-3})$. Expanding the two matrix inverses gives the displayed terms. The first row and column in this basis represent the entrance row and the all-ones column, respectively. Thus centring a two-gap transform removes the product of the two $(1,1)$ entries exactly.
+
+\topic{both}{11. Recovering the missing diagonal entries}
+\noindent Say a scalar or vector is controlled if its difference is $O(e)$. By Section~6 the coefficients at infinity of $A_i$ and of $C_{ij}(s,t)=H_{i,12}(s)H_{j,21}(t)$ are controlled. Section~10 therefore controls $R_{11}$ and $R_{12} S_{21}$ for every $R,S\in\{U,D,U_2,D_2\}$. Write $\beta=(b,x)$ and $\gamma=(c,y)$. In particular $u,w$ and all products $\beta^\top\gamma$ are controlled. The two diagonal coefficients $(U_2)_{11},(D_2)_{11}$ give $l\gamma$. Expanding the other coefficients and subtracting the known terms gives control of
+\begin{align}
+ (l+hb)d_0\gamma,\qquad &(l+x/h)z_0\gamma,\notag\\
+ (F+h d_0)c\beta,\qquad &(F+z_0/h)y\beta .\label{coef}
+\end{align}
+For example $(U_2)_{12}=(-u-w+hu)b+(l+hb)d_0$ and $(U_2)_{21}=-(c+y)u+(F+hu+h d_0)c$.
+
+\head{Nonhomogeneous limit.}
+At exact alternation $d_0=-u$, $z_0=-w$, $F=-u-w$, $\beta=-\gamma$, $l=-c-y$. If $\gamma\ne0$ at either limit, $\beta^\top\gamma$ is nonzero at both. The coefficients $(l+hb)\gamma,(l+x/h)\gamma$ are controlled and at least one is nonzero in the limit, since the linear map $(c,y)\mapsto((1+h)c+y,c+(1+1/h)y)$ is invertible. If both are nonzero, the first line of \eqref{coef} controls $d_0,z_0$. If one vanishes, both $c,y$ are nonzero in the limit, so the second line gives $F$ from the recovered entry and then the missing entry. Division here uses a common nonzero limiting component of a controlled vector. Local balance now gives $v=\sqrt{\det U/\det D}$, with $\det D$ separated from zero near alternation.
+
+\head{Homogeneous limits.}
+The upper off-diagonal equation in \eqref{ric} yields $l=-b/\mu-\mu x$. The map from $\beta$ to $(l+hb,l+x/h)$ is uniformly invertible near $\mu=-1$, since its determinant is $(h-1/\mu)(1/h-\mu)-1$. Write $E=\|\beta_1\|\,\|\gamma_1\|$ for the first model. At least one controlled coefficient in the first line has norm at least $c_* E$ for some $c_*>0$. Taking differences with the corresponding product in \eqref{coef} controls either $E|\Delta d_0|$ or $E|\Delta z_0|$. Here and below $E\to0$.
+
+Local balance gives $\tr U=v\tr D$ and $\det U=v^2\det D$, hence
+\[
+ (u-vw)(d_0-vw)=bc-v^2 xy,\qquad d_0-vw=vz_0-u.
+\]
+
+\topic{mixed}{12. Comparing different limiting periods}
+\noindent In the last display of Section~11 the denominator $d_0-vw=vz_0-u$ is separated from zero at both limits. Use the expression for which $E$ times the difference of the diagonal entry is controlled. The numerator $bc-v^2xy$ is $O(E)$ for the first model, and its difference is $O(e+E|\Delta v|)$ by control of the products. Subtracting the quotients gives
+\[
+ w_1|\Delta v|\le C e+C E|\Delta v|.
+\]
+Since $w_1$ is bounded below, absorption proves $\Delta v=O(e)$, completing the two-alternating case.
+
+\head{One of each.}
+Suppose the first limit has period one, the second alternates. The first candidate uses the primary return, the second the full return. For the second candidate use the basis and symbols from Section~10. Put
+\[
+ b_i(s)=H_{i,12}(s)/A_i(s),\qquad c_i(s)=H_{i,21}(s)/A_i(s).
+\]
+Then $q_{ij}(s,t)=b_i(s)c_j(t)$, with $b_+(0)=c_+(0)=0$ also at $r=0$. For the first candidate $q_{-j}(0,t)=0$ by Section~10. Hence at every grid node $t$,
+\[
+ |b_-(0)H_{+,21}(t)|=|q_{-+}(0,t) A_+(t)|\le C e
+\]
+for the second. Apply the propagation lemma to this \emph{single} second-model family with constant multiplier $b_-(0)$, first to physical infinity, then to full-return infinity. The coefficients in Section~10 yield
+\begin{equation}
+ |b_-(0)|\,\|\gamma\|\le C e. \label{small}
+\end{equation}
+This step requires no common chart at infinity with the first model.
+
+\head{Left and right entries at return.}
+Use congruence for the positive form $P$ when changing to the basis of Section~10. At exact alternation in the original basis $L_0=-Q-DK_0=\diag(u_1,u_2)$, so $PL_0$ is symmetric positive definite uniformly near the second limit by \eqref{factor}. Write $W_0=(PL_0)^{-1}$ in the new coordinates and $(\lambda_1,\lambda_2)=(1,\mu)$. At zero the full switch has eigenvalues $v/\lambda_i$. Its right eigenvectors are the columns of
+\[
+ S_{ki}=\frac{(W_0)_{ki}}{1-\lambda_k\lambda_i/v},\qquad
+ S=\sum_{n\ge0} v^{-n}K_0^n W_0 K_0^n .
+\]
+Indeed $W_0 e_i$ is an eigenvector of $L_0^{-1}D$ of eigenvalue $\lambda_i/v$ by \eqref{factor}, and $(I-\lambda_i K_0/v)^{-1} W_0 e_i$ is the required pencil direction. The series is symmetric positive definite, uniformly so near the limit.
+
+\topic{mixedb}{12.1. The switched eigenvalue to first order}
+\noindent Consequently $H_-(0)=S\diag(\rho_-(0),\rho_2(0))S^{-1}$, where $\rho_2(0)$ is the image of $v/\mu$ under $x\mapsto\tau x/(1-hx)$. In particular
+\[
+ c_-(0)=-\frac{S_{22}}{S_{11}}\,b_-(0).
+\]
+The two eigenvalues are uniformly separated near the limit. Since $q_{--}(0,0)=O(e)$ by comparison with the first candidate, $b_-(0),c_-(0)\to0$ and $S_{12}\to0$. Thus $A_-(0)$ tends to the limiting principal value $\rho_-(0)$, separated from $\rho_2(0)$.
+
+\head{Control of derivatives.}
+Write the transformed positive form as $P=\left(\begin{smallmatrix}1&p\\p&q_0\end{smallmatrix}\right)$, since $\ind^\top P\ind=1$ in the original coordinates. Put $T=u-vz_0=vw-d_0$. Local balance gives
+\[
+ b=vq_0 y+pT,\qquad x=(q_0 c+pT)/v,\qquad
+ l=-q_0(c+y)-p(u+w+F).
+\]
+Insert these identities in $l=-b/\mu-\mu x$. Up to sign the coefficient on $p$ is
+\[
+ (u+w+F)-T(1/\mu+\mu/v),
+\]
+strictly positive at the alternating limit. Hence $|p|+\|\beta\|+|l|\le C\|\gamma\|$. All off-diagonal entries of the three rate matrices are $O(\|\gamma\|)$ in this basis. It follows that
+\[
+ |b_-(0)|+|b_+'(0)|+|b_-'(0)|+|c_-'(0)|\le C\|\gamma\|.
+\]
+For $\gamma$ bounded away from zero this is ordinary regularity. At a homogeneous limit all three rate matrices are diagonal in this basis. The physical solution is analytic in the entries by Section~7, and the full switch is analytic by the four distinct roots $1,\mu,v,v/\mu$ and independent directions at the limit. The normalized physical matrix is analytic by cancelling its determinant denominator in $H_+/A_+$. Its remaining denominator at zero is nonzero by simplicity of the physical root. All relevant off-diagonal functions vanish on nearby diagonal matrices, since the selected directions are then the coordinate axes. Bounded derivatives on that neighbourhood give the claim.
+
+\head{Conclusion.}
+By \eqref{small}, $q_{--}(s,s)$ and $q_{+-}(s,s)$ are $O(e)$ in value and first derivative at zero. The characteristic identity
+\[
+ (A_--\rho_-)(A_--\rho_2)=-H_{-,12}H_{-,21}
+\]
+therefore gives $a_--P_-=O(e)$ to the same order. Formula~\eqref{Ti} gives $T_--a_-=O(e)$ to first order, since its denominator has a nonzero limit by comparison with the first candidate. Thus $P_-(0),P_-'(0)$ differ by $O(e)$ across the pair. Together with \eqref{mean} and \eqref{slopes} this contradicts the sequence in Section~8. The grid estimate follows. \sq
+
+\topic{compress}{13. Fifteen ordinary two-gap transforms}
+\noindent We reduce the grid without taking linear combinations of frequencies. Unlike a compression mixing lengths, a two-gap transform has the same scale factor $r^{-2}$ in every coordinate. This allows normalized differences over all positive retentions at once.
+
+\head{Directions.}
+Take the auxiliary square grid $\mathcal G$ on $V_4+1$ distinct positive rational nodes. This grid is only a proof device. Consider unscaled functions $b(s,t)=\alpha H_s^\eta H_t^\eta\ind$ with $H_s^\eta=\eta K_s(I-(1-\eta)K_s)^{-1}$, arbitrary admissible finite base rates and $0<\eta\le1$. Require $m\le M$, single affinity, irreducibility and positive current. For two such functions let
+\[
+ f(s,t)=\frac{b(s,t)-b'(s,t)}
+                   {\|(b-b')|_{\mathcal G}\|_\infty}
+\]
+when the denominator is nonzero. If zero, the two functions agree everywhere by Section~6. Let $S$ be the closure of the grid restrictions $f|_{\mathcal G}$. This is a compact semialgebraic set over $\mathbb Q$ by \eqref{ric}, uniqueness and real quantifier elimination. Each single grid array is algebraic over a field of transcendence degree at most $d_M$ by Section~5 with additional parameter $\eta$. The array set has dimension at most $d_M$, since a larger dimension would give a projection containing an open set in more coordinates. Hence $\dim S\le 2d_M$ by taking pairs, a semialgebraic image and closure.
+
+\head{Why a direction determines a function.}
+All physical functions here are holomorphic on $\Re s,\Re t>0$. On those half-planes the substochastic bound holds with real parts of the frequencies. Section~6 for $k=4$, applied to differences of two normalized functions, gives for every compact subrectangle $K$ of this complex domain
+\[
+ \sup_K|f_1-f_2|\le C_K\|(f_1-f_2)|_{\mathcal G}\|_\infty .
+\]
+Thus every $z\in S$ extends uniquely by limits to a holomorphic function $f_z$ of grid norm one. Evaluation is continuous jointly in $z,s,t$. Restricted to $s,t>0$ real, its graph is semialgebraic over $\mathbb Q$ by taking the closure of the original evaluation graph within this open frequency set. Joint continuity shows that the closure adds exactly the specified values.
+
+\head{Choice of pairs.}
+The real positive zero set of each $f_z$ has dimension at most one, by analyticity and nontriviality. The bad $J$-tuples of pairs admitting one common $z\in S$ with all evaluations zero form a semialgebraic set over $\mathbb Q$ of dimension at most $2d_M+J<2J$. A rational polynomial therefore vanishes on this set without vanishing identically. The specified independent coordinates avoid it. Compactness gives a positive minimum of $\max_i|f_z(s_i,t_i)|$ on $S$, persisting in a neighbourhood of this list. This bounds the grid maximum by a constant times the $J$-point maximum for $B$, since $b=r^2 B$ at common positive $r$. Keep both sets of rates and scaled retentions fixed and let $r\downarrow0$ to obtain the same comparison at zero. Only then restrict to any closed subfamily and apply the grid bound to obtain \eqref{lip}. \sq
+
+\topic{stat}{14. Statistical guarantees on one record}
+\noindent The estimates concern exact durations. Fit stationary population values even if the actual record begins at an arbitrary hidden state at a retained event. For $k=1,2$ use the relevant list from Section~2 and average
+\[
+ V_i=r^{-k}\exp\left(-\sum_{\ell=1}^k s_\ell Y_{i+\ell}/r\right)
+\]
+over the $n-k+1$ available windows, where $s_1,s_2$ are the node coordinates. Given the starting history through the hidden state $I_i$ at the retained event, the conditional expectation is $a(I_i)$ for $a=H_{s_1}\cdots H_{s_k}\ind$. The first-event bound makes $a$ uniformly bounded. Applying the same bound at doubled frequencies gives $\EE_i V_i^2\le C r^{-k}$.
+
+\head{Dependent windows.}
+Group the differences $V_i-a(I_i)$ by $i\bmod k$. They are martingale differences within each group. The entrance transition matrix is $P_r=r\tau K_0(I-hK_0)^{-1}$. On columns of $\alpha$-mean zero,
+\[
+ (I-P_r)^{-1}=(I-hK_0)(I-K_0+\ind\alpha)^{-1}.
+\]
+This is uniformly bounded by compactness and simplicity at one, also at periodic limits. Solve $(I-P_r)b=a-(\alpha a)\ind$ with bounded $b$. Summing over the windows gives a bounded endpoint difference plus a sum of bounded martingale differences $b(I_{i+1})-(P_rb)(I_i)$. Thus the average has squared error at most $C/(nr^k)$ about its stationary value when $n\ge2k$, uniformly conditionally on the starting history.
+
+\head{Estimation.}
+Fit the closest population vector in the class at the known $r$. A measurable implementation can minimize to within $n^{-1/2}$ on a countable dense subset at that $r$. Use the triangle inequality, Theorem~1 and Jensen for $k=1$, or Theorem~2 for $k=2$. Bounded targets cover short records. This proves the two risk bounds on the first page. Intersecting the two guarantees by selecting the smaller deterministic bound is also possible.
+
+\head{Confidence.}
+Use contiguous chunks of equal size and take coordinate medians of the window averages computed within each chunk. For a chunk of $m\ge2k$ gaps, conditional failure at radius $C/\sqrt{mr^k}$ is at most $1/8$ by the preceding second moment estimate. If $N$ chunks among $b$ fail on one coordinate, conditioning gives $\EE 4^N\le(11/8)^b$, hence $\PP(N\ge b/2)\le(11/16)^b$. A union bound and fitting give target error at most $\xi$ with failure at most $\delta$ when
+\[
+ n\ge C\log(2J/\delta)
+ \begin{cases}
+ r^{-1}\xi^{-2D} & (k=1,\ M=2,\ J=15),\\
+ r^{-2}\xi^{-2} & (k=2,\ \text{Theorem 2}),
+ \end{cases}
+ \qquad 0<\xi,\delta<1.
+\]
+
+\topic{lower}{15. A lower bound for the entire record}
+\noindent For a two-state subfamily let $T$ interchange the states, or take any fixed symmetric irreducible stochastic $T$ with positive diagonal. Set
+\[
+ U=\frac{T}{\tau(1-q)},\qquad D=qU,\qquad O=0,\qquad
+ P=I/2,\qquad v=1/q,\quad j=1/\tau.
+\]
+Use $1/4\le q\le1/2,\ 1\le\tau\le2$. These networks satisfy Section~1 on a suitable common envelope. The interchange has period two, and the positive diagonal gives period one. The row sums of each marked rate matrix are independent of state, so the count alone is the homogeneous walk. The retained gaps are independent and identically distributed with mean one, even under an arbitrary entrance state. Hidden states themselves are not observed.
+
+\head{A density comparison.}
+From \cite[Section~2]{T}, for small $r$ the density is
+\begin{align*}
+ f(y)&=(1-\rho)\kappa e^{-\kappa y}+W(y/r),\qquad
+ \rho=\frac{rq\tau}{h(h-q)},\qquad \kappa=\frac1{1+\rho h},\\
+ W(x)&=\frac{2q}{\pi(1-q)}
+ \int_0^\pi\frac{\sin^2 u}{h^2+q-2h\sqrt q\cos u}
+ \exp\!\left(-x\frac{1+q-2\sqrt q\cos u}{\tau(1-q)}\right)\dd u .
+\end{align*}
+For variation of either $q$ or $\tau$ with the other fixed, $|\partial\rho|+|\partial\kappa|=O(r)$ and $|\partial W(x)|\le C e^{-cx}$ by differentiation. Since $\kappa\in[3/4,1]$ for small $r$, the density is bounded below by $c e^{-y}$ and the absolute derivative by $C r(1+y)e^{-3y/4}+C e^{-cy/r}$. Hence for two parameter values at distance $a$ on either path
+\[
+ \KL(f_1,f_2)\le\chi^2(f_1,f_2)
+ =\int_0^\infty (f_1-f_2)^2/f_2\dd y\le C r a^2 .
+\]
+For $n$ observations the relative entropy multiplies by $n$. Taking $a=c_0\min\{1,(nr)^{-1/2}\}$ with small $c_0$ gives total variation at most $1/2$ by Pinsker. Testing the nearer target yields a minimax lower bound $c\min\{1,(nr)^{-1}\}$ for squared error of $\theta$. The $q$ path alone proves the bound for affinity even with known mean and retention. The $\tau$ path proves it for scaled retention with unknown retention.
+
+For confidence $1-\delta$ with $0<\delta\le1/4$, choose target distance greater than $2\xi$ at parameter distance $O(\xi)$ for small $\xi$. Data processing to the test decision requires $Cnr\xi^2\ge (1-2\delta)\log((1-\delta)/\delta)$. This proves sharp dependence on $r$ and confidence at fixed accuracy for the two-state upper bound. It leaves a precision gap.
+
+\topic{sharp}{16. Sharp one-gap rates on restricted classes}
+\head{Theorem 3.}
+Suppose $M\le2$ and the count period and rank of $U$ are locally constant on the compact candidate family at each size, including at $r=0$. Equivalently here, every convergent sequence at fixed size eventually has the period and rank of its limit. A family can contain separate components of different periods, ranks and sizes. Then for $J=15$ positive algebraically independent nodes
+\begin{equation}
+ \|\Delta\theta\|\le C\max_i|\Delta A(s_i)| . \label{sharp}
+\end{equation}
+This also holds for any $M$ with $J=2M^2+2M+3$ if \emph{every} candidate either has rank-one $U$ or has both $U\ind$ and $D\ind$ proportional to $\ind$. In this latter assertion rank and period changes are allowed.
+
+Consequently Section~14 gives squared risk $C\min\{1,1/(nr)\}$ and sufficient sample size $C r^{-1}\xi^{-2}\log(2J/\delta)$ at confidence $1-\delta$. The powers are optimal on classes containing the paths of Section~15. These are class-specific fits. In particular, a uniform lower bound on the smallest singular value of $U$ suffices for the rank condition in the full-rank case.
+
+\head{Reduction.}
+First prove \eqref{sharp} for any $V_2+1$ fixed distinct positive nodes. Denote the largest discrepancy by $e$. As before, assume for contradiction $e=o(\|\Delta\theta\|)$ along a sequence with nonzero target differences, and take a limiting pair. Section~6 gives equality of the limiting scalar germs, with the same edge. Section~13 then reduces the grid design to $J$ ordinary nodes. Indeed use $b(s)=\alpha H^\eta_s\ind$, a univariate auxiliary grid of $V_4+1$ nodes and the common scale $r^{-1}$. Each limiting nonzero normalized function now has a zero set of dimension zero on the positive line, so bad $J$-tuples have dimension at most $2d_M<J$.
+
+\head{A scalar root.}
+For rank one, $A=\rho_+$ by the common row space. For constant forward and backward row sums, the count alone is the homogeneous walk and again $A=\rho_+$. Then $A_-=\rho_-$ on the real return, and \eqref{slopes} gives the result by propagation. This argument works for any fixed $M$ even if the count period changes. Indeed for rank one $z=\tr K_s$ on the physical branch, and for constant row sums $z$ is the row sum. In either case follow the scalar positive root and its exchange using the simple Perron eigenvalue of the tilted matrix and its nondegenerate minimum. These local charts are stable under convergence, independent of the other roots. This proves the arbitrary-size assertion.
+
+We turn to the two-state assertion. We may pass to subsequences with fixed ranks and periods identical to their respective limits. The two limits may have different periods.
+
+\topic{sharpalt}{16.1. Two alternating models and the four-germ case}
+\head{Both limits alternating.}
+Both candidates now alternate exactly. Use Section~4.1 and allow general $h$. At infinity the physical and returned scalars have expansions
+\[
+ A_+(s)=\frac{\tau X}{s}+O(s^{-2}),\qquad
+ A_-(s)=-\frac{\tau}{h}-\frac{\tau Y}{h^2s}+O(s^{-2}).
+\]
+Section~9 gives common regular charts. Hence the two values of $\tau,X,Y$ differ by $O(e)$, and so do $j$ by \eqref{mean} and $m_0=X+Y$. The edge $s_*=-m_0+H$ also differs by $O(e)$. In fact
+\[
+ A/\tau=\frac{l+h p}{1-h^2 p},\qquad
+ l=\frac12\sum_i\frac{u_i+w_i p}{s+u_i+w_i}.
+\]
+At the edge $p=v$ and the denominators $s_*+u_i+w_i$ are positive by the positive tilted Perron vector. Also $h^2 v>1$. Thus the derivative of this expression in $p$ is strictly positive. The two solutions for $p$ have a simple square-root splitting at the edge, since $H>0$. The function $(A_+-A_-)^2$ is analytic with a simple zero there. On a common small circle about the limiting edge the difference of these squared functions is $O(e)$ by Section~6. It is therefore $O(e)$ inside, and evaluation at one of the two zeros proves the edge estimate by uniform nonvanishing of the other simple factor.
+
+Directly from the invariant probabilities of the two-state chain,
+\[
+ j=(U_0^2-W^2)/m_0,\qquad
+ U_0-W=\sqrt{-s_*(2m_0+s_*)},\qquad
+ U_0+W=jm_0/(U_0-W).
+\]
+The denominators are bounded away from zero near each limit. Thus $\Delta v=O(e)$ even if the limiting rate pairs are homogeneous.
+
+\head{Four scalar germs.}
+If the common limiting scalar has four germs, both limits are full rank of period one. Sections~4--4.1 apply verbatim to the branch counts and full-switch rules for $h>0$, since the full-switch limit $-\tau/h$ is distinct from zero. There is a common continuation path to the full switch, identified by the action on the scalar germs. Perturb the path to avoid all exceptional points of both limiting matrix representations. Along it, simple roots of the two folded quadratics and the selected pencil directions persist on a finite chain of disks. A selected pair of directions is independent away from isolated points since it starts as a basis. The endpoint near positive infinity is the full switch for both nearby models too, by separation of small and large roots at a fixed large base point. The chart $H^{\rm all}=\tau(J_s-hI)^{-1}$ in $1/s$ then gives $\Delta\tau=O(e)$. The primary return and \eqref{mean} give $\Delta v,\Delta j=O(e)$.
+
+\topic{sharptwo}{16.2. A common switch with only two scalar germs}
+\noindent It remains to compare two-germ limits with at least one of period one. If both candidates have rank one use Section~16. An alternating limit in this comparison must be homogeneous by Section~4.1 and \cite[p.~18]{FT} at positive retention.
+
+\head{Full rank and period one.}
+We show that a two-germ limit of this type has constant forward and backward row sums. By Section~4 its folded conic splits. The symmetric case has simultaneous diagonalization and the assertion follows from simplicity of the stationary direction. In the nonsymmetric split case the secondary flip leaves the scalar unchanged on either primary choice. At generic frequencies denote the primary directions by $g_i$ and the secondary directions by $k_j$, $i,j\in\{1,2\}$. Let $H_{ij}$ use the corresponding two eigenvalues under $x\mapsto\tau x/(1-hx)$.
+
+If some primary direction is identically parallel to $\ind$, the pencil equation modulo $\ind$ gives the desired row sums, since its root varies with frequency. Otherwise $g_i,\ind$ are a basis generically. The row $\alpha(H_{i1}-H_{i2})$ annihilates both columns, so $\alpha H_{i1}=\alpha H_{i2}$. If $k_1,k_2$ were independent this common row would be determined by its evaluations on them, independently of $i$. That would make the primary flip invisible. Hence the two secondary directions are parallel and are annihilated by $\alpha$, since the corresponding eigenvalues differ. Their fixed line $\ker\alpha$ is then invariant under $U,Q,D$ by the pencil equation with varying root. Its $P$-orthogonal complement is also invariant by local balance. The simple null vector $\ind$ of $G$ lies in this complement since $\alpha\ind=1$. This again gives constant row sums. In particular the transformed rates commute and are symmetric.
+
+\head{Choosing the path.}
+The common scalar now has just two endpoints, the primary pair, one being $s_*$. A full-rank period-one limit has a second pair from the other affine line. Neither secondary endpoint equals $s_*$. At $+2$ in the folded coordinate this is Perron simplicity. At $-2$ equality would require phase $-1$ on the peripheral circle by \eqref{factor}, impossible at period one. A homogeneous alternating limit has both pairs on the same two endpoints.
+
+Make a graph with the distinct endpoints as vertices and each pair an edge, ignoring duplicates. The primary edge has a degree-one endpoint $s_*$. At most two other edges occur, so the graph is bipartite. Compose small loops about all vertices of one colour. This flips every pair in both representations, since it encircles exactly one endpoint of each. For a rank-one candidate only the primary scalar exchange is needed. The same continuation persists on perturbation by the regular-path argument of Section~16.1, as clarified next.
+
+\topic{sharpdefect}{16.3. Comparing a primary root with alternation}
+\noindent For a rank-one family the reciprocal of the folded root $x$ is a rational function of $s$ with numerator of degree at most one and monic quadratic denominator in two states, by the determinant in Section~4. Its coefficients vary continuously. Consequently the physical small root and its switched scalar are analytic at $1/s=0$ uniformly near the limit, even if the numerator degree drops. The one-state case is immediate. A loop exchanging the two roots persists by avoiding the finite exceptional set of the limiting polynomial. Thus in all cases from Section~16.2 the common full return gives $\Delta\tau=O(e)$ from its limit at infinity. Also $\Delta j=O(e)$ by \eqref{mean}. For two period-one limits use the primary return $A_-(0)=\tau v/(1-hv)$ to finish.
+
+\head{The remaining comparison.}
+Let the first limit have period one and the second be homogeneous alternating. We show at any six suitably chosen distinct positive frequencies that both scalar branches of the first candidate agree with its respective primary eigenvalues to $O(e)$. This is immediate at rank one. For full rank use the basis of Section~10 for the first candidate. At its limit all matrices are diagonal by Section~16.2. Normalize the primary and secondary right vectors respectively as
+\[
+ g_i=(1,r_i)^\top,\quad k_j=(t_j,1)^\top,\qquad r_i,t_j\to0 .
+\]
+Use $\rho_i,\sigma_j$ for their respective eigenvalues of $H_{ij}$. At a generic fixed frequency all four eigenvalues are distinct and finite. The primary endpoint $s_*$ alone switches the primary choice and both choices of the alternating model. A secondary endpoint outside the two primary endpoints switches just the secondary choice and leaves the alternating model unchanged. Both operations persist on nearby candidates along the same regular paths. Hence for $A_{ij}=\alpha H_{ij}\ind$,
+\[
+ A_{i1}-A_{i2}=O(e),\qquad
+ A_{ij}-\rho_i=-r_i t_j\,\frac{\sigma_j-\rho_i}{1-r_i t_j}.
+\]
+The second equality is the spectral decomposition of $\ind$ in this basis.
+
+Write $\gamma=(c,y)$ as in Section~11. If it vanishes then $r_i=0$. Otherwise take a subsequence on which its normalized direction converges. The lower row of the pencil at primary root $z_i$ gives
+\[
+ r_i=-\frac{(1-z_i)(c-y z_i)}{d_0+(F-s)z_i+z_0 z_i^2}.
+\]
+At each of six generic frequencies the denominator has nonzero limit and $|r_i|\asymp\|\gamma\|$ for both choices, since the roots vary. The two difference equations then bound $\|\gamma\||t_j|$ by $C e$ for both $j$. Indeed after dividing each row by $r_i$ the coefficient matrix in the $t_j$ has determinant tending up to sign to $(\rho_1-\rho_2)(\sigma_1-\sigma_2)\ne0$. This proves the claim.
+
+\topic{sharpproduct}{16.4. A product test for a hidden alternation}
+\noindent Write $V$ for the first candidate's $v$. Use the variables of Section~4.1 for the second, exactly alternating candidate, and $h,\tau$ from this second candidate. Since $\Delta\tau=O(e)$, the previous page gives at the six positive frequencies
+\[
+ Z_+Z_-=V+O(e),\qquad Z_i=\frac{A_i}{\tau+h A_i}.
+\]
+Indeed the Möbius transformation takes each eigenvalue to its individual root and the primary roots have product $V$. All denominators are nonzero at generic frequencies. The comparisons use the physical and primary-return paths, the latter flipping both pairs of the alternating candidate.
+
+\head{Expansion.}
+Write $u_{1,2}=X\pm a$, $w_{1,2}=Y\pm b$ so $a,b\to0$. Put
+\[
+ \begin{gathered}
+ S=s+X+Y,\quad d=S^2-(a+b)^2,\quad L=XS-a(a+b),\quad T=YS-b(a+b),\\
+ U'=X^2-a^2,\quad W'=Y^2-b^2,\quad R=d-2(XY-ab).
+ \end{gathered}
+\]
+Then $l=(L+Tp)/d$, $p+p^\star=R/W'$, $pp^\star=U'/W'$. Thus $Z=(L+(T+hd)p)/(d+hL+hTp)$ and $Z_+Z_-=N/D$ with
+\begin{align*}
+ N&=W'L^2+RL(T+hd)+U'(T+hd)^2,\\
+ D&=W'(d+hL)^2+R(d+hL)hT+U'(hT)^2 .
+\end{align*}
+The polynomial $N-VD$ in $S$ has degree at most five and is $O(e)$ at the six nodes. Its coefficients are $O(e)$ by interpolation. Its leading coefficient is $h(X-VY)$, so $X-VY=O(e)$ and all coefficients of $YN-XD$ are $O(e)$.
+
+\head{Nondegenerate quadratic part.}
+Take the coefficients of $S^2,S^3,S^4$ in $YN-XD$ in this order. They vanish at $a=b=0$, are even under simultaneous sign reversal, and their quadratic part is a linear map on $(a^2,ab,b^2)$. Expanding the two displayed polynomials gives the determinant of this map as
+\[
+ XY(h+1)^2(Xh^2-Y)
+ [X^3h^2+X^2Y(2h+1)^2-XY^2(h+2)^2-Y^3].
+\]
+At the homogeneous limit $k=Y/X=1/v<h^2\le1$. The bracket divided by $X^3$ is $h^2-k^3+k[(2h+1)^2-k(h+2)^2]>0$, since $2h+1\ge h(h+2)$. Bounded inversion and absorption of the fourth and higher orders give $a^2+b^2=O(e)$. Thus $v=\sqrt{U'/W'}=X/Y+O(e)=V+O(e)$. This completes Theorem~3. \sq
+
+\topic{scope}{17. Scope and verification}
+\head{Limitations.}
+The unrestricted one-gap rate has an extremely large power of the reciprocal accuracy. It establishes a uniform fixed-accuracy statement. The two-gap bound is linear in the size of a deterministic measurement perturbation. Neither estimate identifies the hidden network itself. The lower bound in Section~15 is inherited from a homogeneous counting process. It does not show that a second rare short interval is necessary in the minimax problem. Resolving that question requires sharper one-gap control or genuinely hidden alternatives that remain hard to distinguish on the whole record.
+
+For arbitrary bounded size, the two-gap theorem requires period one at every limiting model. Period-one models can converge to a model of larger period. Sections~10--12 address this change for sizes at most two. The additional one-gap assertion in Section~16 for arbitrary size assumes a scalar passage root representation. A common positive drift bound, compact rate control and persistence of irreducibility all enter the proof. The design uses $r$ as an external scale. It does not use the actual retention, the current or an empirical normalization of time. Here we make no statement about fixed-origin bins, timestamp rounding or other timing errors.
+
+\head{Checks.}
+The script \texttt{verify\_identities.py} checks algebraic identities, transformed coordinates, the signs of the reciprocal slopes and the determinant in Section~16.4. The script \texttt{check\_circuits.py} follows the matrix quadratic numerically. In particular it checks how the same period-one model close to alternation gives different switches for two choices of the circuit radius. The checks illustrate the local formulas. They do not verify uniform compactness or the analytic continuation proof. All mathematical claims remain subject to review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{FT} J. Qiu. \emph{What one forward turn can identify}. Version 3, 25 December 2026. \href{https://doi.org/10.5281/zenodo.25628940}{10.5281/zenodo.25628940}. We use the passage analysis on pp.~6--9 and the two-state analysis on pp.~15--18.
+\bibitem{F} J. Qiu. \emph{Finite measurements and uniform stability for forward passages}. Independent research supplement, 28 December 2026, Sections~1, 4--8.
+\bibitem{L} J. Qiu. \emph{Lipschitz recovery from finitely many forward-passage transforms}. Independent research supplement, 28 December 2026, Sections~4, 7, 9--10.
+\bibitem{T} J. Qiu. \emph{Timing resolution and sparse observation of forward passages}. Independent research supplement, 28 December 2026, Sections~1--3.
+\bibitem{BMN} S. Basu and A. Mohammad-Nezhad.
+\href{https://arxiv.org/abs/2211.10034}{Improved effective \L ojasiewicz inequality and applications}.
+Theorem 1, \href{https://arxiv.org/pdf/2211.10034\#page=3}{arXiv:2211.10034v2, p.~3}.
+\bibitem{LW} \href{https://encyclopediaofmath.org/wiki/Lindemann\%E2\%80\%93Weierstrass_theorem}{Lindemann theorem}. \emph{Encyclopedia of Mathematics}. We use the algebraic independence form.
+\end{thebibliography}
+\endgroup
+\end{document}

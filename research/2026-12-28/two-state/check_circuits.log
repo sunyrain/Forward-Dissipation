@@ -1,0 +1,9 @@
+PASS one state                      switch=first edge=-0.16210672 radius=0.0122 max error=6.66e-16
+PASS two states, generic            switch=first edge=-0.22291061 radius=0.0167 max error=1.17e-12
+PASS singular, transient entrance   switch=first edge=-0.02938763 radius=0.0022 max error=1.21e-12
+PASS three states, rank one         switch=first edge=-0.22935368 radius=0.0172 max error=6.37e-14
+PASS three states, generic          switch=first edge=-0.23007716 radius=0.0173 max error=1.78e-12
+PASS alternating heterogeneous      switch=both  edge=-0.33333333 radius=0.025 max error=3.33e-16
+PASS alternating homogeneous        switch=both  edge=-0.25000000 radius=0.0187 max error=2.22e-16
+PASS period one near alternation    switch=both  edge=-0.33375114 radius=0.025 max error=4.44e-16
+PASS same model, smaller circuit    switch=first edge=-0.33375114 radius=0.00035 max error=4.97e-12

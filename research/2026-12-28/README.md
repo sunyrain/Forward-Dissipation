@@ -8,6 +8,7 @@
 | [Finite-Networks.pdf](Finite-Networks.pdf) · [源码](Finite-Networks.tex) | 有限隐状态，状态数只有上界 | 一组显式有限统计量，同时识别亲和力、保留率和净流。紧参数族上给出多项式样本量上界 |
 | [Lipschitz-Recovery.pdf](Lipschitz-Recovery.pdf) · [源文](Lipschitz-Recovery.tex) · [详细说明](STABILITY.md) | 有限状态，在可控误差下恢复三个目标 | 通过两个零点及导数给出稳定反演，精确计时和已知加性误差下均得到显式样本量幂次 |
 | [Clock-Offsets.pdf](Clock-Offsets.pdf) · [源文](Clock-Offsets.tex) · [偏移方案说明](OFFSETS.md) | 有限偏移档数和标签存储 | 给出两种可编程设置和随机偏移下一位标签的误差阶，适用条件分别列明 |
+| [Sparse-Two-State.pdf](two-state/Sparse-Two-State.pdf) · [源文](two-state/Sparse-Two-State.tex) · [两状态导读](two-state/README.md) | 至多两状态，精确计时，保留概率未知 | 15 个相邻双间隔测量给出 $C/(nr^2)$ 平方风险上界。正向矩阵秩和计数周期局部常值时，15 个单间隔测量给出 $C/(nr)$ |
 
 ## 同样的刻度，计时方式能改变样本量的数量级
 
@@ -133,4 +134,4 @@ python -B cross_resolution.py
 
 稿件的有限样本界和渐近定理均待独立数学审读。未处理固定总观测时长、合并同格事件、对单次通道跳跃漏记、依赖保留、未知误差分布或完全未知保留量级。精确可辨识与可实际估计之间仍有距离。
 
-新增两稿的复算命令、依赖与输出分别见 [稳定反演说明](STABILITY.md) 和 [偏移实验说明](OFFSETS.md)。
+其余补稿的复算命令、依赖与输出分别见 [稳定反演说明](STABILITY.md)、[偏移实验说明](OFFSETS.md) 和 [两状态导读](two-state/README.md)。

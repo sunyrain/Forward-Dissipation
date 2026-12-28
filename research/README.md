@@ -2,6 +2,12 @@
 
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
+## Adjacent gaps and two hidden states · 28 December 2026
+
+**[Two hidden states and sparse passages](2026-12-28/two-state/Sparse-Two-State.pdf)** · [中文导读和复算](2026-12-28/two-state/README.md)
+
+For exact timing with at most two states, 15 adjacent-gap transforms give squared risk at most $C/(nr^2)$ on the full compact class. With locally constant forward rank and count period, 15 single-gap transforms suffice for $C/(nr)$. A matching lower bound holds on classes containing the specified homogeneous paths. The general joint optimum in precision and retention remains open.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

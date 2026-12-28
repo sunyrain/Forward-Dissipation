@@ -11,6 +11,10 @@ Department of Chemical Engineering, Tsinghua University · 15 December 2026
 
 Four working supplements by Jiangjie Qiu study observations of retained integer highs. In one state, sharing a clock and restarting it at every interval can have very different statistical costs. With at most $M$ hidden states, exact timing and uniform drift and irreducibility bounds, the squared risk for the normalized targets is at most $C/(n r^{2M-1})$ at retention $r\tau$. This is a sufficient rate. Independent mathematical review is pending.
 
+**[Two hidden states and sparse passages](research/2026-12-28/two-state/Sparse-Two-State.pdf)** · [中文导读和复算](research/2026-12-28/two-state/README.md)
+
+For exact timing with at most two states, 15 adjacent-gap transforms give squared risk at most $C/(nr^2)$ on the full compact class. With locally constant forward rank and count period, 15 single-gap transforms suffice for $C/(nr)$. A matching lower bound holds on classes containing the specified homogeneous paths. The general joint optimum in precision and retention remains open.
+
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 
 With at most two physical states and independent retention of completed record passages, the exact law of one visible waiting time identifies both retention and affinity in the single-affinity model. The note gives 15 explicit Laplace nodes, a certificate from 31 moments and a numerical sensitivity check. For general finite networks the [earlier two-law result](research/retention/README.md) identifies retention. Independent mathematical review is pending. The three-author paper above is unchanged.
