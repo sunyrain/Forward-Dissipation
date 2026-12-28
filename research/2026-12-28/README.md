@@ -27,6 +27,8 @@
 | [趋零计时噪声与固定采样](vanishing-scatter/README.md) | 两状态临界点附近，已知或未知噪声，任意固定采样和校准量 | 单次漏读后的两次读数仍可提供二阶信息。连续漏读两次以上的间隔不再改变最优平方风险的量级 |
 | [自适应追加与硬预算](adaptive-precision/README.md) | 仅据过去读数决定下一段，噪声与可追加比例可同时趋零 | 给出匹配风险上下界。某些参数下自适应可比最佳固定采样节省一个幂次因子。无外部随机数或只限期望预算时同阶 |
 | [任意正三环](three-rings/README.md) | 包括同质环、闭谱隙及其周围破周期扰动 | 两间隔足以稳定反演，三状态情形可用 27 个频率对 |
+| [One-Fewer.pdf](one-fewer/One-Fewer.pdf) · [中文与复算](one-fewer/README.md) | 精确计时，状态数上界 $M\ge3$ | 不限秩和计数周期，长度 $2M-3$ 足以稳定反演，未断言最短 |
+| [Nilpotent-Pairs.pdf](nilpotent-pairs/Nilpotent-Pairs.pdf) · [中文与复算](nilpotent-pairs/README.md) | 三状态计数周期二，正向矩阵幂零 | 与周期一和三环合并的任意紧参考集附近，两间隔足够，允许附近升秩或改变周期 |
 
 ## 同样的刻度，计时方式能改变样本量的数量级
 

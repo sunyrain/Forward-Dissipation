@@ -1,0 +1,8 @@
+Python 3.12.10 SymPy 1.14.0
+PASS S3 determinant, two-sheet kernel equation and products
+PASS S6-7 active row, column, relative determinant and odd trace
+PASS S8 both sheet combinations, factors and largest spectral point
+S10 general coefficient determinant = -a**3*b**4*f**3*g*t
+S9 physical determinant = -d**9*rho**8*t**3*(h + 1)**2*(h**2 - rho)**2*(h**2 + rho)*(rho - 1)**2/h**5
+PASS S9-10 diagonal equations, exceptional system and general elimination
+All finite checks passed. Analytic claims require independent review.

@@ -71,6 +71,10 @@ In the local two-state experiment, both scatter and the budget for adjacent read
 
 For any compact set of positive three-state rings together with count-period-one reference models, two consecutive gaps suffice for a uniform Lipschitz estimate on a relative neighborhood. This includes homogeneous rings and perturbations breaking the count period. With at most three states, 27 suitable ordered frequency pairs give squared risk at most $C\min\{1,1/(nr^2)\}$ for the normalized target from one exact record. Period-two limiting networks with three states remain outside this theorem.
 
+**[A sufficient length of $2M-3$](2026-12-28/one-fewer/One-Fewer.pdf)** · [中文与复算](2026-12-28/one-fewer/README.md) · **[Two gaps near the nilpotent period-two models](2026-12-28/nilpotent-pairs/Nilpotent-Pairs.pdf)** · [中文与复算](2026-12-28/nilpotent-pairs/README.md)
+
+For $M\ge3$ and exact timing, the full compact envelope with at most $M$ states admits a Lipschitz inverse for the normalized target from words of length $2M-3$, including changes of rank and count period. At three states, two consecutive gaps already suffice near compact sets combining count period one, the three-rings and the period-two models with nilpotent forward matrix. The period-two case with a forward cycle remains outside the latter result. Both bounds are sufficient lengths under the stated measurement rules.
+
 ## Retained passages and sample complexity · 28 December 2026
 
 [Overview and reproduction · 中文](2026-12-28/README.md) · [Programmable offsets](2026-12-28/OFFSETS.md) · [Lipschitz recovery](2026-12-28/STABILITY.md)

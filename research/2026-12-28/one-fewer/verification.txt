@@ -1,0 +1,6 @@
+Python 3.12.10 SymPy 1.14.0
+PASS S4 weighted projections and calibration ratios in periods 2 through 18
+PASS S6 nilpotent chains, fixed-return directions and five coefficients for d=2,...,18
+PASS S7 scaled source and conjugate denominator norm 9*z**4
+PASS S8 lengths for M from 3 through 10000, boundary counts [9998, 9998, 9998, 9998]
+Finite checks complete. Analytic claims require independent review.
