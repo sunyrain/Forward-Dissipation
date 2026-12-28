@@ -1,0 +1,4 @@
+Distinct tests. Linear determinant passed.
+Positive expansion. Nonzero terms 293
+Common point. Discriminant passed.
+Double pole. Both products passed.

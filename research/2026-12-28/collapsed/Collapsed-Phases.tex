@@ -1,0 +1,830 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[margin=28mm,top=24mm,bottom=25mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{14324C}
+\definecolor{sea}{HTML}{076653}
+\definecolor{muted}{HTML}{536779}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Two gaps after a hidden state decouples},
+pdfauthor={Jiangjie Qiu},pdfsubject={Independent research supplement, 28 December 2026},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Two gaps after a hidden state decouples}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 28 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.12em}
+\setlength\parskip{2pt plus .6pt}
+\setlength\emergencystretch{2em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.7em\hbox{$\square$}}
+\linespread{1.31}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\gset}{\mathcal G}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ddotw}{\widetilde w}
+\newcommand{\td}[1]{\widetilde{#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\mathscr}{\mathcal}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sfD}{D_{\mathrm{sf}}}
+\newcommand{\lvec}{\mathcal F}
+\newcommand{\rvec}{\mathcal G}
+\newcommand{\ddp}{\partial}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\fontsize{12.5}{16}\selectfont
+\setlength{\abovedisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+
+
+
+\pdfbookmark[0]{Two gaps after a hidden state decouples}{title}
+\noindent{\color{navy}\Large\bfseries Two gaps after a hidden state decouples\par}
+\vspace{4pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 28 December 2026}\par
+\vspace{4pt}
+\noindent{\small\color{muted}Review pending. OpenAI Codex assisted with derivations, checks and typesetting.}
+
+
+
+
+\head{Question.}
+For a Markov counter with a single affinity, can the distribution of two successive waiting times determine the affinity, retention factor and current with a uniform Lipschitz estimate? A difficulty arises when a state disappears from both the first and second measurements at a limiting model. On approaching the limit its rate and its effect on the observations can vanish on different scales.
+
+\head{Theorem.}
+At a three-state limit of count period two suppose a forward cycle is present and the third direction decouples. On its two-dimensional active plane use forward rates $a,b$ and backward rates $\beta,d$, respectively, with the normalization of Section~2. We prove a uniform two-gap bound near compact sets satisfying
+\[
+                              ad\ne b\beta .
+\]
+The nearby models may change rank and count period. The estimate works also across the limiting types in \cite{D} and includes comparisons with genuine two-state limits under the same inequality.
+
+\head{Method.}
+After elimination, two matrix coefficients share a single moving pole. Its residue controls the size of the coupling even when the direction of the coupling is ambiguous. The first observable correction from opening up the third direction is governed by a weighted symmetric matrix. Ordered pairs reduce its influence on the active roots to a scalar rational function.
+
+Two tests at the value $-1$ force that function to vanish. If the tests share a root, a quadratic discriminant supplies the missing condition. A second-order pole calculation then excludes all earlier discrepancies of the weighted matrix.
+
+\head{Scope.}
+We do not assume a known retention probability. The cases $ad=b\beta$ at a decoupled limit, including the homogeneous counter, are left open here. Three gaps suffice uniformly with at most three states \cite{F}.
+\clearpage
+\fontsize{12.5}{18}\selectfont
+\setlength{\parskip}{4pt plus .6pt minus 1pt}
+\setlength{\abovedisplayskip}{8.5pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8.5pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}
+
+\topic{model}{1. Counter, clocks and transforms}
+\noindent Let $m\le M$. Nonnegative $m\times m$ matrices $U_0,D_0,O$ specify base rates for events of increments $1,-1,0$ respectively. Counted self events are allowed and $O_{ii}=0$. For the ones column $\ee$, set
+\[
+ Q=O-\diag((U_0+D_0+O)\ee),\qquad G=U_0+Q+D_0 .
+\]
+Write $\pi$ for the stationary probability of the irreducible $G$ and $j=\pi(U_0-D_0)\ee$ for the base current. Require a positive diagonal probability matrix $P_0$ with
+\[
+        P_0U_0=vD_0^\top P_0,\qquad P_0 Q=Q^\top P_0.
+\]
+The affinity is $\log v$. Fix $0<\eps<1<R$. We work on the disjoint union over sizes of the closed envelopes of \cite{G}. All rates are at most $R$ and each nonempty proper cut has outgoing rate at least $\eps$. Require
+\[
+ (P_0)_{ii}, j\ge\eps,\quad 1+\eps\le v\le R,\quad
+ \eps\le\tau\le R,\quad 0\le r\le\frac{\eps}{2R(1+\eps)}.
+\]
+These bounds ensure $h=1-r\tau$ satisfies $h\sqrt v>1$ uniformly. The count period is the gcd of the absolute nonzero closed-walk increments.
+
+\head{Observation.}
+At $r>0$ divide the base rates by $r$. Independently retain each successive first passage to an integer high with probability $r\tau$. The factor $\tau$ is unknown and $r$ is given. Let $K_s$ be the matrix of base-time transforms for reaching level one from zero, with terminal state specified. Then
+\[
+ U_0+(Q-sI)K_s+D_0K_s^2=0,\quad
+ \alpha K_0=\alpha,\qquad H_s=\tau K_s(I-hK_s)^{-1}.
+\]
+Use the unique substochastic solution for $s\ge0$ and its unique stationary probability $\alpha$ at zero \cite[Sections~1, 3]{S}. For consecutive exact gaps $Y,Z$ from this entrance law, define
+\[
+ C_1(s)=\alpha H_s\ee,\qquad
+ C_2(s,t)=\alpha H_s H_t\ee=r^{-2}\EE e^{-(sY+tZ)/r}.
+\]
+At $r=0$ use the matrix formulas at positive frequencies.
+
+
+\topic{theorem}{2. The enlarged class}
+\head{Normalization.}
+Write $h=1-r\tau$ and set
+\begin{equation}
+ U=hU_0,\quad D=D_0/h,\quad \rho=h^2v>1,\quad
+ K=hK_s,\quad T=hH_s/\tau=K(I-K)^{-1}.                     \label{norm}
+\end{equation}
+Thus $U+(Q-sI)K+DK^2=0$ and $P_0U=\rho D^\top P_0$. At a limit of count period two with two or three states and a forward cycle, the two phases have a singleton on at least one side. The forward matrix has rank two. For three states call this limit decoupled if $\ker U$ reduces $U,D,Q$ in the positive form. Equivalently, $D n=0$ and $Qn\in\C n$ for a nonzero $n\in\ker U$, by balance.
+
+The new limits here are these decoupled models and genuine two-state models of period two. On the active plane $(\ker U)^\perp$ the forward and backward matrices are
+\[
+ A=\begin{pmatrix}0&a\\ b&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&\beta\\ d&0\end{pmatrix},\quad a,b,\beta,d>0 .
+\]
+Require $ad\ne b\beta$. This condition is unchanged by normalization, scaling the basis vectors or exchanging phases.
+
+\head{Theorem 1.}
+Take any compact reference set in Section~1 consisting of these new limits and any of the following models.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Three states with a coupled period-two limit and a forward cycle, with a period-two limit and nilpotent forward rates, or of count period three.
+\item Any model of count period one.
+\end{itemize}
+In a compact relative neighborhood in the full envelope, for pairs at common $r$ and $\theta=(v,\tau,j)$,
+\begin{equation}
+           \|\Delta\theta\|\le C_*\max_{(s,t)\in\calD}|\Delta C_2(s,t)| .
+                                                                \label{goal}
+\end{equation}
+Use all ordered pairs from any grid of $1+2M\,2^{2M^2}$ distinct positive rational nodes or any $2M^2+2M+3$ positive pairs with all coordinates algebraically independent over $\mathbb Q$.
+
+\topic{reduction}{3. Analytic comparison}
+\head{Inputs from the earlier supplements.}
+Begin with a rational grid. If the estimate fails, choose violating pairs in shrinking neighborhoods with observed discrepancy negligible relative to the nonzero target discrepancy. Pass to fixed sizes and limiting models in the reference set. Curve selection in the ambient semialgebraic envelope gives two real analytic arcs in a parameter $\eta$ tending to zero from above, by \cite[Sections~3--4]{G} and \cite[Sections~2--3]{R}. Let $b_*$ be the order of $\Delta\theta$. A difference is \emph{controlled} if it has order at least $b_*+1$.
+
+We recall the consequences used below.
+\begin{itemize}
+\item At every positive frequency and ordered pair the differences of $C_1,C_2$ are controlled, by bounded valence and shortening through zero. The reciprocal slope $(1/C_1)'(0)=1/(\tau j)$ gives control of $\Delta(\tau j)$.
+\item The control persists on common regular continuations of the two frequency variables separately. Use the primary circuit of \cite[Sections~3--4, 7]{C}. At limiting count period $d_0$ it replaces the $d_0$ physical peripheral roots by their reciprocal partners and preserves the interior action. For the normalized roots the exchange is $z\mapsto\rho/z$ as a set. The two charts, called physical and returning, persist analytically along the arcs even if the actual periods change. The primary edge is common because the limiting physical scalar is the same on the two sides.
+\item If the limiting forward spectrum has a positive radius and exactly $d_0$ simple peripheral roots, the return extends regularly to $1/s=0$ by \cite[Section~4]{F}. At this endpoint $T=-\Pi$ for the orthogonal projection onto the complement of the forward interior spectral space in the positive form. This holds also under nearby perturbations using the separated clusters. In particular $\alpha\Pi\ee$ has positive limit. The ratio of the second and first returning moments of $H$ here gives $-\tau/h$.
+\end{itemize}
+
+
+\topic{rates}{4. The two active rates}
+\noindent If neither limit is new, the arc argument of \cite{D} applies. Take a new limit. Label its phases by closed-walk increments modulo two. The counted jumps switch phase and the zero-count jumps keep it. At three states the forward blocks from and to the singleton have rank one, with positive product by the cycle. The kernel line lies in the other phase. Balance and decoupling imply the active basis can be chosen using the two phase indicators. Indeed $Q$ preserves the hidden line, acts there by $-\omega<0$, and $U,D$ vanish there. Since $(U/h+Q+hD)\ee=0$, the hidden component of $\ee$ is zero. Strict negativity follows from positive definiteness of $-P_0Q$ by the zero-count Dirichlet form, killing at counted events and irreducibility.
+
+In the active basis write $e=(1,1)^\top$, $\alpha_0=(1/2,1/2)$ and
+\[
+ P=\diag(1,1/Z),\qquad Z=\rho d/a=b/(\rho\beta),\qquad
+             \gamma=\rho\beta/a=b/(\rho d)\ne1.
+\]
+The form is normalized by a scalar. The active part of $Q-sI$ is
+\[
+ J=-\diag(u,v_1),\qquad
+       u=s+a/h+h\beta,\qquad v_1=s+b/h+hd .
+\]
+The entrance has active row $\alpha_0$ by alternation and vanishes on the kernel line by the last forward jump. At three states $\omega$ is at least the smaller of $u(0),v_1(0)$. On the phase of size two the killing rate is constant and the remaining generator is nonpositive in the positive form.
+
+\head{Sheets.}
+The active kernel $K_*$ at this limit, with frequency dependence understood, has the form
+\begin{equation}
+ K_*=\begin{pmatrix}0&p\\ k&0\end{pmatrix},\qquad
+       C=pk,\qquad p=(a+\beta C)/u,\qquad k=(b+d C)/v_1.
+                                                               \label{letters}
+\end{equation}
+Here $K_*$ denotes the limit at variable frequency.
+
+\topic{curves}{The measured functions}
+\noindent Put $B_0=d\beta,\ A_0=ab=\rho^2 B_0$ and $\mathcal P=u v_1-ad-b\beta$. The two values of $C$ satisfy
+\begin{equation}
+             B_0 C^2-\mathcal P C+A_0=0,\qquad C'=\rho^2/C.
+                                                                \label{quad}
+\end{equation}
+This extension of $\C(s)$ is quadratic. A square discriminant would split a nonzero constant as the product of two polynomials with nonconstant sum. A prime denotes the exchange. At physical infinity $p\sim a/s,\ k\sim b/s$ and at returning infinity $p'\sim s/d,\ k'\sim s/\beta$.
+
+Write $T_0=K_*(I-K_*)^{-1},\ X=T_0e,\ Y=\alpha_0 T_0$. Define
+\[
+      m=\frac{p+k+2C}{2(1-C)},\qquad R_1=\frac{k-p}{2(1-C)} .
+\]
+The normalized one- and two-letter measurements at the limit are
+\[
+       m(s),\qquad Y(s)X(t)=m(s)m(t)-R_1(s)R_1(t).
+\]
+Indeed $X=(m-R_1,m+R_1)^\top$ and $Y=(m+R_1,m-R_1)/2$. Here $R_1\ne0$ by the two infinity charts and $\gamma\ne1$. It is independent of $m$ since $m'\to-1,\ R_1'\to0$ at infinity.
+
+\head{Independence over rational functions.}
+Even the two entries of $Y$ are independent over $\C(s)$. Their ratio is
+\[
+ \frac{Y_1}{Y_0}=\frac{v_1}{u}\frac{a+(u+\beta)C}{b+(v_1+d)C}.
+\]
+Rationality would give $a(v_1+d)=b(u+\beta)$. Comparing slopes gives $a=b$ and then the constants give $d=\beta$, impossible.
+
+These two tests have different uses. Independence over constants fixes an active basis from the data. The stronger test separates changes of that basis from the extra term due to the hidden state.
+
+\topic{mixed}{5. Comparing limiting models}
+\head{Other periods.}
+A comparison with a period-two nilpotent limit is impossible. The coefficient of $1/(st)$ at physical infinity in $C_2$ is $\tau^2\alpha U_0^2\ee$, positive at the new limit and zero on the other side by \cite[Section~3]{N}. A three-cycle cannot have the same rank-two symmetric array, by \cite[Section~4]{D} using \cite[Sections~6--9]{R}. The period-one comparison in \cite[Section~4]{D} also applies unchanged. It uses only the two-dimensional returning quotient at zero, positive weight on its principal root and the projection at infinity. All hold at the new limit. In particular the second moment at zero fixes the principal returning pole against the period-one limit. The mixed measurement there uses the row $\alpha(H_+-H_-)$ to calibrate $\tau$.
+
+\head{Two limits with a forward cycle.}
+Both forward spectra have simple peripheral roots $\pm\sqrt{ab}$ in normalized units, using the corresponding rates on each side. Thus the endpoint ratio in Section~3 controls $\Delta\tau$. Replace one retention factor by the other. This changes regular data only by controlled terms. We now use normalized letters throughout.
+
+For either limit the two-gap formula of Section~4 holds with its crossing functions by \cite[Sections~3--4]{D}. The array fixes $m$ and $R_1$ up to the sign of $R_1$. Hence
+\[
+              p=(m-R_1)/(1+m+R_1),\qquad k=(m+R_1)/(1+m-R_1)
+\]
+agree after a possible exchange. The infinity charts determine the same $a,b,\beta,d$ and $\rho$. The other limit cannot be coupled. In the representation over $1,C$ one coefficient at a coupled limit has an uncancelled zero at the hidden frequency, by \cite[Section~5]{D}. The four coefficients in \eqref{letters} have no zero. Thus both are new limits with the same ordered active data. The two hidden frequencies could still be different.
+
+In particular $b_*\ge1$. It suffices to contradict an order at most $b_*$ for $\Delta\rho$, since the other targets then follow by Section~3.
+
+\topic{blocks}{6. Coordinates on the arcs}
+\head{Orthogonal splitting.}
+For a genuine two-state model append a formal scalar with zero counted rates, $Q=-\omega<0$, hidden column and entrance entries zero. It plays no role. For a three-state model choose the last coordinate along the eigenline of $U$ for its simple small eigenvalue $\mu$. Use its orthogonal complement for the first two coordinates, in the varying positive form. The form and matrices now read
+\[
+ \diag(P_\eta,1),\qquad
+ U=\begin{pmatrix}A_\eta&0\\c&\mu\end{pmatrix},\qquad
+ D=\begin{pmatrix}B_\eta&g\\0&\mu/\rho\end{pmatrix},
+\]
+\[
+ Q-sI=\begin{pmatrix}J_\eta&f\\t&-w\end{pmatrix},\quad
+ J_\eta=Q_\eta-sI,\quad w=s+\omega_\eta .
+\]
+Here $t,c$ are rows, $f,g$ are columns, and
+\[
+ P_\eta A_\eta=\rho B_\eta^\top P_\eta,\quad
+ P_\eta f=t^\top,\qquad P_\eta g=c^\top/\rho .
+\]
+Write $\ee=(e^\top,E)^\top$, $\alpha=(\alpha_a,\alpha_h)$ and
+\[
+          T\ee=\binom{X_a}{X_h},\qquad \alpha T=(Y_a,Y_h).
+\]
+At the limits $t,c,\mu,E,\alpha_h$ vanish and $P_\eta,A_\eta,B_\eta,J_\eta$ go to $P,A,B,J$ in the common order of Section~5.
+
+\head{Gauge.}
+Keep the active entries $e,X_a(s_0)$ fixed at $e,X(s_0)$ for a positive $s_0$ with $R_1(s_0)\ne0$. This analytic choice is possible by independence. Normalize the form by its first entry and rescale the last coordinate to have norm one. The remaining ambiguity is its sign.
+
+The returning projection at infinity is now $\diag(I_2,0)$. The observed array therefore controls differences of
+\[
+ \alpha_a X_a(s),\quad Y_a(s)e,\quad \alpha_a e,\quad
+          \alpha_h X_h(s),\quad Y_h(s)E.
+\]
+Using the fixed columns also gives control of $\Delta\alpha_a$.
+
+\topic{pole}{7. The unweighted coefficients}
+\noindent First set $\mu=0$ in the block equation while keeping the other entries. The hidden column of $K$ vanishes and its bottom row on the plane is $(c+tK_a)/w$ for active block $K_a$. Eliminating it gives
+\begin{equation}
+ (A_\eta+fc/w)+(J_\eta+(gc+ft)/w)K_a
+                    +(B_\eta+gt/w)K_a^2=0.               \label{base}
+\end{equation}
+Use this formula to define two rational coefficients at the actual entries, even when $\mu\ne0$. Normalize on the left to constant coefficient $I_2$. Denote the resulting linear and quadratic coefficients by $\mathcal C,\mathcal B$. Put
+\[
+ \Omega=\omega_\eta+c A_\eta^{-1}f,\quad
+ D_\eta=A_\eta^{-1}B_\eta,\quad
+ L_\eta=A_\eta^{-1}(Q_\eta+\Omega I).
+\]
+The inverse formula for a rank-one update gives
+\begin{align}
+ \mathcal B&=D_\eta+\frac{A_\eta^{-1}(gt-fcD_\eta)}{s+\Omega},
+                                                               \label{baseb}\\
+ \mathcal C&=A_\eta^{-1}(J_\eta+fcA_\eta^{-1})
+                  +\frac{A_\eta^{-1}(gc+ft-fcL_\eta)}{s+\Omega}.
+                                                               \label{basec}
+\end{align}
+
+\head{Residue map.}
+At a limiting $\omega$ let
+\[
+ D_* = A^{-1}B=\rho^{-1}\diag(1/\gamma,\gamma),\quad
+ L_* = A^{-1}J(-\omega).
+\]
+For a symmetric matrix of size four in blocks define
+\begin{align}
+ \mathfrak H&=\begin{pmatrix}\mathsf P&\mathsf N\\
+                              \mathsf N^\top&\mathsf S\end{pmatrix},\notag\\
+ R_B(\mathfrak H)&=\mathsf N^\top/\rho-\mathsf N D_*,
+     &R_C(\mathfrak H)&=\mathsf P+\mathsf S/\rho-\mathsf N L_* .   \label{R}
+\end{align}
+Write $R_*=(R_B,R_C)$. For $z=(t,c)^\top$ meaning the transpose of the concatenated row, the residues multiplied on the left by $P_\eta A_\eta$ are exactly these expressions on $zz^\top$ with varying $\rho,D_\eta,L_\eta$.
+
+\topic{scale}{8. The first comparison order}
+\head{A nonzero residue.}
+For $z\ne0$ real, $R_*(zz^\top)\ne0$. Indeed $R_B=0$ requires
+\[
+                   \mathsf N=\xi\begin{pmatrix}0&1\\\gamma&0\end{pmatrix}.
+\]
+This follows entrywise since $\gamma\ne1$. A block of $zz^\top$ has rank at most one, so $\xi=0$. Then $R_C=\mathsf P+\mathsf S/\rho\ne0$. Consequently the joint residue norm in \eqref{baseb}--\eqref{basec} is comparable to $|z|^2$ along either arc, by compactness of the unit sphere.
+
+\head{First discrepancy.}
+Let $j_0$ be the least discrepancy order between the two models among
+\begin{equation}
+              \rho,\qquad \mathcal B,\qquad\mathcal C,\qquad
+                      \mathcal W=\mu zz^\top .               \label{data}
+\end{equation}
+Use rational functions of $s$, or equivalently compare coefficients on an open physical interval. Then $1\le j_0\le b_*$. Write $\delta$ for the coefficient of the difference at this order and set $\mathfrak H=\delta\mathcal W$. We will force all four differences at this order to vanish.
+
+The polynomial parts at infinity give
+\begin{equation}
+ \Delta A_\eta,\ \Delta B_\eta,\ \Delta (Q_\eta+fcA_\eta^{-1})
+                   =O(\eta^{j_0}) .                          \label{raw}
+\end{equation}
+Also $\Delta P_\eta=O(\eta^{j_0})$. In fact $P_\eta A_\eta=\rho B_\eta^\top P_\eta$ and the normalized symmetric form at the limit is unique even for the linear equations. The off-diagonal entry must vanish since $b\ne\rho d$, and the first diagonal entry fixes the second.
+
+The differences of the residues and of their products with $\Omega$ are $O(\eta^{j_0})$ by expansion at infinity. The two simple fractions always have a difference coefficient with poles of order at most two, by taking a common denominator before extracting the first discrepancy.
+
+\topic{weights}{Aligning the scales}
+\noindent Let $k_0$ be the minimum of the two orders of $\mathcal W$, with the zero matrix of order infinity. If $k_0>j_0$, no weighted term will enter the comparison. Suppose now $k_0\le j_0$. The norm test in Section~8 and residue matching then give a common finite order $l$ of $|z|^2$ with $0<l<k_0$. Write
+\[
+        z=\eta^{l/2}z_\eta,\qquad
+        \mu=\eta^{k_0-l}\mu_\eta,\qquad b_0=j_0-k_0 .
+\]
+Both limiting $z_\eta$ are nonzero, and at least one limiting $\mu_\eta$ is nonzero. The product test on $\Omega$ gives
+\[
+              \Delta\Omega=O(\eta^{j_0-l}).
+\]
+Hence the limits of $\omega_\eta$ agree. Use $\omega$ for this common value. The limiting residues in \eqref{R} on $z_\eta z_\eta^\top$ agree and are nonzero.
+
+\head{If $b_0>0$.}
+Comparing $\mu_\eta z_\eta z_\eta^\top$ shows that both $\mu_\eta$ stay away from zero and that
+\[
+               z_{\eta,1}=\lambda z_{\eta,2}+O(\eta^{b_0})
+\]
+for an analytic scalar $\lambda$ bounded away from zero. Use a nonzero diagonal entry of the rank-one matrix to compare coordinate ratios. By \eqref{raw},
+\[
+       \Delta Q_\eta=O\big(\eta^{j_0}
+                   +\eta^l(|1-\lambda^2|+\eta^{b_0})\big).
+\]
+The scaled residues from Section~7 differ by $O(\eta^{j_0-l})$. In their quadratic expressions the remaining coefficients differ by $O(\eta^{j_0-l}+|\Delta Q_\eta|)$. The nonzero limiting residue therefore gives
+\[
+          |1-\lambda^2|\le C(\eta^{b_0}+\eta^l |1-\lambda^2|).
+\]
+Absorb the last term. Choose the hidden signs to obtain
+\[
+ \Delta z_\eta,\Delta\mu_\eta=O(\eta^{b_0}),\quad
+          \Delta Q_\eta,\Delta\omega_\eta=o(\eta^{b_0}).
+\]
+
+\topic{rank}{The possible weighted matrices}
+\head{Rules at order $j_0$.}
+An analytic term containing a factor $\mu$ and at least two factors from $z$ can be compared by retaining only its part linear in $\mu$ and quadratic in $z$. Use the limiting coefficients and substitute $\mathfrak H$ for $\mu zz^\top$ in that part. This applies for regular coefficients in the active data, $\omega_\eta$ and common controls. Indeed for $k_0\le j_0$ substitute the scaled variables of the preceding page. The prefactor is $\eta^{k_0}$ and every additional small factor makes the difference $o(\eta^{j_0})$ by the stated estimates. This includes $b_0=0$ by boundedness and the common limiting coefficients. For $k_0>j_0$ the term is negligible separately.
+
+\head{Structure when $\mathfrak H\ne0$.}
+Write $X_z=z z^\top$ for a real column $z$ and now use $z_i$ or $z_*$ for limiting scaled columns. There are two possibilities.
+\begin{enumerate}
+ \item For $b_0=0$,
+ \[
+       \mathfrak H=\lambda_1 X_{z_1}-\lambda_2 X_{z_2},
+       \qquad R_*(X_{z_1}-X_{z_2})=0 .
+ \]
+ Here the $\lambda_i$ are the limiting $\mu_{\eta,i}$.
+ \item For $b_0>0$,
+ \[
+    \mathfrak H=\lambda X_{z_*}+\nu H_0,\qquad
+    H_0=z_* y^\top+y z_*^\top,\qquad R_*(H_0)=0,\quad \nu\ne0 .
+ \]
+ Here $\nu$ is the common limiting $\mu_\eta$ and $y$ is the order-$b_0$ coefficient of $\Delta z_\eta$. The last residue condition follows by dividing the scaled residue comparison by $\eta^{b_0}$ since $j_0-l>b_0$.
+\end{enumerate}
+In either case the coefficient of $(s+\omega)^{-2}$ in $(\delta\mathcal B,\delta\mathcal C)$, multiplied on the left by $PA$, is a scalar multiple of $R_*(X_{z_*})$ using either limiting column. Indeed it comes only from the difference of the two pole positions times a residue in \eqref{baseb}--\eqref{basec}.
+
+\topic{quotient}{9. Keeping the true roots}
+\noindent The coefficients of Section~7 ignore the small eigenvalue. We now calculate its effect. First work on a real interval of large positive frequencies. The two active roots of $K$ are simple at the limit. Use the remaining small root $\nu$ and write its eigenvector as $(-n,1)^\top$ in block notation, where $n$ is a column. In the basis with last column this eigenvector,
+\[
+       \begin{pmatrix}I&n\\0&1\end{pmatrix}K
+       \begin{pmatrix}I&-n\\0&1\end{pmatrix}
+               =\begin{pmatrix}K_a&0\\ L&\nu\end{pmatrix}.
+\]
+Now $K_a$ denotes the true quotient on the arc. The interior root and vector are the same on the two sheets. The quotient roots on the returning sheet are the reciprocals of the physical ones multiplied by $\rho$. This is the primary selection of Section~3 together with balance.
+
+\head{Equations.}
+Use $w=s+\omega_\eta$ on the arcs and suppress the subscript $\eta$ on $A,B,J$ temporarily. The eigenvector equation gives
+\begin{align*}
+   (A+\nu J+\nu^2 B)n &= \nu(f+\nu g),\\
+             w\nu &= \mu+\mu\nu^2/\rho-(c+\nu t)n .
+\end{align*}
+These equations are regular at $\mu=0$, giving the analytic solutions $n=\nu=0$ there. The bottom and top equations on the first two columns are
+\begin{align}
+ w L&=c+tK_a-tnL+\mu L(K_a+\nu I)/\rho, \notag\\
+ 0&=A+J K_a+B K_a^2+(f-Jn)L \notag\\
+     &\hspace{35mm} +(g-Bn)L(K_a+\nu I).                  \label{true}
+\end{align}
+The first is regular as an equation for $L$ near the limit at fixed $K_a$. At $\mu=0$ these equations give exactly \eqref{base}. The active equation after elimination is regular in $K_a$ at the limiting physical solution for large positive $s$ by the dominant term $-sI$ of $J$.
+
+\topic{expansion}{The first weighted correction}
+\noindent To compute the part of \eqref{true} required in Section~8, use
+\[
+ \nu\sim\mu/w,\qquad n\sim\mu A^{-1}f/w,\qquad
+ L\sim\frac{c+tK_a}{w}+\frac{\mu(c+tK_a)K_a}{\rho w^2}.
+\]
+Here the sign $\sim$ means retain the displayed Taylor terms. For $\nu$ take degree one in $\mu$ and zero in $z$. For $n,L$ retain through degree one in both variables. The terms omitted from the resulting active equation have a factor $\mu$ and exceed one of the required degrees. All dependence at $\mu=0$ is kept exactly in \eqref{base}.
+
+The additional term in the top equation is, writing $K$ for its argument and $V=c+tK$,
+\begin{equation}
+ \frac{\mu}{w^2}\left[-J A^{-1}f V-B A^{-1} f V K
+              +g V +\frac{f V K+g V K^2}{\rho}\right].
+                                                               \label{corr}
+\end{equation}
+The part $g t K^3$ may be reduced at the limiting solution by
+\[
+                  K_*^3=-B^{-1}(A K_*+J K_*^2).
+\]
+Write $W_A,W_C,W_B$ for the respective constant, linear and quadratic matrices inside the brackets after reduction. These are quadratic in $z$ and of degree at most one in $s$.
+
+\head{Coefficient equation.}
+Use the normalized coefficients \eqref{baseb}--\eqref{basec} plus \eqref{corr} multiplied on the left by $(A_\eta+fc/w)^{-1}$. Comparing the equations first below order $j_0$ gives equality of the quotient kernels to these orders by regularity. For the terms involving $\mu$ apply the rules of Section~8 at a fixed common argument before varying $K_a$. The regular linear operator on $\Delta K_a$ then has the limiting coefficients at order $j_0$. In \eqref{corr} it suffices to use $K_*$ and the limiting left multiplier $A^{-1}$ at that order.
+
+\topic{variation}{A linear equation on the two sheets}
+\noindent Put $w_*=s+\omega$ when a weighted term occurs. Use the notation $[W]_{\mathfrak H}$ to replace products from $zz^\top$ in a quadratic expression by the corresponding entries of $\mathfrak H$. Let
+\begin{align}
+   \Psi_B&=A\delta\mathcal B+
+       [W_B-W_A D_*]_{\mathfrak H}/w_*^2,\notag\\
+   \Psi_C&=A\delta\mathcal C+
+       [W_C-W_A A^{-1}J]_{\mathfrak H}/w_*^2 .             \label{psi}
+\end{align}
+Omit the weighted terms if $\mathfrak H=0$. Substituting $I=-A^{-1}J K_*-D_*K_*^2$ gives
+\begin{equation}
+     J\delta K_a+B(K_*\delta K_a+\delta K_a K_*)
+                  +\Psi_C K_*+\Psi_B K_*^2=0.             \label{lin}
+\end{equation}
+It follows that $\delta K_a$ is meromorphic over \eqref{quad}, and the equation continues to the returning sheet. The matrices $\Psi_B,\Psi_C$ are rational in $s$. They are respectively $O(1),O(s)$ at infinity. If $\mathfrak H\ne0$, their only possible finite pole is $-\omega$, of order at most two.
+
+\head{One product for the end of the proof.}
+Set $G_*=P J(-\omega)A^{-1}P^{-1}$ and $D^\sharp=BA^{-1}=\rho^{-1}\diag(\gamma,1/\gamma)$. From \eqref{corr}, the coefficient of the double pole in the weighted part of $P\Psi_B$ is
+\begin{align}
+ \mathcal U_B={}&(\rho^{-1}I-D^\sharp)\mathsf P
+           +\mathsf S(\rho^{-1}I-D_*)/\rho \notag\\
+     &-\mathsf N^\top D_*^{-1} L_*/\rho^2
+                         +G_*\mathsf N D_* .                  \label{ub}
+\end{align}
+Indeed $W_A=-J A^{-1}fc+gc$ and
+\[
+ W_B=-BA^{-1}ft+(ft+gc-gt B^{-1}J)/\rho .
+\]
+Here the displayed products use the limiting active matrices, with $P f=t^\top,\ P g=c^\top/\rho$. A double pole can cancel against the unweighted part only in the direction specified at the end of Section~8.
+
+\topic{pairs}{10. What ordered pairs remove}
+\head{Exact formulas.}
+Let $\mathcal T=K_a(I-K_a)^{-1}$, $\zeta=\nu/(1-\nu)$ and $Z_1=L(I-K_a)^{-1}/(1-\nu)$. The last row of the generator and the physical eigenvector at zero give
+\[
+ E=\frac{ce/h+te}{\omega_\eta-\mu/h-h\mu/\rho},\qquad
+              \alpha_h=\alpha_a n(0).
+\]
+Indeed the small eigenvalue at zero differs from $h$. Its chart is regular there by the two eigenvector equations in Section~9 and the limit roots $h,-h,0$. Using the same basis as there gives
+\begin{align*}
+ X_h&=Z_1(e+nE)+\zeta E,&
+ X_a&=\mathcal T(e+nE)-n X_h,\\
+ Y_h&=Y_a n+(\alpha_h-\alpha_a n)\zeta,&
+ Y_a&=\alpha_a\mathcal T+(\alpha_h-\alpha_a n) Z_1 .
+\end{align*}
+Thus $X_a,Y_a$ have equal coefficients below $j_0$ since the extra terms have a factor $\mu$ and at least two entries of $z$. For the weighted comparison use
+\[
+        Z_1\sim \{c+(c+t)T_0\}/w,\qquad
+        n\sim \mu A^{-1}P^{-1}t^\top/w .
+\]
+In $Z_1$ only the term independent of $\mu$ and linear in $z$ is needed. The remaining factors can be evaluated at the shared limiting entries.
+
+\head{Two variables.}
+Write $F_*=A^{-1}P^{-1}$ and
+\[
+           D_X(y)=\frac{\mathsf N e+(\mathsf N+\mathsf P)X(y)}
+                               {y+\omega}.
+\]
+For $\mathfrak H=0$ use any positive $\omega$ for these zero terms. The first possible difference of the hidden product is
+\begin{equation}
+        \delta(Y_h(s)X_h(y))=Y(s)F_*D_X(y)/(s+\omega).
+                                                               \label{prod}
+\end{equation}
+The separate observations of $\alpha_h X_h(y)$ and $Y_h(s) E$ give
+\[
+           \alpha_0 F_* D_X(y)=0,\qquad
+                          (\mathsf N/h+\mathsf P)e=0,
+\]
+using independence of $Y$ for the second identity.
+
+\topic{commute}{One change of basis and a scalar}
+\noindent Choose the constant matrix $M_0$ by
+\[
+             M_0 e=0,\qquad M_0 X(s_0)=F_* D_X(s_0).
+\]
+Then $\alpha_0 M_0=0$. Since $Y_a(s)e$ and the pairs with second label $s_0$ are controlled, \eqref{prod} gives
+\[
+                      \delta Y_a(s)=-Y(s) M_0/(s+\omega).
+\]
+For any other second label $y$ the remaining pair constraint is
+\[
+  Y(s)\big[(s+\omega)\delta X_a(y)+F_*D_X(y)-M_0 X(y)\big]=0.
+\]
+The rational independence from Section~4 forces both coefficients inside the brackets to vanish. Thus
+\begin{equation}
+        \delta X_a=0,\qquad F_*D_X(y)=M_0 X(y).
+                                                               \label{MX}
+\end{equation}
+Since $1,X_0,X_1$ are independent over constants by physical infinity and Section~4, the row $q=\alpha_0 F_*=(1,1/\gamma)/(2a)$ obeys
+\[
+                    q\mathsf N e=0,\qquad q(\mathsf N+\mathsf P)=0 .
+\]
+
+\head{Remove a commutator.}
+Write $M_s=M_0/(s+\omega)$ and $[M,T]=MT-TM$. The exact formulas of Section~10 give
+\[
+ \delta\mathcal T\,e=M_s X,\qquad
+ \alpha_0\delta\mathcal T=-Y M_s
+              +q\mathsf N\left(\frac1{(s+\omega)^2}
+                                      -\frac1{\omega(s+\omega)}\right).
+\]
+Here $\delta(nE)=0$ from the second identity after \eqref{prod}. Removing $[M_s,T_0]$, we obtain
+\begin{equation}
+ \begin{aligned}
+  T^\circ&=\delta\mathcal T-[M_s,T_0],\qquad T^\circ e=0,\\
+  \alpha_0 T^\circ&=F(s)(1,-1),\qquad
+  F(s)=N_0\,s/(s+\omega)^2
+ \end{aligned}                                                 \label{tests}
+\end{equation}
+for a real scalar $N_0$, since $q\mathsf N e=0$. A scalar error survives even though both variables of the pair were available.
+
+\topic{roots}{11. A scalar variation of two roots}
+\noindent Set $K^\circ=\delta K_a-[M_s,K_*]=(I-K_*)T^\circ(I-K_*)$. The commutator has zero effect on the trace and determinant variations. It only changes the coefficients in \eqref{lin} to
+\[
+ \Psi_C^\circ=\Psi_C-A[M_s,A^{-1}J],\qquad
+ \Psi_B^\circ=\Psi_B-A[M_s,D_*].
+\]
+Indeed commute the normalized limiting equation with $M_s$. In particular the double pole coefficients are unchanged.
+
+With $\lambda=\tr(K^\circ)/2$, \eqref{tests} becomes
+\begin{align}
+ K^\circ_{00}&=\lambda+F(1-C),&
+ K^\circ_{11}&=\lambda-F(1-C),\notag\\
+ K^\circ_{01}&=-\frac{1+p}{1+k}K^\circ_{00},&
+ K^\circ_{10}&=-\frac{1+k}{1+p}K^\circ_{11}.              \label{shape}
+\end{align}
+Since the two roots are reciprocated, $\tr K_a'=\rho\tr K_a/\det K_a$ on the arcs. At order $j_0$ this gives $\lambda'=-\rho\lambda/C$ since the limiting trace is zero. Hence for a rational function $Q_1$,
+\begin{equation}
+                     \lambda=(\rho-C)Q_1(s).                \label{trace}
+\end{equation}
+At physical infinity $Q_1=O(1/s)$ by the regular physical expansion.
+
+\head{The first diagonal entry.}
+Write $E_*=\mathcal P-2\rho B_0$, $J_0=ad-b\beta\ne0$ and $W=\mathcal P-2B_0 C$. Put $D_0^\circ=(\Psi_B^\circ)_{00}$ and $Q^\circ=(\Psi_C^\circ)_{01}$. Equation \eqref{lin} after the commutator gives
+\[
+ v_1 D_0^\circ C+Q^\circ(b+d C)
+                 =(W+J_0)\lambda+uv_1 F(1-C).
+\]
+Indeed $v_1(u-2\beta k)=W+J_0$. Use $W(\rho-C)=E_*(\rho+C)$ and subtract $\rho$ times the linear coefficient in $C$ from the constant coefficient. This gives
+\begin{equation}
+ Q^\circ(b-\rho d)-\rho v_1D_0^\circ
+               =2\rho J_0 Q_1+(1+\rho)uv_1F.                \label{diag}
+\end{equation}
+
+\topic{det}{The determinant condition}
+\head{Allowed poles.}
+When $\mathfrak H\ne0$, \eqref{diag} shows that $Q_1$ has no finite poles except possibly $-\omega$, of order at most two. Thus
+\begin{equation}
+                 Q_1(s)=(m_1s+n_1)/(s+\omega)^2 .          \label{linear}
+\end{equation}
+When $\mathfrak H=0$, we will need only that $Q_1$ is regular at the largest real root $s_*$ of $E_*=0$. Indeed $u v_1=ad(1+\gamma)^2$ there and $s_*>-\min(u(0),v_1(0))$. All actual hidden poles lie strictly below $s_*$. A formal appended scalar has zero residue. Equation \eqref{diag} therefore gives this regularity in all cases.
+
+\head{A second identity.}
+Set
+\[
+ g_0=\frac12\left(\frac{k(1+p)}{1+k}+\frac{p(1+k)}{1+p}\right),\qquad
+ g_1=\frac12\left(\frac{k(1+p)}{1+k}-\frac{p(1+k)}{1+p}\right).
+\]
+By \eqref{shape} the half relative determinant variation on this sheet is
+\[
+                         -\frac{\lambda g_0+F(1-C)g_1}{C}.
+\]
+Summing the two sheets gives $\delta\rho/\rho$, because the two determinants multiply to $\rho^2$. Thus
+\begin{align}
+ -\delta\rho/\rho&=Q_1 E_*\,\mathcal J/(\rho B_0)+F\mathcal J_1 ,
+                                                               \label{det}\\
+ \mathcal J&=\frac{g_0-(C/\rho)g_0'}{1-C/\rho},\qquad
+ \mathcal J_1=\frac{(1-C)g_1}C+\frac{(1-C')g_1'}{C'}.\notag
+\end{align}
+Both are rational by \eqref{quad}. Here we used
+\[
+            (\rho-C)^2/C=E_*/B_0,\qquad
+      2g_1=(1-C)\left(\frac1{1+p}-\frac1{1+k}\right).
+\]
+We next show that $F$ has to vanish, even when the two tests at $-1$ involve a common frequency.
+
+\topic{J}{The two rational factors}
+\noindent Define
+\[
+ D_p=(u+a)(v_1+d)-b\beta,\quad D_k=(u+\beta)(v_1+b)-ad,
+ \qquad R_0=v_1+b+d-Z(u+a+\beta).
+\]
+Then
+\begin{equation}
+          \mathcal J=\frac{a R_0}2\left(\frac1{D_p}
+                                        -\frac{\gamma}{D_k}\right).
+                                                               \label{factor}
+\end{equation}
+For example, use $g_0=1-(1-C)((1+p)^{-1}+(1+k)^{-1})/2$ and
+\begin{equation}
+  \frac1{1+p}=\frac{d(u+a+\beta C')}{D_p},\qquad
+  \frac1{1+k}=\frac{\beta(v_1+b+d C')}{D_k}.                  \label{den}
+\end{equation}
+These follow by multiplication and \eqref{quad}. Inserting them into $\mathcal J$ and using $C+C'=\mathcal P/B_0$ gives \eqref{factor}.
+
+Both $D_p,D_k$ are positive at $s_*$ since $\mathcal P=2\rho B_0$ and $u,v_1>0$ there. Also $\mathcal J$ is nonzero as a rational function. The two monic quadratics and $\gamma\ne1$ exclude a vanishing parenthesis. If $R_0$ vanishes identically, then $Z=1$, $a=\rho d$, $b=\rho\beta$ and $a-b=h(d-\beta)$ by the generator values. This would give $d=\beta$ and $\gamma=1$.
+
+\head{Explicit second factor.}
+Put $Y_0^*=\mathcal P/B_0$ and
+\[
+       H_0^*=(1+\rho^{-2})Y_0^*-4,\quad
+       H_1^*=2\rho^2-2Y_0^*+((Y_0^*)^2-2\rho^2)/\rho^2 .
+\]
+By \eqref{den} and the last formula for $g_1$ we get
+\[
+  2\mathcal J_1
+   = d\,\frac{(u+a)H_0^*+\beta H_1^*}{D_p}
+       -\beta\,\frac{(v_1+b)H_0^*+d H_1^*}{D_k}.
+\]
+Indeed $H_0^*$ is the sum over the sheets of $C-2+1/C$, and $H_1^*$ the sum of this expression times $C'$.
+
+\topic{minus}{12. Two tests at minus one}
+\head{Lemma 2.}
+In \eqref{tests}, $N_0=0$.
+
+\head{Proof.}
+Suppose $N_0\ne0$. Then $\mathfrak H\ne0$. Multiply the variation by $(s+\omega)^2/N_0$, so that in the scaled equations
+\[
+                F=s,\qquad Q_1=m s+n.
+\]
+The scaled $\Psi_C^\circ,\Psi_B^\circ$ are polynomial. In \eqref{det} the left side becomes a constant multiple of $(s+\omega)^2$.
+
+Both $D_p,D_k$ have two distinct negative real roots by their product formulas and $u(0)v_1(0)>ad+b\beta$. At every root of $D_p$ use the point
+\[
+                  p=-1,\qquad k=(u+a)/\beta=b/(v_1+d).
+\]
+Both entries are finite and nonzero on a local branch, even at ramification. Take $C=-k$ in \eqref{quad} and use \eqref{letters}. At least one of $u,v_1$ is nonzero here since $ad\ne b\beta$. If one vanishes use $pk=C$ for its entry.
+
+If $k\ne-1$, \eqref{shape} makes the scaled $K^\circ_{01}$ regular there. The equation
+\[
+   (u-\beta k)K^\circ_{01}-\beta p K^\circ_{10}
+                =(\Psi_C^\circ)_{00}p+(\Psi_B^\circ)_{01}C
+\]
+forces regularity of the scaled $K^\circ_{10}$. Its numerator must vanish. Arguing similarly at $k=-1$ gives
+\begin{align}
+       (ms+n)(u+a+\rho\beta)-s(u+a+\beta)&=0
+                   &&(p=-1,\ k\ne-1),\notag\\
+       (ms+n)(v_1+b+\rho d)+s(v_1+b+d)&=0
+                   &&(k=-1,\ p\ne-1).                       \label{twotests}
+\end{align}
+
+\head{No common point.}
+If $a-b\ne h(d-\beta)$, these polynomials must equal $(m-1)D_p$ and $(m+1)D_k$ respectively, by their leading coefficients.
+
+\topic{distinct}{The linear coefficient test}
+\noindent Put $C_p=D_p(0)/(u(0)+a+\rho\beta)$ and $C_k=D_k(0)/(v_1(0)+b+\rho d)$. Both are positive. Matching constants forces $(m,n,1)$ proportional to
+\[
+          (x,y,z)=(C_p+C_k,\ 2C_p C_k,\ C_p-C_k).
+\]
+Equating linear coefficients then gives
+\begin{align*}
+ x(u(0)+a+\rho\beta)+y-z(u(0)+a+\beta)
+       &=(x-z)(u(0)+a+v_1(0)+d),\\
+ x(v_1(0)+b+\rho d)+y+z(v_1(0)+b+d)
+       &=(x+z)(u(0)+\beta+v_1(0)+b).
+\end{align*}
+Substitute $b=\rho d\gamma,\ \beta=a\gamma/\rho$. Clear denominators and remove the row factors $a,d$ respectively. The remaining homogeneous linear system in $a,d$ has nonzero determinant. Indeed writing $g=\gamma$ the numerator determinant is
+\[
+ 2gh\rho^2(g+1)^2(h+1)^2(h+\rho)(\rho-1)T_0^*T_1^*
+\]
+with
+\begin{align*}
+ T_0^*&=h\rho(1+h)(g^2-g+1)+g(h^3+\rho^2),\\
+ T_1^*&=(g^2+1)h\rho(h+1)(h+\rho)\\
+ &\quad+g[h^4(\rho+1)+2h^3\rho+2h\rho^2+\rho^2(\rho+1)] .
+\end{align*}
+Both are positive. The script checks the expansion.
+
+\head{Common point.}
+Otherwise $a-b=h(d-\beta)$ and $p=k=-1$ at $s=-T_*$ with $T_*=u(0)+a+\beta=v_1(0)+b+d$. Put
+\[
+   s_p=b+\beta-T_*,\quad s_k=a+d-T_* .
+\]
+Then $D_p=(s+T_*)(s-s_p),\ D_k=(s+T_*)(s-s_k)$ and $s_p-s_k=-(h+1)(d-\beta)\ne0$. At the two remaining roots \eqref{twotests} fixes $m,n$ by
+\[
+ m s_p+n=s_p\frac{b+\beta}{b+\rho\beta},\qquad
+ m s_k+n=-s_k\frac{a+d}{a+\rho d}.
+\]
+
+\topic{disc}{A discriminant at the common point}
+\noindent The scaled \eqref{det} requires
+\[
+       \mathscr L(s)=(ms+n)E_*\,\mathcal J/(\rho B_0)+s\mathcal J_1
+\]
+to be a constant multiple of $(s+\omega)^2$. Denote its quadratic and linear coefficients at infinity by $l_2,l_1$ and its value at zero by $l_0$. Thus $l_1^2-4l_0l_2=0$.
+
+Put $S_*=u(0)+v_1(0)$ and $c_*=(a-\rho d)/(2\rho B_0)$. Expansion of Section~11 gives
+\begin{align*}
+ l_0&=c_* n E_*(0)(-s_k+\gamma s_p)/(s_p s_k),\\
+ l_2&=c_*m(1-\gamma)+(d-\beta)(1-h/\rho^2)/(2B_0),\\
+ l_1&=c_*\big[n(1-\gamma)
+                +m((1-\gamma)S_*+s_p-\gamma s_k)\big]\\
+    &\quad+\frac{1+\rho^{-2}}{2B_0}
+                     \big[d s_p-\beta s_k+S_*(d-\beta)\big]
+       +\frac{(s_p-s_k)(S_*-T_*)}{2B_0\rho^2}.
+\end{align*}
+For instance $H_1^*-H_0^*=(Y_0^*-1-\rho^2)(Y_0^*-2-2\rho^2)/\rho^2$ and the first factor has a zero at $-T_*$.
+
+\head{Finite sign check.}
+Scale all frequencies and rates so $d=1$. Then $a=\rho(\rho\gamma+h)/(\rho+\gamma h)$. We may assume $\gamma>1$ by exchanging the phases before this computation. The error $N_0$ changes sign and is again normalized to one. The exact script expands the numerator of
+\[
+     \frac{l_1^2-4l_0l_2}{(\gamma-1)^2(\rho-h)^2(\rho-h^2)^2}
+\]
+after $\gamma=1+x,\ \rho=1+y,\ h=1/(1+z)$ and clearing the power of $1+z$. All coefficients are nonnegative, with at least one positive term independent of $z$. The denominator is positive. Since $x,y>0,\ z\ge0$ this contradicts the required equality, proving the lemma. \sq
+
+\topic{after}{13. What remains at the double pole}
+\noindent Now $F=0$. Evaluating \eqref{det} at $s_*$ gives $\delta\rho=0$ since $Q_1,\mathcal J$ are regular there. Since $\mathcal J$ is nonzero, $Q_1=0$ and $K^\circ=0$. Thus $\Psi_C^\circ K_*+\Psi_B^\circ K_*^2=0$ on both sheets. Divide by $K_*$ on the right and subtract. The difference of $K_*$ between sheets is invertible at generic frequency by \eqref{letters}. Hence both corrected coefficients vanish.
+
+If $\mathfrak H=0$, \eqref{MX} gives $M_0=0$, so \eqref{psi} contradicts the definition of $j_0$. Otherwise the last assertion of Section~8 and \eqref{ub} require
+\begin{equation}
+                  \mathcal U_B \in \spann R_B(X_{z_*}).      \label{pole}
+\end{equation}
+Here $z_*$ is either limiting scaled column. We will rule this out.
+
+\head{What the pair equations allow.}
+Since $F=0$, $q\mathsf N=q\mathsf P=0$. Write $\ell=(-1,\gamma)^\top$, so $\mathsf P=p_0\ell\ell^\top,\ \mathsf N=\ell c_0^\top$ for a column $c_0$. From \eqref{MX}, $M_0 e=0$ and the span of $X$, there is a constant column $l$ such that
+\[
+       \mathsf N e+(\mathsf N+\mathsf P)X(s)
+                  =(s+\omega)l(X_1(s)-X_0(s)).
+\]
+For each row multiply by $1-C$ and equate the coefficients of $1,C$ using \eqref{letters}. If $H=\mathsf N+\mathsf P$ with columns $H_0,H_1$, this gives
+\begin{align*}
+ \mathsf N e+a(H_0+w_*l)/u+b(H_1-w_*l)/v_1&=0,\\
+ \mathsf P e+\beta(H_0+w_*l)/u+d(H_1-w_*l)/v_1&=0 .
+\end{align*}
+The rate matrix of these two equations is invertible. Thus both quotients are constant and their values are $l,-l$ by infinity.
+
+\topic{ranktest}{A rank-one reduction}
+\noindent We have proved
+\begin{align}
+ \mathsf N e&=(b-a)l,\qquad \mathsf P e=(d-\beta)l,\notag\\
+ \mathsf N+\mathsf P&=l\,(u(0)-\omega,\omega-v_1(0)).        \label{extra}
+\end{align}
+Thus $(a-b-h(d-\beta))l=0$ by Section~10.
+
+\head{If $\mathsf P=0$.}
+Then $l=0$ by \eqref{extra}, since $a=b$ and $d=\beta$ together are excluded. Also $\mathsf N=0$. In this case the $t$ part of a contributing limiting column must be zero. Indeed in the first representation of Section~8, matching the top products with a nonzero $t$ part forces equality of the full weighted matrices by the matching cross products. In the second representation write $\mathfrak H=z_*v^\top+v z_*^\top$ by absorbing the $\lambda$ term. A nonzero $t$ part of $z_*$ forces the top part of $v$ and then its bottom part to vanish. Thus $R_B(X_{z_*})=0$. Equation \eqref{pole} gives $\mathsf S(\rho^{-1}I-D_*)=0$, impossible since $\gamma\ne1$.
+
+\head{If $\mathsf P\ne0$.}
+The weighted matrix is either rank one or all of its blocks are multiples of $\ell\ell^\top$. For the first representation, a single term gives rank one. If both terms occur, the top vectors are collinear since $\mathsf P$ has rank one. Hence the unweighted difference of the cross blocks has rank at most one. It vanishes by \eqref{R}. If one top vector is zero the other term must have zero bottom vector, which contradicts $\mathsf N e=-h\mathsf P e\ne0$. Otherwise write the two columns as $(t,c)$ and $(\lambda t,c/\lambda)$ in row notation. Equality of $R_C$ gives either $\lambda^2=1$ or proportional $t,c$, as asserted.
+
+For the second representation, the top part of $y$ must be proportional to the nonzero top part of $z_*$, since otherwise $\mathsf P$ would have rank two. Again the cross block of $H_0$ vanishes. Thus $y=(\lambda t,-\lambda c)$ and either $\lambda=0$ or $t,c$ are proportional by $R_C(H_0)=0$.
+
+\topic{last}{14. The last possible correction}
+\noindent Rescale $\mathfrak H$ so $\mathsf P=\ell\ell^\top$. By \eqref{extra}, $l\ne0$ and the common-point conditions hold. Use units $d=1$, $g=\gamma$, and write
+\[
+ \mathsf N=\ell m^\top,\quad m=(y,-h(g-1)-y)^\top,\quad
+     L=(g-1)/(d-\beta)=-(\rho+gh)/(\rho(g+1)).
+\]
+Then $m+\ell=L(u(0)-\omega,\omega-v_1(0))^\top$. In particular
+\[
+        y\ge\min\{1,g-h(g-1)\}>0
+\]
+since $\omega\ge\min\{u(0),v_1(0)\}$. If $m$ is proportional to $\ell$, then $y=h$ and the inequality requires $h=1$. Consequently $m=-\ell$, $\omega=u(0)=v_1(0)$. In the all-proportional case write $\mathsf S=\sigma\ell\ell^\top$. The unweighted $R_B$ is a multiple of $\ell\ell^\top(\rho^{-1}I-D_*)$. But \eqref{ub} also contains $(\rho^{-1}I-D^\sharp)\ell\ell^\top$ whose range differs. This excludes that case.
+
+Thus $\mathfrak H=(\ell,m)(\ell,m)^\top$ in concatenated column notation. In this case $R_B(X_{z_*})$ is proportional to $R_B(\mathfrak H)$ by the rank argument. For $q_0=(g,1)$ we have $q_0R_B(\mathfrak H)q_0^\top=0$. Direct substitution into \eqref{ub} gives
+\[
+ q_0\mathcal U_B q_0^\top=
+ \frac{g(g-1)^2(\rho-h)(gh-h+2y)}{\rho^2(gh+\rho)(g\rho+h)}
+ \big[g\rho(h-1)+h^2+(\rho-h)y-\rho\big].
+\]
+The prefactor is positive by the lower bound on $y$. Thus the bracket must vanish. At this value the determinant of the two diagonal lists, in order $\mathcal U_B,R_B(\mathfrak H)$, is
+\[
+             -\frac{(g-1)^3(g+1)(\rho-h^2)}{\rho^2(\rho-h)}\ne0.
+\]
+This contradicts \eqref{pole}, ending the rational-grid proof. \sq
+
+\topic{risk}{15. Ordinary measurements and a single record}
+\head{From the grid to ordinary pairs.}
+Use the two-letter specialization of \cite[Section~12]{G}. On an enlarged rational grid the closure of the normalized differences of ordinary transform arrays, over all rate scales and retentions, has dimension at most $2(M^2+M+1)$. Each limit defines a nonzero analytic function on positive pairs. The bad designs of $J=2M^2+2M+3$ pairs therefore have dimension at most $2(M^2+M+1)+J<2J$ by the analytic zero-set bound and semialgebraicity. They lie in a proper algebraic set defined over $\mathbb Q$. Compactness gives the norm comparison at any algebraically independent positive design.
+
+For positive $r$ absorb the frequency scaling into the rate scale and cancel the common $r^{-2}$. Continuity at zero completes Theorem~1. \sq
+
+\head{Corollary 4.}
+On a single consecutive record of $n$ exact retained gaps at known $r>0$ one can estimate $\theta$ uniformly over the neighborhood of Theorem~1 with squared risk
+\[
+                       C\min\{1,(nr^2)^{-1}\}.
+\]
+This permits any initial recorded state. For $M=3$ one can use 27 ordered pairs. The bound also holds for $\log v$ and $j\log v$. Physical current and dissipation scale by $1/r$ before squaring.
+
+\head{Argument.}
+Apply the window calculation of \cite[Section~18]{R} or \cite[Section~12]{G}. The normalized exponential for a pair has bounded conditional mean given the starting state and conditional second moment $O(r^{-2})$ by doubling frequencies. Split by parity to obtain centered martingale differences. The Poisson equation for the conditional means over all starts has a uniformly bounded inverse on the centered subspace by simplicity of the entrance eigenvalue one. The array estimate then has mean square $O(1/(nr^2))$ for $n\ge4$. Fit by minimum distance and use \eqref{goal}. A bounded constant estimate covers short records. \sq
+
+
+\topic{checks}{16. Verification and boundaries}
+\head{Checks.}
+Run \texttt{python -B verify\_collapsed.py} with SymPy and assertions enabled. The program checks the linear determinant, the strict discriminant sign and the two final products in Section~14 by exact arithmetic. It does not verify the analytic inputs or the order and rank arguments.
+
+\head{Boundary.}
+The estimate is local to compact sets of the types listed in Theorem~1. It allows changes in the unobserved rates including the rank of $U$ within the neighborhood. It does not give a uniform constant as new limits approach $ad=b\beta$. At such an equality both the residue test in Section~8 and the diagonal division in Section~11 may fail. We do not claim that two gaps are necessary or sufficient for all models of size three.
+\begingroup\linespread{1.08}\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{S} J. Qiu. \emph{Sparse forward passages with two hidden states}. Research supplement, 28 December 2026. Sections~1, 3.
+\bibitem{C} J. Qiu. \emph{Short blocks for a finite hidden counter}. Independent working supplement, 28 December 2026. Sections~3--4, 7.
+\bibitem{G} J. Qiu. \emph{Shortening forward-passage measurements by matrix reachability}. Independent research supplement, 28 December 2026. Sections~1, 3--4, 12.
+\bibitem{R} J. Qiu. \emph{Two gaps near every positive three-state ring}. Independent research supplement, 28 December 2026. Sections~2--4, 6--9, 17--18.
+\bibitem{F} J. Qiu. \emph{One fewer gap for finite hidden counters}. Independent research supplement, 28 December 2026. Sections~4, 6.
+\bibitem{N} J. Qiu. \emph{Two gaps at a nilpotent three-state limit}. Independent research supplement, 28 December 2026. Sections~2--4.
+\bibitem{D} J. Qiu. \emph{Two gaps at a coupled two-phase limit}. Independent research supplement, 28 December 2026. Sections~2--5.
+\end{thebibliography}
+\endgroup
+\end{document}
