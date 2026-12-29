@@ -1,0 +1,4 @@
+off-diagonal response, leading log-root response and quadratic weight OK
+unequal phase tests and two-sheet rational factor OK
+two-edge interpolation and two double poles OK
+coalescent pole case and final values OK

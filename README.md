@@ -3,6 +3,10 @@
 **Jiangjie Qiu · Yaotian Yang · Honghao Chen**<br>
 Department of Chemical Engineering, Tsinghua University · 15 December 2026
 
+**29 December 2026 · [Two gaps with three states and forward rank at most two](research/2026-12-29/rank-two/Two-Gaps-at-Rank-Two.pdf)** · [中文导读与复算](research/2026-12-29/rank-two/README.md)
+
+With exact times, at most three states and actual forward rank at most two, the working proof covers homogeneous limits and the decoupling equality. The full three-state case with rank increases remains open. [A separate correction](research/2026-12-29/rank-two/Elimination-Correction.pdf) replaces the matrix elimination in Sections 7 and 8 of the 28 December decoupling candidate. Both supplements are by Jiangjie Qiu and await independent review.
+
 [Paper · 36 pages](Forward-Dissipation.pdf) · [LaTeX](source/main.tex) · [Reproduce](docs/README.md) · [Lean proofs](lean/README.md) · [Cite](CITATION.cff) · [Companion note](supplement/Forward-Dissipation-Companion.pdf) · [Zenodo · version 2](https://doi.org/10.5281/zenodo.25242186)
 
 [Research notes](research/README.md) · [Experiments](experiments/README.md) · [Verification scope](docs/README.md) · [中文审读](research/Review.zh-CN.md) · [Verification record](research/verification/README.md)
@@ -88,7 +92,7 @@ The preceding two-gap result extends to three-state count-period-two references 
 
 **[Two gaps at decoupled limits](research/2026-12-28/collapsed/Collapsed-Phases.pdf)** · [中文与复算](research/2026-12-28/collapsed/README.md)
 
-A candidate extension for independent review adds decoupled three-state period-two limits and true two-state period-two references with $ad\ne b\beta$. It allows changes of rank nearby. The two-gap result on this mixed class does not cover all decoupled limits. The algebra checks leave the analytic order comparisons for review.
+Read the [correction to Sections 7 and 8](research/2026-12-29/rank-two/Elimination-Correction.pdf) with this version. A candidate extension for independent review adds decoupled three-state period-two limits and true two-state period-two references with $ad\ne b\beta$. It allows changes of rank nearby. The two-gap result on this mixed class does not cover all decoupled limits. The algebra checks leave the analytic order comparisons for review.
 
 **25 December 2026 · Single-author supplement, version 3** · [What one forward turn can identify](research/Forward-Turns.pdf) · [One-law results and checks](research/one-law/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.25628940)
 

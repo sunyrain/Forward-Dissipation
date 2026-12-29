@@ -1,5 +1,9 @@
 # Research notes
 
+**29 December 2026 · [Two gaps with three states and forward rank at most two](2026-12-29/rank-two/Two-Gaps-at-Rank-Two.pdf)** · [中文导读与复算](2026-12-29/rank-two/README.md)
+
+With exact times, at most three states and actual forward rank at most two, the working proof covers homogeneous limits and the decoupling equality. The full three-state case with rank increases remains open. [A separate correction](2026-12-29/rank-two/Elimination-Correction.pdf) replaces the matrix elimination in Sections 7 and 8 of the 28 December decoupling candidate. Both supplements are by Jiangjie Qiu and await independent review.
+
 [中文审读与待解问题](Review.zh-CN.md) · [Verification record](verification/README.md)
 
 ## Adjacent gaps and two hidden states · 28 December 2026
@@ -81,7 +85,7 @@ The preceding two-gap result extends to three-state count-period-two references 
 
 **[Two gaps at decoupled limits](2026-12-28/collapsed/Collapsed-Phases.pdf)** · [中文与复算](2026-12-28/collapsed/README.md)
 
-A candidate extension for independent review adds decoupled three-state period-two limits and true two-state period-two references with $ad\ne b\beta$. It allows changes of rank nearby. The two-gap result on this mixed class does not cover all decoupled limits. The algebra checks leave the analytic order comparisons for review.
+Read the [correction to Sections 7 and 8](2026-12-29/rank-two/Elimination-Correction.pdf) with this version. A candidate extension for independent review adds decoupled three-state period-two limits and true two-state period-two references with $ad\ne b\beta$. It allows changes of rank nearby. The two-gap result on this mixed class does not cover all decoupled limits. The algebra checks leave the analytic order comparisons for review.
 
 ## Retained passages and sample complexity · 28 December 2026
 

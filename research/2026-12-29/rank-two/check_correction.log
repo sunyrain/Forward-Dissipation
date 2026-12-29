@@ -1,0 +1,5 @@
+B difference at a=1/2 and s=1: Matrix([[0, 0], [0, 1/3444]])
+C difference at a=1/2 and s=1: Matrix([[0, 0*sqrt(2)], [-sqrt(2)/3444, 0]])
+Both matrix denominators verified symbolically for every parameter.
+The discrepancy starts at degree four.
+General rank-one inverse and rank-three linear test verified.

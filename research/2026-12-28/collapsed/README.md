@@ -1,5 +1,7 @@
 # 第三状态退耦后的双间隔反演
 
+> **2026 年 12 月 29 日更正**　§7 原有标量分母少了一个矩阵项，§§7–8 的相应论证请结合 [反例及修正](../../2026-12-29/rank-two/Elimination-Correction.pdf) 阅读。[代码和日志](../../2026-12-29/rank-two/README.md) 可复算首个四次误差。修正后仍用 $ad\ne b\beta$。新稿对实际秩至多二的证明独立于此候选定理。
+
 Jiangjie Qiu，2026 年 12 月 28 日。独立英文研究工作稿，数学审查待完成。OpenAI Codex 协助推导、复算和排版。
 
 [英文工作稿 PDF](Collapsed-Phases.pdf) · [源文](Collapsed-Phases.tex) · [精确核算](verify_collapsed.py) · [本次核算记录](verification.txt)

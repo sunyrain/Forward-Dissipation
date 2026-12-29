@@ -1,0 +1,631 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{163249}
+\definecolor{sea}{HTML}{046B60}
+\definecolor{muted}{HTML}{496273}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Two gaps with three states and forward rank at most two},
+pdfauthor={Jiangjie Qiu},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Two gaps with three states}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 29 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.14em}
+\setlength\parskip{3pt plus .5pt minus 1pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.7em\hbox{$\square$}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\kb}{\overline K}
+\newcommand{\tb}{\overline T}
+\newcommand{\bdy}{b_*}
+\newcommand{\vf}{\mathsf V}
+\newcommand{\uf}{\mathsf U}
+\newcommand{\Dl}{\mathscr D}
+\begin{document}
+\fontsize{12.5}{17.5}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\pdfbookmark[0]{Two gaps with three states and forward rank at most two}{front}
+\noindent{\color{navy}\fontsize{20}{25}\selectfont\bfseries Two gaps with three states and\\ forward rank at most two\par}
+\vspace{6pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 29 December 2026}\par
+\noindent{\small\color{muted}Working paper. Independent mathematical review pending.}\\
+{\small\color{muted}OpenAI Codex assisted with derivations, code, checks and typesetting.}
+
+\head{Result.}
+Consider a finite Markov counter with one affinity and independent retention of successive integer highs. Suppose there are at most three states and the forward rate matrix has rank at most two. Under the compact bounds below, two adjacent waiting times determine the affinity factor, retention factor and current with a uniform Lipschitz estimate. The distribution can be sampled at 27 ordered pairs of Laplace frequencies.
+
+\head{Why the equalities matter.}
+A two-phase limit can lose a third direction. Even a coincidence of two products of rates then invalidates a residue test used in an earlier argument. We allow that equality, including a homogeneous limit where all centered pair measurements vanish.
+
+Our proof takes the quotient by a fixed line for all frequencies along each qualifying model. Near a homogeneous limit a discrepancy in the unobserved diagonal entry must be multiplied by both small off-diagonal entries. We compare the two sheets before dividing by this product. A possible complete cancellation of the first scalar test requires a separate argument using the motion of a pole.
+
+\head{Scope.}
+The rank restriction applies to the actual models. A three-state forward matrix of rank three can approach a rank-two limit. The proof below does not give a uniform estimate for such unrestricted approaches. It uses the earlier continuation, finite-design and selected limiting-pair results stated in Sections 2--3.
+
+\topic{model}{1. Observation and statement}
+\noindent In size $m\le3$, let $U_0,D_0,O$ be nonnegative base rates for events of increments $1,-1,0$. Counted self events are permitted, $O_{ii}=0$. With the ones column $\ee$ put
+\[
+ Q=O-\diag((U_0+D_0+O)\ee),\qquad G=U_0+Q+D_0 .
+\]
+Write $\pi G=0$, $\pi\ee=1$, $j=\pi(U_0-D_0)\ee$. A positive diagonal matrix $P_0$ of trace one satisfies
+\[
+ P_0 U_0=vD_0^\top P_0,\qquad P_0 Q=Q^\top P_0.
+\]
+For $0<\eps<1<R$ impose the envelope of \cite{G}. Each rate is at most $R$. Across every proper nonempty cut the outgoing rate is at least $\eps$. Also
+\[
+ (P_0)_{ii},\,j\ge\eps,\quad 1+\eps\le v\le R,\quad
+ \eps\le\tau\le R,\quad 0\le r\le \frac{\eps}{2R(1+\eps)} .
+\]
+Thus $h=1-r\tau$ satisfies $h\sqrt v>1$ uniformly.
+
+\head{Base and recorded times.}
+Let $K_s$ be the base-time transform for the first passage from zero to one, with row and column specifying the initial and final states. Write $\alpha$ for the stationary entrance probability. Use the substochastic solution and stationary law of \cite[Sections 1, 3]{S}. They satisfy
+\[
+ U_0+(Q-sI)K_s+D_0K_s^2=0,\qquad\alpha K_0=\alpha .
+\]
+For given $r>0$ divide the base rates by $r$. Retain each successive first passage to a new integer high independently with probability $r\tau$. For adjacent retained gaps $Y,Z$ at stationary entrance put
+\begin{align*}
+ H_s&=\tau K_s(I-hK_s)^{-1},\qquad C_1(s)=\alpha H_s\ee,\\
+ C_2(s,t)&=\alpha H_sH_t\ee=r^{-2}\mathbb E e^{-(sY+tZ)/r}.
+\end{align*}
+Use the matrix definitions at $r=0$ and positive frequencies.
+
+\topic{reduction}{2. The estimate and analytic comparison}
+\head{Theorem 1.}
+On the entire envelope in Section 1 with $\rank U_0\le2$, put $\theta=(v,\tau,j)$. For a common $r$ and possibly different sizes,
+\begin{equation}
+ \|\Delta\theta\|\ \le\ C\max_{(s,t)\in\mathcal D}|\Delta C_2(s,t)|.
+ \label{main}
+\end{equation}
+One may use all ordered pairs of any $1+6\cdot 2^{18}$ distinct positive rational nodes, or 27 positive pairs whose 54 coordinates are algebraically independent over $\mathbb Q$. The constant can depend on the envelope and design.
+
+\head{Inputs from earlier papers.}
+We spell out the analytic reduction from \cite[Sections 3--4, 12]{G}, \cite[Sections 3--4, 7]{C} and \cite[Sections 3--4]{F}. Start with the rational grid. Failure gives a sequence of pairs in this compact family. The rank restriction is closed and semialgebraic. After passing to limits of fixed sizes, curve selection gives two real analytic arcs with common parameter $\eta\downarrow0$. The order $\bdy$ of their target difference is finite. Call a difference \emph{controlled} when it is $O(\eta^{\bdy+1})$.
+
+The grid differences are controlled. The bounded-valence and shortening arguments control the differences of $C_1,C_2$ at all positive frequencies. This includes the reciprocal slope $(1/C_1)'(0)=1/(\tau j)$ by cancellation of the principal pole. Vanishing coefficients through degree $\bdy$ persist on common regular continuations, independently for the two slots.
+
+The count period is the gcd of the nonzero closed-walk increments in absolute value. At a limit of period $d$, the primary circuit exchanges the $d$ peripheral passage roots for their reciprocal partners, preserving the interior action. The circuit is common by equality of limiting physical scalars. Physical and returning charts persist on the arcs, even across changes of period. For a forward cycle with exactly $d$ simple peripheral forward eigenvalues the return continues regularly to $1/s=0$ by \cite[Section 4]{F}.
+
+\topic{types}{3. Which pairs need a new proof?}
+\head{Reduction to two phases.}
+The phases modulo the count period all occur. Period three requires a three-cycle of forward rates and rank three. With period two and a forward cycle, one phase is a singleton, and the two crossing blocks have positive product and rank one. The forward rank is two and the peripheral eigenvalues are simple.
+
+The arguments of \cite[Sections 2--4]{N} and \cite[Sections 2--5]{D} dispose of pairs not involving a decoupled cyclic two-phase limit or a genuine two-state cyclic two-phase limit. Here decoupling in size three means that the kernel of $U_0$ reduces $U_0,D_0,Q$ in the form $P_0$. The period-one comparisons in \cite[Section 4]{D} also apply to our two new types. They use the two-dimensional phase quotient at zero and the returning projection at infinity. A period-two nilpotent model has zero coefficient of $1/(st)$ in the physical pair at infinity, whereas a forward cycle gives a strictly positive one.
+
+\head{Two cyclic two-phase limits.}
+The return at infinity is $-(\tau/h)\Pi$ for a projection with $\alpha\Pi\ee\ne0$ by \cite[Section 4]{F}. The ratio of its second scalar moment to its first controls the difference of $\tau/h$, hence of $\tau$. Matching $\tau$ exactly changes regular quantities only by controlled terms. Work henceforth with
+\[
+ U=h U_0,\quad D=D_0/h,\quad \rho=h^2v,\quad K=hK_s,\quad
+ T=K(I-K)^{-1}=hH_s/\tau .
+\]
+Thus $P_0 U=\rho D^\top P_0$ and $U+(Q-sI)K+DK^2=0$. Any change of basis uses congruence for the form. It remains to rule out an order at most $\bdy$ for $\Delta\rho$.
+
+If $m=2$ one can append a formal zero counted direction with a strictly negative $Q$ entry and no component of $\ee,\alpha$ there. It makes no contribution. We may choose its decay rate arbitrarily large.
+
+\topic{base}{The limiting rates from the observations}
+\noindent At a decoupled limit use the two phase indicators as active columns. In fact the hidden component of $\ee$ vanishes by $(U/h+Q+hD)\ee=0$ and strict killing on the hidden line. The latter follows from the zero-count Dirichlet form, counted killing and irreducibility. The hidden rate is $-\omega$, where $\omega$ is at least the smaller of the two phase killing rates. On the double phase killing is constant and zero-count motion can only increase the decay on the hidden line.
+
+Alternation and the last forward step give active entrance $(1/2,1/2)$. Write the active entries of $U,D$ off the diagonal as $(a,b)$ and $(\beta,d)$ in the same order. Then $ab=\rho^2 d\beta$. Put
+\[
+ u=s+a/h+h\beta,\qquad v_1=s+b/h+hd .
+\]
+The active kernel is
+\[
+ K_*=\begin{pmatrix}0&p\\ k&0\end{pmatrix},\quad
+ C=pk,\quad p=(a+\beta C)/u,\quad k=(b+dC)/v_1 .
+\]
+The normalized scalar and pair are $m_s=(p+k+2C)/(2(1-C))$ and
+\[
+ m_s m_t-R_sR_t,\qquad R_s=(k-p)/(2(1-C)).
+\]
+The same measurement formulas hold for a coupled model with its own $p,k$ by \cite[Section 3]{D}. Thus $p=(m_s-R_s)/(1+m_s+R_s)$ and $k=(m_s+R_s)/(1+m_s-R_s)$ agree up to a phase swap, also when $R$ vanishes identically.
+
+A coupled limit has an uncancelled zero in one of the four rational coefficients of $p,k$ over $1,C$, by \cite[Section 5]{D}. None occurs here. The quadratic in Section 5 is irreducible, so these coefficients are unique. Both limits are therefore of the decoupled or two-state type. The leading $s^{-1}$ coefficients of $p,k$ at physical infinity and their leading $s$ coefficients at returning infinity give $a,b,1/d,1/\beta$. These and $\rho$ agree. Hence $\bdy\ge1$.
+
+
+\topic{quot}{4. A common kernel on each arc}
+\noindent Rank at most two now means rank exactly two. The kernel line is simple. Choose this line and its orthogonal complement for the varying positive form. In analytic coordinates write
+\[
+ U=\begin{pmatrix}A&0\\ c&0\end{pmatrix},\quad
+ D=\begin{pmatrix}B&g\\0&0\end{pmatrix},\quad
+ Q-sI=\begin{pmatrix}J&f\\ t&-w\end{pmatrix},
+\qquad w=s+\omega_\eta .
+\]
+The form is $\diag(P,1)$. Here $J=Q_a-sI$, $P f=t^\top$, $P g=c^\top/\rho$, $P A=\rho B^\top P$. The entries $t,c$ vanish at the limit. The last column of $K$ is zero by the last forward step and continuation. The row $\alpha$ kills this kernel at zero. Every word thus computes exactly on the two-dimensional quotient, with projected column and active entrance.
+
+\head{A normalized pencil.}
+On this quotient write $\kb,\tb$ for the induced matrices. The bottom active row of $K$ is $(c+t\kb)/w$. Consequently
+\begin{align}
+ \widehat A&=A+fc/w,\quad \widehat J=J+(gc+ft)/w,\quad
+ \widehat B=B+gt/w,\notag\\
+ I+\CC\kb+\BB\kb^2&=0,\qquad
+ \CC=\widehat A^{-1}\widehat J,\qquad \BB=\widehat A^{-1}\widehat B .
+ \label{pencil}
+\end{align}
+Writing $\mathcal R=P\widehat A$, balance becomes
+\[
+ \mathcal R\BB=\mathcal R^\top/\rho,\qquad
+ \mathcal R\CC=(\mathcal R\CC)^\top .
+\]
+Since $A$ is invertible, the rank-one inverse formula gives
+\[
+ \widehat A^{-1}=A^{-1}-
+ \frac{A^{-1}fc A^{-1}}{s+\Omega},\qquad
+ \Omega=\omega_\eta+cA^{-1}f .
+\]
+In particular the arc coefficients of $\CC,\BB$ are rational functions whose only possible finite pole is at the limiting $-\omega$.
+
+\topic{pole}{Pole counting needs a row normalization}
+\head{Order of matrix factors.}
+For $D_0^*=A^{-1}B$, the exact identity is
+\[
+ \BB=D_0^*+A^{-1}(wI+fc A^{-1})^{-1}(gt-fcD_0^*).
+\]
+Replacing $wI+fc A^{-1}$ by $(s+\Omega)I$ here would discard
+\[
+ \frac{A^{-1}\big[(cA^{-1}f)g-(cA^{-1}g)f\big]t}
+ {w(s+\Omega)} .
+\]
+In particular the simple-fraction formulas of Section 7 in \cite{X} require correction. No assertion in \cite{X} is needed below.
+
+For entries of $\CC$ or $\BB$ the exact denominator divides $w(s+\Omega)$. Counting only one of these factors could underestimate the pole order of a discrepancy on two arcs. We will count pole orders for particular ratios arising from one row of the unnormalized equation.
+
+\head{Basis on the quotient.}
+Use as first basis vector the active part of $\ee$ and as second a vector spanning the kernel of the active entrance. The analytic basis can approach the sum and difference of the phase coordinate vectors. The active column and row are the first coordinate and its transpose. Write
+\begin{equation}
+ \tb(s)=\begin{pmatrix}m_s&U_s\\ V_s&W_s\end{pmatrix}.
+ \label{obs}
+\end{equation}
+Here $U_s,V_s,W_s$ are scalar entries. The differences of $m_s$ and $U_s V_t$ are controlled at all positive frequencies and on their independent continuations. The symbols $U,D$ without frequency subscript still denote rates.
+
+Write $+$ for the physical chart and $-$ for the returning chart. The two quotient roots of $\kb_-$ are the reciprocals of those of $\kb_+$ multiplied by $\rho$, by balance and the primary exchange. The simple kernel line stays fixed during this exchange.
+
+\topic{nonhom}{5. Unequal limiting phases}
+\noindent First assume $(a,\beta)\ne(b,d)$. The function $R_s$ in Section 3 is nonzero by the two expansions at infinity. Fix a positive label where it does not vanish. Rescaling the second basis vector to match $V_s$ there gives control of both $\Delta U_s$ and $\Delta V_s$ at every label. The limiting bases can be kept the same on the two sides.
+
+At the limit the two values of $C$ satisfy
+\begin{equation}
+ d\beta C^2-\mathcal P C+ab=0,\qquad
+ \mathcal P=uv_1-ad-b\beta,\qquad C'=\rho^2/C .
+ \label{curve}
+\end{equation}
+A rational square discriminant would be a polynomial square and would factor the nonzero constant $4ab d\beta$ into two polynomials with nonconstant sum. A prime denotes this quadratic exchange. The arc coefficients of the quotient kernel are meromorphic over this curve. Indeed on a large physical interval solve the regular linearized equation from \eqref{pencil} successively in the arc order, then continue. Regularity there follows from the dominating $-sI$ before normalization.
+
+\head{First discrepancy.}
+Take the least order at which $\rho$ or $W_s$ differs, at most $\bdy$. Use $\delta$ for the coefficient at that order. The two matrices $\CC,\BB$ then agree below this order, since
+\begin{equation}
+             \CC+\BB\kb=-\kb^{-1}
+ \label{solve}
+\end{equation}
+on both sheets, and $\kb_+-\kb_-$ has invertible limit at generic frequency. Its off-diagonal entries in phase coordinates at the limit are $\beta(C-C')/u,d(C-C')/v_1$.
+
+In phase coordinates $\delta\tb$ is $\delta W_s$ times the projection onto the difference direction. Consequently
+\[
+ \delta\kb=(I-K_*)\delta\tb(I-K_*)
+ =\frac{\delta W_s}2
+ \begin{pmatrix}
+ (1+p)(1+k)&-(1+p)^2\\
+ -(1+k)^2&(1+p)(1+k)
+ \end{pmatrix}.
+\]
+\topic{edge}{Regularity at the upper edge}
+\noindent Set $\lambda=\tr(\delta\kb)/2$. The sum of the reciprocals of two roots is their sum divided by their product. The limiting trace is zero. Thus
+\[
+ \lambda'=-\rho\lambda/C .
+\]
+Let $s_*$ solve $\mathcal P=2\rho d\beta$ with $u,v_1>0$. This simple branch point lies strictly above $-\min(u(0),v_1(0))$. Both $\delta\CC$ and $\delta\BB$ are regular there by Section 4.
+
+\head{The pole test.}
+At the limit the linearization of the active equation before normalization has operator
+\[
+ X\longmapsto JX+B(K_*X+XK_*),
+ \qquad J=-\diag(u,v_1),\quad B=\begin{pmatrix}0&\beta\\d&0\end{pmatrix}.
+\]
+If $\delta W_s$ had a pole in the local parameter at $s_*$, its leading matrix from Section 5 would lie in the kernel. Its equal diagonal entries are nonzero since $p,k>0$. The first diagonal equation forces $u=2\beta k$, and $uv_1=ad+b\beta+2\rho d\beta$ then gives $ad=b\beta$.
+
+In this last case $\beta=a/\rho$, $d=b/\rho$. The off-diagonal equation requires
+\[
+ k(1+p)^2=p(1+k)^2,\qquad (k-p)(1-C)=0 .
+\]
+Here $C=\rho>1$, so $p=k$. But $p=k$ would imply $av_1=bu$, hence $(a-b)s_*=0$. The point $s_*$ is strictly negative since $u(0)v_1(0)>ad+b\beta+2\rho d\beta$ by $h<\sqrt\rho$. This contradicts the unequal phases.
+
+Thus $\lambda$ is regular. The exchange law gives $\lambda=0$ at the fixed point and therefore $\delta\kb=0$ there on both sheets. Since $\det\kb_+\,\det\kb_-=\rho^2$, we obtain $\delta\rho=0$.
+
+\topic{factor}{A nonvanishing rational factor}
+\noindent For completeness we exclude an earlier discrepancy in $W_s$ itself. Put
+\[
+ G(C)=\frac12\left(\frac{k(1+p)}{1+k}+\frac{p(1+k)}{1+p}\right).
+\]
+The relative determinant variation is $-2\lambda G(C)/C$ by Section 5. Summing over both sheets with $\delta\rho=0$ and the exchange law gives
+\[
+ \lambda\left(G(C)-(C/\rho)G(C')\right)=0 .
+\]
+Write $\gamma=\rho\beta/a=b/(\rho d)$ and $Z=\rho d/a$. Direct multiplication gives
+\begin{align*}
+ D_p&=(u+a)(v_1+d)-b\beta,\qquad
+ D_k=(u+\beta)(v_1+b)-ad,\\
+ R_0&=v_1+b+d-Z(u+a+\beta),\\
+ \frac{G(C)-(C/\rho)G(C')}{1-C/\rho}
+ &=\frac{a R_0}2\left(\frac1{D_p}-\frac{\gamma}{D_k}\right).
+\end{align*}
+One can substitute $uv_1=(a+\beta C)(b+dC)/C$ to check the identity. Vanishing of $R_0$ would require $Z=1$, then $a=\rho d$, $b=\rho\beta$ and $a-b=h(d-\beta)$. These imply $d=\beta$.
+
+The monic quadratics in the last parenthesis exclude its vanishing unless $\gamma=1$. In that case their linear coefficients differ by $(a-b)(1-1/\rho)\ne0$. We conclude $\lambda=0$, hence $\delta W_s=0$, contradicting the choice of order.
+
+\head{What changes next.}
+For equal phases neither off-diagonal entry in \eqref{obs} has a nonzero limit. Choosing one column as a new basis may introduce a pole in the parameter. We will keep the two small factors separate and only rescale their scalar entries.
+
+
+\topic{hom}{6. Equal limiting phases}
+\noindent Now $a=b,\ \beta=d$. Choose time units with $\beta=d=1$. In Sections 6--10 the letter $p$ denotes the common limiting $\rho=a=b>1$, and $h$ without arc index denotes its limiting retention complement. Use
+\[
+ z=\sqrt p,\qquad c_0=p/h+h,\qquad r_0=s+c_0=x+p/x,\qquad x'=p/x.
+\]
+The variable $r_0$ is a shifted frequency. The physical $x$ is small at positive infinity. In the basis of \eqref{obs}, the limiting matrices are
+\begin{align*}
+ \kb_*&=\diag(x,-x),& \tb_*&=\diag\left(\frac{x}{1-x},\frac{-x}{1+x}\right),\\
+ \BB_*&=\frac Ip,&\CC_*&=\diag(-r_0/p,r_0/p).
+\end{align*}
+On the returning sheet replace $x$ by $x'$. The form on the active space is a multiple of $I$ at the limit, normalized to $I$. The killing bound gives $\omega\ge c_0$.
+
+\head{Counting the product once.}
+Let $g=\ord V_s,\ k=\ord U_s$ on each arc as functions on a physical interval and put $w_0=g+k$, allowing infinity. Continuation preserves these orders. The array $U_sV_t$ has order $w_0$. If both orders exceed $\bdy$, the principal eigenvalues of $\tb$ on each sheet agree through $\bdy$, since they coincide with $m_s$ to that accuracy. The two corresponding roots of $\kb$ multiply to $\rho$, a contradiction.
+
+Otherwise the two product orders are the same finite $w_0\le\bdy$. Normalize
+\[
+ \widetilde V_s=\eta^{-g} V_s,\qquad \widetilde U_s=\eta^{-k} U_s .
+\]
+One may further scale by reciprocal analytic units to match $\widetilde V_s$ at a fixed positive label with nonzero leading coefficient on both arcs. Pairing with this label and then a nonzero row gives
+\[
+ \Delta\widetilde U_s,\ \Delta\widetilde V_s=O(\eta^{\bdy+1-w_0}).
+\]
+We permit the individual orders $g,k$ to be different on the two arcs for now.
+
+\topic{weight}{The unobserved diagonal}
+\noindent Let $j_0$ be the order of the difference of $W_s$. It satisfies
+\[
+                     1\le j_0\le\bdy-w_0 .
+\]
+In fact a simple eigenvalue near the first diagonal entry depends analytically on $m_s,U_sV_s,W_s$ at generic frequency. Every term involving $W_s$ carries a factor $U_s V_s$. Compare the corresponding passage roots on both sheets to see that a larger order would control $\Delta\rho$.
+
+Write $\delta$ for a discrepancy at order $j_0$, and $\delta y=(1+x)^2\delta W_s$. This is the variation of the second passage root, which limits to $y=-x$. Since $\rho$ agrees to this order, reciprocity gives $\delta y'/y'=-\delta y/y$ with $y'=-x'$. Define $d(s)$ by
+\begin{equation}
+          d(s)=(1/x^2-1/p)\delta y,\qquad
+          \delta y=\frac{p x}{x'-x}d(s).
+ \label{dvar}
+\end{equation}
+It is unchanged by exchange and nonzero as a function.
+
+\head{Which coefficients agree.}
+Use the normalization of $\widetilde V$ on entries $10$ of $\CC,\BB$, and of $\widetilde U$ on entries $01$, leaving diagonal entries unscaled. Index rows from zero. The two-sheet solution of \eqref{solve} gives the following facts.
+\begin{itemize}
+\item The scaled off-diagonal entries are bounded and agree below $j_0$. In particular their leading values agree.
+\item The differences in entries $00$ are $O(\eta^{j_0+w_0})$. In entries $11$ there is agreement below $j_0$. Moreover
+\[
+                   \delta\BB_{11}=0,\qquad \delta\CC_{11}=d(s).
+\]
+\end{itemize}
+For the first two estimates, in the matrix formulas an off-diagonal entry contains the corresponding small factor. Corrections to a diagonal formula using off-diagonal entries contain both factors. The scalar $00$ formula with these entries set to zero is independent of $W_s$.
+
+\topic{scalar}{The coefficient seen by the principal root}
+\noindent More explicitly, solving \eqref{solve} uses only sums, products and inverses with nonsingular limiting denominators at generic frequency. The preceding factor count follows from the two-by-two inverse formula. In the $11$ equation at order $j_0$ this gives
+\[
+          \delta\CC_{11}-x\delta\BB_{11}=d(s).
+\]
+The equation for $x'$ has the same right hand side, proving the remaining assertions. Thus $d$ is rational, with finite poles possible only at the two limiting hidden frequencies.
+
+Let $V^0(x),U^0(x)$ denote common leading scaled entries of $\tb$. Define
+\[
+ D(x)=\frac{(1-x)^4}{x^2}\,U^0(x)V^0(x),\qquad
+ \mathcal D_0(s)=\frac{D(x')-D(x)}{x'-x}.
+\]
+Let $[\Delta\log\rho]_{j_0+w_0}$ denote the first possible discrepancy coefficient at this order. We claim
+\begin{equation}
+         [\Delta\log\rho]_{j_0+w_0}=-\frac{p}{4}\, d(s)\mathcal D_0(s).
+ \label{constant}
+\end{equation}
+Indeed near the first diagonal entry the eigenvalue of $\tb$ is
+\[
+       m_s+\frac{U_s V_s}{m_s-W_s}+O((U_s V_s)^2)
+\]
+with analytic remainder coefficient. Measured entries agree through $j_0+w_0$ before separating the product. At that order only the derivative in $W_s$ of the linear correction contributes. Converting the eigenvalue $\lambda$ to $\log(\lambda/(1+\lambda))$ gives
+\[
+ \frac{U^0 V^0\,\delta W_s}
+ {(m_*-W_*)^2 m_*(1+m_*)}
+ =-\frac{D(x)}4\frac{\delta y}{y},\qquad
+ m_*=\frac{x}{1-x},\quad W_*=\frac{-x}{1+x}.
+\]
+This is a logarithmic derivative, independent of any logarithm branch. Add its partner to get \eqref{constant}. We must consider both a nonzero constant and $\mathcal D_0\equiv0$.
+
+
+\topic{curves}{7. Two leading curves}
+\noindent On one arc, before any constant rescaling, denote the order-$g$ terms of $\CC_{10},\BB_{10}$ by $E_0,H_v$, and the order-$k$ terms of $\CC_{01},\BB_{01}$ by $F_0,H_u$. For
+\[
+ W(x,y)=(1-x)(1-y)\left(\frac1{xy}-\frac1p\right)
+\]
+the off-diagonal equations give the two limiting scaled entries
+\begin{equation}
+ V^0=\frac{E_0+xH_v}{W(x,-x)},\qquad
+ U^0=\frac{F_0-xH_u}{W(x,-x)} .
+ \label{leading}
+\end{equation}
+Here and below one can undo a constant change of units in the opposite entries on the arc in use. For example,
+$\CC+\BB\kb=-I-\tb^{-1}$. In entry $10$, the contribution from $-\tb^{-1}$ is $V_s/\det\tb$ and $\kb_{10}=V_s/\det(I+\tb)$. These give \eqref{leading} and its row counterpart.
+
+\head{Degree bounds even when the orders differ.}
+Set $\mathcal S=P\widehat J$, so that $\mathcal R\CC=\mathcal S$. With $m_0=\min(g,k)$ one has
+\[
+ \mathcal R_{01},\mathcal R_{10}=O(\eta^{m_0}).
+\]
+Indeed $(\mathcal R^\top-\mathcal R)_{01}=\rho(\mathcal R_{00}\BB_{01}+
+ \mathcal R_{01}(\BB_{11}-1/\rho))$. Combine this with
+$\mathcal R_{00}\CC_{01}+\mathcal R_{01}\CC_{11}
+=\mathcal R_{10}\CC_{00}+\mathcal R_{11}\CC_{10}$.
+The limiting linear system has independent sum and difference rows at $r_0\ne0$. It also gives $\mathcal S_{01}=O(\eta^{m_0})$.
+
+Both off-diagonal entries of $\BB$ have the same order and the same leading coefficient if either is nonzero. Indeed $\BB-I/\rho$ is $\mathcal R^{-1}$ times a skew matrix. Its first off-diagonal coefficient comes from the skew part of $\mathcal R$ since $\mathcal R_*=\diag(p,-p)$. This coefficient has a constant part and at most a simple pole at $-\omega$.
+
+\topic{shapes}{The sum and the stationary zero}
+\noindent At order $m_0$ the off-diagonal entries of $\CC$ have affine polynomial parts and at most a simple fraction by $\mathcal S=\mathcal R\CC$. Indeed $\mathcal S_{01}$ and the off-diagonal entries of $\mathcal R$ vanish below this order and each has only one moving pole. Their leading terms have at most a simple pole. The sum of the two off-diagonal coefficients of $\CC$ is $r_0$ times a constant plus a multiple of $r_0/(s+\omega)$ by the same symmetry equation.
+
+At frequency zero on the physical branch $\kb$ is diagonal, with first entry tending to $h$ and second entry tending to $-h$. This follows from the left and right stationary relations in our basis. Thus
+\[
+             E_0(0)+hH_v(0)=0,\qquad F_0(0)-hH_u(0)=0 .
+\]
+These equations hold at $h=1$ too, by using $\kb$ directly. It follows that when $g=k$ the two numerators have the form
+\begin{align}
+ E_0+xH_v&=\frac{\vf(x)}{s+\omega},&
+ F_0-xH_u&=\frac{\uf(x)}{s+\omega},\notag\\
+ \vf(x)&=E(s)+xH(s),&\uf(x)&=F(s)-xH(s),\notag\\
+ E+F&=L s r_0,& E(0)&=-hH(0).
+ \label{sum}
+\end{align}
+Here $L$ is a real constant, $\deg E,\deg F\le2,\ \deg H\le1$. The symbol $H(s)$ denotes a scalar polynomial only in this calculation.
+
+\head{If $g\ne k$.}
+The earlier of the two numerators in \eqref{leading} is then a nonzero multiple of $s r_0/(s+\omega)$ with no $x$ term. In the later numerator the coefficient of $x$ still has a constant part and at most a simple fraction, by the skew argument. Its other coefficient grows at most linearly at infinity by Section 4. We need no bound on its finite pole order.
+
+\head{Weight formula.}
+For equal orders, direct substitution in Section 6 gives
+\begin{equation}
+ D(x)=\frac{p^2}{r_0^2(s+\omega)^2}
+      \left(\frac{1-x}{1+x}\right)^2\vf(x)\uf(x).
+ \label{weight}
+\end{equation}
+
+\topic{edge2}{8. Two ways to test a discrepancy}
+\noindent Use a tilde as before for scaled off-diagonal coefficients of $\CC,\BB$. At order $j_0$, differentiating the off-diagonal equations gives
+\begin{align}
+ \delta\widetilde\CC_{10}+x\,\delta\widetilde\BB_{10}
+      &=(E_0+xH_v) L_1(x)\,\delta y,\notag\\
+ \delta\widetilde\CC_{01}-x\,\delta\widetilde\BB_{01}
+      &=\left((F_0-xH_u)L_1(x)-H_u\right)\delta y,\notag\\
+ L_1(x)&=\frac{\partial_y W(x,-x)}{W(x,-x)}
+            =\frac{p-x^3}{x^2(1+x)r_0}.
+ \label{off}
+\end{align}
+Here the partial derivative is taken before putting $y=-x$. These formulas follow from the two inverse entries used in \eqref{leading}. At this order the scaled $U_s,V_s$ have no discrepancy. Terms with an extra product have higher order, and $\delta\BB_{11}=\delta\BB_{00}=0$. The only moving root in the leading formulas is $y$ on the second coordinate. Constant units on both sides of each row can be chosen as in \eqref{leading}.
+
+\head{Positive edge.}
+Suppose the constant in \eqref{constant} is nonzero. At $x=z$, $r_0=2z$, all hidden denominators are regular, since $\omega\ge c_0$. The divided difference $\mathcal D_0$ is regular. Thus $d$ is nonzero there and $\delta y$ has a simple pole in $x-z$. Both coefficients of $\delta y$ in \eqref{off} must vanish. Since
+\[
+         L_1(z)=\frac{1-z}{2z(1+z)}\ne0 ,
+\]
+either choice of an earlier numerator for $g\ne k$ contradicts these equations. Hence $g=k$ on both arcs. Equations \eqref{sum}, \eqref{off} give
+\begin{equation}
+ \vf(z)=0,\qquad (1+z)H(s)=(1-z)Ls,\qquad s=2z-c_0.
+ \label{plus}
+\end{equation}
+If $L=0$ then both numerators vanish, so $\mathcal D_0$ vanishes there. Thus $L\ne0$, and $H$ is nonzero.
+
+
+\topic{vanishing}{When the scalar test cancels}
+\noindent Suppose instead $\mathcal D_0\equiv0$. First we prove $g=k$ and $H\ne0$ on both arcs.
+
+If $g\ne k$, cancel the earlier numerator, a rational function of $s$ alone, from $D(x)=D(x')$. By \eqref{leading}, the result says that
+\[
+             \left(\frac{1-x}{1+x}\right)^2(A(s)+xB(s))
+\]
+is invariant under $x\mapsto x'$. Here $A+xB$ is the later numerator. A vanishing $B$ is impossible, since the squared ratio takes different values at $1,p$. At $x=h$ the numerator vanishes. Its partner $p/h>1$ therefore forces $B(0)=0$, where $0$ refers to frequency. On clearing the two denominators in the invariance identity and writing $w_1=x'-x$, we get
+\[
+ 4(1-p)(A+r_0 B/2)=((1-p)^2+w_1^2)B.
+\]
+Thus $B$ tends to zero at infinity since $A=O(s)$ and $w_1^2=r_0^2-4p$. A constant plus a simple fraction at $-\omega$ cannot meet both conditions without vanishing. This excludes unequal orders. The same noninvariance of the squared ratio in \eqref{weight} excludes $H=0$ when $g=k$.
+
+\head{Stationarity again.}
+Now $\vf(h)=\uf(h)=0$. At its partner $p/h$ the two numerators sum to zero and their product vanishes. Consequently $H(0)=0$. Hence $E,F,H$ are all divisible by $s$, and $H(s)$ is a nonzero multiple of $s$.
+
+The scaled off-diagonal $\BB$ coefficients on the two arcs have a common genuine pole at $-\omega$ because $H(s)/(s+\omega)$ does. The following argument will use that fact to bound the order of a different rational function. It is useful also when the constant in \eqref{constant} is nonzero.
+
+\topic{rows}{9. Counting poles one row at a time}
+\noindent In either case $g=k=w_0/2$ on both arcs, and both scaled off-diagonal $\BB$ entries have nonzero limiting functions. The diagonal equations give
+\begin{equation}
+ \frac{\mathcal S_{11}}{\mathcal R_{11}}
+  =\CC_{11}+(1/\rho-\BB_{11})\frac{\CC_{01}}{\BB_{01}} .
+ \label{ratio}
+\end{equation}
+Indeed $\mathcal R_{10}\BB_{01}+\mathcal R_{11}\BB_{11}=\mathcal R_{11}/\rho$. The ratio in the correction is bounded at generic frequency and agrees below $j_0$ by scaling. Since the prefactor has limit zero and its difference vanishes through $j_0$, the order-$j_0$ discrepancy of \eqref{ratio} is exactly $d(s)$, with agreement below it.
+
+Both entries on the left have denominator $s+\omega_\eta$ before division. Their ratio has affine polynomial part and a single simple fraction at $-\xi$ with $\xi\to\omega$ and vanishing residue at the limit. This follows by multiplying the entries by $s+\omega_\eta$ and using $(P A)_{11}\to-p$. Consequently $d$ has at most two finite poles counted with multiplicity and grows at most linearly. In reduced form its numerator has degree at most three. These statements follow by taking a common denominator for the two fractions before extracting the first difference.
+
+\head{Tracking the pole.}
+The same row denominator gives
+\[
+ B_v=\frac{\mathcal R_{01}-\mathcal R_{10}}{\rho\mathcal R_{11}}
+  =(1-\chi)\BB_{10},\qquad
+ \chi=\frac{\mathcal R_{01}\mathcal R_{10}}{\mathcal R_{00}\mathcal R_{11}}
+ =\frac{(1/\rho-\BB_{00})(1/\rho-\BB_{11})}{\BB_{10}\BB_{01}} .
+\]
+The analogous $B_u=(1-\chi)\BB_{01}$ uses $\mathcal R_{00}$ in the denominator and the opposite sign in the numerator. Each of $B_v,B_u$ has a constant part and a simple fraction.
+
+\topic{count}{The order of a displacement}
+\noindent Both numerator factors in the last expression for $\chi$ have order at least $w_0$ by the diagonal equations and Section 7. Their differences have orders at least $j_0+w_0$ and $j_0+1$, respectively, by Section 6. The denominator has order $w_0$ with a nonzero leading coefficient and its difference has order at least $w_0+j_0$. It follows that
+\[
+      \chi=O(\eta^{w_0}),\qquad \Delta\chi=O(\eta^{j_0+1}).
+\]
+Therefore the first possible differences of the scaled $B_v,B_u$ at $j_0$ are those of the scaled entries of $\BB$. In particular
+\begin{equation}
+       \delta\widetilde\BB_{10},\ \delta\widetilde\BB_{01}
+       \quad\text{have pole orders at most two.}
+ \label{two}
+\end{equation}
+Scaling a simple fraction here causes no parameter singularity. Its constant coefficient and residue can be recovered at two fixed generic frequencies using its pole location, with an invertible limiting system.
+
+If the leading scaled $B_v$ has a genuine pole, that pole is common on the two arcs. Its residue has a nonzero limit. Comparing the residue and its product with $\xi$ by expansion at infinity gives $\Delta\xi=O(\eta^{j_0})$. The residue of \eqref{ratio} vanishes at the limit. Its product with this displacement cannot contribute a double pole at order $j_0$. Thus
+\begin{equation}
+ d(s)\ \text{has at most one simple pole in this case, at }-\omega .
+ \label{simple}
+\end{equation}
+
+\head{A test at a coincident negative edge.}
+Suppose $\omega=c_0+2z$ is a genuine common leading pole location for the scaled $B_v$ in the sense above. If $d$ has a pole there, $\delta y$ has order $-3$ in $x+z$ since $s+\omega$ has a double zero. Subtract the two sheets of \eqref{off}. The left sides have pole order at most three by \eqref{two}, since the $\CC$ terms cancel and $x-x'$ contributes one zero.
+
+\topic{cancel}{10. Exclusion of complete cancellation}
+\noindent If a coefficient of $\delta y$ on the right of \eqref{off} has a pole of order two in $x+z$, the resulting term has order $-5$. It cannot cancel on subtraction because $x'\!+z=-(x+z)+O((x+z)^2)$. Hence when $d$ has the pole both numerator tests of \eqref{plus} hold also at $x=-z$, with $z$ replaced by $-z$. This deduction did not require a double-pole bound for $\delta\widetilde\CC$.
+
+\head{Return to $\mathcal D_0\equiv0$.}
+Use the divisibility by $s$ proved in Section 8. As a rational function of $x$ put
+\[
+ P(x)=\left(\frac{1-x}{1+x}\right)^2\frac{\vf(x)\uf(x)}{s^2}.
+\]
+It is invariant under $x\mapsto p/x$. Its only possible poles away from zero and infinity are at $-1$. The partner $-p$ is regular, so this pole is removable. It is therefore a Laurent polynomial of orders at most two at the two ends, since each numerator divided by $s$ is affine in $r_0,x$. By invariance it is a polynomial of degree at most two in $r_0$. It has a double zero at $x=1$, where $r_0$ has nonzero derivative. The nonzero leading functions thus give
+\[
+                      P(x)=C_*(r_0-1-p)^2,\qquad C_*\ne0 .
+\]
+In particular the two numerators are nonzero at $x=\pm z$ and at $x=\pm i z$. At these points $s\ne0$ and $r_0\ne 1+p$.
+
+We have \eqref{simple} since $H$ is a nonzero multiple of $s$. At a regular hidden denominator the first line of \eqref{off} forces $d$ to vanish at each edge $x=\pm z$ by the simple pole in \eqref{dvar}. It also forces $d$ to vanish at $r_0=0$ since $L_1$ has a simple pole there. These are three distinct frequencies.
+
+
+\topic{vanish2}{Pole coincidences in the cancellation case}
+\noindent If none of the three frequencies coincides with $-\omega$, the numerator degree at most two from \eqref{simple} contradicts the three zeros. A coincidence can occur only at the negative edge or at $r_0=0$.
+
+At the negative edge a pole of $d$ is excluded by the two-sheet test of Section 9, since $\vf(-z)\ne0$. If $\omega=c_0$ and $d$ has a pole, subtract the two sheets in the first line of \eqref{off}. At $r_0=0$,
+\[
+ r_0 L_1(x)=-1,\qquad \frac{\delta y}{d}=-p/2,\qquad
+ \vf(x)-\vf(x')=(x-x')H(-c_0)\ne0
+\]
+in the limiting values. The difference has a pole of order three, in contradiction with \eqref{two}. In both coincidence cases $d$ is therefore affine and must vanish at the other two frequencies. This again contradicts $d\ne0$.
+
+\head{The remaining alternative.}
+We now have a nonzero constant in \eqref{constant}. The positive edge gives \eqref{plus}, with $L\ne0$. Divide $E,F,H$ by $L$ and absorb the common nonzero factor in the weight, so $L=1$ from here on.
+
+The two limiting values of $\omega$ must be equal. Indeed if one differs from $c_0$, the sum $s r_0/(s+\omega)$ has a genuine pole. At least one leading scaled coefficient of $\CC$ then has that pole, which the other arc must reproduce. In applying this argument the opposite entries may have different fixed units on the two arcs, but these do not change the location of a pole.
+
+At $x=-z$ with $\omega\ne c_0+2z$, the same argument as at $z$ gives the two tests with sign reversed. At $\omega=c_0+2z$ a pole of $d$ has order one or two. Subtraction as in Section 9 now gives order five or seven in $x+z$ if either numerator test fails, against at most three. This uses \eqref{two} whether or not $H(s)/(s+\omega)$ has a pole.
+
+\topic{twoedges}{11. The two-edge interpolation}
+\noindent We have, except when $\omega=c_0+2z$ and $d$ is regular there,
+\begin{equation}
+ E(s)+xH(s)=0,\qquad (1+x)H(s)=(1-x)s
+       \quad (x=\pm z,\ s=2x-c_0).
+ \label{interp}
+\end{equation}
+These conditions fix the linear polynomial $H$ and then the quadratic $E$ together with $E(0)=-hH(0)$. The three interpolation frequencies are distinct.
+
+We claim that $\mathcal D_0$ has at least four finite poles counted with multiplicity. This contradicts \eqref{constant}, since the numerator of $d$ has degree at most three.
+
+\head{First double pole.}
+For $x=-1$, $s=-1-p-c_0$, substitution of the interpolants gives
+\begin{align*}
+ \vf(-1)&=\frac{(1+h)(3hp+h+p^2+3p)}{2h},\\
+ \uf(-1)&=\frac{(p-h)(1+h)(p-1)}{2h}.
+\end{align*}
+Both are positive. Its partner $-p$ is regular in the expression involving $x$ in \eqref{weight}. This gives a double pole in $s$, since the derivative of $s$ is nonzero there. A simultaneous zero of $s+\omega$ only increases the order.
+
+\head{Second double pole.}
+At $r_0=0$ the interpolants give
+\[
+ H=\frac{(1+p)c_0+4p}{p-1},\qquad
+ E=\frac{2p(p-h^2)}{h(p-1)} .
+\]
+Here $\uf=-\vf$. For $x=iz$ the real and imaginary parts of $(1-iz)^2(E+izH)$ are
+\[
+ (1-p)E+2pH=\frac{4p^2(1+h)^2}{h(p-1)}>0,\qquad
+ z((1-p)H-2E)<0 .
+\]
+Its square therefore differs from its conjugate. This gives a double pole in the difference \eqref{weight} from $r_0^{-2}$. Again a coincident hidden denominator only increases the order.
+
+\topic{special}{A hidden pole at the lower edge}
+\noindent Suppose finally $\omega=c_0+2z$ and $d$ is regular there. There are no other possible poles of $d$, so $d$ is affine. The left sides of \eqref{off} are regular at $x=-1$ and at $x=\pm iz$ by Section 4.
+
+At $x=-1$ at least one of $\vf,\uf$ is nonzero since their sum is $s r_0$. Here $L_1$ has a pole, so $d(-1-p-c_0)=0$. At $r_0=0$ the same test gives a second zero unless $E=H=0$ at that frequency, since the coefficients are real. We must therefore have
+\[
+ H=B_* r_0,\qquad E=A_*(r_0)r_0 ,
+\]
+with $B_*$ constant and $A_*$ affine. The stationarity and positive-edge conditions now give
+\[
+ B_*=\frac{(2z-c_0)(1-z)}{2z(1+z)},\qquad
+ A_*(r_0)=-hB_*+(h-z)B_*\frac{r_0-c_0}{2z-c_0}.
+\]
+At $x=-1$ this yields
+\begin{align*}
+ \vf/r_0&=-\frac{(z-h)(1+h)(z-1)}{2h},\\
+ \uf/r_0&=-\frac{(1+h)(h+z)(z+1)}{2h}.
+\end{align*}
+Both are nonzero. Hence $\mathcal D_0$ has a double pole there and cannot multiply an affine $d$ to give a nonzero constant. This completes the grid proof.
+
+\head{Finite design.}
+Apply the direction bound of \cite[Section 12]{G} as in \cite[Section 18]{R}. For $M=3$ the projective grid differences lie in a compact family of dimension at most $2(M^2+M+1)=26$. The zero set of a nonzero analytic direction on the positive frequency plane has dimension at most one. The semialgebraic incidence bound excludes the exceptional designs at 27 pairs with jointly algebraically independent coordinates. The grid comparison carries over at $r=0$ by continuity. \sq
+
+
+\topic{risk}{12. Statistical consequence and limits}
+\head{Corollary 2.}
+For one record of $n$ exact consecutive retained gaps, $r>0$ known, in Theorem 1, a bounded estimator of $(v,\tau,j)$ has squared risk at most
+\[
+                    C\min\{1,(nr^2)^{-1}\} .
+\]
+The same order bounds the squared risk of $\log v$ and of the base dissipation $j\log v$. Physical current and dissipation are divided by $r$ before squaring.
+
+\head{Argument.}
+Use the adjacent-pair averages from \cite[Section 12]{G} and \cite[Section 18]{R}. At fixed positive frequencies, conditional means of $r^{-2}e^{-(sY+tZ)/r}$ are uniformly bounded using the first-wait bound on $K_s$, and conditional second moments are $O(r^{-2})$ by doubling frequencies. Splitting into odd and even starts treats the centered terms as two martingale sums. The entrance-chain Poisson estimate in those references bounds the squared fluctuation and initial bias of the average conditional mean by $O(1/n)$, including an arbitrary initial recorded state.
+
+Fit the finite vector on the compact constrained family by a nearest point or a measurable approximation within $n^{-1/2}$. Equation \eqref{main} gives the stated bound. For $n=1$ use a constant estimator. The scalar conclusions follow from smoothness on the envelope. \sq
+
+\head{Scope of the computation.}
+The script \texttt{check\_rank\_two.py} checks algebraic identities, including the two interpolation cases. It does not verify the analytic comparison, arc orders, applicability of prior inputs or the statistical proof.
+
+\head{Open question.}
+When the third forward eigenvalue becomes nonzero, the common kernel used in Section 4 is no longer available. The theorem proves sufficiency in a closed rank class. It gives neither the optimal length in an arbitrary subfamily nor a two-gap bound at all nearby rank-three models.
+
+\topic{bib}{Research supplements used for comparison}
+\noindent All entries are independent working supplements by Jiangjie Qiu dated 28 December 2026 in the \emph{Forward-Dissipation} repository. The parent directory is \texttt{research/2026-12-28}. The cited proofs also await independent mathematical review.
+
+\begingroup
+\renewcommand{\refname}{}
+\begin{thebibliography}{9}
+\bibitem{S} \emph{Sparse forward passages with two hidden states}. Sections 1, 3. \texttt{two-state/}
+\bibitem{G} \emph{Shortening forward-passage measurements by matrix reachability}. Sections 1, 3--4, 12. \texttt{general-periods/}
+\bibitem{C} \emph{Short blocks for a finite hidden counter}. Sections 3--4, 7. \texttt{cycles/}
+\bibitem{F} \emph{One fewer gap for finite hidden counters}. Sections 3--4. \texttt{one-fewer/}
+\bibitem{R} \emph{Two gaps near every positive three-state ring}. Section 18. \texttt{three-rings/}
+\bibitem{N} \emph{Two gaps at a nilpotent three-state limit}. Sections 2--4. \texttt{nilpotent-pairs/}
+\bibitem{D} \emph{Two gaps at a coupled two-phase limit}. Sections 2--5, and the estimate for pairs of the types covered there. \texttt{two-phases/}
+\bibitem{X} \emph{Two gaps after a hidden state decouples}. Section 7 is discussed in Section 4 of the present paper. No use of its conclusion. \texttt{collapsed/}
+\end{thebibliography}
+\endgroup
+\end{document}

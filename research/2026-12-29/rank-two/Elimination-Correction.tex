@@ -1,0 +1,204 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=16pt,headsep=12pt,footskip=25pt]{geometry}
+\usepackage[bookmarksnumbered]{hyperref}
+\definecolor{navy}{HTML}{163249}
+\definecolor{sea}{HTML}{046B60}
+\definecolor{muted}{HTML}{496273}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,
+pdftitle={Correction to the two-phase elimination},
+pdfauthor={Jiangjie Qiu},pdflang={en}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{muted}\itshape Correction to the two-phase elimination}
+\fancyhead[R]{\small\color{muted}Research supplement for review}
+\fancyfoot[L]{\footnotesize\color{muted}Forward passages\quad$\cdot$\quad 29 December 2026}
+\fancyfoot[R]{\small\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength\parindent{1.14em}
+\setlength\parskip{3pt plus .5pt minus 1pt}
+\setlength\emergencystretch{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent{\bfseries\color{navy}#1}\enspace\ignorespaces}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[0]{#2}{#1}\noindent{\color{navy}\Large\bfseries #2\par}\vspace{5pt}}
+\newcommand{\ee}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sq}{\unskip\nobreak\hfil\penalty50\hskip.7em\hbox{$\square$}}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\kb}{\overline K}
+\newcommand{\tb}{\overline T}
+\newcommand{\bdy}{b_*}
+\newcommand{\vf}{\mathsf V}
+\newcommand{\uf}{\mathsf U}
+\newcommand{\Dl}{\mathscr D}
+\begin{document}
+\fontsize{12.5}{17.5}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\pdfbookmark[0]{Correction to the two-phase elimination}{front}
+\noindent{\color{navy}\fontsize{19}{24}\selectfont\bfseries Correction to the two-phase elimination\par}
+\vspace{6pt}
+\noindent{\color{sea}\bfseries Jiangjie Qiu}\quad{\small Independent research supplement}
+\hfill{\small 29 December 2026}\par
+\noindent{\small\color{muted}Working correction for independent review. OpenAI Codex assisted with the derivation, checks and typesetting.}
+
+\head{Affected paper.}
+In \emph{Two gaps after a hidden state decouples}, 28 December 2026, Section 7 uses a scalar denominator for a matrix inverse. This misses a term even for a genuine reversible pairing of rates and an exactly zero third forward eigenvalue. The first example below has a discrepancy of degree four. Agreement to quadratic order would therefore be insufficient for the analytic arc comparison.
+
+Use this note in place of the simple-fraction calculation in Sections 7--8 and its pole-order consequences. It keeps the same assumptions as Theorem 1 there, in particular $ad\ne b\beta$. We show why the first discrepancy still has the required double-pole direction. Later parts of the proof that do not concern the elimination are unchanged and still require mathematical review.
+
+\head{The issue.}
+Use the notation of the original Sections 6--8. Suppress the arc subscript for the moment, and set
+\[
+ J=Q_a-sI,\; w=s+\omega,\quad M=fcA^{-1},\; \chi=cA^{-1}f,\quad W=\omega I+M,\; D_*=A^{-1}B .
+\]
+Here $t,c$ are rows, $f,g$ columns and $P$ is the active positive form. The identities $Pf=t^\top$, $Pg=c^\top/\rho$ and $PA=\rho B^\top P$ hold. At zero third forward eigenvalue, the constant, linear and quadratic matrices are exactly
+\[
+          A+fc/w,\qquad J+(gc+ft)/w,\qquad B+gt/w .
+\]
+The two left-normalized coefficients are denoted by $\mathcal C,\mathcal B$. A scalar replacement of $(wI+M)^{-1}$ by $I/(w+\chi)$ is valid on the range of $M$. The columns to which it is applied need not lie in that range.
+
+\topic{example}{1. A three-state check}
+\noindent Use $0<q\le1/2$, $r=0$, $h=\tau=1$, $v=\rho=4$ and $P_0=I/3$. Set
+\[
+ U_0=\begin{pmatrix}0&1&1\\2+q&0&0\\2-q&0&0\end{pmatrix},\qquad
+ D_0=U_0^\top/4,\qquad O_{23}=O_{32}=1 ,
+\]
+with all other zero-count rates zero. The diagonal of $Q$ is $(-3,-13/4-q,-13/4+q)$. The row drifts are $1,7/4+q,7/4-q$. The graph is irreducible with each nonempty proper cut having outgoing rate at least one. These rates lie in the compact envelope with $\eps=1/4$, $R=5$. The count period is two. There is an exact kernel line. At $q=0$ it decouples, and in the phase-indicator basis $a=b=2$, $\beta=1$, $d=1/4$, so $ad\ne b\beta$.
+
+Use the orthonormal basis $e_1,(e_2+e_3)/\sqrt2,(e_2-e_3)/\sqrt2$ with the form rescaled to $I$. In these coordinates
+\[
+ A=\begin{pmatrix}0&\sqrt2\\2\sqrt2&0\end{pmatrix},\quad
+ c=(\sqrt2 q,0),\quad f=t^\top=(0,-q)^\top,\quad g=c^\top/4,\]
+\[w=s+17/4,\qquad \chi=-q^2/2.
+\]
+With active indices $0,1$, subtracting the old formula from the exact normalized coefficients gives
+\[
+ \Delta_{\rm err}\mathcal B_{11}=\frac{q^4}{8w(w-q^2/2)},\qquad
+ \Delta_{\rm err}\mathcal C_{10}=-\frac{q^4}{4\sqrt2\,w(w-q^2/2)} .
+\]
+All other entries agree. At $q=1/2,s=1$ the two discrepancies are $1/3444$ and $-\sqrt2/3444$. Invertible active changes of basis conjugate the errors, so the choice of coordinates does not account for the discrepancy.
+
+Run \texttt{python -I -B check\_correction.py} with SymPy. It constructs the blocks from the displayed rates and compares both formulas with the exact inversion.
+
+
+\topic{matrix}{2. Exact formulas and the first inverse power}
+\noindent Define
+\[
+ R_B=gt-fcD_*,\qquad R_C=gc+ft-M(Q_a+M+\omega I),
+ \qquad R=(R_B\ \ R_C).
+\]
+The corrected formulas are
+\begin{align}
+ \mathcal B &= D_*+A^{-1}(sI+W)^{-1} R_B,\\
+ \mathcal C &= A^{-1}(J+M)+A^{-1}(sI+W)^{-1} R_C .
+\end{align}
+Indeed multiply on the left by $A+fc/w=(I+M/w)A$. For the second formula the residual numerator is
+$gc+ft-MJ-M^2-wM$, with cancellation of both terms in $sM$. In each formula the term omitted by the old calculation is
+\[
+                 \frac{A^{-1}(\chi I-M)R_i}{w(w+\chi)}
+                    \qquad (i=B,C),
+\]
+using $M^2=\chi M$. No separation between the two possible poles is assumed.
+
+\head{Reinterpret the residue.}
+The original quadratic expressions of Section 7 still give $P R_B,P R_C$, since $M^2=\chi M$. More explicitly, put $N=t^\top c$ and $L=A^{-1}(Q_a+(\omega+\chi)I)$. Then
+\[
+ P R_B=N^\top/\rho-ND_*,\qquad
+ P R_C=t^\top t+c^\top c/\rho-NL .
+\]
+These give the coefficients at $1/s$ after removing the polynomial parts and multiplying by $P A$. They are not generally residues at a single finite pole.
+
+At a limiting model with $ad\ne b\beta$, nonzero real $(t,c)$ cannot annihilate both quadratic expressions. The kernel of the first map on $N$ is the line spanned by the invertible $P A$, as proved next. Since $N$ has rank at most one, it would have to vanish. The two nonnegative terms in the second expression then force $t=c=0$. Compactness on the unit sphere gives $\|R\|\asymp |(t,c)|^2$ locally.
+
+\topic{scalar}{3. Why the leading pole direction is scalar}
+\noindent Restore the parameter $\eta$. Compare two analytic arcs, using $\Delta$ for their difference. Let $j_0$ be the first discrepancy order in the original Section 8, using the corrected rational $\mathcal B,\mathcal C$. The polynomial parts give
+\[
+ \Delta A,\ \Delta B,\ \Delta\rho,\ \Delta(Q_a+M)=O(\eta^{j_0}).
+\]
+As in the paper $\Delta P=O(\eta^{j_0})$ by the uniqueness of the limiting normalized linear equations for $P$. Here and throughout, estimates listing several quantities hold individually.
+
+Comparing the first two inverse powers of $s$ in the new formulas gives
+\begin{equation}
+             \Delta R,\ \Delta(WR)=O(\eta^{j_0}).
+ \label{coeff}
+\end{equation}
+This comparison is legitimate because each matrix has an expansion regular in $1/s$ after removing the polynomial part, also as the poles coalesce.
+
+\head{A one-dimensional kernel.}
+The linear map on $2$ by $2$ matrices
+\[
+                 \mathcal L(N)=N^\top/\rho-N A^{-1}B
+\]
+annihilates $P A$ by balance. At the limit $A^{-1}B=\rho^{-1}\diag(1/\gamma,\gamma)$ with $\gamma=\rho\beta/a\ne1$. Entrywise the kernel is spanned by
+\[
+              \begin{pmatrix}0&1\\\gamma&0\end{pmatrix}.
+\]
+Thus the dimension is one throughout a neighborhood on the balance locus. More directly the map
+\[
+        X\longmapsto \mathcal L(P X A)
+\]
+is injective with a uniform lower norm bound on the fixed space $\tr X=0$, and kills $I$. We have $P M A=N$. The differences of the map coefficients are $O(\eta^{j_0})$. Apply the bound to the difference of the trace-free parts and use $\mathcal L(N)=PR_B$ and \eqref{coeff}. This proves
+\begin{equation}
+    \Delta\left(M-\tfrac12(\tr M)I\right)=O(\eta^{j_0}).
+ \label{small}
+\end{equation}
+
+
+\topic{scale}{4. Comparing poles and scaled columns}
+\noindent Write $\bar\omega=\omega+\chi/2$ and $m$ for the smaller of the orders of the two matrices $R_i$ on the arcs, using $i$ to label the arc. Both $M_i$ vanish at the limit. By \eqref{small},
+\[
+              \Delta W=(\Delta\bar\omega)I+O(\eta^{j_0}).
+\]
+If $m<j_0$, the two $R_i$ have a common nonzero leading coefficient $R^{(m)}$ at order $m>0$. Equation \eqref{coeff} gives
+\[
+                        \Delta\bar\omega=O(\eta^{j_0-m}),
+\]
+so both hidden frequencies have the same limit $\omega_*$. Use $L_i=(sI+W_i)^{-1}$ temporarily. The exact difference is
+\[
+  L_1 R_1-L_2 R_2=L_1\Delta R-L_1(\Delta W)L_2R_2 .
+\]
+At order $j_0$ this has at most a double pole at $-\omega_*$. Its double-pole coefficient is exactly
+\[
+            -[\Delta\bar\omega]_{j_0-m} R^{(m)} .
+\]
+Indeed each $L_i$ can be replaced in this expression by $I/(s+\omega_*)$ at the first possible order. The estimate on the trace-free part is what allows this step for noncommuting matrices.
+
+If $m\ge j_0$ each fraction contributes at most a simple pole at this order, at its own limiting hidden frequency. If both fractions vanish identically the statement holds as well. In every case the discrepancy is regular at the upper edge used in Section 11 of the original paper.
+
+\head{When weighted terms enter.}
+In the notation of Section 8, let $k_0$ be the first possible order of $\mu zz^\top$, $z=(t,c)^\top$ in concatenated row notation. When $k_0\le j_0$, the norm estimate gives $m=l<k_0$ and the two leading unweighted matrices $R^{(l)}$ agree. Thus the coefficient of the double pole, after multiplication on the left by $P A$, has precisely the direction required in Sections 8, 9 and 13.
+
+\topic{last}{5. Alignment and extent of the correction}
+\noindent To check the remaining scale comparison let $b_0=j_0-k_0>0$ and $z=\eta^{l/2}z_\eta$. The weighted comparison below $j_0$ gives $z_{\eta,1}=\lambda z_{\eta,2}+O(\eta^{b_0})$ with an analytic unit $\lambda$, by comparing ratios in a nonzero diagonal entry of a rank-one matrix.
+
+In place of the old bound for $\Delta(\omega+\chi)$ use the bound for $\Delta\bar\omega$ above. The formula for $M$ and the polynomial parts give
+\begin{align*}
+ |\Delta M|+|\Delta\chi|+|\Delta Q_a|
+ &\le C\big(\eta^{j_0}+\eta^l(|1-\lambda^2|+\eta^{b_0})\big),\\
+ |\Delta(\omega+\chi)|&\le C\eta^{j_0-l}+\tfrac12|\Delta\chi| .
+\end{align*}
+The two scaled quadratic expressions of Section 2 agree up to $O(\eta^{j_0-l})$. Their coefficients differ by at most $C(\eta^{j_0-l}+|\Delta\chi|+|\Delta Q_a|)$. The joint limiting expression is nonzero. Since $j_0-l>b_0$, this gives
+\[
+          |1-\lambda^2|\le C'(\eta^{b_0}+\eta^l|1-\lambda^2|).
+\]
+Absorb the last term and align the hidden signs. In particular $\Delta Q_a,\Delta\omega=o(\eta^{b_0})$, as needed for the tangent argument. When $b_0=0$ only agreement of the limiting frequencies and leading expressions was used.
+
+\head{Conclusion.}
+The corrected formulas supply the comparison orders, pole orders and pole direction used in the original Sections 8--14. In particular the scalar used to track the moving pole in the comparison is $\bar\omega$. The scalar $\omega+\chi$ still occurs algebraically in $L$ in Section 2 of this note. Neither scalar gives an exact one-pole expansion by itself. This correction leaves the condition $ad\ne b\beta$ in place. It does not settle the unrestricted three-state question.
+
+\noindent\small\href{https://github.com/sunyrain/Forward-Dissipation/tree/e0746ffba359f931f84938585f8bfdfd5578bbe0/research/2026-12-28/collapsed}{Original source and checks, fixed at the 28 December version.}
+\end{document}
